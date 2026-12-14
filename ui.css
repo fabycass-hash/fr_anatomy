@@ -112,3 +112,8 @@ summary{cursor:pointer;font-weight:600}
 #drop{border:2px dashed var(--sea);border-radius:50%;position:absolute;width:46px;height:46px;transform:translate(-50%,-50%);background:#ccfff1aa;color:#07383a;font-weight:bold}
 [draggable]{touch-action:none}
 @media(max-width:760px){main,.top{padding:15px}.duo{grid-template-columns:1fr;gap:16px}.hero,.card,.panel{padding:17px}.hero{min-height:254px}.hero h1{font-size:1.78em}.hero p{font-size:.9em}.hero button{font-size:.92em;padding:11px}.top .line{gap:5px}.top{padding-block:10px}.brand{font-size:1em}.brand img{width:30px}.top .pill{font-size:.8em;padding-inline:8px}.hero .model{width:43%}.tile{padding:15px}.stat strong{font-size:1.15em}.tools{gap:4px}.tools button{font-size:.86em}.spread{gap:7px}.hero>div:first-child{width:61%}}
+#viewer:fullscreen,#viewer.maximized{position:fixed;inset:0;z-index:9999;background:var(--bg,#eef6f6);display:flex;flex-direction:column;padding:12px;overflow:auto}
+#viewer:fullscreen .model,#viewer.maximized .model{flex:1;min-height:180px}
+#viewer .tools{display:flex;gap:5px}
+#viewer .tools button{flex:1;min-height:42px}
+#viewer small{text-align:center;display:block;margin-bottom:10px}

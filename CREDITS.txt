@@ -9,3 +9,16 @@ Banco y recursos de anatomía migrados de fabycass-hash/sciencegame_trivia.
 Las fuentes específicas se indican en cada ficha o ejercicio. Los libros no se distribuyen.
 Licencias adicionales en licenses.txt, THREE.txt, LUCIDE.txt, pdf-license.txt y meshoptimizer.txt.
 MeshoptDecoder Copyright (C) 2016-2022 Arseny Kapoulkine.
+
+Extensión periférica · Resources/Models/FBX de https://github.com/LluisV/Z-Anatomy
+BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan
+Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0
+Selección bilateral, transformación de coordenadas y adaptación a GLB bajo CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Superficie corporal y órganos reproductores femeninos · HuBMAP Human Reference Atlas
+Visible Human Female v1.2 · National Library of Medicine, Visible Human Project
+https://github.com/hubmapconsortium/ccf-3d-reference-object-library/tree/main/VH_Female/v1.2
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Selección, simplificación de superficie y traslación. Los modelos proceden de individuos
+diferentes. La superposición entre colecciones no representa un registro clínico exacto.

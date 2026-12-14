@@ -51,7 +51,8 @@ function onboarding(n=0){
 }
 function home(){
  if(!u.kind)return onboarding()
- const recommended=u.goal==='Preparar un examen'?7:Math.max(0,modules.findIndex((_,i)=>u.done.filter(s=>s.startsWith(i+'-')).length<25))
+ const first=u.lastModule??(u.goal==='Preparar un examen'?7:0)
+ const recommended=modules.map((_,i)=>(i+first)%modules.length).find(m=>u.done.filter(s=>s.startsWith(m+'-')).length<25)??first
  const next=Array.from({length:25},(_,i)=>i).find(i=>!u.done.includes(recommended+'-'+i))??0
  const count=due().length
  show(`<div class="spread"><div><div class="overline">Plan de ${u.minutes} min · ${esc(u.kind)}</div><h1>Tu sesión de hoy</h1></div><span class="tag">${icon('trophy')}${league()}</span></div>
@@ -71,12 +72,15 @@ function home(){
 function moduleView(m){
  const [title,ic,layer,units]=modules[m]
  const n=u.done.filter(x=>x.startsWith(m+'-')).length
- page(title,`<div class="spread"><span class="tag">${n}/25 lecciones</span>${btn(icon('download')+' Guardar','downloadModule('+m+')','soft')}</div><progress max="25" value="${n}"></progress><p>Completa una lección para desbloquear la capa de estudio. La ruta está abierta para que elijas por dónde empezar.</p>
- ${levels.map((lv,l)=>'<details '+(l===Math.min(4,Math.floor(n/5))?'open':'')+'><summary>Nivel '+(l+1)+' · '+lv+'</summary><div class="list">'+units.split('|').map((unit,j)=>row(unit,'lesson('+m+','+(l*5+j)+')',u.done.includes(m+'-'+(l*5+j))?'circle-check':'play')).join('')+'</div></details>').join('')}
+ const pending=Array.from({length:25},(_,i)=>i).find(i=>!u.done.includes(m+'-'+i))
+ page(title,`<div class="spread"><span class="tag">${n}/25 lecciones</span>${btn(icon('download')+' Guardar','downloadModule('+m+')','soft')}</div><progress max="25" value="${n}"></progress><p>Completa una lección para desbloquear la capa de estudio. Aprueba con un mínimo del 60 % de aciertos.</p>
+ ${pending==null?'<p>✓ Módulo completado</p>':btn('Continuar · '+units.split('|')[pending%5],'lesson('+m+','+pending+')','primary wide')}
+ ${levels.map((lv,l)=>'<details '+(l===Math.floor((pending??24)/5)?'open':'')+'><summary>Nivel '+(l+1)+' · '+lv+'</summary><div class="list">'+units.split('|').map((unit,j)=>row(unit,'lesson('+m+','+(l*5+j)+')',u.done.includes(m+'-'+(l*5+j))?'circle-check':'play')).join('')+'</div></details>').join('')}
+ ${labs.map(([mid,title],i)=>mid===m?row('Taller 3D · '+title,'labStart('+i+')','box'):'').join('')}
  ${btn('Banco del módulo · '+moduleBank[m].length,'library('+m+')','primary wide')}`,'home()',0)
 }
 function gamesMenu(){
- page('Juegos de práctica','<div class="list">'+['Toca la estructura','Etiqueta','Flashcards 3D','Memoria y función','Casos clínicos','Ordena el trayecto','Contrarreloj','Duelo local'].map((s,i)=>row(s,'practice('+i+')',['hand','target','rotate-3d','puzzle','stethoscope','route','timer','swords'][i])).join('')+'</div>')
+ page('Juegos de práctica','<div class="list">'+labs.map(([,title],i)=>row('Taller 3D · '+title,'labStart('+i+')','box')).join('')+['Toca la estructura','Etiqueta','Flashcards 3D','Memoria y función','Casos clínicos','Ordena el trayecto','Contrarreloj','Duelo local'].map((s,i)=>row(s,'practice('+i+')',['hand','target','rotate-3d','puzzle','stethoscope','route','timer','swords'][i])).join('')+'</div>')
 }
 const assetPromises={}
 async function assets(...files){

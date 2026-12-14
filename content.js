@@ -43,6 +43,7 @@ const joints=[
 const migrated=bank.length
 for(const [stem,...opts] of joints)bank.push(['Artrología','Articulaciones',stem,opts,'Repasa la relación entre forma y estabilidad articular.','',1,null,'Articulaciones','OpenStax · Anatomy and Physiology 2e · cap. 9'])
 const classify=q=>{
+ if(q.moduleId!=null)return q.moduleId
  const topic=q[11]||q[8]||q[1]
  if(q[0]==='Artrología')return 3
  if(q[0]==='Anatomía patológica'||q[5]?.kind==='TAC'||q[5]?.kind==='Radiografía'||q[7]?.startsWith('case'))return 7

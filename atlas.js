@@ -1,14 +1,14 @@
 let layers=['esq'],piece=null
 const modelTools=()=>'<div class="tools">'+btn('− Alejar','zoom3(1.33)')+btn('Centrar','reframe()')+btn('+ Acercar','zoom3(.75)')+'</div>'
-function canLayer(k){return premium()||u.layers.includes(k)}
+function canLayer(k){return k==='teg'||premium()||u.layers.includes(k)}
 function atlas(layer){
  if(layer)layers=[layer]
  layers=layers.filter(canLayer)
  if(!layers.length)layers=['esq']
  piece=null
  show(`<div class="spread"><h1>Atlas 3D</h1>${btn(icon('download')+' Guardar','downloadLayers(layers)','soft')}</div><input id="search" type="search" placeholder="Buscar estructura · ej. nervio mediano" aria-label="Buscar en el atlas"><div id="results" class="list"></div>
- <div class="duo"><div><div class="model" id="body3"></div>${modelTools()}<div class="line">${btn('Solo esta capa','singleLayer()')+btn('Cuerpo completo','atlas("esq")')}</div></div>
- <div class="flow"><div class="panel" id="note"><h2>Explora el cuerpo</h2><p>Gira con un dedo, acerca con dos y toca cualquier pieza para abrir su ficha.</p><small>934 piezas · 557 fichas · BodyParts3D</small></div>
+ <div class="duo"><div><div id="viewer"><div class="model" id="body3"></div><div class="tools">${btn('Mover','moveView(this)')+btn('Pantalla completa','fullView(this)')}</div>${modelTools()}<small>Un dedo para girar o mover · Dos para desplazar y acercar</small></div><div class="line">${btn('Masculino','sexView(false)',u.female?'':'selected')+btn('Femenino','sexView(true)',u.female?'selected':'')}</div><small>Superficie y aparato reproductor específicos. Otras capas compartidas. Alineación aproximada entre fuentes.</small><div class="line">${btn('Solo esta capa','singleLayer()')+btn('Cuerpo completo','atlas("esq")')}</div></div>
+ <div class="flow"><div class="panel" id="note"><h2>Explora el cuerpo</h2><p>Gira con un dedo, acerca con dos y toca cualquier pieza para abrir su ficha.</p><small>${parts.length} piezas · ${concepts.length} fichas · BodyParts3D, Z-Anatomy y HRA</small></div>
  <div class="card"><div class="spread"><h3>Capas</h3>${btn('Ver órganos','organs()','soft')}</div><div class="frag" id="layerButtons"></div><small>Activa o retira capas. Completa lecciones o usa Premium para ampliar el atlas.</small></div></div></div>`,1)
  $('#search').oninput=searchAtlas
  drawAtlas()
@@ -38,16 +38,21 @@ function isolate(i){
  const c=concepts[i]
  if(!canLayer(c.s))return plans()
  $('#results').innerHTML='';$('#search').value=''
+ if(['teg','rep'].includes(c.s)&&!!u.female!==c.g.startsWith('Visible Human Female')){
+  u.female=!u.female;save();atlas()
+ }
  layers=[c.s];piece=i;drawAtlas([i]);describe(i)
 }
 function drawAtlas(ids){
+ const move=$('#viewer .tools button')
+ move.classList.remove('selected');move.textContent='Mover' 
  $('#layerButtons').innerHTML=systems.map(s=>btn((canLayer(s.k)?'':icon('lock'))+s.n,'toggleLayer("'+s.k+'")',layers.includes(s.k)?'selected':'')).join('')
- drawBody($('#body3'),{layers,ids,hit:p=>{piece=p.c;tint(piece);describe(piece,p.sd)}})
+ drawBody($('#body3'),{female:u.female,layers,ids,hit:p=>{piece=p.c;tint(piece);describe(piece,p.sd)}})
 }
 function describe(i,side){
  const c=concepts[i]
  $('#note').innerHTML=`<div class="overline">${esc(c.g)} ${side==='I'?'· Izquierda':side==='D'?'· Derecha':''}</div><h2>${esc(c.n)}</h2><p>${esc(c.d)}</p>${c.f.map(([a,b])=>'<p><b>'+esc(a)+'</b> · '+esc(b)+'</p>').join('')}
- <div class="line">${btn('Aislar','isolate('+i+')','soft')+btn('Contexto','tintWhenReady('+i+')')+btn(icon('volume-2')+' ES','speak('+i+')')+(latin[i]?btn('Latín','speak('+i+',true)'):'')}</div>`
+ <div class="line">${btn('Enfocar','centerPiece('+i+')')+btn('Aislar','isolate('+i+')','soft')+btn('Contexto','tintWhenReady('+i+')')+btn(icon('volume-2')+' ES','speak('+i+')')+(latin[i]?btn('Latín','speak('+i+',true)'):'')}</div>`
 }
 function tintWhenReady(i){const el=$('#body3');drawBody(el,{layers,highlight:i,hit:p=>{piece=p.c;tint(piece);describe(piece,p.sd)}})}
 function speak(i,la=false){
@@ -58,3 +63,21 @@ function speak(i,la=false){
  if(!voice)return toast('Sin voz local disponible. '+t.text)
  t.voice=voice;speechSynthesis.cancel();speechSynthesis.speak(t)
 }
+
+function sexView(female){u.female=female;save();atlas(layers.includes('rep')&&canLayer('rep')?'rep':'teg')}
+function moveView(b){
+ const on=b.classList.toggle('selected')
+ b.textContent=on?'Girar':'Mover';window.panMode?.(on)
+}
+async function fullView(b){
+ const v=$('#viewer')
+ if(document.fullscreenElement)return document.exitFullscreen()
+ if(v.classList.contains('maximized')){v.classList.remove('maximized');b.textContent='Pantalla completa';return}
+ try{await v.requestFullscreen()}catch{v.classList.add('maximized')}
+ b.textContent='Salir'
+}
+document.addEventListener('fullscreenchange',()=>{
+ const b=$('#viewer .tools button:nth-child(2)')
+ if(b&&!document.fullscreenElement)b.textContent='Pantalla completa'
+})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#viewer.maximized button:nth-child(2)')?.click()})
