@@ -33,13 +33,14 @@ function clear(){
  root?.clear()
 }
 window.clearScene=clear
-window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=false,hero=false}={})=>{
+window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=false,hero=false,female=false,split=false}={})=>{
  clear()
  const token=run
  host=el
- el.innerHTML='<span class="loading">Preparando modelo 3D…</span>'
+ delete el.dataset.meshes;el.innerHTML='<span class="loading">Preparando modelo 3D…</span>'
  try{
-  const groups=await Promise.all(layers.map(model))
+  const keys=layers.flatMap(k=>k==='ner'?['ner','pns']:k==='car'?['car','vas']:female&&k==='teg'?['fem']:female&&k==='rep'?['gyn']:[k])
+  const groups=await Promise.all(keys.map(model))
   if(token!==run||!el.isConnected)return
   renderer??=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))
@@ -53,7 +54,21 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   rim.position.set(-3,1,-2)
   scene.add(rim)
   const box=new T.Box3()
-  const objects=groups.flat().filter(m=>!ids||ids.includes(m.userData.c))
+  const objects=groups.flat().filter(m=>!ids||ids.includes(m.userData.c)).map(o=>o.clone())
+  if(split){
+   ids.forEach((id,i)=>{
+    const meshes=objects.filter(o=>o.userData.c===id)
+    const bounds=new T.Box3()
+    meshes.forEach(o=>bounds.expandByObject(o,true))
+    const offset=bounds.getCenter(new T.Vector3()).negate()
+    const size=bounds.getSize(new T.Vector3())
+    const scale=.82/Math.max(size.x,size.y,size.z,.001)
+    for(const o of meshes){
+     o.position.add(offset).multiplyScalar(scale).add(new T.Vector3(i%2,-Math.floor(i/2),0))
+     o.scale.multiplyScalar(scale)
+    }
+   })
+  }
   for(const m of objects){
    root.add(m)
    if(focus==null||focus===m.userData.c)box.expandByObject(m)
@@ -67,9 +82,17 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   const render=()=>renderer.render(scene,cam)
   controls=new OrbitControls(cam,canvas)
   controls.enablePan=!hero
+  controls.screenSpacePanning=true
+  controls.zoomToCursor=!hero
+  window.panMode=enabled=>{
+   controls.mouseButtons.LEFT=enabled?T.MOUSE.PAN:T.MOUSE.ROTATE
+   controls.touches.ONE=enabled?T.TOUCH.PAN:T.TOUCH.ROTATE
+   canvas.style.cursor=enabled?'move':'grab'
+  }
+  window.panMode(false)
   controls.enableZoom=!hero
   controls.minDistance=.015
-  controls.maxDistance=14
+  controls.maxDistance=30
   controls.addEventListener('change',render)
   function frame(){
    const w=el.clientWidth,h=el.clientHeight
@@ -96,12 +119,29 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
    render()
   }
   frame();paint(highlight)
-  observer=new ResizeObserver(frame)
+  observer=new ResizeObserver(()=>{
+   const w=el.clientWidth,h=el.clientHeight
+   if(!w||!h)return
+   renderer.setSize(w,h,false)
+   cam.aspect=w/h;cam.updateProjectionMatrix();render()
+  })
   observer.observe(el)
+  window.centerPiece=id=>{
+   const bounds=new T.Box3()
+   objects.filter(o=>o.userData.c===id).forEach(o=>bounds.expandByObject(o,true))
+   if(bounds.isEmpty())return
+   const dir=cam.position.clone().sub(controls.target).normalize()
+   bounds.getCenter(controls.target)
+   const v=bounds.getSize(new T.Vector3())
+   cam.position.copy(controls.target).addScaledVector(dir,Math.max(v.x/cam.aspect,v.y,v.z)*2.4)
+   controls.update();render()
+  }
   let down
-  canvas.onpointerdown=e=>down=[e.clientX,e.clientY]
+  canvas.onpointerdown=e=>down=e.isPrimary?[e.clientX,e.clientY]:null
+  canvas.onpointercancel=()=>down=null
+  canvas.onpointermove=e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)down=null}
   canvas.onpointerup=e=>{
-   if(!hit||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return
+   if(controls.mouseButtons.LEFT===T.MOUSE.PAN||!hit||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return
    const r=canvas.getBoundingClientRect(),ray=new T.Raycaster()
    ray.setFromCamera({x:(e.clientX-r.left)*2/r.width-1,y:1-(e.clientY-r.top)*2/r.height},cam)
    const obj=ray.intersectObjects(objects,false)[0]?.object

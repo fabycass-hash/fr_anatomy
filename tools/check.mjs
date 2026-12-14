@@ -7,16 +7,16 @@ const report=JSON.parse(fs.readFileSync('migration.json'))
 assert.equal(createHash('sha256').update(read('questions.js')).digest('hex'),report.sha256)
 const ctx=vm.createContext({})
 ctx.window=ctx
-for(const file of ['questions','atlas-data','content'])vm.runInContext(read(file+'.js').toString(),ctx)
+for(const file of ['questions','atlas-data','extended','content','course'])vm.runInContext(read(file+'.js').toString(),ctx)
 const {modules,bank,concepts,parts,systems,moduleBank,cases}=vm.runInContext('({modules,bank,concepts,parts,systems,moduleBank,cases})',ctx)
-assert.equal(bank.length,report.total+8)
+assert.equal(bank.length,report.total+8+modules.flatMap(m=>m[4].flat()).length+40+31)
 assert.equal(moduleBank.flat().length,bank.length)
 for(const q of bank){
- assert.equal(q[3].length,4)
- assert.equal(new Set(q[3].map(s=>s.trim().toLowerCase())).size,4,q[2])
+ assert(q[3].length>=3&&q[3].length<=4)
+ assert.equal(new Set(q[3].map(s=>s.trim().toLowerCase())).size,q[3].length,q[2])
 }
 const names=new Set()
-for(const {k} of systems){
+for(const {k} of [...systems,...['pns','vas','gyn','fem'].map(k=>({k}))]){
  const glb=read('models/'+k+'.glb')
  const meta=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)))
  for(const node of meta.nodes)names.add(node.name)
@@ -33,3 +33,27 @@ for(const [i,m] of modules.entries()){
  }
 }
 console.log(bank.length,'preguntas,',parts.length,'piezas,',ids.size,'fichas,',modules.length*25,'lecciones')
+vm.runInContext(`
+const shuffle=items=>[...items]
+const norm=t=>String(t).toLowerCase()
+const unique=a=>[...new Set(a)]
+`,ctx)
+vm.runInContext(read('game.js').toString(),ctx)
+ctx.verify=(title,deck,{lessonId})=>{
+ const [m,k]=lessonId.split('-').map(Number)
+ const group=modules[m][4][k%5]
+ assert(deck.length>0)
+ assert.equal(title,modules[m][3].split('|')[k%5])
+ for(const t of deck){
+  if(t.i!=null){
+   const q=bank[t.i]
+   assert.equal(q.context,group)
+   assert.equal(q[8],title)
+   assert(!stems.has(q[2]),q[2])
+   stems.add(q[2])
+  }else assert(group.includes(t.id))
+ }
+}
+const stems=new Set()
+vm.runInContext('start=verify;modules.forEach((_,m)=>{for(let k=0;k<25;k++)lesson(m,k)})',ctx)
+console.log(stems.size,'enunciados escritos distintos en las lecciones')

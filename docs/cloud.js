@@ -12,7 +12,7 @@ async function downloadLayers(keys){
   toast(res?'Guardado en este dispositivo.':'No se completó la descarga. Reintenta con conexión.')
  }catch{toast('Comprueba el espacio disponible.')}
 }
-function downloadModule(m){downloadLayers(unique([modules[m][2],...modules[m][4].flat().map(i=>concepts[i].s)]))}
+function downloadModule(m){downloadLayers(unique([modules[m][2],...labs.filter(l=>l[0]===m).map(l=>concepts[l[2][0]].s),...modules[m][4].flat().map(i=>concepts[i].s)]))}
 async function remote(path,method='GET',data,token=cloud.anonKey){
  const r=await fetch(cloud.url+path,{method,headers:{apikey:cloud.anonKey,Authorization:'Bearer '+token,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify(data)})
  if(!r.ok)throw Error('Error de acceso')
