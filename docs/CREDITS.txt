@@ -1,0 +1,11 @@
+FR-ANATOMY · Fabian R. Castro
+Mallas y fichas adaptadas de niuxito/human-body
+https://github.com/niuxito/human-body/tree/a0cbc6f154673ad15c9c64d5449bac46962f8fb6
+BodyParts3D © The Database Center for Life Science (DBCLS)
+CC BY-SA 2.1 Japón https://creativecommons.org/licenses/by-sa/2.1/jp/
+Datos geométricos extraídos de envoltorios JS a GLB y fichas integradas con señalización y ejercicios.
+Mallas, fichas y adaptaciones bajo CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Banco y recursos de anatomía migrados de fabycass-hash/sciencegame_trivia.
+Las fuentes específicas se indican en cada ficha o ejercicio. Los libros no se distribuyen.
+Licencias adicionales en licenses.txt, THREE.txt, LUCIDE.txt, pdf-license.txt y meshoptimizer.txt.
+MeshoptDecoder Copyright (C) 2016-2022 Arseny Kapoulkine.

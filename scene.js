@@ -1,0 +1,117 @@
+import * as T from 'three'
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
+const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+const parts=new Map(ANAT_DATA.parts.map(p=>[p.id,p])),cache={}
+let renderer,controls,cam,scene,root,host,observer,run=0,paint
+function model(key){
+ if(!cache[key])cache[key]=loader.loadAsync('models/'+key+'.glb').then(g=>{
+  const result=[]
+  g.scene.updateMatrixWorld()
+  g.scene.traverse(o=>{
+   if(!o.isMesh)return
+   let parent=o
+   while(parent&&!parts.has(parent.name))parent=parent.parent
+   if(!parent)throw Error('Pieza sin referencia')
+   const part=parts.get(parent.name)
+   if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals()
+   const m=new T.Mesh(o.geometry,new T.MeshStandardMaterial({roughness:.81,side:T.DoubleSide}))
+   m.userData=part
+   m.applyMatrix4(o.matrixWorld)
+   result.push(m)
+  })
+  return result
+ }).catch(e=>{delete cache[key];throw e})
+ return cache[key]
+}
+function clear(){
+ run++
+ observer?.disconnect()
+ controls?.dispose()
+ if(renderer)renderer.domElement.remove()
+ root?.clear()
+}
+window.clearScene=clear
+window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=false,hero=false}={})=>{
+ clear()
+ const token=run
+ host=el
+ el.innerHTML='<span class="loading">Preparando modelo 3D…</span>'
+ try{
+  const groups=await Promise.all(layers.map(model))
+  if(token!==run||!el.isConnected)return
+  renderer??=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))
+  scene=new T.Scene()
+  root=new T.Group()
+  scene.add(root,new T.HemisphereLight(0xfff8f0,0xa2b7c5,1.8))
+  const sun=new T.DirectionalLight(0xfff9ee,2.05)
+  sun.position.set(2,4,3)
+  scene.add(sun)
+  const rim=new T.DirectionalLight(0xe0fbff,1.45)
+  rim.position.set(-3,1,-2)
+  scene.add(rim)
+  const box=new T.Box3()
+  const objects=groups.flat().filter(m=>!ids||ids.includes(m.userData.c))
+  for(const m of objects){
+   root.add(m)
+   if(focus==null||focus===m.userData.c)box.expandByObject(m)
+  }
+  if(box.isEmpty())throw Error('Selección vacía')
+  const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3())
+  root.position.copy(center).negate()
+  cam=new T.PerspectiveCamera(29,1,.0001,60)
+  const canvas=renderer.domElement
+  el.replaceChildren(canvas)
+  const render=()=>renderer.render(scene,cam)
+  controls=new OrbitControls(cam,canvas)
+  controls.enablePan=!hero
+  controls.enableZoom=!hero
+  controls.minDistance=.015
+  controls.maxDistance=14
+  controls.addEventListener('change',render)
+  function frame(){
+   const w=el.clientWidth,h=el.clientHeight
+   if(!w||!h)return
+   renderer.setSize(w,h,false)
+   cam.aspect=w/h
+   const distance=Math.max(size.y,size.x/cam.aspect,size.z)*2.25*(close?.64:1)
+   cam.position.set(Math.sin(angle)*distance,0,Math.cos(angle)*distance)
+   controls.target.set(0,close?size.y*.17:0,0)
+   cam.position.y=controls.target.y
+   cam.updateProjectionMatrix()
+   controls.update()
+   render()
+  }
+  paint=id=>{
+   for(const m of objects){
+    const active=m.userData.c===id
+    m.material.color.set(active?(document.body.classList.contains('contrast')?'#ffb812':'#00baa9'):m.userData.col)
+    m.material.emissive.set(active?'#174442':'#000000')
+    m.material.transparent=focus!=null&&m.userData.c!==focus
+    m.material.opacity=m.material.transparent?.12:1
+    m.material.depthWrite=!m.material.transparent
+   }
+   render()
+  }
+  frame();paint(highlight)
+  observer=new ResizeObserver(frame)
+  observer.observe(el)
+  let down
+  canvas.onpointerdown=e=>down=[e.clientX,e.clientY]
+  canvas.onpointerup=e=>{
+   if(!hit||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return
+   const r=canvas.getBoundingClientRect(),ray=new T.Raycaster()
+   ray.setFromCamera({x:(e.clientX-r.left)*2/r.width-1,y:1-(e.clientY-r.top)*2/r.height},cam)
+   const obj=ray.intersectObjects(objects,false)[0]?.object
+   if(obj)hit(obj.userData)
+  }
+  el.dataset.meshes=objects.length
+  window.reframe=frame
+  window.tint=id=>paint(id)
+  window.zoom3=f=>{cam.position.sub(controls.target).multiplyScalar(f).add(controls.target);controls.update();render()}
+ }catch(err){
+  if(token===run){el.innerHTML='<p>Modelo no disponible. Comprueba WebGL y la descarga de la capa.</p>';console.error(err)}
+ }
+}

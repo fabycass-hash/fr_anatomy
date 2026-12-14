@@ -1,0 +1,15 @@
+{
+  "total": 3119,
+  "families": {
+    "Anatomía topográfica": 60,
+    "Anatomía sistémica": 60,
+    "Anatomía": 1036,
+    "Yincana": 18,
+    "Atlas": 921,
+    "Lámina": 92,
+    "Anatomía patológica": 65,
+    "Laboratorio visual": 119,
+    "Profundización": 748
+  },
+  "sha256": "979cc83d1563244754f546d9d88f2e02bc05776b07837fcbfa4d763f23eaaacd"
+}

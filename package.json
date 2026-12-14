@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"build":"esbuild scene.js --bundle --minify --outfile=docs/scene.min.js"},"dependencies":{"three":"0.177.0"},"devDependencies":{"esbuild":"0.28.2"}}
