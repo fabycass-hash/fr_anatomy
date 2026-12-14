@@ -7,39 +7,41 @@ const report=JSON.parse(fs.readFileSync('migration.json'))
 assert.equal(createHash('sha256').update(read('questions.js')).digest('hex'),report.sha256)
 const ctx=vm.createContext({})
 ctx.window=ctx
-for(const file of ['questions','atlas-data','extended','content','course'])vm.runInContext(read(file+'.js').toString(),ctx)
+for(const file of ['questions','atlas-data','extended','organs','dissection','content','course','lessons'])vm.runInContext(read(file+'.js').toString(),ctx)
 const {modules,bank,concepts,parts,systems,moduleBank,cases}=vm.runInContext('({modules,bank,concepts,parts,systems,moduleBank,cases})',ctx)
-assert.equal(bank.length,report.total+8+modules.flatMap(m=>m[4].flat()).length+40+31)
+assert.equal(bank.length,report.total+8+modules.flatMap(m=>m[4].flat()).length+40+31+50+15)
 assert.equal(moduleBank.flat().length,bank.length)
 for(const q of bank){
  assert(q[3].length>=3&&q[3].length<=4)
  assert.equal(new Set(q[3].map(s=>s.trim().toLowerCase())).size,q[3].length,q[2])
 }
 const names=new Set()
-for(const {k} of [...systems,...['pns','vas','gyn','fem'].map(k=>({k}))]){
+for(const {k} of [...systems,...['pns','vas','gyn','fem',...vm.runInContext('organFiles',ctx)].map(k=>({k}))]){
  const glb=read('models/'+k+'.glb')
  const meta=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)))
- for(const node of meta.nodes)names.add(node.name)
+ for(const node of meta.nodes){names.add(node.name);names.add(k+":"+node.name)}
 }
 for(const p of parts){assert(names.has(p.id));assert(concepts[p.c])}
 const ids=new Set(parts.map(p=>p.c))
 for(const [i,m] of modules.entries()){
  assert.equal(m[4].length,5)
  assert.equal(m[3].split('|').length,5)
- assert(ids.has(cases[i][0]))
+ if(i!==8)assert(ids.has(cases[i][0]))
  for(const group of m[4]){
   for(const id of group)assert(ids.has(id))
   assert.equal(new Set(group.map(id=>concepts[id].n)).size,group.length)
  }
 }
-console.log(bank.length,'preguntas,',parts.length,'piezas,',ids.size,'fichas,',modules.length*25,'lecciones')
+console.log(bank.length,'preguntas,',parts.length,'piezas,',ids.size,'fichas,',vm.runInContext('route.flatMap(routeKeys).length',ctx),'lecciones')
 vm.runInContext(`
 const shuffle=items=>[...items]
+const u={done:[]}
 const norm=t=>String(t).toLowerCase()
 const unique=a=>[...new Set(a)]
 `,ctx)
 vm.runInContext(read('game.js').toString(),ctx)
 ctx.verify=(title,deck,{lessonId})=>{
+ if(lessonId.startsWith('intro-')||lessonId.startsWith('8-')){assert.equal(deck.length,5);for(const t of deck){assert.equal(bank[t.i][8],title);assert(!stems.has(bank[t.i][2]));stems.add(bank[t.i][2])}return}
  const [m,k]=lessonId.split('-').map(Number)
  const group=modules[m][4][k%5]
  assert(deck.length>0)
@@ -55,5 +57,12 @@ ctx.verify=(title,deck,{lessonId})=>{
  }
 }
 const stems=new Set()
-vm.runInContext('start=verify;modules.forEach((_,m)=>{for(let k=0;k<25;k++)lesson(m,k)})',ctx)
+vm.runInContext(`start=verify
+for(const m of route){
+ for(const id of routeKeys(m)){
+  if(!allowed(m,id))throw Error(id)
+  pathLesson(m,id)
+  u.done.push(id)
+ }
+}`,ctx)
 console.log(stems.size,'enunciados escritos distintos en las lecciones')

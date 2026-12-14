@@ -12,9 +12,9 @@ function model(key){
   g.scene.traverse(o=>{
    if(!o.isMesh)return
    let parent=o
-   while(parent&&!parts.has(parent.name))parent=parent.parent
+   while(parent&&!parts.has(parent.name)&&!parts.has(key+":"+parent.name))parent=parent.parent
    if(!parent)throw Error('Pieza sin referencia')
-   const part=parts.get(parent.name)
+   const part=parts.get(key+":"+parent.name)||parts.get(parent.name)
    if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals()
    const m=new T.Mesh(o.geometry,new T.MeshStandardMaterial({roughness:.81,side:T.DoubleSide}))
    m.userData=part
@@ -33,7 +33,7 @@ function clear(){
  root?.clear()
 }
 window.clearScene=clear
-window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=false,hero=false,female=false,split=false}={})=>{
+window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=false,hero=false,female=false,split=false,hidden=[],onlyPart=null}={})=>{
  clear()
  const token=run
  host=el
@@ -54,9 +54,11 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   rim.position.set(-3,1,-2)
   scene.add(rim)
   const box=new T.Box3()
-  const objects=groups.flat().filter(m=>!ids||ids.includes(m.userData.c)).map(o=>o.clone())
+  const objects=groups.flat().filter(m=>(!ids||ids.includes(m.userData.c))&&!hidden.includes(m.userData.c)&&(!onlyPart||m.userData.id===onlyPart)).map(o=>o.clone())
   if(split){
-   ids.forEach((id,i)=>{
+   const visible=[...new Set(objects.map(o=>o.userData.c))]
+   const columns=Math.ceil(Math.sqrt(visible.length))
+   visible.forEach((id,i)=>{
     const meshes=objects.filter(o=>o.userData.c===id)
     const bounds=new T.Box3()
     meshes.forEach(o=>bounds.expandByObject(o,true))
@@ -64,7 +66,7 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
     const size=bounds.getSize(new T.Vector3())
     const scale=.82/Math.max(size.x,size.y,size.z,.001)
     for(const o of meshes){
-     o.position.add(offset).multiplyScalar(scale).add(new T.Vector3(i%2,-Math.floor(i/2),0))
+     o.position.add(offset).multiplyScalar(scale).add(new T.Vector3(i%columns,-Math.floor(i/columns),0))
      o.scale.multiplyScalar(scale)
     }
    })
@@ -76,7 +78,7 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   if(box.isEmpty())throw Error('Selección vacía')
   const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3())
   root.position.copy(center).negate()
-  cam=new T.PerspectiveCamera(29,1,.0001,60)
+  cam=new T.PerspectiveCamera(29,1,.00002,150)
   const canvas=renderer.domElement
   el.replaceChildren(canvas)
   const render=()=>renderer.render(scene,cam)
@@ -91,8 +93,8 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   }
   window.panMode(false)
   controls.enableZoom=!hero
-  controls.minDistance=.015
-  controls.maxDistance=30
+  controls.minDistance=.0006
+  controls.maxDistance=100
   controls.addEventListener('change',render)
   function frame(){
    const w=el.clientWidth,h=el.clientHeight
@@ -123,7 +125,9 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
    const w=el.clientWidth,h=el.clientHeight
    if(!w||!h)return
    renderer.setSize(w,h,false)
-   cam.aspect=w/h;cam.updateProjectionMatrix();render()
+   const aspect=w/h
+   if(aspect<cam.aspect)cam.position.sub(controls.target).multiplyScalar(cam.aspect/aspect).add(controls.target)
+   cam.aspect=aspect;cam.updateProjectionMatrix();render()
   })
   observer.observe(el)
   window.centerPiece=id=>{
