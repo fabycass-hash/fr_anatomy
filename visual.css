@@ -1,0 +1,19 @@
+.scan,.preview{background:#07181e;text-align:center;border-radius:11px;padding:10px;color:#c3dadd;margin:16px 0;font-size:13px}
+.scan svg{width:100%;height:min(35vh,355px);display:block}
+.plate{margin:12px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.plateframe{margin:auto;max-width:620px;display:grid;place-items:center;padding:10px}
+.plate svg{width:auto;height:auto;min-width:0;max-width:100%;max-height:370px;overflow:hidden}
+.plate figcaption{padding:7px 12px;color:var(--sub);font-size:13px;text-align:center;background:#f5f8f8}
+#surface{overflow:auto;max-height:70vh;background:#e6eeee}
+#surface canvas{display:block;width:100%;cursor:crosshair}
+#readerNav input{width:82px}
+#netView canvas{max-width:100%;height:auto}#netView .plateframe canvas{max-height:46vh;width:auto;object-fit:contain}#netView{scroll-margin-top:80px}#netView details{margin-bottom:16px}#netFile{max-width:100%}
+.labFrame{margin:10px auto;border:1px solid var(--line);border-radius:14px;background:white;overflow:hidden}
+.pinBoard{position:relative;max-width:470px;margin:auto}
+.pinBoard svg{display:block;width:100%;height:auto}
+.pinBoard .pin{position:absolute;transform:translate(-50%,-50%);color:white;background:#113e50;border:2px solid white;border-radius:50%;padding:0;width:10%;max-width:42px;aspect-ratio:1;font-weight:650;box-shadow:0 1px 4px #1236}
+.pinBoard .pin:hover,.pinBoard .pin:focus-visible{background:#00786e}
+.labFrame figcaption{text-align:center;font-size:14px;padding:7px;background:#edf5f4}
+.labScroll{overflow:auto}
+.labScroll.zoomed .pinBoard{width:200%;max-width:940px}
+.labFrame figcaption button{padding:4px 10px;color:#075c57;font-weight:600;text-decoration:underline}

@@ -1,0 +1,229 @@
+const keyOf=t=>[t.type,t.i??t.id??t.m,t.loc||0].join('-')
+const labelOf=t=>t.i!=null?bank[t.i][3][0]:t.type==='case'?cases[t.m][2]:t.type==='order'?orders[t.m][0]:nameOf(t.id)
+function access(){
+ if(!premium()&&today().count>=1){plans();return false}
+ return true
+}
+function pick(rows,n){
+ const stems=new Set,lists=new Set
+ return shuffle(rows).sort((a,b)=>Number(u.seen.includes(bank.indexOf(a)))-Number(u.seen.includes(bank.indexOf(b)))).filter(q=>{
+  const list=[...q[3]].sort().join('|')
+  if(stems.has(q[2])||lists.has(list))return false
+  stems.add(q[2]);lists.add(list);return true
+ }).slice(0,n)
+}
+const qTask=(q,loc=false)=>({type:'q',i:bank.indexOf(q),loc:!!(loc&&q[5]?.lab)})
+function selectLength(title,qs,loc=false){
+ const n=pick(qs,65).length
+ const sizes=unique([10,30,65,n].filter(x=>x<=n))
+ popup(title,'<p>Elige la duración. Tres errores terminan la lección.</p><div class="list">'+sizes.map(x=>row(x+' preguntas','runSelection('+x+')','play')).join('')+'</div>')
+ window.runSelection=x=>start(title,pick(qs,x).map(q=>qTask(q,loc)))
+}
+function lesson(m,k){
+ const l=Math.floor(k/5),j=k%5,mod=modules[m],ids=mod[4][j],title=mod[3].split('|')[j]
+ const model=(type,id)=>({type,id,ids,m})
+ const deck=shuffle(ids).map(id=>model(['touch','name','flash','name','touch'][l],id))
+ if(l===2)deck.push({type:'pairs',id:ids[0],ids,m},{type:'order',m})
+ if(l===3)deck.unshift({type:'case',m})
+ if(l===4)deck.push(...ids.map(id=>model('name',id)))
+ const nearby=moduleBank[m].filter(q=>ids.some(id=>norm(q[4]+' '+q[3][0]).includes(norm(nameOf(id)).replace('musculo ','').split(' —')[0])))
+ if(l<4){
+  const bonus=pick(nearby.length?nearby:moduleBank[m],1)
+  deck.push(...bonus.map(q=>qTask(q)))
+ }
+ start(title,deck,{lessonId:m+'-'+k,m,master:l===4,seconds:l===4?90:0})
+}
+function practice(i){
+ if(i===6)return sprint()
+ if(i===7)return social()
+ if(i===1)return start('Etiqueta',pick(bank.filter(q=>q[5]?.lab),5).map(q=>({type:'drag',i:bank.indexOf(q)})))
+ if(i===4)return start('Casos clínicos',shuffle(modules.map((_,m)=>({type:'case',m}))))
+ if(i===5)return start('Ordena el trayecto',shuffle(modules.map((_,m)=>({type:'order',m}))))
+ const ids=[267,449,25,401,456,181,516,479]
+ if(i===3)return start('Memoria',[[401,456,25],[181,479,516]].map(a=>({type:'pairs',ids:a,id:a[0]})))
+ if(i===2)return start('Flashcards musculares',shuffle(ids).map(id=>({type:'flash',id,ids:[id]})))
+ return lesson(1,3)
+}
+function sprint(){start('Contrarreloj',pick(bank,10).map(q=>qTask(q)),{seconds:60})}
+function exam(){if(!premium())return plans();start('Simulacro de anatomía',pick(bank.filter(q=>q[0]==='Anatomía patológica'||q[0]==='Profundización'),65).map(q=>qTask(q)),{exam:true,seconds:3900})}
+function review(){
+ const rows=Object.values(u.reviews).sort((a,b)=>a.at-b.at)
+ page('Repaso inteligente','<p>Tras un error volverás a practicar mañana. Al acertar, la siguiente revisión será en tres días y luego en siete. Un error reinicia el ciclo.</p>'+(due().length?btn('Repasar ahora · '+Math.min(due().length,10),'startReview()','primary wide'):'<p>Estás al día.</p>')+rows.map(r=>'<div class="spread"><p>'+esc(labelOf(r.task))+'</p><small>'+new Date(r.at).toLocaleDateString('es-CL')+'</small></div>').join(''))
+}
+function startReview(){start('Repaso',due().slice(0,10).map(r=>r.task))}
+async function start(title,tasks,opts={}){
+ if(!tasks.length)return toast('No hay ejercicios para esta selección.')
+ if(!access())return
+ modal.close()
+ const ticket=screen
+ if(tasks.some(t=>t.i!=null&&bank[t.i][5])){
+  try{await assets('volume.js','lab-media.js','atlas-media.js')}catch{return toast('Necesitas descargar las láminas primero.')}
+ }
+ if(ticket!==screen)return
+ const d=today();d.count++;u.days[day()]=d;save()
+ game={title,tasks,at:0,lives:3,xp:0,hits:0,wrong:[],combo:0,started:Date.now(),...opts}
+ taskView()
+}
+function taskView(){
+ const g=game,t=g.tasks[g.at]
+ g.done=false;g.task=t;g.mark=null;g.view=null
+ if(!t)return finish()
+ show(`<div class="narrow"><div class="spread">${btn(icon('x')+' Salir','quit()','quiet')}<b id="clock"></b><span class="hearts">${g.exam?'Examen':'♥'.repeat(g.lives)}</span></div>
+ <progress max="${g.tasks.length}" value="${g.at+1}"></progress>
+ <section class="panel"><div class="spread"><small>${esc(g.title)} · ${g.at+1}/${g.tasks.length}</small><span class="tag">${g.xp} XP</span></div>
+ <div id="exercise" style="margin-top:14px"></div><div aria-live="polite" id="feedback"></div></section></div>`,-1)
+ if(g.seconds){
+  function tick(){
+   const s=Math.max(0,g.seconds-Math.floor((Date.now()-g.started)/1000))
+   $('#clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
+   if(!s){clearInterval(timer);finish(true)}
+  }
+  timer=setInterval(tick,250);tick()
+  if(!game)return
+ }
+ const e=$('#exercise')
+ if(t.type==='q'||t.type==='drag'){
+  const q=bank[t.i];g.key=q[3][0];g.why=q[4];g.ref=q[9]
+  g.options=shuffle(q[3])
+  u.seen=[...u.seen.filter(i=>i!==t.i),t.i].slice(-3300)
+  if(t.type==='drag')return dragTask(e,q)
+  e.innerHTML='<h2>'+esc(t.loc?'Localiza · '+g.key:q[2])+'</h2>'+(t.loc?labFigure(q,g.options):visual(q))+buttons(t.loc?'ABCD'.split(''):g.options)
+ }else if(t.type==='order')orderTask(e,t)
+ else if(t.type==='pairs')pairTask(e,t)
+ else{
+  const clinical=t.type==='case',c=clinical?cases[t.m]:null,id=clinical?c[0]:t.id
+  const item=concepts[id],ids=clinical?[id]:t.ids
+  g.key=clinical?c[2]:item.n
+  g.why=clinical?c[5]:item.d
+  g.ref=clinical?'Caso didáctico · imagen anatómica de referencia':'BodyParts3D · '+item.g
+  const prompt=clinical?c[1]:t.type==='touch'?'Toca · '+item.n:t.type==='flash'?'Recuerda su función y sus relaciones':'¿Qué estructura está resaltada?'
+  const opts=clinical?c.slice(2,5):ids.map(nameOf)
+  g.options=shuffle(opts)
+  e.innerHTML='<h2>'+esc(prompt)+'</h2><div class="model stage" id="stage"></div>'+modelTools()+'<div id="below"></div>'
+  const below=$('#below')
+  if(t.type==='flash'){
+   below.innerHTML='<h3>'+esc(item.n)+'</h3>'+btn('Girar tarjeta','flip()','primary wide')
+   window.flip=()=>{below.innerHTML='<p>'+esc(item.d)+'</p>'+item.f.map(([a,b])=>'<p><b>'+esc(a)+'</b> · '+esc(b)+'</p>').join('')+'<div class="actions">'+btn('Repasar','grade(false)')+btn('Lo sabía','grade(true)','primary')+'</div>'}
+  }else if(t.type!=='touch')below.innerHTML=buttons(g.options)
+  else below.innerHTML='<p>Gira y acerca el conjunto para tocar la pieza.</p>'
+  const context=clinical?unique([id,...modules[t.m][4][0].filter(a=>concepts[a].s===item.s)]):ids
+  g.view={layers:unique(context.map(i=>concepts[i].s)),ids:context,angle:g.master?1.2+Math.random()*4:.12,highlight:t.type==='touch'?null:id,hit:p=>{if(t.type==='touch')grade(p.c===id)}}
+  g.mark=id
+  drawBody($('#stage'),g.view)
+ }
+}
+function buttons(opts){return '<div class="list">'+opts.map((s,i)=>btn('<b>'+'ABCD'[i]+'</b> '+esc(s),'answer('+i+')','option ans')).join('')+'</div>'}
+function answer(i){if(game&&!game.done)grade(game.options[i]===game.key)}
+function dragTask(e,q){
+ const {pins,size:[w,h],lab}=q[5]
+ e.innerHTML='<h2>Etiqueta · '+esc(game.key)+'</h2><p>Arrastra el nombre al punto o tócalo.</p><div id="board" style="position:relative"></div>'+btn(esc(game.key),'','primary wide drag')
+ const board=$('#board')
+ board.innerHTML=labFigure(q,game.options)
+ board.querySelector('figcaption').remove()
+ const label=e.querySelector('.drag')
+ label.onpointerdown=ev=>{
+  label.setPointerCapture(ev.pointerId)
+  const x=ev.clientX,y=ev.clientY
+  label.style.cssText='position:relative;z-index:3;touch-action:none;opacity:.7'
+  label.onpointermove=v=>label.style.transform='translate('+(v.clientX-x)+'px,'+(v.clientY-y)+'px)'
+  label.onpointercancel=()=>label.style.cssText=''
+  label.onpointerup=v=>{
+   label.style.cssText='';label.onpointermove=null
+   const pos=Array.from(board.querySelectorAll('.pin')).map((b,i)=>{const r=b.getBoundingClientRect();return [Math.hypot(v.clientX-r.left-r.width/2,v.clientY-r.top-r.height/2),i]}).sort((a,b)=>a[0]-b[0])
+   if(pos[0][0]<36)answer(pos[0][1])
+  }
+ }
+ label.style.touchAction='none'
+}
+function orderTask(e,t){
+ const [stem,...order]=orders[t.m]
+ game.key=order.join(' → ');game.why='El recorrido sigue el sentido indicado.'
+ const a=shuffle(order),selected=[]
+ function render(){
+  e.innerHTML='<h2>'+esc(stem)+'</h2><div class="field">'+esc(selected.map(i=>a[i]).join(' → ')||'Toca las piezas en orden')+'</div><div class="frag">'+a.map((s,i)=>selected.includes(i)?'':btn(esc(s),'place('+i+')')).join('')+'</div>'+btn('Deshacer','undo()','quiet')+(selected.length===a.length?btn('Comprobar','checkOrder()','primary wide'):'')
+ }
+ window.place=i=>{selected.push(i);render()};window.undo=()=>{selected.pop();render()}
+ window.checkOrder=()=>grade(selected.every((x,i)=>a[x]===order[i]))
+ render()
+}
+function pairTask(e,t){
+ const cards=shuffle(t.ids.slice(0,3).flatMap(i=>[[i,nameOf(i)],[i,concepts[i].d]]))
+ const matched=new Set()
+ let first=null,misses=0
+ game.key=t.ids.slice(0,3).map(nameOf).join(' · ')
+ game.why='Repasa cada pareja en el atlas.'
+ e.innerHTML='<h2>Une cada pieza con su ficha</h2><div class="challenge">'+cards.map(([id,s],i)=>btn(esc(s),'pair('+i+')')).join('')+'</div>'
+ window.pair=i=>{
+  if(game.done||i===first||matched.has(i))return
+  const nodes=e.querySelectorAll('button')
+  if(first===null){first=i;nodes[i].classList.add('selected');return}
+  nodes[first].classList.remove('selected')
+  if(cards[first][0]===cards[i][0]){
+   for(const j of [first,i]){matched.add(j);nodes[j].disabled=true;nodes[j].classList.add('good')}
+   if(matched.size===cards.length)grade(!misses)
+  }else{misses++;toast('No coinciden. Prueba otra pareja.')}
+  first=null
+ }
+}
+function grade(ok){
+ const g=game
+ if(!g||g.done)return
+ g.done=true
+ const t=g.task,key=keyOf(t),d=today()
+ u.total++
+ if(ok){
+  u.correct++;g.hits++;g.combo++
+  const xp=10+Math.min(5,g.combo-1)
+  g.xp+=xp;d.xp+=xp;u.xp+=xp
+  if(t.id!=null&&['name','touch'].includes(t.type))u.master[t.id]=(u.master[t.id]||0)+1
+  const review=u.reviews[key]
+  if(review&&review.at<=Date.now()){
+   review.step++
+   if(review.step>=3)delete u.reviews[key]
+   else review.at=afterDays([1,3,7][review.step])
+  }
+ }else{
+  if(!g.exam)g.lives--
+  g.combo=0;g.wrong.push(g.key)
+  u.reviews[key]={step:0,task:t,at:afterDays(1)}
+ }
+ u.days[day()]=d
+ save()
+ if(t.type==='drag'||t.loc)$('.labFrame').outerHTML=labFigure(bank[t.i])
+ if(g.view){
+  tint(g.mark)
+  if(!ok)drawBody($('#stage'),{...g.view,highlight:g.mark,focus:g.mark,hit:null})
+ }
+ document.querySelectorAll('#exercise .ans').forEach((b,i)=>{b.disabled=true;if(g.options[i]===g.key)b.classList.add('good')})
+ const last=g.at+1===g.tasks.length||!g.lives
+ $('#feedback').innerHTML=`<section class="feedback"><h3>${ok?'✓ Correcto · Racha '+g.combo:'✕ Para repasar mañana'}</h3><b>${esc(g.key)}</b><p>${esc(g.why)}</p><small>${esc(g.ref)}</small>${btn(last?'Ver resumen':'Continuar','next()','primary wide')}${btn('Reportar pregunta','report()','quiet')}</section>`
+ $('.hearts').textContent=g.exam?'Examen':'♥'.repeat(g.lives)
+ $('#feedback').scrollIntoView({block:'nearest'})
+ if(g.seconds&&!last&&g.seconds===60)setTimeout(()=>{if(game===g&&g.task===t&&g.done)next()},650)
+}
+function afterDays(n){let d=new Date();d.setDate(d.getDate()+n);return d.setHours(0,0,0,0)}
+function next(){if(!game?.done)return;game.at++;if(!game.lives||game.at===game.tasks.length)finish();else taskView()}
+function quit(){popup('¿Salir de la sesión?',btn('Continuar','modal.close()','primary wide')+btn('Salir y guardar resultado','finish(false,true)','wide'))}
+function finish(timeout=false,exit=false){
+ const g=game;if(!g)return
+ clearInterval(timer)
+ const passed=!timeout&&!exit&&g.lives>0&&g.done
+ const seconds=Math.min(g.seconds||1800,Math.round((Date.now()-g.started)/1000))
+ const d=today();d.time+=seconds;u.days[day()]=d;u.seconds+=seconds
+ if(passed){
+  // La clave de respuesta es independiente del identificador de lección.
+  if(g.lessonId&&!u.done.includes(g.lessonId))u.done.push(g.lessonId)
+  if(g.m!=null)u.layers=unique([...u.layers,...modules[g.m][4].flat().map(id=>concepts[id].s),modules[g.m][2]])
+ }
+ u.history.unshift({title:g.title,hits:g.hits,total:g.tasks.length,date:day(),xp:g.xp,passed})
+ u.history=u.history.slice(0,150);save()
+ if(g.duel)recordDuel(g)
+ if(g.assignment&&passed)submitTask(g)
+ game=null
+ page(timeout?'Tiempo agotado':exit?'Sesión guardada':passed?'¡Sesión completada!':'Sin corazones',`
+ <p>${esc(g.title)}</p><div class="stats">${stat(g.hits+'/'+g.tasks.length,'Aciertos')+stat('+'+g.xp,'XP')+stat(seconds+' s','Tiempo')}</div><br>
+ ${passed&&g.lessonId?'<p>Capa desbloqueada · '+esc(systems.find(s=>s.k===modules[g.m][2]).n)+'</p>':''}
+ ${g.wrong.length?'<h3>Vuelven mañana</h3><ul>'+g.wrong.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}
+ ${btn('Ir al inicio','home()','primary wide')}${g.duel?btn('Ver duelo','social()','wide'):''}`,'home()',0)
+ syncProgress()
+}
