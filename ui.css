@@ -117,3 +117,18 @@ summary{cursor:pointer;font-weight:600}
 #viewer .tools{display:flex;gap:5px}
 #viewer .tools button{flex:1;min-height:42px}
 #viewer small{text-align:center;display:block;margin-bottom:10px}
+.specbar,.partrow{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.specbar{margin-bottom:12px}
+.specbar label{flex:1;min-width:185px}
+.partrow{border-bottom:1px solid #8fabb54a;flex-wrap:nowrap;text-align:left}
+.partrow button{padding:8px;font-size:.9rem}.partrow button:first-child{flex:1;min-width:0;text-align:left;justify-content:start;overflow-wrap:anywhere}
+#picked{display:flex;gap:5px;justify-content:center;align-items:center;flex-wrap:wrap}
+#cuts{margin:12px 0}
+#layerButtons details{width:100%}
+.bookfigure{display:block;background:white;padding:5px;width:100%;margin:8px auto;cursor:zoom-in}
+.bookfigure img,.bookfigure svg{display:block;max-height:32vh;width:100%;object-fit:contain}
+.magnify{overflow:auto;max-height:75vh}
+.magnify .bookfigure{width:850px}
+.magnify .bookfigure img,.magnify .bookfigure svg{max-height:none}
+.locked,.option:disabled{opacity:.64}
+#viewer:fullscreen #picked,#viewer.maximized #picked{color:#184657}

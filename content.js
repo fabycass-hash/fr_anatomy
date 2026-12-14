@@ -43,6 +43,7 @@ const joints=[
 const migrated=bank.length
 for(const [stem,...opts] of joints)bank.push(['Artrología','Articulaciones',stem,opts,'Repasa la relación entre forma y estabilidad articular.','',1,null,'Articulaciones','OpenStax · Anatomy and Physiology 2e · cap. 9'])
 const classify=q=>{
+ if(q[8]==="Corte histológico")return 8
  if(q.moduleId!=null)return q.moduleId
  const topic=q[11]||q[8]||q[1]
  if(q[0]==='Artrología')return 3
@@ -54,5 +55,5 @@ const classify=q=>{
  if(/terminología|fundamentos/i.test(topic)||q[0].startsWith('Anatomía top'))return 0
  return 6
 }
-const moduleBank=modules.map((_,i)=>bank.filter(q=>classify(q)===i))
+const moduleBank=Array.from({length:9},(_,i)=>bank.filter(q=>classify(q)===i))
 const latin={194:'Humerus',387:'Radius',531:'Ulna',129:'Femur',66:'Clavicula',46:'Corpus sterni',61:'Cerebellum',515:'Tibia',130:'Fibula',346:'Patella',249:'Ren',551:'Cor',265:'Hepar',545:'Vesica urinaria',470:'Gaster',267:'Musculus biceps brachii, caput longum',449:'Musculus biceps brachii, caput breve',41:'Arcus aortae',406:'Scapula',188:'Os coxae',286:'Mandibula',345:'Os parietale',400:'Os sacrum',518:'Trachea',456:'Musculus soleus',401:'Musculus sartorius',78:'Corpus callosum',170:'Os frontale',44:'Atlas',501:'Thalamus',196:'Hypothalamus'}

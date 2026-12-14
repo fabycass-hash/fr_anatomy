@@ -1,5 +1,6 @@
 const cloud={url:'',anonKey:''}
 async function downloadLayers(keys){
+ if(bundled)return toast('Todos los recursos están incluidos en el APK.')
  if(!navigator.serviceWorker||!window.caches)return toast('Necesitas HTTPS y compatibilidad con descargas.')
  toast('Descargando recursos…')
  try{

@@ -27,7 +27,7 @@ function popup(title,content){modal.innerHTML='<div class="spread"><h2>'+esc(tit
 function chrome(){
  document.body.className=['night','big','contrast'].filter(k=>u[k]).join(' ')
  $('header').innerHTML='<div class="top">'+btn('<img src="logo.svg" alt=""><span>FR-<b>ANATOMY</b></span>','home()','brand')+'<div class="line"><span class="pill">'+icon('flame')+streak()+'</span><span class="pill">'+icon('zap')+today().xp+' XP</span>'+btn(icon(premium()?'crown':'user'),'login()','quiet')+'</div></div>'
- $('nav').innerHTML=tab<0?'':[['house','Inicio','home()'],['rotate-3d','Atlas','atlas()'],['book-open','Banco','library()'],['users','Social','social()'],['user','Perfil','profile()']].map(([i,t,f],n)=>btn(icon(i)+t,f,n===tab?'active':'')).join('')
+ $('nav').innerHTML=tab<0?'':[['house','Inicio','home()'],['rotate-3d','Atlas','atlas()'],['book-open','Test','library()'],['users','Social','social()'],['user','Perfil','profile()']].map(([i,t,f],n)=>btn(icon(i)+t,f,n===tab?'active':'')).join('')
  document.querySelectorAll('header button').forEach((b,i)=>b.setAttribute('aria-label',i?'Acceder a mi cuenta':'Inicio'))
  if(game)document.querySelectorAll('header button').forEach(b=>b.onclick=quit)
 }
@@ -51,33 +51,21 @@ function onboarding(n=0){
 }
 function home(){
  if(!u.kind)return onboarding()
- const first=u.lastModule??(u.goal==='Preparar un examen'?7:0)
- const recommended=modules.map((_,i)=>(i+first)%modules.length).find(m=>u.done.filter(s=>s.startsWith(m+'-')).length<25)??first
- const next=Array.from({length:25},(_,i)=>i).find(i=>!u.done.includes(recommended+'-'+i))??0
+ const recommended=nextModule(),id=pendingId(recommended)
  const count=due().length
  show(`<div class="spread"><div><div class="overline">Plan de ${u.minutes} min · ${esc(u.kind)}</div><h1>Tu sesión de hoy</h1></div><span class="tag">${icon('trophy')}${league()}</span></div>
  <div class="duo"><div class="flow">
  ${tile('refresh-cw','Repaso inteligente',count?count+' objetivos pendientes':'Sin pendientes · Ver calendario','review()')}
- <section class="hero"><div><div class="overline">Módulo 0${recommended+1} · ${levels[Math.floor(next/5)]}</div><h1>${modules[recommended][0]}</h1><p>${modules[recommended][3].split('|')[next%5]}</p>${btn('Comenzar '+icon('arrow-right'),'lesson('+recommended+','+next+')','primary')}</div><div class="model" id="hero"></div></section>
- <section class="card"><div class="spread"><strong>Objetivo diario</strong><small>${Math.floor(today().time/60)} / ${u.minutes} min</small></div><progress value="${today().time}" max="${u.minutes*60}"></progress><div class="stats">${stat(streak(),'Días de racha')+stat(today().xp,'XP hoy')+stat(u.done.length+'/200','Lecciones')}</div></section>
+ <section class="hero"><div><div class="overline">Etapa ${route.indexOf(recommended)+1} · ${completed(recommended)}/${routeKeys(recommended).length}</div><h1>${modules[recommended][0]}</h1><p>${id?titleOf(id):'Recorrido completado'}</p>${id?pathButton(recommended,id,'Comenzar '+icon('arrow-right'),'primary'):btn('Repasar','review()','primary')}</div><div class="model" id="hero"></div></section>
+ <section class="card"><div class="spread"><strong>Objetivo diario</strong><small>${Math.floor(today().time/60)} / ${u.minutes} min</small></div><progress value="${today().time}" max="${u.minutes*60}"></progress><div class="stats">${stat(streak(),'Días de racha')+stat(today().xp,'XP hoy')+stat(u.done.length+'/210','Lecciones')}</div></section>
  ${tile('timer','Contrarreloj','10 preguntas · 60 segundos','sprint()')}
  ${tile('layers','Juegos de práctica','Pares, etiquetas, tarjetas y recorridos','gamesMenu()')}
  ${premium()?'':btn('Patrocinio propio · Conoce Premium','plans()','soft wide')}
- </div><section class="card"><div class="overline">Tu recorrido</div><h2>Aprende por sistemas</h2><div class="path">${modules.map(([s,i],m)=>{
- const n=u.done.filter(k=>k.startsWith(m+'-')).length
- return btn('<span class="disc">'+icon(n===25?'check':i)+'</span><div><strong>'+s+'</strong><small>'+n+' / 25 lecciones</small></div>'+icon('chevron-right'),'moduleView('+m+')','node '+(n===25?'done':''))
+ </div><section class="card"><div class="overline">Tu recorrido</div><h2>Aprende por sistemas</h2><div class="path">${route.map(m=>{
+ const [s,i]=modules[m],n=completed(m),total=routeKeys(m).length,open=openModule(m)
+ return btn('<span class="disc">'+icon(!open?'lock':n===total?'check':i)+'</span><div><strong>'+s+'</strong><small>'+n+' / '+total+' lecciones'+(open?'':' · Bloqueado')+'</small></div>'+icon('chevron-right'),'moduleView('+m+')','node '+(!open?'locked':n===total?'done':''))
  }).join('')}</div></section></div>`,0)
  drawBody($('#hero'),{layers:[modules[recommended][2]],close:true,angle:-.35,hero:true})
-}
-function moduleView(m){
- const [title,ic,layer,units]=modules[m]
- const n=u.done.filter(x=>x.startsWith(m+'-')).length
- const pending=Array.from({length:25},(_,i)=>i).find(i=>!u.done.includes(m+'-'+i))
- page(title,`<div class="spread"><span class="tag">${n}/25 lecciones</span>${btn(icon('download')+' Guardar','downloadModule('+m+')','soft')}</div><progress max="25" value="${n}"></progress><p>Completa una lección para desbloquear la capa de estudio. Aprueba con un mínimo del 60 % de aciertos.</p>
- ${pending==null?'<p>✓ Módulo completado</p>':btn('Continuar · '+units.split('|')[pending%5],'lesson('+m+','+pending+')','primary wide')}
- ${levels.map((lv,l)=>'<details '+(l===Math.floor((pending??24)/5)?'open':'')+'><summary>Nivel '+(l+1)+' · '+lv+'</summary><div class="list">'+units.split('|').map((unit,j)=>row(unit,'lesson('+m+','+(l*5+j)+')',u.done.includes(m+'-'+(l*5+j))?'circle-check':'play')).join('')+'</div></details>').join('')}
- ${labs.map(([mid,title],i)=>mid===m?row('Taller 3D · '+title,'labStart('+i+')','box'):'').join('')}
- ${btn('Banco del módulo · '+moduleBank[m].length,'library('+m+')','primary wide')}`,'home()',0)
 }
 function gamesMenu(){
  page('Juegos de práctica','<div class="list">'+labs.map(([,title],i)=>row('Taller 3D · '+title,'labStart('+i+')','box')).join('')+['Toca la estructura','Etiqueta','Flashcards 3D','Memoria y función','Casos clínicos','Ordena el trayecto','Contrarreloj','Duelo local'].map((s,i)=>row(s,'practice('+i+')',['hand','target','rotate-3d','puzzle','stethoscope','route','timer','swords'][i])).join('')+'</div>')
@@ -95,7 +83,8 @@ async function openPdf(net){
 }
 function library(m=-1){
  const filters=[['module','Módulo'],['family','Cuestionario'],['area','Región o tema'],['unit','Unidad'],['difficulty','Nivel']]
- show(`<div class="narrow"><div class="overline">Biblioteca · ${migrated.toLocaleString('es-CL')} preguntas de sabe</div><h1>Banco de anatomía</h1><div class="panel">
+ show(`<div class="narrow"><div class="overline">Test · ${bank.length.toLocaleString('es-CL')} preguntas</div><h1>Biblioteca de exámenes</h1><div class="panel">
+ <div class="frag">${btn('Histología','library(8)','soft')+btn('Ojo y órbita','eyeTest()','soft')+btn('Fundamentos','library(0)','soft')+btn('Todos','library()','quiet')}</div>
  <div class="grid">${filters.map(([id,t])=>'<label>'+t+'<select id="'+id+'"></select></label>').join('')}</div>
  <label>Buscar estructura<input id="term" type="search" placeholder="Ej. nervio mediano"></label>
  <label>Ejercicio visual<select id="labType"><option>Identificar</option><option>Localizar en láminas compatibles</option></select></label>

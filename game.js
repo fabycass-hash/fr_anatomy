@@ -20,13 +20,22 @@ function selectLength(title,qs,loc=false){
  window.runSelection=x=>start(title,pick(qs,x).map(q=>qTask(q,loc)))
 }
 function lesson(m,k){
+ if(!allowed(m,m+'-'+k))return toast('Completa la etapa anterior.')
+ if(m===8)return pathLesson(m,m+'-'+k)
  const l=Math.floor(k/5),j=k%5,unit=m*5+j,mod=modules[m],ids=mod[4][j],title=mod[3].split('|')[j]
  const {quiz,clinical}=course[unit]
  const model=(type,id)=>({type,id,ids,m,unit})
  const deck=[]
  if(l<2)deck.push(...shuffle(ids).map(id=>model(l?'name':'touch',id)))
- if(l===2)deck.push({...model('pairs',ids[0]),ids:shuffle(ids)},...quiz.slice(0,1).map(i=>qTask(bank[i])))
- if(l===3)deck.push(qTask(bank[clinical]))
+ if(l===2){
+  const pairIds=shuffle(ids)
+  deck.push({...model('pairs',pairIds[0]),ids:pairIds},qTask(bank[quiz[0]]),model('flash',pairIds.at(-1)))
+ }
+ if(l===3){
+  deck.push(qTask(bank[clinical]))
+  const related=shuffle(ids.filter(i=>i!==bank[clinical].target))
+  deck.push(model('flash',related[0]),model('touch',related[1]))
+ }
  if(l===4)deck.push(...shuffle(quiz.slice(1)).map(i=>qTask(bank[i])))
  start(title,deck,{lessonId:m+'-'+k,m,master:l===4,seconds:l===4?60:0})
 }
@@ -69,7 +78,7 @@ async function start(title,tasks,opts={}){
  if(!access())return
  modal.close()
  const ticket=screen
- if(tasks.some(t=>t.i!=null&&bank[t.i][5])){
+ if(tasks.some(t=>t.i!=null&&bank[t.i][5]&&!bank[t.i][5].plate)){
   try{await assets('volume.js','lab-media.js','atlas-media.js')}catch{return toast('Necesitas descargar las láminas primero.')}
  }
  if(ticket!==screen)return
@@ -252,9 +261,9 @@ function finish(timeout=false,exit=false){
  game=null
  page(timeout?'Tiempo agotado':exit?'Sesión guardada':passed?'¡Sesión completada!':g.lives?'Repite la unidad · Meta 60 %':'Sin corazones',`
  <p>${esc(g.title)}</p><div class="stats">${stat(g.hits+'/'+g.tasks.length,'Aciertos')+stat('+'+g.xp,'XP')+stat(seconds+' s','Tiempo')}</div><br>
- ${passed&&g.lessonId?'<p>Capa desbloqueada · '+esc(systems.find(s=>s.k===modules[g.m][2]).n)+'</p>':''}
+ ${passed&&g.lessonId?'<p>✓ Etapa superada · '+completed(g.m)+' / '+routeKeys(g.m).length+'</p>':''}
  ${g.wrong.length?'<h3>Vuelven mañana</h3><ul>'+g.wrong.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}
- ${g.lessonId?btn(passed?'Seguir el recorrido':'Volver a la unidad','moduleView('+g.m+')','soft wide'):''}
+ ${g.lessonId?btn(passed?'Seguir el recorrido':'Volver a la unidad','moduleView('+(passed?nextModule():g.m)+')','soft wide'):''}
  ${btn('Ir al inicio','home()','primary wide')}${g.duel?btn('Ver duelo','social()','wide'):''}`,'home()',0)
  syncProgress()
 }

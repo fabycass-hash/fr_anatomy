@@ -22,3 +22,13 @@ https://github.com/hubmapconsortium/ccf-3d-reference-object-library/tree/main/VH
 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 Selección, simplificación de superficie y traslación. Los modelos proceden de individuos
 diferentes. La superposición entre colecciones no representa un registro clínico exacto.
+
+Edición 3 · Histología, posiciones y despiece
+OpenStax, Anatomy and Physiology 2e, capítulos 1 y 4. Láminas 107–110, 403, 409, 411, 412, 414–416 y 424. Micrografías de University of Michigan Medical School y créditos impresos en cada imagen. Se conserva el original y se presenta una vista rotada de la figura 108 en los ejercicios de decúbito.
+https://github.com/openstax/osbooks-anatomy-physiology/tree/b0058a743bdd2cc08196abaaa7d5469970c0d80c/media
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+HuBMAP Human Reference Atlas · Visible Human Female · NLM Visible Human Project.
+Archivos de órganos v1.2 y superficie corporal v1.3. Traducción de etiquetas y simplificación de la malla superficial para uso móvil.
+https://github.com/hubmapconsortium/ccf-3d-reference-object-library/tree/main/VH_Female
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/

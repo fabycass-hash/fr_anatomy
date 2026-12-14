@@ -6,6 +6,7 @@ function renderPlate(img){
  <figcaption>${esc(img.kind)} · ${esc(img.view)}</figcaption></figure>`
 }
 function visual(q){
+ if(q[5]?.plate)return textbook(q)
  if(q[5]?.lab)return labFigure(q)
  if(q[5]?.file)return renderPlate(q[5])
  if(q[5]?.values && !Array.isArray(q[5]))return chartView(q[5])
