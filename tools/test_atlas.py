@@ -55,7 +55,7 @@ with sync_playwright() as pw:
  p.reload()
  ev("window.paid=true;sections()")
  p.wait_for_selector('#slice0')
- p.wait_for_function("document.querySelector('#ctStatus').innerText.includes('520')")
+ p.wait_for_function("document.querySelector('#ctStatus').innerText.includes('520 × 552')")
  assert ev("ctLabels.length") == 62
  ev("selectPlane(0)")
  assert p.locator('.slice:visible').count()==1
