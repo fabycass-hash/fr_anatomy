@@ -112,7 +112,7 @@ function taskView(){
   e.innerHTML='<h2>'+esc(t.loc?'Localiza · '+g.key:q[2])+'</h2>'+(t.loc?labFigure(q,g.options):visual(q))+buttons(t.loc?'ABCD'.split(''):g.options)
   if(q.target!=null){
    g.mark=q.target
-   g.view={female:q.target>=615,layers:unique(q.context.map(i=>concepts[i].s)),ids:q.context,angle:g.master?Math.random()*6:.12}
+   g.view={female:q.target>=615&&q.target<=618,layers:unique(q.context.map(i=>concepts[i].s)),ids:q.context,angle:g.master?Math.random()*6:.12}
    e.querySelector('h2').insertAdjacentHTML('afterend','<div class="model stage" id="stage"></div>'+modelTools())
    drawBody($('#stage'),g.view)
   }

@@ -1,5 +1,9 @@
 const cloud={url:'',anonKey:''}
-async function downloadLayers(keys){
+async function downloadLayers(keys,volume=false){
+ const all=systems.every(s=>keys.includes(s.k))
+ if(all){keys=unique([...filesFor(keys),...organFiles,'gyn','fem','Regions']);volume=true}
+ else keys=unique([...filesFor(keys),...keys])
+
  if(bundled)return toast('Todos los recursos están incluidos en el APK.')
  if(!navigator.serviceWorker||!window.caches)return toast('Necesitas HTTPS y compatibilidad con descargas.')
  toast('Descargando recursos…')
@@ -8,7 +12,7 @@ async function downloadLayers(keys){
   const res=await new Promise((resolve,reject)=>{
    const channel=new MessageChannel()
    channel.port1.onmessage=e=>resolve(e.data)
-   reg.active.postMessage({keys},[channel.port2])
+   reg.active.postMessage({keys,volume},[channel.port2])
   })
   toast(res?'Guardado en este dispositivo.':'No se completó la descarga. Reintenta con conexión.')
  }catch{toast('Comprueba el espacio disponible.')}

@@ -2,8 +2,8 @@ function renderPlate(img){
  const [w,h,url]=atlasMedia[img.file],[x,y]=img.at,[l,t,bw,bh]=img.box
  const r=Math.max(2.3,Math.min(5,Math.min(bw,bh)*.03))
  const [left,top,width,height]=[l,t,bw,bh]
- return `<figure class="plate"><div class="plateframe"><svg viewBox="${left} ${top} ${width} ${height}" role="img" aria-label="${esc(img.view)}. Identifica la estructura en el centro del anillo."><image x="${img.file.startsWith("vh")?0:(400-w)/2}" width="${w}" height="${h}" preserveAspectRatio="none" href="${url}"/><g transform="translate(${x} ${y}) scale(${r/6})"><circle r="6" fill="none" stroke="#042638" stroke-width="3.8"/><circle r="6" fill="none" stroke="#16efd3" stroke-width="2.1"/><circle r=".8" fill="#073643"/><circle r=".43" fill="#4effda"/></g></svg></div>
- <figcaption>${esc(img.kind)} · ${esc(img.view)}</figcaption></figure>`
+ return `<figure class="plate" tabindex="0" role="button" aria-label="Ampliar imagen" onclick="inspectPlate(this)" onkeydown="if(event.key==='Enter')inspectPlate(this)"><div class="plateframe"><svg viewBox="${left} ${top} ${width} ${height}" role="img" aria-label="${esc(img.view)}. Identifica la estructura en el centro del anillo."><image x="${img.file.startsWith("vh")?0:(400-w)/2}" width="${w}" height="${h}" preserveAspectRatio="none" href="${url}"/><g transform="translate(${x} ${y}) scale(${r/6})"><circle r="6" fill="none" stroke="#042638" stroke-width="3.8"/><circle r="6" fill="none" stroke="#16efd3" stroke-width="2.1"/><circle r=".8" fill="#073643"/><circle r=".43" fill="#4effda"/></g></svg></div>
+ <figcaption>${esc(img.kind)} · ${esc(img.view)} · Ampliar</figcaption></figure>`
 }
 function visual(q){
  if(q[5]?.plate)return textbook(q)
@@ -13,7 +13,7 @@ function visual(q){
  if(!q[5])return ''
  if(!Array.isArray(q[5]))return '<img class="flag" alt="Bandera por identificar" src="'+flags[q[5]]+'">'
  let [index,x,y]=q[5],[w,h,url]=volume[index]
- return `<figure class="scan"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="RM T1, plano ${q[1]}, estructura centrada en el marcador"><image width="${w}" height="${h}" href="${url}"/><g transform="translate(${x} ${y})"><circle r="8" fill="none" stroke="#001a20" stroke-width="4"/><circle r="8" fill="none" stroke="#4df5d2" stroke-width="2"/><path d="M-19 0h7M12 0h7M0 12v7M0 -19v7" stroke="#4df5d2" stroke-width="2"/></g></svg><figcaption>RM T1 · ${q[1]} · ${index<3?'Anterior a la derecha':'Convención neurológica'}</figcaption></figure>`
+ return `<figure class="scan"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="RM T1, plano ${q[1]}, estructura centrada en el marcador"><image width="${w}" height="${h}" href="${url}"/><g transform="translate(${x} ${y})"><circle r="8" fill="none" stroke="#001a20" stroke-width="4"/><circle r="8" fill="none" stroke="#4df5d2" stroke-width="2"/><path d="M-19 0h7M12 0h7M0 12v7M0 -19v7" stroke="#4df5d2" stroke-width="2"/></g></svg><figcaption>RM T1 · ${q[1]} · ${index<3?'Anterior a la derecha':'Convención neurológica'} · Ampliar</figcaption></figure>`
 }
 function labFigure(q,options=null){
  const {lab,size:[w,h],pins,view}=q[5]
@@ -39,7 +39,7 @@ function labFigure(q,options=null){
    buttons+=`<button class="pin" style="left:${left/3.76}%;top:${top*100/H}%" aria-label="Punto ${'ABCD'[i]}" onclick="answer(${i})">${'ABCD'[i]}</button>`
   })
  }
- return `<figure class="labFrame"><div class="labScroll"><div class="pinBoard"><svg viewBox="0 0 376 ${H}" role="img" aria-label="${esc(view)}"><image href="${labMedia[lab]}" x="${dx}" y="${dy}" width="${w*scale}" height="${h*scale}" preserveAspectRatio="none"/>${options?marks:ring}</svg>${buttons}</div></div><figcaption>${esc(view)} <button type="button" aria-pressed="false" onclick="zoomLab(this)">Ampliar</button></figcaption></figure>`
+ return `<figure class="labFrame"><div class="labScroll"><div class="pinBoard"><svg viewBox="0 0 376 ${H}" role="img" aria-label="${esc(view)}"><image href="${labMedia[lab]}" x="${dx}" y="${dy}" width="${w*scale}" height="${h*scale}" preserveAspectRatio="none"/>${options?marks:ring}</svg>${buttons}</div></div><figcaption>${esc(view)} <button type="button" aria-pressed="false" onclick="zoomLab(this)">Ampliar</button> · Ampliar</figcaption></figure>`
 }
 function zoomLab(button){
  const pane=button.closest('figure').querySelector('.labScroll')
@@ -48,4 +48,20 @@ function zoomLab(button){
  button.setAttribute('aria-pressed',String(zoom))
  const focus=pane.querySelector('circle')
  pane.scrollLeft=zoom?(pane.scrollWidth*(pane.querySelector('.pin') ? 0.5 : parseFloat(focus.getAttribute('cx'))/376)-pane.clientWidth/2):0
+}
+
+function inspectPlate(figure){
+ const copy=figure.querySelector('svg').cloneNode(true)
+
+ popup('Detalle de la lámina','<label>Ampliación<input id="plateZoom" type="range" min="100" max="400" step="25" value="100"></label><div class="scaleDiagram" id="plateViewport"></div>')
+ const area=$('#plateViewport')
+ area.append(copy)
+ copy.style.cssText='display:block;width:100%;min-width:0;height:auto;max-height:none'
+ $('#plateZoom').oninput=e=>{
+  const x=(area.scrollLeft+area.clientWidth/2)/area.scrollWidth
+  const y=(area.scrollTop+area.clientHeight/2)/area.scrollHeight
+  copy.style.width=e.target.value+'%'
+  area.scrollLeft=x*area.scrollWidth-area.clientWidth/2
+  area.scrollTop=y*area.scrollHeight-area.clientHeight/2
+ }
 }

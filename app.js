@@ -84,7 +84,7 @@ async function openPdf(net){
 function library(m=-1){
  const filters=[['module','Módulo'],['family','Cuestionario'],['area','Región o tema'],['unit','Unidad'],['difficulty','Nivel']]
  show(`<div class="narrow"><div class="overline">Test · ${bank.length.toLocaleString('es-CL')} preguntas</div><h1>Biblioteca de exámenes</h1><div class="panel">
- <div class="frag">${btn('Histología','library(8)','soft')+btn('Ojo y órbita','eyeTest()','soft')+btn('Fundamentos','library(0)','soft')+btn('Todos','library()','quiet')}</div>
+ <div class="frag">${btn('Anatomía aplicada','selectLength("Anatomía aplicada",applied)','soft')+btn('Histología','library(8)','soft')+btn('Ojo y órbita','eyeTest()','soft')+btn('Fundamentos','library(0)','soft')+btn('Todos','library()','quiet')}</div>
  <div class="grid">${filters.map(([id,t])=>'<label>'+t+'<select id="'+id+'"></select></label>').join('')}</div>
  <label>Buscar estructura<input id="term" type="search" placeholder="Ej. nervio mediano"></label>
  <label>Ejercicio visual<select id="labType"><option>Identificar</option><option>Localizar en láminas compatibles</option></select></label>
@@ -105,7 +105,7 @@ function library(m=-1){
   })
   const terms=norm($('#term').value).split(' '),loc=$('#labType').selectedIndex
   a=a.filter(q=>(!loc||q[5]?.lab)&&terms.every(t=>norm([q[2],q[3][0],q[4],q[8]].join(' ')).includes(t)))
-  $('#count').textContent=a.length+' preguntas disponibles · '+a.filter(q=>q[5]).length+' con imagen'
+  $('#count').textContent=a.length+' preguntas disponibles · '+a.filter(q=>q[5]||q.context).length+' con imagen'
   $('#begin').disabled=!a.length
   $('#begin').onclick=()=>selectLength($('#module').value||'Anatomía',a,loc)
  }

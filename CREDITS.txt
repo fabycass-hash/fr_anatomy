@@ -32,3 +32,23 @@ HuBMAP Human Reference Atlas · Visible Human Female · NLM Visible Human Projec
 Archivos de órganos v1.2 y superficie corporal v1.3. Traducción de etiquetas y simplificación de la malla superficial para uso móvil.
 https://github.com/hubmapconsortium/ccf-3d-reference-object-library/tree/main/VH_Female
 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+Versión de evaluación · Atlas regional y atlas de cortes
+BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan
+Z-Anatomy - The open source atlas of anatomy - CC-BY-SA 4.0
+https://github.com/LluisV/Z-Anatomy/tree/main/Resources/Models
+Selección de mallas, conversión de FBX a GLB, color, transformaciones y regiones.
+Se mantienen las adaptaciones bajo https://creativecommons.org/licenses/by-sa/4.0/
+Pelvis femenina · HuBMAP Human Reference Atlas · National Library of Medicine.
+https://github.com/hubmapconsortium/ccf-3d-reference-object-library/tree/main/VH_Female/v1.2
+CC BY 4.0 · Etiquetas traducidas y agrupadas. Los modelos proceden de distintos individuos.
+
+Atlas de cortes · Visible Human Male · University of Denver / National Library of Medicine
+https://doi.org/10.56902/COB.vh.2022.2
+https://github.com/COMODO-research/Comodo_VisibleHuman.jl/tree/16c4976eed22b2490580d33c392d7bfd5cff29d2/VHM/DICOM
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Volumen reducido a 469 imágenes de 260 × 276, sin cabeceras DICOM.
+Promedio de bloques de 2 × 2 y cuantificación de intensidad para visualización.
+Planos longitudinales reconstruidos suponiendo 1 mm entre índices de origen.
+No admite mediciones clínicas. Guías de superficie aproximadas. Las fichas de estudio
+son redacción didáctica y requieren revisión académica independiente.
