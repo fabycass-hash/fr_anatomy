@@ -52,3 +52,15 @@ Promedio de bloques de 2 × 2 y cuantificación de intensidad para visualizació
 Planos longitudinales reconstruidos suponiendo 1 mm entre índices de origen.
 No admite mediciones clínicas. Guías de superficie aproximadas. Las fichas de estudio
 son redacción didáctica y requieren revisión académica independiente.
+
+Edición de evaluación 5
+Superficie femenina original, sin la reducción de polígonos de la versión previa.
+Cabello adaptado de la malla BodyParts3D. Referencias óseas orientativas.
+HuBMAP Human Reference Atlas v1.2, colección VH_Female, CC BY 4.0.
+Incluye las contribuciones SBU_F_Intestine_Large y NIH_F_Lymph_Node,
+pelvis, médula y vasos de ojo, corazón, riñones, hígado, vesícula, bazo y colon.
+https://github.com/hubmapconsortium/ccf-3d-reference-object-library/tree/main/VH_Female/v1.2
+Z-Anatomy, CC BY-SA 4.0. Ramas periféricas y encefálicas y bronquios.
+TC axial complementaria de la misma serie de Visible Human Male, 520 × 552,
+cuantificación no lineal para visualización. Los rótulos son referencias puntuales
+de estudio. El color por intensidad no delimita tejidos ni informa de patologías.

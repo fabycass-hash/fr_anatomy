@@ -27,7 +27,7 @@ function popup(title,content){modal.innerHTML='<div class="spread"><h2>'+esc(tit
 function chrome(){
  document.body.className=['night','big','contrast'].filter(k=>u[k]).join(' ')
  $('header').innerHTML='<div class="top">'+btn('<img src="logo.svg" alt=""><span>FR-<b>ANATOMY</b></span>','home()','brand')+'<div class="line"><span class="pill">'+icon('flame')+streak()+'</span><span class="pill">'+icon('zap')+today().xp+' XP</span>'+btn(icon(premium()?'crown':'user'),'login()','quiet')+'</div></div>'
- $('nav').innerHTML=tab<0?'':[['house','Inicio','home()'],['rotate-3d','Atlas','atlas()'],['book-open','Test','library()'],['users','Social','social()'],['user','Perfil','profile()']].map(([i,t,f],n)=>btn(icon(i)+t,f,n===tab?'active':'')).join('')
+ $('nav').innerHTML=tab<0?'':[['house','Inicio','home()'],['rotate-3d','3D','atlas()'],['book-open','Test','library()'],['users','Social','social()'],['user','Perfil','profile()'],['layers','TC','sections()']].map(([i,t,f],n)=>btn(icon(i)+t,f,n===tab?'active':'')).join('')
  document.querySelectorAll('header button').forEach((b,i)=>b.setAttribute('aria-label',i?'Acceder a mi cuenta':'Inicio'))
  if(game)document.querySelectorAll('header button').forEach(b=>b.onclick=quit)
 }
@@ -41,7 +41,7 @@ function page(title,html,back='home()',t=tab){
 function onboarding(n=0){
  const steps=[['¿Quién eres?',['Estudiante','Profesional','Curioso'],['graduation-cap','stethoscope','sparkles']],['¿Qué quieres aprender?',['Un sistema','Preparar un examen','Repasar'],['layers','clipboard-list','refresh-cw']],['¿Cuánto tiempo al día?',[5,10,15],['clock-3','target','zap']]]
  const [title,options,icons]=steps[n]
- show(`<div class="duo"><div class="flow"><div class="panel"><div class="overline">Tu plan personal · ${n+1} de 3</div><progress value="${n+1}" max="3"></progress><h1>${title}</h1><div class="list">${options.map((x,i)=>tile(icons[i],n===2?x+' minutos':x,[['Aprende paso a paso','Actualiza conocimientos','Descubre el cuerpo humano'],['Sigue el camino de aprendizaje','Practica casos clínicos','Vuelve a tus puntos débiles'],['Una sesión breve','Ritmo recomendado','Práctica intensiva']][n][i],'planChoice('+n+','+i+')')).join('')}</div></div>${btn(n?'Paso anterior':'Ya tengo cuenta',n?'onboarding('+(n-1)+')':'login()','quiet')}</div><section class="hero" style="min-height:325px"><div><div class="overline">Atlas 3D</div><h1>Aprende con las manos.</h1><p>Gira el modelo y explora el cuerpo por capas.</p></div><div class="model" id="intro"></div></section></div>`,-1)
+ show(`<div class="duo"><div class="flow"><div class="panel"><div class="overline">Tu plan personal · ${n+1} de 3</div><progress value="${n+1}" max="3"></progress><h1>${title}</h1><div class="list">${options.map((x,i)=>tile(icons[i],n===2?x+' minutos':x,[['Aprende paso a paso','Actualiza conocimientos','Descubre el cuerpo humano'],['Sigue el camino de aprendizaje','Practica casos clínicos','Vuelve a tus puntos débiles'],['Una sesión breve','Ritmo recomendado','Práctica intensiva']][n][i],'planChoice('+n+','+i+')')).join('')}</div></div>${btn(n?'Paso anterior':'Ya tengo cuenta',n?'onboarding('+(n-1)+')':'login()','quiet')}</div><section class="hero" style="min-height:325px"><div><div class="overline">Cuerpo Humano 3D</div><h1>Aprende con las manos.</h1><p>Gira el modelo y explora el cuerpo por capas.</p></div><div class="model" id="intro"></div></section></div>`,-1)
  drawBody($('#intro'),{layers:[['esq','mus','ner'][n]],hero:true,angle:.32,close:true})
  window.planChoice=(step,i)=>{
   plan[['kind','goal','minutes'][step]]=options[i]
@@ -58,6 +58,8 @@ function home(){
  ${tile('refresh-cw','Repaso inteligente',count?count+' objetivos pendientes':'Sin pendientes · Ver calendario','review()')}
  <section class="hero"><div><div class="overline">Etapa ${route.indexOf(recommended)+1} · ${completed(recommended)}/${routeKeys(recommended).length}</div><h1>${modules[recommended][0]}</h1><p>${id?titleOf(id):'Recorrido completado'}</p>${id?pathButton(recommended,id,'Comenzar '+icon('arrow-right'),'primary'):btn('Repasar','review()','primary')}</div><div class="model" id="hero"></div></section>
  <section class="card"><div class="spread"><strong>Objetivo diario</strong><small>${Math.floor(today().time/60)} / ${u.minutes} min</small></div><progress value="${today().time}" max="${u.minutes*60}"></progress><div class="stats">${stat(streak(),'Días de racha')+stat(today().xp,'XP hoy')+stat(u.done.length+'/210','Lecciones')}</div></section>
+ ${tile("rotate-3d","Cuerpo Humano 3D","Sistemas, regiones y órganos","atlas()")}
+ ${tile("layers","Cuerpo Humano en Imagen Médica","TC axial, coronal y sagital","sections()")}
  ${tile('timer','Contrarreloj','10 preguntas · 60 segundos','sprint()')}
  ${tile('layers','Juegos de práctica','Pares, etiquetas, tarjetas y recorridos','gamesMenu()')}
  ${premium()?'':btn('Patrocinio propio · Conoce Premium','plans()','soft wide')}
