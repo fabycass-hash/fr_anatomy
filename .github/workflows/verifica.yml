@@ -1,0 +1,20 @@
+name: Verificar accesos públicos
+on:
+  push:
+    branches: [descargas-v4]
+    paths: ['.github/workflows/verifica.yml']
+permissions: {}
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Abrir aplicación pública
+        run: |
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/?v=4' -o index.html
+          grep -iq 'anatom' index.html
+      - name: Descargar y verificar sin cuenta
+        run: |
+          for f in FR-Atlas-Test.apk FR-Atlas-Windows.zip verify.txt; do
+            curl --retry 2 -fsSLO "https://github.com/fabycass-hash/fr_anatomy/releases/download/v4.0-test/$f"
+          done
+          sha256sum -c verify.txt
