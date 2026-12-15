@@ -1,0 +1,246 @@
+#car|Cabeza y cuello
+External carotid artery|Arteria carótida externa|Bifurcación carotídea → región parotídea → maxilar y temporal superficial. Irriga cara, cuero cabelludo y parte del cuello.
+Internal carotid artery|Arteria carótida interna|Asciende sin ramas cervicales habituales, atraviesa el conducto carotídeo y termina en cerebrales anterior y media. Aporta también la oftálmica.
+Vertebral artery|Arteria vertebral|Subclavia → forámenes transversos, normalmente desde C6 → foramen magno. Se une a la contralateral para formar la basilar.
+Basilar artery|Arteria basilar|Unión de las vertebrales en el límite bulbopontino. Asciende sobre el puente y termina en las cerebrales posteriores.
+Anterior cerebral artery|Arteria cerebral anterior|Rama de la carótida interna que se incurva sobre el cuerpo calloso. Irriga la superficie medial frontal y parietal.
+Anterior communicating artery|Arteria comunicante anterior|Conecta ambas cerebrales anteriores por delante del quiasma óptico. Cierra la porción anterior del círculo arterial cerebral.
+Posterior communicating artery|Arteria comunicante posterior|Comunica la carótida interna con la cerebral posterior. Se relaciona estrechamente con el III par.
+Posterior cerebral artery|Arteria cerebral posterior|Habitualmente nace de la basilar, rodea el mesencéfalo e irriga la corteza occipital y temporal inferomedial.
+Middle cerebral artery (M1-segment)|Cerebral media · segmento M1|Desde la bifurcación carotídea hasta el limen de la ínsula. Origina ramas lenticuloestriadas para núcleos profundos y cápsula interna.
+Ophthalmic artery|Arteria oftálmica|De la carótida interna al conducto óptico junto al II par. Distribuye ramas a la órbita y la retina.
+Central retinal artery|Arteria central de la retina|Rama oftálmica que entra al nervio óptico y emerge por el disco óptico. Nutre las capas internas de la retina.
+Maxillary artery|Arteria maxilar|Rama terminal profunda de la carótida externa. Cruza la fosa infratemporal hacia la pterigopalatina y da ramas meníngeas, dentarias y nasales.
+Superficial temporal artery|Arteria temporal superficial|Rama terminal de la carótida externa que cruza el arco cigomático delante del oído. Se divide en ramas frontal y parietal.
+Occipital artery|Arteria occipital|Nace de la carótida externa, pasa profunda al vientre posterior del digástrico y alcanza el cuero cabelludo posterior.
+Facial artery|Arteria facial|Desde la carótida externa rodea el borde mandibular por delante del masetero. Irriga labios y nariz y suele terminar como angular.
+Angular artery|Arteria angular|Continuación terminal habitual de la facial junto al canto medial. Se anastomosa con ramas de la oftálmica.
+Superior labial artery|Arteria labial superior|Rama de la facial en el labio superior. Se une con la contralateral y da ramos al tabique nasal.
+Inferior labial artery|Arteria labial inferior|Desde la facial discurre por la profundidad del labio inferior y se une con su homóloga contralateral.
+Inferior alveolar artery|Arteria alveolar inferior|Rama de la maxilar. Entra en el foramen mandibular junto al nervio homónimo e irriga dientes inferiores y mentón.
+Ascending pharyngeal artery|Arteria faríngea ascendente|Rama medial de la carótida externa. Asciende sobre la pared faríngea y da ramas faríngeas y meníngeas.
+External jugular vein|Vena yugular externa|Habitualmente se forma por la auricular posterior y la división posterior de la retromandibular. Cruza el esternocleidomastoideo y desemboca en la subclavia.
+Anterior jugular vein|Vena yugular anterior|Desciende cerca de la línea media cervical. Se comunica con la contralateral por el arco yugular y suele drenar a la yugular externa o subclavia.
+Facial vein|Vena facial|Recibe la angular y afluentes de labios y cara. Suele formar la facial común con la división anterior de la retromandibular y drenar a la yugular interna.
+Angular vein|Vena angular|Recibe tributarias frontales en el canto medial. Continúa como vena facial y se comunica con venas oftálmicas.
+Retromandibular vein|Vena retromandibular|Se forma dentro de la parótida por unión de las venas temporal superficial y maxilar. Contribuye al drenaje yugular interno y externo.
+Superior ophthalmic vein|Vena oftálmica superior|Desde la región medial de la órbita pasa por la fisura orbitaria superior y alcanza el seno cavernoso.
+Superior thyroid vein|Vena tiroidea superior|Drena el polo superior de la glándula hacia la yugular interna, a veces mediante un tronco común.
+#car|Hombro, brazo y mano
+Deep brachial artery|Arteria profunda del brazo|Rama braquial que acompaña al radial por el surco humeral. Irriga el compartimento posterior y participa en la red del codo.
+Posterior circumflex humeral artery|Arteria circunfleja humeral posterior|Desde la axilar atraviesa el espacio cuadrangular con el nervio axilar y rodea el cuello quirúrgico.
+Anterior circumflex humeral artery|Arteria circunfleja humeral anterior|Cruza anteriormente el cuello quirúrgico desde la axilar. Contribuye a la irrigación de la cabeza del húmero.
+Thoracodorsal artery|Arteria toracodorsal|Procede de la subescapular y desciende con el nervio toracodorsal hasta el dorsal ancho.
+Common interosseous artery|Arteria interósea común|Tronco corto de la cubital que se bifurca en interóseas anterior y posterior para los compartimentos del antebrazo.
+Deep palmar arch|Arco palmar profundo|Predomina la radial, completada habitualmente por la rama profunda cubital. Origina metacarpianas palmares y ramas perforantes.
+Palmar metacarpal arteries|Arterias metacarpianas palmares|Desde el arco profundo avanzan sobre los interóseos y se unen con las digitales palmares comunes.
+Dorsal metacarpal arteries|Arterias metacarpianas dorsales|Se distribuyen por los espacios intermetacarpianos y dan ramas digitales dorsales. Se comunican con la circulación palmar.
+Palmar digital veins|Venas digitales palmares|Recogen sangre de los dedos y la conducen a redes palmares y dorsales mediante comunicaciones laterales.
+Superficial venous palmar arch|Arco venoso palmar superficial|Recoge afluentes digitales y comunica con la red dorsal y las venas del lado cubital.
+Deep venous palmar arch|Arco venoso palmar profundo|Acompaña al arco arterial profundo y drena principalmente a las venas radiales y cubitales.
+Median antebrachial vein|Vena mediana del antebrazo|Desde la red superficial palmar asciende hacia la fosa cubital. Su terminación en la basílica o en la mediana cubital es variable.
+#car|Tórax y abdomen
+Azygos vein|Vena ácigos|Asciende a la derecha de la columna, recibe intercostales posteriores y forma un arco sobre la raíz pulmonar derecha hasta la cava superior.
+Hemi-azygos vein|Vena hemiácigos|Recoge intercostales inferiores izquierdas y cruza por detrás de la aorta hacia la ácigos.
+Accessory hemi-azygos vein|Vena hemiácigos accesoria|Desciende por el tórax izquierdo y conduce sangre de intercostales medias a la ácigos o hemiácigos.
+Hepatic portal vein|Vena porta hepática|Se forma detrás del cuello pancreático por unión de la mesentérica superior y esplénica. En el hilio hepático se divide en ramas derecha e izquierda.
+Inferior mesenteric artery|Arteria mesentérica inferior|Aorta abdominal, habitualmente a nivel de L3 → cólica izquierda, sigmoideas y rectal superior. Irriga el intestino posterior.
+Inferior mesenteric vein|Vena mesentérica inferior|Desde la rectal superior recoge sigmoideas y cólica izquierda. Suele unirse a la esplénica.
+Ileocolic artery|Arteria ileocólica|Rama de la mesentérica superior. Desciende a la fosa ilíaca derecha e irriga íleon terminal, ciego y apéndice.
+Appendicular artery|Arteria apendicular|Procede habitualmente de la ileocólica y llega al apéndice por el mesoapéndice.
+Right colic artery|Arteria cólica derecha|Rama variable de la mesentérica superior o un tronco vecino. Irriga colon ascendente y participa en la arteria marginal.
+Middle colic artery|Arteria cólica media|Desde la mesentérica superior entra al mesocolon transverso y se divide en ramas derecha e izquierda.
+Left colic artery|Arteria cólica izquierda|Desde la mesentérica inferior asciende hacia la flexura izquierda e irriga colon descendente mediante sus ramas.
+Sigmoid arteries|Arterias sigmoideas|Ramas de la mesentérica inferior para el colon sigmoide. Sus arcadas comunican con cólica izquierda y rectal superior.
+Gastroduodenal artery|Arteria gastroduodenal|Rama de la hepática común que pasa detrás de la primera porción duodenal. Contribuye a irrigar duodeno, páncreas y estómago.
+#car|Pelvis, muslo y pie
+Deep femoral artery|Arteria profunda del muslo|Desde la femoral desciende profunda al aductor largo. Da arterias perforantes y generalmente las circunflejas femorales.
+Medial circumflex femoral artery|Arteria circunfleja femoral medial|Pasa hacia la cara posterior del cuello femoral. Las ramas retinaculares son una fuente principal de sangre para la cabeza femoral adulta.
+Lateral circumflex femoral artery|Arteria circunfleja femoral lateral|Nace habitualmente de la profunda del muslo y emite ramas ascendente, transversa y descendente para cadera y cuádriceps.
+Superior gluteal artery|Arteria glútea superior|Rama de la ilíaca interna que sale por encima del piriforme e irriga glúteos medio y menor.
+Inferior gluteal artery|Arteria glútea inferior|Sale por debajo del piriforme y distribuye ramas al glúteo mayor y al muslo posterior.
+Plantar arch|Arco plantar profundo|Formado sobre todo por la plantar lateral y completado por la rama plantar profunda de la dorsal del pie. Origina metatarsianas plantares.
+Deep plantar artery|Arteria plantar profunda|La dorsal del pie atraviesa el primer espacio intermetatarsiano para cerrar el arco plantar con la plantar lateral.
+Plantar metatarsal arteries|Arterias metatarsianas plantares|Discurren desde el arco plantar por los espacios intermetatarsianos hacia las digitales de la planta.
+Common plantar digital arteries|Arterias digitales plantares comunes|Continuaciones distales de las metatarsianas que se dividen para las caras vecinas de los dedos.
+Dorsal metatarsal arteries|Arterias metatarsianas dorsales|La primera suele nacer de la dorsal del pie y las demás de la arqueada. Se dividen en ramas digitales.
+Arcuate artery|Arteria arqueada del pie|Rama variable de la dorsal del pie que cruza lateralmente las bases metatarsianas y da metatarsianas dorsales.
+Dorsal venous arch of foot|Arco venoso dorsal del pie|Recibe venas metatarsianas dorsales. El extremo medial continúa hacia la safena mayor y el lateral hacia la menor.
+Dorsal metatarsal veins|Venas metatarsianas dorsales|Reciben venas digitales del dorso y convergen en el arco venoso dorsal del pie.
+Plantar venous arch|Arco venoso plantar|Recibe las metatarsianas plantares y drena a venas plantares que confluyen hacia las tibiales posteriores.
+Plantar metatarsal veins|Venas metatarsianas plantares|Recogen los territorios digitales plantares y los comunican con el arco plantar y las venas dorsales.
+Plantar digital veins|Venas digitales plantares|Recogen sangre de la superficie plantar de los dedos y forman tributarias metatarsianas.
+#lin|Cabeza y cuello
+Occipital nodes|Ganglios occipitales|Recogen la linfa del cuero cabelludo posterior hacia la cadena cervical profunda.
+Mastoid nodes|Ganglios mastoideos|Drenan el pabellón auricular posterior y la región temporal vecina hacia cervicales profundos.
+Pre-auricular nodes|Ganglios preauriculares|Reciben linfa del cuero cabelludo temporal y parte lateral de los párpados hacia la cadena parotídea y cervical profunda.
+Submental nodes|Ganglios submentonianos|Desde el centro del labio inferior, mentón y punta lingual hacia submandibulares o cervicales profundos.
+Submandibular nodes|Ganglios submandibulares|Reciben linfa de mejilla, labios y parte anterior de la lengua y la conducen a cervicales profundos.
+Retropharyngeal nodes|Ganglios retrofaríngeos|Detrás de la faringe. Reciben drenaje nasofaríngeo y lo dirigen hacia cervicales profundos.
+Supraclavicular nodes|Ganglios supraclaviculares|Estación inferior cervical próxima al ángulo venoso. El lado izquierdo se relaciona con la terminación del conducto torácico.
+Thyroid nodes|Ganglios tiroideos|Drenaje regional de la tiroides en conexión con ganglios pretraqueales, paratraqueales y cervicales profundos.
+Palatine tonsil|Tonsila palatina|En la fosa entre los arcos palatogloso y palatofaríngeo. Drena hacia cervicales profundos superiores, especialmente el yugulodigástrico.
+#lin|Axila y tórax
+Anterior axillary nodes|Axilares anteriores o pectorales|A lo largo de los vasos torácicos laterales. Reciben pared anterior y gran parte de la mama hacia centrales y apicales.
+Posterior axillary nodes|Axilares posteriores o subescapulares|Reciben la región escapular y pared torácica posterior hacia los centrales.
+Lateral axillary nodes|Axilares laterales o humerales|Próximos a la vena axilar. Drenan la mayor parte del miembro superior hacia centrales y apicales.
+Central axillary nodes|Axilares centrales|Reciben los grupos pectoral, subescapular y humeral. Sus eferentes alcanzan los apicales.
+Apical axillary nodes|Axilares apicales|Recogen la linfa axilar y sus eferentes forman el tronco subclavio.
+Cubital nodes|Ganglios cubitales|Reciben vasos superficiales del lado medial del antebrazo y envían linfa a los axilares humerales.
+Parasternal nodes|Paraesternales|Acompañan a los vasos torácicos internos y reciben la porción medial de la mama y pared anterior.
+Inferior tracheobronchial nodes|Traqueobronquiales inferiores|Bajo la carina, reciben linfa de los ganglios broncopulmonares y la conducen hacia cadenas superiores.
+Superior tracheobronchial nodes|Traqueobronquiales superiores|Sobre los bronquios principales. Conducen linfa pulmonar hacia las cadenas paratraqueales.
+Paratracheal thoracic nodes|Paratraqueales torácicos|A ambos lados de la tráquea. Participan en el drenaje hacia los troncos broncomediastínicos.
+#lin|Abdomen, pelvis y pierna
+Coeliac nodes|Ganglios celíacos|Alrededor del tronco celíaco. Reciben linfa de las vísceras del intestino anterior hacia los troncos intestinales.
+Splenic nodes|Ganglios esplénicos|Junto a los vasos esplénicos. Reciben bazo y parte del estómago y páncreas hacia los celíacos.
+Ileocolic nodes|Ganglios ileocólicos|Siguen los vasos ileocólicos desde el íleon terminal, ciego y apéndice hacia mesentéricos superiores.
+Appendicular nodes|Ganglios apendiculares|En relación con el mesoapéndice, conducen linfa apendicular a los ileocólicos.
+Middle colic nodes|Ganglios cólicos medios|Drenan la porción proximal del colon transverso hacia los mesentéricos superiores.
+Sigmoid nodes|Ganglios sigmoideos|Recogen el colon sigmoide y siguen los vasos sigmoideos hacia los mesentéricos inferiores.
+Obturator nodes|Ganglios obturadores|A lo largo de los vasos obturadores, reciben linfa pélvica hacia el sistema ilíaco.
+Inferior superficial inguinal nodes|Inguinales superficiales inferiores|Acompañan a la safena mayor y reciben la mayor parte de la linfa superficial del miembro inferior.
+(Proximal deep inguinal node)|Inguinal profundo proximal|En relación con el canal femoral. Drena hacia los ilíacos externos.
+Deep popliteal nodes|Poplíteos profundos|Siguen los vasos poplíteos y reciben linfa profunda de la pierna hacia inguinales profundos.
+Superficial popliteal nodes|Poplíteos superficiales|Reciben linfa de la región posterolateral de la pierna y borde lateral del pie siguiendo la safena menor.
+#ner|Plexo braquial
+Roots of brachial plexus|Raíces del plexo braquial|Ramos anteriores C5 a T1 entre escalenos anterior y medio. Se agrupan en tres troncos.
+Superior trunk of brachial plexus|Tronco superior del plexo braquial|Unión habitual de C5 y C6. Origina el supraescapular y el nervio del subclavio.
+Middle trunk of brachial plexus|Tronco medio del plexo braquial|Continuación de C7. Su división anterior contribuye al fascículo lateral y la posterior al posterior.
+Inferior trunk of brachial plexus|Tronco inferior del plexo braquial|Unión habitual de C8 y T1. Sus fibras contribuyen a la musculatura intrínseca de la mano.
+Posterior cord of brachial plexus|Fascículo posterior|Recibe las tres divisiones posteriores. Da los nervios radial y axilar además de los subescapulares y toracodorsal.
+Dorsal scapular nerve|Nervio dorsal de la escápula|Principalmente C5. Cruza el escaleno medio hacia los romboides y el elevador de la escápula.
+Long thoracic nerve|Nervio torácico largo|C5 a C7. Desciende sobre el serrato anterior. Una lesión puede originar escápula alada.
+Suprascapular nerve|Nervio supraescapular|Del tronco superior pasa por debajo del ligamento transverso superior e inerva supraespinoso e infraespinoso.
+Thoracodorsal nerve|Nervio toracodorsal|Fascículo posterior, C6 a C8. Acompaña a los vasos toracodorsales e inerva el dorsal ancho.
+Lateral pectoral nerve|Nervio pectoral lateral|Del fascículo lateral al pectoral mayor, atravesando la fascia clavipectoral.
+Medial pectoral nerve|Nervio pectoral medial|Desde el fascículo medial suele perforar el pectoral menor y contribuye a inervar ambos pectorales.
+Superior subscapular nerve|Nervio subescapular superior|Rama del fascículo posterior dirigida a la porción superior del subescapular.
+Inferior subscapular nerve|Nervio subescapular inferior|Rama del fascículo posterior para subescapular y redondo mayor.
+#ner|Antebrazo y mano
+Lateral antebrachial cutaneous nerve|Cutáneo lateral del antebrazo|Continuación sensitiva del musculocutáneo junto al tendón bicipital hacia la piel lateral del antebrazo.
+Medial antebrachial cutaneous nerve|Cutáneo medial del antebrazo|Nace del fascículo medial y da ramos sensitivos para el antebrazo medial.
+Deep branch of radial nerve|Ramo profundo del radial|Atraviesa el supinador y continúa como interóseo posterior hacia los extensores.
+Superficial branch of radial nerve|Ramo superficial del radial|Desciende profundo al braquiorradial y se hace subcutáneo antes de la muñeca para la mano dorsolateral.
+Palmar branch of median nerve|Ramo palmar del mediano|Pasa superficial al retináculo flexor e inerva parte de la palma lateral, habitualmente preservada en el síndrome del túnel carpiano.
+Deep branch of ulnar nerve|Ramo profundo del cubital|Rama motora que acompaña al arco palmar profundo hacia interóseos y aductor del pulgar.
+Superficial branch of ulnar nerve|Ramo superficial del cubital|Principalmente sensitivo para la mano medial palmar. También inerva el palmar corto.
+Dorsal branch of ulnar nerve|Ramo dorsal del cubital|Nace proximal a la muñeca y alcanza la piel dorsomedial de la mano.
+#ner|Plexo lumbosacro y pie
+Iliohypogastric nerve|Iliohipogástrico|Generalmente L1. Cruza el cuadrado lumbar e inerva la pared abdominal inferior y piel suprapúbica.
+Ilio-inguinal nerve|Ilioinguinal|L1. Recorre parte del conducto inguinal y da sensibilidad al muslo superomedial y genitales externos.
+Genitofemoral nerve|Genitofemoral|L1 y L2. Emerge sobre la cara anterior del psoas mayor y se divide en ramas genital y femoral.
+Lateral femoral cutaneous nerve|Cutáneo femoral lateral|L2 y L3. Pasa cerca de la espina ilíaca anterosuperior a la piel anterolateral del muslo.
+Superior gluteal nerve|Glúteo superior|L4 a S1. Emerge sobre el piriforme hacia glúteos medio y menor y tensor de la fascia lata.
+Pudendal nerve|Pudendo|S2 a S4. Rodea la espina isquiática y llega al conducto pudendo. Inerva el periné y los esfínteres externos.
+Posterior femoral cutaneous nerve|Cutáneo femoral posterior|S1 a S3. Desciende bajo el glúteo mayor hacia la piel posterior del muslo.
+Infrapatellar branch of saphenous nerve|Ramo infrapatelar del safeno|Ramo sensitivo para la cara anteromedial de la rodilla por debajo de la rótula.
+Medial sural cutaneous nerve|Cutáneo sural medial|Procede del tibial y suele unirse con un ramo comunicante fibular para formar el sural.
+Dorsal digital branches of deep fibular nerve|Digitales dorsales del fibular profundo|Ramos terminales para las caras adyacentes del primer y segundo dedos en el primer espacio interdigital.
+Proper plantar digital branches of medial plantar nerve|Digitales plantares propios del plantar medial|Sensibilidad plantar de los tres dedos y medio mediales.
+Proper plantar digital branches of lateral plantar nerve|Digitales plantares propios del plantar lateral|Sensibilidad plantar del quinto dedo y lado lateral del cuarto.
+#ner|Cabeza y sistema autónomo
+Ophthalmic nerve|Oftálmico, V1|División sensitiva del trigémino. Cruza la fisura orbitaria superior hacia córnea, frente y dorso nasal.
+Maxillary nerve|Maxilar, V2|División sensitiva del trigémino. Atraviesa el foramen redondo hacia la fosa pterigopalatina y recoge sensibilidad del tercio medio facial.
+Lingual nerve|Lingual|Rama mandibular del trigémino para sensibilidad general de los dos tercios anteriores de la lengua. Se une a la cuerda del tímpano.
+Inferior alveolar nerve|Alveolar inferior|De V3, entra al conducto mandibular con la arteria homónima e inerva los dientes inferiores.
+Mental nerve|Mentoniano|Rama terminal del alveolar inferior. Sale por el foramen mentoniano hacia el labio inferior y el mentón.
+Sympathetic trunk|Tronco simpático|Cadena paravertebral bilateral de ganglios comunicados por ramos interganglionares desde la base craneal hasta el cóccix.
+Spinal ganglion|Ganglio espinal|Contiene somas de neuronas sensitivas seudounipolares en la raíz posterior de un nervio espinal.
+#dig|Colon y mesenterios
+Ascending colon|Colon ascendente|Desde el ciego a la flexura derecha. Recibe ramas ileocólica y cólica derecha de la mesentérica superior. Drena al territorio mesentérico superior.
+Transverse colon|Colon transverso|Une ambas flexuras. Predomina la cólica media en los dos tercios proximales y la cólica izquierda distalmente. El mesocolon transverso lo suspende de la pared posterior.
+Descending colon|Colon descendente|De la flexura esplénica a la fosa ilíaca izquierda. Irrigado por la cólica izquierda. Drena hacia la vena mesentérica inferior.
+Sigmoid colon|Colon sigmoide|Porción móvil suspendida por el mesocolon sigmoide. Continúa con el recto cerca de S3. Recibe las arterias sigmoideas.
+Mesocolon|Mesocolon|Doble hoja peritoneal que fija sectores del colon y conduce vasos, nervios y linfáticos.
+Greater omentum|Omento mayor|Desciende desde la curvatura mayor del estómago sobre las asas y se refleja hacia el colon transverso.
+Lesser omentum|Omento menor|Conecta hígado con curvatura menor y duodeno proximal. Su borde libre contiene la tríada portal.
+#dig|Boca, faringe y conductos
+Parotid gland|Parótida|Glándula serosa atravesada por el facial. Su secreción parasimpática procede del IX par a través del ganglio ótico.
+Parotid duct|Conducto parotídeo|Cruza el masetero y perfora el buccinador para abrirse frente al segundo molar superior.
+Submandibular gland|Glándula submandibular|Rodea el borde posterior del milohioideo. Su secreción mixta alcanza la carúncula sublingual.
+Submandibular duct|Conducto submandibular|Avanza por el suelo de la boca hacia la carúncula junto al frenillo. El nervio lingual lo rodea inferiormente.
+Sublingual gland|Glándula sublingual|Se sitúa sobre el milohioideo y vierte saliva por múltiples conductos en el pliegue sublingual.
+Tongue|Lengua|Órgano muscular para deglución y articulación. El XII par inerva sus músculos salvo el palatogloso, dependiente del vago.
+Uvula of palate|Úvula palatina|Proyección media del velo palatino que participa en el cierre nasofaríngeo durante la deglución.
+Oropharynx|Orofaringe|Desde el paladar blando hasta el borde superior de la epiglotis. Comunica con la boca por el istmo de las fauces. Sensibilidad principalmente del IX par.
+Laryngopharynx|Laringofaringe|Posterior a la laringe, continúa con el esófago a nivel del borde inferior del cricoides. Los recesos piriformes flanquean la entrada laríngea.
+Bile duct|Colédoco|Unión del conducto hepático común y el cístico. Pasa detrás del duodeno proximal y suele unirse al conducto pancreático en la ampolla hepatopancreática.
+Accessory pancreatic duct|Conducto pancreático accesorio|Cuando es permeable drena parte de la cabeza pancreática en la papila duodenal menor.
+#res|Vía aérea superior
+Nasopharynx|Nasofaringe|Detrás de las coanas y sobre el paladar blando. Comunica con el oído medio a través de las trompas auditivas.
+Epiglottis|Epiglotis|Cartílago elástico que participa en la protección del aditus laríngeo al deglutir. Las valléculas se sitúan entre su cara lingual y la raíz de la lengua.
+Mucosa of nasal cavity|Mucosa de la cavidad nasal|El epitelio respiratorio calienta, humidifica y filtra el aire. El área olfatoria ocupa la zona superior.
+#end|Glándulas
+Adenohypophysis|Adenohipófisis|Porción glandular anterior de la hipófisis. Recibe señales hipotalámicas por el sistema porta y secreta, entre otras, ACTH y TSH.
+Neurohypophysis|Neurohipófisis|Porción neural posterior que libera vasopresina y oxitocina sintetizadas en neuronas hipotalámicas.
+Superior parathyroid gland|Paratiroides superior|Habitualmente en la cara posterior tiroidea, derivada de la cuarta bolsa faríngea. Secreta parathormona.
+Inferior parathyroid gland|Paratiroides inferior|Posición variable cerca del polo inferior tiroideo. Desciende junto con el timo desde la tercera bolsa faríngea.
+Pineal gland|Glándula pineal|Estructura del epitálamo relacionada con el techo del tercer ventrículo. Secreta melatonina y participa en la regulación circadiana.
+#rep|Vías seminales
+Ejaculatory duct|Conducto eyaculador|Unión de la ampolla del deferente con el conducto de la vesícula seminal. Atraviesa la próstata hasta el colículo seminal de la uretra prostática.
+Urethra|Uretra masculina|Desde el cuello vesical atraviesa próstata, espacio perineal profundo y cuerpo esponjoso hasta el meato externo.
+#end|Glándulas
+Thyroid gland|Tiroides|Los lóbulos se sitúan a ambos lados de la laringe y tráquea y suelen unirse por un istmo. Las tiroideas superiores e inferiores son sus principales arterias.
+#skin|Regiones cutáneas
+Frontal region|Región frontal|Superficie sobre el frontal. Sensibilidad de los nervios supraorbitario y supratroclear, ramas de V1.
+Temporal region|Región temporal|Sobre la fascia temporal. La arteria temporal superficial asciende delante del pabellón auricular.
+Occipital region|Región occipital|Cuero cabelludo posterior. Recibe ramas de los nervios occipitales y drena en parte hacia los ganglios occipitales.
+Orbital region|Región orbitaria|Piel fina de los párpados y rebordes de la órbita. Sensibilidad de V1 y V2.
+Buccal region|Región bucal|Superficie de la mejilla que cubre el buccinador. Su sensibilidad depende en parte del nervio bucal de V3.
+Mental region|Región mentoniana|La piel del mentón y el labio inferior recibe ramos mentonianos de V3.
+Lateral region of neck|Región cervical lateral|Entre esternocleidomastoideo y trapecio. Ramos sensitivos del plexo cervical emergen por el borde posterior del esternocleidomastoideo.
+Posterior region of neck|Nuca|Plano superficial posterior cervical relacionado con el trapecio y los ramos posteriores cervicales.
+Pectoral region|Región pectoral|Pared anterior del tórax. Recibe ramos cutáneos intercostales y supraclaviculares.
+Presternal region|Región preesternal|Sobre el esternón. Recibe ramos cutáneos anteriores de los intercostales.
+Umbilical region|Región umbilical|Referencia de la pared abdominal central. El ombligo se usa como referencia aproximada del dermatoma T10.
+Epigastric region|Epigastrio|Región media superior del abdomen entre ambos hipocondrios.
+Hypogastric region|Hipogastrio|Región media inferior del abdomen situada entre las regiones inguinales.
+Lumbar region|Región lumbar|Superficie posterior entre el margen costal y la cresta ilíaca, lateral a la columna.
+Scapular region|Región escapular|Pared posterior del tórax sobre la escápula. Permite palpar la espina y el ángulo inferior.
+Deltoid region|Región deltoidea|El cutáneo lateral superior del brazo, ramo axilar, recoge sensibilidad sobre el deltoides distal.
+Anterior region of arm|Brazo anterior|Sobre bíceps y braquial. Las venas cefálica y basílica ascienden por sus bordes lateral y medial.
+Posterior region of arm|Brazo posterior|Sobre el tríceps. El nervio cutáneo posterior del brazo procede del radial.
+Anterior region of elbow|Región cubital anterior|En el tejido subcutáneo suele cruzar la vena mediana cubital, superficial a la aponeurosis bicipital.
+Posterior region of elbow|Región olecraniana|Entre la piel y el olécranon se encuentra la bolsa subcutánea olecraniana.
+Anterior region of forearm|Antebrazo anterior|Recubre el compartimento flexor. Sensibilidad principalmente por los cutáneos antebraquiales lateral y medial.
+Posterior region of forearm|Antebrazo posterior|Recubre el compartimento extensor. El nervio cutáneo posterior del antebrazo es rama del radial.
+Dorsum of hand|Dorso de la mano|Red venosa superficial y tendones extensores. La sensibilidad proximal depende principalmente de radial y cubital.
+Palmar surfaces of digits of hand|Cara palmar de los dedos|Piel gruesa glabra con crestas y abundantes receptores táctiles. Territorios mediano y cubital.
+Anterior region of thigh|Muslo anterior|Recubre el cuádriceps. La región central recibe ramos cutáneos anteriores del femoral.
+Posterior region of thigh|Muslo posterior|Sobre los isquiotibiales. Sensibilidad principalmente del cutáneo femoral posterior.
+Anterior region of knee|Rodilla anterior|La bolsa prepatelar separa piel y rótula. Participa el ramo infrapatelar del safeno.
+Posterior region of knee|Región poplítea|Superficie posterior de la rodilla. La safena menor suele perforar aquí la fascia profunda.
+Anterior region of leg|Pierna anterior|Permite palpar la cresta tibial. La piel medial recibe el nervio safeno.
+Posterior region of leg|Pantorrilla|Recubre el tríceps sural. El nervio sural acompaña a la safena menor en la región posterior distal.
+Heel region|Talón|Piel gruesa con almohadilla adiposa compartimentada por tabiques fibrosos para amortiguar la carga.
+Dorsum of foot|Dorso del pie|Sensibilidad principalmente fibular superficial, salvo el primer espacio interdigital y los márgenes.
+Plantar surfaces of digits of foot|Cara plantar de los dedos|Piel glabra gruesa inervada por ramos digitales plantares de los nervios plantares medial y lateral.
+#skin|Regiones cutáneas
+Palm|Palma|Piel glabra con crestas, unida a la aponeurosis por tabiques que limitan el desplazamiento al agarrar.
+Sole|Planta|Piel gruesa sin pelo. La aponeurosis y las almohadillas de grasa contribuyen a soportar carga.
+Dorsal surfaces of digits of hand|Dorso de los dedos|El aparato extensor discurre bajo la piel. Los lechos ungueales reciben ramos digitales palmares.
+Dorsal surfaces of digits of foot|Dorso de los dedos del pie|Los extensores terminan en expansiones dorsales. El primer espacio recibe sensibilidad fibular profunda.
+Nail plate|Lámina ungueal de la mano|Estructura de queratina dura producida por la matriz y apoyada sobre el lecho ungueal.
+Nail plate (foot)|Lámina ungueal del pie|Placa queratinizada unida al lecho que protege la falange distal.
+Anterior region of ankle|Tobillo anterior|Sitio de paso de los tendones extensores y del paquete vascular tibial anterior.
+Anterior region of wrist|Muñeca anterior|Profundamente se sitúa el retináculo flexor. El nervio mediano pasa por el túnel carpiano.
+Posterior region of wrist|Muñeca posterior|El retináculo extensor limita seis compartimentos osteofibrosos para los tendones.
+Inguinal region|Región inguinal|Transición entre pared abdominal y muslo a lo largo del ligamento inguinal.
+Gluteal region|Región glútea|Recubre los músculos glúteos. Los nervios clúneos recogen gran parte de la sensibilidad superficial.
+Hip region|Cadera lateral|Región del trocánter mayor y la fascia lata. Es un punto de apoyo en decúbito lateral.
+Hypochondriac region|Hipocondrio|Región abdominal superior lateral bajo el margen costal.
+Lateral region of abdomen|Flanco|Región lateral entre el margen costal y la cresta ilíaca.
+Lateral region of thorax|Pared torácica lateral|Recibe ramas cutáneas laterales de los nervios intercostales.
+Mammary region|Región mamaria|Área de proyección de la mama. El drenaje linfático es principalmente axilar.
+Inframammary region|Región inframamaria|Pared anterior del tórax inferior a la región mamaria.
+Sacral region|Región sacra|Piel sobre el sacro, susceptible a presión sostenida en decúbito supino.
+Vertebral region|Región vertebral|Sobre la línea de las apófisis espinosas. La inervan ramos posteriores espinales.
+Interscapular region|Región interescapular|Entre el borde medial de la escápula y la columna torácica.
+Infrascapular region|Región infraescapular|Pared torácica dorsal por debajo del ángulo inferior de la escápula.
+Sternocleidomastoid region|Región esternocleidomastoidea|Proyección del músculo que delimita los triángulos anterior y posterior cervicales.
+Nasal region|Región nasal|Cubre el esqueleto óseo y cartilaginoso de la nariz externa.
+Oral region|Región oral|El bermellón representa la transición entre piel y mucosa labial.
+Auricular region|Región auricular|El pabellón contiene cartílago elástico cubierto por piel, salvo en el lóbulo.
+Parietal region|Región parietal|Cuero cabelludo sobre la bóveda craneal lateral y superior.
+Zygomatic region|Región cigomática|Recubre la prominencia del pómulo. La sensibilidad procede en parte del nervio cigomaticofacial.

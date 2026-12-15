@@ -132,3 +132,22 @@ summary{cursor:pointer;font-weight:600}
 .magnify .bookfigure img,.magnify .bookfigure svg{max-height:none}
 .locked,.option:disabled{opacity:.64}
 #viewer:fullscreen #picked,#viewer.maximized #picked{color:#184657}
+.ctgrid,.cttools{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
+.slice{background:#070e17;color:white;border-radius:18px;padding:14px;min-width:0}
+.slice canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+.slice .line{display:flex;flex-wrap:nowrap}
+.slice input,.cttools input{min-width:0;accent-color:#1db8a1}
+.slice button{background:#173444;color:white}
+#ctStatus{font-variant-numeric:tabular-nums;padding-top:10px}
+@media(max-width:760px){.ctgrid,.cttools{grid-template-columns:1fr}.slice canvas{max-width:390px;margin:auto}}
+.atlasPins{position:absolute;inset:0;pointer-events:none}
+.atlasPins button{position:absolute;pointer-events:auto;width:10px;height:10px;min-height:0;min-width:0;padding:0;border:1.5px solid white;border-radius:50%;background:#0c805dc9;box-shadow:0 0 0 1px #175a4c70;transform:translate(-50%,-50%)}
+.atlasPins button:hover,.atlasPins button:focus{outline:3px solid #f5ae29;z-index:1}
+.zone{display:block;margin-bottom:12px}
+#body3,#note,.slice,.bookfigure{scroll-margin:84px 0 125px}
+#picked{font-weight:600}
+#cuts>.frag{margin-top:10px}
+#exercise .plate svg{max-height:46vh;width:100%}
+#exercise .plate{cursor:zoom-in}
+.scaleDiagram{max-height:72vh;overflow:auto;background:#fff}
+.scaleDiagram svg{min-width:650px}

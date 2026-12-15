@@ -1,0 +1,61 @@
+"""Run with Python Playwright and Chromium from repository root."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from threading import Thread
+from playwright.sync_api import sync_playwright
+import shutil
+class Quiet(SimpleHTTPRequestHandler):
+ def log_message(self,*args):pass
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory='docs'))
+Thread(target=server.serve_forever,daemon=True).start()
+with sync_playwright() as pw:
+ browser=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--enable-unsafe-swiftshader'])
+ p=browser.new_page(viewport=dict(width=390,height=844),has_touch=True)
+ errors=[]
+ p.on('pageerror',lambda e:errors.append(str(e)))
+ p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
+ ev=p.evaluate
+ p.goto('http://127.0.0.1:%s/'%server.server_port)
+ ev('window.paid=true')
+ def model(expr):
+  ev(expr)
+  p.wait_for_selector('#body3[data-meshes]')
+  assert ev("document.documentElement.scrollWidth<=390"),expr
+  assert ev("Number($('#body3').dataset.meshes)>0"),expr
+ for state in ['false','true']:
+  model("u.female="+state+";atlas('teg')")
+  assert ev("document.querySelectorAll('.atlasPins button').length")==26
+  p.locator('.atlasPins button:visible').first.tap()
+  assert 'frontal' in p.locator('#picked').inner_text().lower()
+  model("atlas('rep')")
+  assert ev('visibleIds().length')==(4 if state=='true' else 10)
+ for key in ev('systems.map(s=>s.k)'):model("atlas('%s')"%key)
+ for i in range(ev('organGroups.length')):model('openOrgan(%s)'%i)
+ for i in range(ev('zoneSets.length')):model('openZone(%s)'%i)
+ model("openOrgan(0)")
+ model('mask(visibleIds().slice(23,30))')
+ assert ev("$('#body3').dataset.meshes")=='25'
+ model('isolate(visibleIds()[18])')
+ assert ev("nameOf(piece)")=='Retina'
+ ev("downloadLayers(systems.map(s=>s.k))")
+ p.wait_for_function("document.querySelector('output').textContent.includes('Guardado')",timeout=75000)
+ p.context.set_offline(True)
+ p.reload()
+ ev("window.paid=true;sections()")
+ p.wait_for_selector('#slice0')
+ assert ev("sectionCases.length")==24
+ ev("sectionCases.forEach((_,i)=>markSection(i));resetSections()")
+ p.locator('#slice0').tap(position={'x':70,'y':80})
+ assert ev("scan.p[0]!==130&&scan.p[1]!==138")
+ ev("start('Cortes',[qTask(sectionCases[4])])")
+ p.locator('.plate').first.tap()
+ p.wait_for_selector('#plateZoom')
+ ev("modal.close();finish(false,true)")
+ for i in range(0,48,4):
+  ev("start('Prueba',[qTask(applied[%s])])"%i)
+  p.wait_for_selector('#stage[data-meshes]')
+  ev('answer(game.options.indexOf(game.key));next()')
+ assert not errors,errors
+ print('OK · 11 sistemas, 13 despieces, 22 territorios, puntos cutáneos, TC sin conexión y 12 talleres')
+ browser.close()
+server.shutdown()

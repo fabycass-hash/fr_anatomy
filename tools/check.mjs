@@ -7,16 +7,16 @@ const report=JSON.parse(fs.readFileSync('migration.json'))
 assert.equal(createHash('sha256').update(read('questions.js')).digest('hex'),report.sha256)
 const ctx=vm.createContext({})
 ctx.window=ctx
-for(const file of ['questions','atlas-data','extended','organs','dissection','content','course','lessons'])vm.runInContext(read(file+'.js').toString(),ctx)
+for(const file of ['questions','atlas-data','extended','organs','pelvis','dissection','regions','system-data','content','course','lessons','applied'])vm.runInContext(read(file+'.js').toString(),ctx)
 const {modules,bank,concepts,parts,systems,moduleBank,cases}=vm.runInContext('({modules,bank,concepts,parts,systems,moduleBank,cases})',ctx)
-assert.equal(bank.length,report.total+8+modules.flatMap(m=>m[4].flat()).length+40+31+50+15)
+assert.equal(bank.length,report.total+8+modules.flatMap(m=>m[4].flat()).length+40+31+50+15+48)
 assert.equal(moduleBank.flat().length,bank.length)
 for(const q of bank){
  assert(q[3].length>=3&&q[3].length<=4)
  assert.equal(new Set(q[3].map(s=>s.trim().toLowerCase())).size,q[3].length,q[2])
 }
 const names=new Set()
-for(const {k} of [...systems,...['pns','vas','gyn','fem',...vm.runInContext('organFiles',ctx)].map(k=>({k}))]){
+for(const {k} of [...systems,...['pns','vas','gyn','fem','Visceral','Cardio','Lymph','Nerv','Regions',...vm.runInContext('organFiles',ctx)].map(k=>({k}))]){
  const glb=read('models/'+k+'.glb')
  const meta=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)))
  for(const node of meta.nodes){names.add(node.name);names.add(k+":"+node.name)}
@@ -66,3 +66,15 @@ for(const m of route){
  }
 }`,ctx)
 console.log(stems.size,'enunciados escritos distintos en las lecciones')
+assert.equal(read('visible.bin').length,469*260*276)
+assert.equal(new Set(parts.map(p=>p.id)).size,parts.length)
+for(const c of concepts)assert(c.d&&!c.d.startsWith('Human Reference Atlas ·'),c.n)
+const {zoneSets,organGroups,applied,skinTargets,regionIds}=vm.runInContext('({zoneSets,organGroups,applied,skinTargets,regionIds})',ctx)
+for(const group of [...zoneSets,...organGroups])for(const id of group.ids)assert(ids.has(id),group.name)
+for(const [n] of skinTargets)assert(ids.has(regionIds[n]),n)
+for(const q of applied){
+ assert.equal(concepts[q.target].n,q[3][0])
+ assert(q.context.includes(q.target))
+ assert(q.context.every(i=>ids.has(i)))
+}
+console.log(zoneSets.length,'territorios,',organGroups.length,'despieces,',applied.length,'casos de aplicación')
