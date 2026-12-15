@@ -32,6 +32,18 @@ with sync_playwright() as pw:
  for key in ev('systems.map(s=>s.k)'):model("atlas('%s')"%key)
  for i in range(ev('organGroups.length')):model('openOrgan(%s)'%i)
  for i in range(ev('zoneSets.length')):model('openZone(%s)'%i)
+ model("openZone(territoryIndex('Arterias encefálicas'))")
+ assert ev("visibleIds().some(i=>nameOf(i).includes('M3'))")
+ model("openZone(territoryIndex('Arcos de la mano'))")
+ assert ev("visibleIds().includes(609)")
+ model("landmark(194,3,'D')")
+ p.wait_for_selector('.boneTarget')
+ p.get_by_text('Cambiar de lado',exact=True).click()
+ p.wait_for_selector('.boneTarget')
+ assert ev('sidePart')=='FMA23131'
+ model("openOrgan(13)")
+ p.get_by_text('Solo vasos',exact=True).click()
+ p.wait_for_selector('#body3[data-meshes="34"]')
  model("openOrgan(0)")
  model('mask(visibleIds().slice(23,30))')
  assert ev("$('#body3').dataset.meshes")=='25'
@@ -43,8 +55,15 @@ with sync_playwright() as pw:
  p.reload()
  ev("window.paid=true;sections()")
  p.wait_for_selector('#slice0')
+ p.wait_for_function("document.querySelector('#ctStatus').innerText.includes('520')")
+ assert ev("ctLabels.length") == 62
+ ev("selectPlane(0)")
+ assert p.locator('.slice:visible').count()==1
+ ev("markSection(24)")
+ assert ev("scan.p[2]")==380
+ ev("resetSections()")
  assert ev("sectionCases.length")==24
- ev("sectionCases.forEach((_,i)=>markSection(i));resetSections()")
+ ev("ctLabels.forEach((_,i)=>markSection(i));resetSections()")
  p.locator('#slice0').tap(position={'x':70,'y':80})
  assert ev("scan.p[0]!==130&&scan.p[1]!==138")
  ev("start('Cortes',[qTask(sectionCases[4])])")
@@ -56,6 +75,6 @@ with sync_playwright() as pw:
   p.wait_for_selector('#stage[data-meshes]')
   ev('answer(game.options.indexOf(game.key));next()')
  assert not errors,errors
- print('OK · 11 sistemas, 13 despieces, 22 territorios, puntos cutáneos, TC sin conexión y 12 talleres')
+ print('OK · 11 sistemas, 19 despieces, 30 territorios, puntos cutáneos, TC sin conexión y 12 talleres')
  browser.close()
 server.shutdown()

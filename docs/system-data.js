@@ -74,7 +74,7 @@ const sectionalOptions=[
 for(const [name,ids,files] of sectionalOptions)zoneSets.push({name,ids,files})
 const systemFiles={ner:['ner','pns','Nerv'],car:['car','vas','Cardio'],lin:['lin','Lymph'],dig:['dig','Visceral'],res:['res','Visceral'],end:['end','Visceral'],rep:['rep','Visceral'],skin:['Regions']}
 function filesFor(keys,female=false){
- return [...new Set(keys.flatMap(k=>female&&k==='teg'?['fem']:female&&k==='rep'?['gyn']:systemFiles[k]||[k]))]
+ return [...new Set(keys.flatMap(k=>female&&k==='teg'?['fem','teg']:female&&k==='rep'?['gyn']:systemFiles[k]||[k]))]
 }
 // Positions are fractions of each surface's height. Raycast to the mesh at runtime.
 const skinTargets=[
@@ -117,3 +117,34 @@ for(const [m,o] of organGroups.entries())o.ids.forEach((id,i)=>{
   c.d=part.includes('hilum')?'Área de paso de bronquios, vasos pulmonares y bronquiales, nervios y linfáticos hacia la raíz del pulmón.':i<27?'Unidad pulmonar ventilada por un bronquio segmentario y perfundida por una rama segmentaria de la arteria pulmonar. Las venas discurren entre segmentos.':i===64?'Conducto aéreo reforzado por cartílago que se divide en los bronquios principales a nivel de la carina.':i===63?'Las placas cartilaginosas mantienen abierta la vía aérea bronquial y disminuyen hacia los bronquiolos.':part.includes('main')?'Rama de la bifurcación traqueal que da origen a bronquios lobares.':part.includes('lobar')?'Conduce aire al lóbulo correspondiente y se divide en bronquios segmentarios.':'Conduce aire al segmento broncopulmonar correspondiente y se ramifica dentro del parénquima.'
  }else c.d=specimenNotes[m]?.[i]||(m===5?specimenNotes[3][i+1]:null)||c.d
 })
+
+// Keep published IDs stable and add focused groups without duplicating geometry.
+zoneSets.push(...zoneSets.splice(17,7)) // Preserve region shortcuts from v4.
+const territoryIndex=name=>zoneSets.findIndex(z=>z.name===name)
+zoneSets[territoryIndex('Arcos de la mano')].ids.push(...zoneSets[territoryIndex('Red dorsal y palmar')].ids)
+zoneSets[territoryIndex('Arterias encefálicas')].ids.unshift(...zoneSets[0].ids.slice(1,10))
+zoneSets.push({name:'Reparos óseos',s:'esq',ids:[194,129,515,387,66,531,130]})
+// Approximate lateral, superior and anterior fractions of each bone's own bounds.
+const boneGuide={
+ 194:[
+  ['Cabeza del húmero',.82,.94,.4,'Se articula con la cavidad glenoidea.'],
+  ['Tubérculo mayor',.98,.91,.6,'Inserción del supraespinoso, infraespinoso y redondo menor.'],
+  ['Cuello quirúrgico',.77,.82,.8,'Distal a los tubérculos. El nervio axilar rodea su cara posterior.'],
+  ['Surco del nervio radial',.52,.53,.1,'Trayecto oblicuo posterior del nervio radial con la arteria profunda del brazo.'],
+  ['Epicóndilo medial',.03,.08,.4,'Origen común de músculos flexores. El nervio cubital pasa por detrás.'],
+  ['Fosa del olécranon',.33,.1,.02,'Recibe el olécranon en la extensión.']],
+ 129:[
+  ['Cabeza del fémur',.18,.95,.65,'Se articula con el acetábulo.'],
+  ['Cuello del fémur',.45,.91,.65,'Conecta la cabeza con la región trocantérica.'],
+  ['Trocánter mayor',.98,.93,.45,'Inserción del glúteo medio en su cara lateral.'],
+  ['Cóndilo medial del fémur',.08,.05,.1,'Se articula con la meseta tibial medial.'],
+  ['Cóndilo lateral del fémur',.7,.05,.1,'Superficie articular lateral de la rodilla.']],
+ 515:[
+  ['Tuberosidad tibial',.45,.88,.99,'Inserción del ligamento patelar.'],
+  ['Cóndilo lateral de la tibia',.9,.97,.54,'Se relaciona con el cóndilo femoral lateral.'],
+  ['Maléolo medial',.18,.02,.52,'Forma la pared medial de la mortaja del tobillo.']],
+ 387:[['Cabeza del radio',.16,.97,.22,'Gira dentro del ligamento anular.'],['Apófisis estiloides del radio',.99,.01,.77,'Proyección lateral del extremo distal.']],
+ 66:[['Extremo esternal',.01,.26,.98,'Se articula con el manubrio.'],['Extremo acromial',.99,.6,.1,'Se articula con el acromion.']],
+ 531:[['Olécranon',.15,.99,.05,'Inserción del tríceps braquial.'],['Cabeza de la ulna',.76,.04,.75,'Se articula con la incisura cubital del radio.']],
+ 130:[['Cabeza de la fíbula',.5,.97,.2,'Recibe el tendón del bíceps femoral.'],['Maléolo lateral',.74,.02,.45,'Estabiliza lateralmente la articulación del tobillo.']]
+}

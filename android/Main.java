@@ -23,7 +23,7 @@ public class Main extends Activity {
     String path=uri.getPath();
     if(!"https".equals(uri.getScheme())||!"appassets.androidplatform.net".equals(uri.getHost())||path==null||path.contains("..")||!path.startsWith("/"))return new WebResourceResponse("text/plain","UTF-8",null);
     String name=path.substring(1);
-    String mime=name.endsWith(".js")?"application/javascript":name.endsWith(".html")?"text/html":name.endsWith(".css")?"text/css":name.endsWith(".glb")?"model/gltf-binary":name.endsWith(".jpg")?"image/jpeg":name.endsWith(".png")?"image/png":name.endsWith(".svg")?"image/svg+xml":name.endsWith(".woff2")?"font/woff2":name.endsWith(".json")?"application/json":"text/plain";
+    String mime=name.endsWith(".bin")?"application/octet-stream":name.endsWith(".js")?"application/javascript":name.endsWith(".html")?"text/html":name.endsWith(".css")?"text/css":name.endsWith(".glb")?"model/gltf-binary":name.endsWith(".jpg")?"image/jpeg":name.endsWith(".png")?"image/png":name.endsWith(".svg")?"image/svg+xml":name.endsWith(".woff2")?"font/woff2":name.endsWith(".json")?"application/json":"text/plain";
     try{return new WebResourceResponse(mime,mime.startsWith("text/")||mime.contains("javascript")?"UTF-8":null,getAssets().open(name));}
     catch(java.io.IOException e){return new WebResourceResponse("text/plain","UTF-8",null);}
    }

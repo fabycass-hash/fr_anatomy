@@ -1,5 +1,5 @@
-const version="fr-atlas-v4-eval2"
-const shell='./ index.html manifest.json logo.svg icon.png font.woff2 visual.css ui.css icons.js questions.js atlas-data.js extended.js organs.js pelvis.js dissection.js regions.js system-data.js scene.min.js owner.js visual.js reader.js pathology.js content.js course.js lessons.js applied.js sections.js app.js atlas.js game.js community.js cloud.js start.js models/esq.glb CREDITS.txt'.split(' ')
+const version="fr-atlas-v5-eval1"
+const shell='./ index.html manifest.json logo.svg icon.png font.woff2 visual.css ui.css icons.js questions.js atlas-data.js extended.js organs.js pelvis.js dissection.js regions.js system-data.js hra.js details.js scene.min.js owner.js visual.js reader.js pathology.js content.js course.js lessons.js applied.js ct-labels.js sections.js app.js atlas.js game.js community.js cloud.js start.js models/esq.glb CREDITS.txt'.split(' ')
 self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(shell)).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith('fr-atlas-')&&k!==version)await caches.delete(k)
@@ -21,7 +21,7 @@ self.onmessage=e=>e.waitUntil((async()=>{
   const c=await caches.open(version)
   const files=['volume.js','lab-media.js','atlas-media.js','pdf.js',...['107','108','109','110','403','409','411','412','414','415','416','424'].map(k=>'plates/'+k+'.jpg')]
   for(const k of e.data.keys)if(/^[a-zA-Z_]+$/.test(k))files.push('models/'+k+'.glb')
-  if(e.data.volume)files.push('visible.bin')
+  if(e.data.volume)files.push("visible.bin",...Array.from({length:59},(_,i)=>"axial/"+i+".bin"))
   for(const file of files)if(!await c.match(file))await c.add(file)
   e.ports[0].postMessage(true)
  }catch{e.ports[0].postMessage(false)}

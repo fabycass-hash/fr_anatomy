@@ -12,7 +12,7 @@
 .pinBoard{position:relative;max-width:470px;margin:auto}
 .pinBoard svg{display:block;width:100%;height:auto}
 .pinBoard .pin{position:absolute;transform:translate(-50%,-50%);color:white;background:#113e50;border:2px solid white;border-radius:50%;padding:0;width:10%;max-width:42px;aspect-ratio:1;font-weight:650;box-shadow:0 1px 4px #1236}
-.pinBoard .pin:hover,.pinBoard .pin:focus-visible{background:#00786e}
+.pinBoard .pin:hover,.pinBoard .pin:focus-visible{background:#a62e38}
 .labFrame figcaption{text-align:center;font-size:14px;padding:7px;background:#edf5f4}
 .labScroll{overflow:auto}
 .labScroll.zoomed .pinBoard{width:200%;max-width:940px}

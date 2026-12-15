@@ -17,6 +17,18 @@ function model(key){
    const part=parts.get(key+":"+parent.name)||parts.get(parent.name)
    if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals()
    const m=new T.Mesh(o.geometry,new T.MeshStandardMaterial({roughness:.81,side:T.DoubleSide}))
+   if(part.c===614){
+    // A short hair underlayer follows the occipital surface beneath the fitted mesh.
+    const position=o.geometry.attributes.position
+    const colors=new Float32Array(position.count*3).fill(1)
+    for(let i=0;i<position.count;i++){
+     const z=position.getZ(i),y=position.getY(i)
+     const edge=.79+Math.max(-.11,Math.min(.03,z+.044))
+     if(z<-.04&&y>edge)colors.set([.054,.037,.029],3*i)
+    }
+    o.geometry.setAttribute('color',new T.BufferAttribute(colors,3))
+    m.material.vertexColors=true
+   }
    m.userData=part
    m.applyMatrix4(o.matrixWorld)
    result.push(m)
@@ -40,11 +52,18 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
  host=el
  delete el.dataset.meshes;el.innerHTML='<span class="loading">Preparando modelo 3D…</span>'
  try{
-  const keys=filesFor(layers,female)
+  const keys=filesFor(layers,female).filter(k=>!female||k!=='teg')
   const groups=await Promise.all(keys.map(model))
+  if(keys.includes('fem')){
+   // Fit the separate BodyParts3D hair mesh to the HRA scalp in world space.
+   const hair=(await model('teg')).find(m=>m.userData.c===432).clone()
+   hair.applyMatrix4(new T.Matrix4().makeScale(1.06,1.003,1.12))
+   hair.position.add(new T.Vector3(-.004,-.772,-.151))
+   groups.push([hair])
+  }
   if(token!==run||!el.isConnected)return
   renderer??=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2))
   scene=new T.Scene()
   root=new T.Group()
   scene.add(root,new T.HemisphereLight(0xfff8f0,0xa2b7c5,1.8))
@@ -56,6 +75,7 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   scene.add(rim)
   const box=new T.Box3()
   const objects=groups.flat().filter(m=>(ids?ids.includes(m.userData.c):layers.includes(ANAT_DATA.concepts[m.userData.c].s))&&!hidden.includes(m.userData.c)&&(!onlyPart||m.userData.id===onlyPart)).map(o=>o.clone())
+
   if(split){
    const visible=[...new Set(objects.map(o=>o.userData.c))]
    const columns=Math.ceil(Math.sqrt(visible.length))
@@ -117,7 +137,14 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
     anchors.push({dot,point})
    }
   }
+  let pointer
   const render=()=>{
+   if(pointer){
+    const v=pointer.pos.clone().project(cam)
+    pointer.el.style.left=(v.x+1)*50+'%'
+    pointer.el.style.top=(1-v.y)*50+'%'
+    pointer.el.hidden=v.z>1||v.z< -1
+   }
    cam.near=Math.max(.00001,cam.position.distanceTo(controls.target)*.012)
    cam.updateProjectionMatrix()
    renderer.render(scene,cam)
@@ -142,7 +169,9 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   }
   window.panMode(false)
   controls.enableZoom=!hero
-  controls.minDistance=.0006
+  controls.minDistance=.00015
+  controls.zoomSpeed=1.35
+  controls.panSpeed=1.3
   controls.maxDistance=100
   controls.addEventListener('change',render)
   function frame(){
@@ -160,10 +189,10 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
    controls.update()
    render()
   }
-  paint=id=>{
+  paint=(id,mesh)=>{
    for(const m of objects){
-    const active=m.userData.c===id
-    m.material.color.set(active?(document.body.classList.contains('contrast')?'#ffb812':'#00baa9'):m.userData.col)
+    const active=m.userData.c===id&&(!mesh||mesh===m.userData.id)
+    m.material.color.set(active?(document.body.classList.contains('contrast')?'#ffb812':'#00aada'):m.userData.col)
     m.material.emissive.set(active?'#174442':'#000000')
     m.material.transparent=focus!=null&&m.userData.c!==focus
     m.material.opacity=m.material.transparent?.12:1
@@ -181,30 +210,70 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
    cam.aspect=aspect;cam.updateProjectionMatrix();render()
   })
   observer.observe(el)
-  window.centerPiece=id=>{
+  window.turnBody=angle=>{
+   const d=cam.position.distanceTo(controls.target)
+   cam.position.set(Math.sin(angle)*d,0,Math.cos(angle)*d).add(controls.target)
+   controls.update();render()
+  }
+  window.centerPiece=(id,mesh)=>{
    const bounds=new T.Box3()
-   objects.filter(o=>o.userData.c===id).forEach(o=>bounds.expandByObject(o,true))
+   objects.filter(o=>o.userData.c===id&&(!mesh||o.userData.id===mesh)).forEach(o=>bounds.expandByObject(o,true))
    if(bounds.isEmpty())return
    const dir=cam.position.clone().sub(controls.target).normalize()
    bounds.getCenter(controls.target)
    const v=bounds.getSize(new T.Vector3())
-   cam.position.copy(controls.target).addScaledVector(dir,Math.max(v.x/cam.aspect,v.y,v.z)*2.4)
+   cam.position.copy(controls.target).addScaledVector(dir,Math.max(Math.hypot(v.x,v.z)/cam.aspect,v.y,v.z)*2.5)
+   controls.update();render()
+  }
+  // Landmarks are surface references, not boundaries of segmented bones.
+  window.focusLandmark=(id,sd,[lateral,height,depth])=>{
+   const obj=objects.find(o=>o.userData.c===id&&o.userData.sd===sd)
+   if(!obj)return
+   const box=new T.Box3().setFromObject(obj,true),size=box.getSize(new T.Vector3())
+   const target=size.clone().multiply(new T.Vector3(sd==='I'?lateral:1-lateral,height,depth)).add(box.min)
+   const v=new T.Vector3(),pos=obj.geometry.attributes.position
+   let best=Infinity
+   for(let j=0;j<pos.count;j++){
+    v.fromBufferAttribute(pos,j).applyMatrix4(obj.matrixWorld)
+    const dist=v.distanceToSquared(target)
+    if(dist<best){best=dist;controls.target.copy(v)}
+   }
+   const mark=document.createElement('span')
+   mark.className='boneTarget'
+   el.append(mark)
+   pointer={pos:controls.target.clone(),el:mark}
+   const d=size.length()*.57
+   cam.position.copy(controls.target);cam.position.z+=depth<.45?-d:d
    controls.update();render()
   }
   let down
-  canvas.onpointerdown=e=>down=e.isPrimary?[e.clientX,e.clientY]:null
+  canvas.onpointerdown=e=>down=e.isPrimary&&e.button===0?[e.clientX,e.clientY]:null
   canvas.onpointercancel=()=>down=null
   canvas.onpointermove=e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)down=null}
   canvas.onpointerup=e=>{
    if(controls.mouseButtons.LEFT===T.MOUSE.PAN||!hit||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return
    const r=canvas.getBoundingClientRect(),ray=new T.Raycaster()
-   ray.setFromCamera({x:(e.clientX-r.left)*2/r.width-1,y:1-(e.clientY-r.top)*2/r.height},cam)
-   const obj=ray.intersectObjects(objects,false)[0]?.object
-   if(obj)hit(obj.userData)
+   const hits=new Map()
+   const sample=(x,y)=>{
+    ray.setFromCamera({x:(e.clientX+x-r.left)*2/r.width-1,y:1-(e.clientY+y-r.top)*2/r.height},cam)
+    for(const {object:o} of ray.intersectObjects(objects,false)){
+     if(!hits.has(o.userData.id))hits.set(o.userData.id,o.userData)
+     if(!skinHit)break
+    }
+   }
+   sample(0,0)
+   if(!hits.size&&skinHit){
+    for(const d of [4,9,15]){
+     for(let j=0;j<8;j++)sample(d*Math.cos(j*Math.PI/4),d*Math.sin(j*Math.PI/4))
+     if(hits.size)break
+    }
+   }
+   const [first,...rest]=hits.values()
+   if(first)hit(first,rest)
   }
   el.dataset.meshes=objects.length
   window.reframe=frame
-  window.tint=id=>paint(id)
+  window.tint=paint
   window.zoom3=f=>{cam.position.sub(controls.target).multiplyScalar(f).add(controls.target);controls.update();render()}
  }catch(err){
   if(token===run){el.innerHTML='<p>Modelo no disponible. Comprueba WebGL y la descarga de la capa.</p>';console.error(err)}

@@ -244,3 +244,79 @@ Oral region|Región oral|El bermellón representa la transición entre piel y mu
 Auricular region|Región auricular|El pabellón contiene cartílago elástico cubierto por piel, salvo en el lóbulo.
 Parietal region|Región parietal|Cuero cabelludo sobre la bóveda craneal lateral y superior.
 Zygomatic region|Región cigomática|Recubre la prominencia del pómulo. La sensibilidad procede en parte del nervio cigomaticofacial.
+#car|Arterias encefálicas
+Insular branches of middle cerebral artery (M2)|Cerebral media derecha · M2|Ramos insulares sobre la superficie de la ínsula, profundos a los opérculos.
+Insular branches of middle cerebral artery (M2-segment)|Cerebral media izquierda · M2|Ramos insulares que recorren la ínsula antes de alcanzar el surco circular.
+Middle cerebral artery (M3-segment)|Cerebral media derecha · M3|Segmento opercular que se dirige hacia la superficie lateral del hemisferio.
+Middle cerebral artery (M3 segment)|Cerebral media izquierda · M3|Segmento opercular entre el surco circular y la salida de la fisura lateral.
+Temporal branches of middle cerebral artery|Ramas temporales de la cerebral media|Irrigan parte de la superficie lateral del lóbulo temporal.
+Parietal branches of middle cerebral artery|Ramas parietales de la cerebral media|Irrigan corteza parietal lateral, incluido el territorio del lobulillo parietal inferior.
+Orbitofrontal branches of anterior cerebral artery|Ramas orbitofrontales de la cerebral anterior|Alcanzan la superficie orbitaria medial del frontal.
+Anterior inferior cerebellar artery|Arteria cerebelosa anteroinferior|Rama habitual de la basilar para el puente lateral y la cara anteroinferior del cerebelo.
+Superior cerebellar artery|Arteria cerebelosa superior|Nace cerca del extremo de la basilar y rodea el mesencéfalo hacia la cara superior del cerebelo.
+Posterior inferior cerebellar artery|Arteria cerebelosa posteroinferior|Suele nacer de la vertebral e irriga el bulbo lateral y el cerebelo posteroinferior.
+#car|Red dorsal y palmar
+Dorsal digital arteries of hand|Arterias digitales dorsales de la mano|Descienden por los bordes dorsales de los dedos y se comunican con las digitales palmares.
+Dorsal carpal anastomosis|Red dorsal del carpo|Une ramas carpianas de las arterias radial y cubital con aportes interóseos.
+Palmar carpal branch of radial artery|Rama carpiana palmar de la radial|Cruza medialmente la cara anterior del carpo y participa en su red arterial.
+Dorsal carpal branch of ulnar artery|Rama carpiana dorsal de la cubital|Rodea el margen cubital de la muñeca y participa en la red dorsal.
+Dorsal digital veins of hand|Venas digitales dorsales de la mano|Drenan los dedos hacia las venas metacarpianas dorsales.
+Dorsal venous network of hand|Red venosa dorsal de la mano|Se continúa lateralmente con la cefálica y medialmente con la basílica.
+Radial veins|Venas radiales|Venas profundas satélites de la radial que confluyen con las cubitales para formar las braquiales.
+Ulnar veins|Venas cubitales|Acompañan a la cubital desde la mano y contribuyen al origen de las venas braquiales.
+#car|Circulación visceral
+Splenic artery|Arteria esplénica|Rama del tronco celíaco que sigue el borde superior del páncreas hacia el hilio del bazo.
+Left gastric artery|Arteria gástrica izquierda|Del tronco celíaco hacia el cardias y la curvatura menor, donde se une a la gástrica derecha.
+Proper hepatic artery|Arteria hepática propia|Continúa a la hepática común después de la gastroduodenal y asciende por el ligamento hepatoduodenal.
+Common hepatic artery|Arteria hepática común|Nace habitualmente del tronco celíaco y da la gastroduodenal antes de continuar como hepática propia.
+Splenic vein|Vena esplénica|Pasa detrás del páncreas y se une con la mesentérica superior para formar la porta.
+Hepatic veins|Venas hepáticas|Recogen sangre sinusoidal y desembocan en la cava inferior cerca del diafragma.
+Anterior branch of renal artery|Rama anterior de la renal|Pasa anterior a la pelvis renal y aporta ramas segmentarias al parénquima.
+Posterior branch of renal artery|Rama posterior de la renal|Rodea la pelvis renal para alcanzar el segmento posterior.
+#car|Venas de la cara
+Lingual vein|Vena lingual|Drena la lengua hacia la yugular interna directamente o mediante un tronco común.
+Inferior labial veins|Venas labiales inferiores|Drenan el labio inferior hacia la vena facial.
+Superior labial vein|Vena labial superior|Tributaria facial que recoge sangre del labio superior.
+Common facial vein|Vena facial común|Suele formarse por la facial y la división anterior de la retromandibular y termina en la yugular interna.
+#ner|Ramos digitales de la mano
+Proper palmar digital branches of median nerve|Digitales palmares propios del mediano|Sensibilidad palmar de los tres primeros dedos y mitad radial del cuarto, con extensión a los lechos ungueales.
+Common palmar digital branches of median nerve|Digitales palmares comunes del mediano|Ramos que se dividen cerca de las comisuras en digitales propios.
+Dorsal digital branches of radial nerve|Digitales dorsales del radial|Ramos sensitivos para el dorso proximal de los dedos del lado radial.
+Dorsal digital branches of ulnar nerve|Digitales dorsales del cubital|Ramos sensitivos para la región dorsomedial de los dedos.
+Proper palmar digital branches of ulnar nerve|Digitales palmares propios del cubital|Sensibilidad del quinto dedo y de la mitad cubital del cuarto.
+Common palmar digital branches of ulnar nerve|Digitales palmares comunes del cubital|Ramos superficiales destinados al espacio entre el cuarto y el quinto dedo.
+#ner|Ramos de la pierna y del pie
+Medial crural cutaneous branches of saphenous nerve|Ramos cutáneos mediales de la pierna|Ramos del safeno para la piel de la cara medial de la pierna.
+Common plantar digital branches of lateral plantar nerve|Digitales plantares comunes del plantar lateral|Aportan sensibilidad al lado lateral del antepié.
+Common plantar digital branches of medial plantar nerve|Digitales plantares comunes del plantar medial|Se dividen en nervios digitales propios para los dedos mediales.
+Dorsal digital branches of superficial fibular nerve|Digitales dorsales del fibular superficial|Inervan gran parte del dorso de los dedos, excepto habitualmente el primer espacio interdigital y el margen lateral.
+Medial dorsal cutaneous nerve of foot|Nervio cutáneo dorsal medial|Rama terminal del fibular superficial que cruza el tobillo hacia el lado medial del dorso del pie.
+Intermediate dorsal cutaneous nerve of foot|Nervio cutáneo dorsal intermedio|Rama del fibular superficial distribuida por la porción lateral del dorso del pie.
+#res|Árbol bronquial
+Right main bronchus|Bronquio principal derecho|Más vertical, corto y ancho que el izquierdo. Da el bronquio lobar superior y continúa como intermedio.
+Left main bronchus|Bronquio principal izquierdo|Pasa bajo el arco de la aorta y se divide en los bronquios lobares superior e inferior.
+Right superior lobar bronchus|Bronquio lobar superior derecho|Rama eparterial que ventila los segmentos apical, posterior y anterior.
+Intermediate bronchus|Bronquio intermedio|Continuación del bronquio principal derecho hacia los lóbulos medio e inferior.
+Middle lobar bronchus|Bronquio lobar medio|Da ramas para los segmentos lateral y medial del lóbulo medio derecho.
+Right inferior lobar bronchus|Bronquio lobar inferior derecho|Ventila el segmento superior y los basales del lóbulo inferior derecho.
+Left superior lobar bronchus|Bronquio lobar superior izquierdo|Da una división superior y una división lingular.
+Left inferior lobar bronchus|Bronquio lobar inferior izquierdo|Se distribuye al segmento superior y a los basales del lóbulo inferior izquierdo.
+Apicoposterior segmental bronchus of left lung (BI+BII)|Bronquio BI+BII · apicoposterior izquierdo|Conduce aire al segmento apicoposterior del pulmón izquierdo. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Anterior segmental bronchus of left lung (BIII)|Bronquio BIII · anterior izquierdo|Conduce aire al segmento anterior del pulmón izquierdo. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Superior lingular segmental bronchus of left lung (BIV)|Bronquio BIV · lingular superior izquierdo|Conduce aire al segmento lingular superior del pulmón izquierdo. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Inferior lingular segmental bronchus of left lung (BV)|Bronquio BV · lingular inferior izquierdo|Conduce aire al segmento lingular inferior del pulmón izquierdo. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Superior segmental bronchus of left lung (BVI)|Bronquio BVI · superior izquierdo|Conduce aire al segmento superior del pulmón izquierdo. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Medial basal segmental bronchus of left lung (BVII)|Bronquio BVII · basal medial izquierdo|Conduce aire al segmento basal medial del pulmón izquierdo. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Anterior basal segmental bronchus of left lung (BVIII)|Bronquio BVIII · basal anterior izquierdo|Conduce aire al segmento basal anterior del pulmón izquierdo. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Lateral basal segmental bronchus of left lung (BIX)|Bronquio BIX · basal lateral izquierdo|Conduce aire al segmento basal lateral del pulmón izquierdo. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Posterior basal segmental bronchus of left lung (BX)|Bronquio BX · basal posterior izquierdo|Conduce aire al segmento basal posterior del pulmón izquierdo. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Anterior segmental bronchus of right lung (BIII)|Bronquio BIII · anterior derecho|Conduce aire al segmento anterior del pulmón derecho. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Apical segmental bronchus of right lung (BI)|Bronquio BI · apical derecho|Conduce aire al segmento apical del pulmón derecho. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Posterior segmental bronchus of right lung (BII)|Bronquio BII · posterior derecho|Conduce aire al segmento posterior del pulmón derecho. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Superior segmental bronchus of right lung (BVI)|Bronquio BVI · superior derecho|Conduce aire al segmento superior del pulmón derecho. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Posterior basal segmental bronchus of right lung (BX)|Bronquio BX · basal posterior derecho|Conduce aire al segmento basal posterior del pulmón derecho. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Medial basal segmental bronchus of right lung (BVII)|Bronquio BVII · basal medial derecho|Conduce aire al segmento basal medial del pulmón derecho. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Lateral basal segmental bronchus of right lung (BIX)|Bronquio BIX · basal lateral derecho|Conduce aire al segmento basal lateral del pulmón derecho. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Anterior basal segmental bronchus of right lung (BVIII)|Bronquio BVIII · basal anterior derecho|Conduce aire al segmento basal anterior del pulmón derecho. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Lateral segmental bronchus of right lung (BIV)|Bronquio BIV · lateral derecho|Conduce aire al segmento lateral del pulmón derecho. Lo acompaña una rama segmentaria de la arteria pulmonar.
+Medial segmental bronchus of right lung (BV)|Bronquio BV · medial derecho|Conduce aire al segmento medial del pulmón derecho. Lo acompaña una rama segmentaria de la arteria pulmonar.

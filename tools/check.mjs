@@ -7,7 +7,7 @@ const report=JSON.parse(fs.readFileSync('migration.json'))
 assert.equal(createHash('sha256').update(read('questions.js')).digest('hex'),report.sha256)
 const ctx=vm.createContext({})
 ctx.window=ctx
-for(const file of ['questions','atlas-data','extended','organs','pelvis','dissection','regions','system-data','content','course','lessons','applied'])vm.runInContext(read(file+'.js').toString(),ctx)
+for(const file of ['questions','atlas-data','extended','organs','pelvis','dissection','regions','system-data','hra','details','content','course','lessons','applied'])vm.runInContext(read(file+'.js').toString(),ctx)
 const {modules,bank,concepts,parts,systems,moduleBank,cases}=vm.runInContext('({modules,bank,concepts,parts,systems,moduleBank,cases})',ctx)
 assert.equal(bank.length,report.total+8+modules.flatMap(m=>m[4].flat()).length+40+31+50+15+48)
 assert.equal(moduleBank.flat().length,bank.length)
@@ -78,3 +78,8 @@ for(const q of applied){
  assert(q.context.every(i=>ids.has(i)))
 }
 console.log(zoneSets.length,'territorios,',organGroups.length,'despieces,',applied.length,'casos de aplicación')
+const {gunzipSync}=await import('node:zlib')
+for(let i=0;i<59;i++)assert.equal(gunzipSync(read('axial/'+i+'.bin')).length,520*552*Math.min(8,469-i*8))
+const marks=vm.runInContext(read('ct-labels.js').toString()+';ctLabels',ctx)
+for(const [z,x,y,n] of marks)assert(z>=0&&z<469&&x>=0&&x<260&&y>=0&&y<276&&n)
+console.log(marks.length,'referencias en',new Set(marks.map(m=>m[0])).size,'niveles axiales')
