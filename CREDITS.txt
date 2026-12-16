@@ -64,3 +64,15 @@ Z-Anatomy, CC BY-SA 4.0. Ramas periféricas y encefálicas y bronquios.
 TC axial complementaria de la misma serie de Visible Human Male, 520 × 552,
 cuantificación no lineal para visualización. Los rótulos son referencias puntuales
 de estudio. El color por intensidad no delimita tejidos ni informa de patologías.
+
+Edición de evaluación 6
+Mallas adicionales de Z-Anatomy y BodyParts3D bajo CC BY-SA 4.0, adaptadas
+a GLB con etiquetas en español. Se mantienen las atribuciones anteriores.
+Rótulos estimados sobre Visible Human Male, CC BY 4.0, con TotalSegmentator
+Dataset297 y procesamiento local de los grupos óseos distales.
+Wasserthal et al. TotalSegmentator. Radiology: Artificial Intelligence, 2023.
+https://doi.org/10.1148/ryai.230024
+https://github.com/wasserth/TotalSegmentator/releases/tag/v2.0.0-weights
+No se incluyen los pesos. Las máscaras se generaron a resolución reducida
+con un procedimiento de inferencia adaptado. Cobertura parcial y posibles
+errores de límites, identificación y lateralidad. Uso exclusivamente educativo.

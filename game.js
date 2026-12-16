@@ -26,10 +26,16 @@ function lesson(m,k){
  const {quiz,clinical}=course[unit]
  const model=(type,id)=>({type,id,ids,m,unit})
  const deck=[]
- if(l<2)deck.push(...shuffle(ids).map(id=>model(l?'name':'touch',id)))
+ if(l<2){
+  // Complementary targets across adjacent visual levels, including shared bones.
+  const targets=ids.filter((_,i)=>(i+j)%2===l)
+  deck.push(...shuffle(targets).map(id=>model(l?'name':'touch',id)))
+  const other=ids.find(id=>!targets.includes(id))
+  if(deck.length<3)deck.push(model('flash',other))
+ }
  if(l===2){
   const pairIds=shuffle(ids)
-  deck.push({...model('pairs',pairIds[0]),ids:pairIds},qTask(bank[quiz[0]]),model('flash',pairIds.at(-1)))
+  deck.push({...model('pairs',pairIds[0]),ids:pairIds},qTask(bank[quiz[0]]),model('name',ids.find(i=>i!==bank[quiz[0]].target&&i!==pairIds[0])))
  }
  if(l===3){
   deck.push(qTask(bank[clinical]))

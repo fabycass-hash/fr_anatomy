@@ -213,3 +213,19 @@ summary{cursor:pointer;font-weight:600}
  #ctTags button{font-size:.83rem}
  .ctgrid{margin-top:6px}
 }
+#fullNote{display:none}
+#viewer:is(:fullscreen,.maximized) #fullNote:not(:empty){display:block;overflow:auto;min-height:92px;max-height:28dvh;flex-shrink:0;padding:14px;background:var(--paper);border-radius:14px;border-left:4px solid var(--sea)}
+#viewer:is(:fullscreen,.maximized) .fichaBtn{display:none}
+#viewer:is(:fullscreen,.maximized) #picked{color:var(--ink);max-height:22dvh;overflow:auto;flex-shrink:0}
+@media(orientation:landscape) and (max-height:600px){
+ #viewer:is(:fullscreen,.maximized){display:grid;grid-template-columns:55% 1fr;grid-template-rows:auto auto auto 1fr;gap:5px}
+ #viewer:is(:fullscreen,.maximized) .model{grid-row:1/5;height:100%}
+ #viewer:is(:fullscreen,.maximized) #fullNote:not(:empty){max-height:100%}
+}
+.ctNames{display:flex;gap:5px;overflow:auto;padding-top:8px;max-height:128px;flex-wrap:wrap}
+.ctNames button{font-size:.84rem;min-height:34px;padding:6px 10px;line-height:1.2}
+.ctNames button.selected{background:#ffd059;color:#231710}
+.ctNames small{color:white}
+#trackName{margin:9px 0;background:var(--pale);padding:10px 14px;border-radius:12px;color:var(--sea)}
+#trackName:empty{display:none}
+#trackName button{min-height:30px;margin-left:8px}

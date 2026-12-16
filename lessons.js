@@ -63,17 +63,23 @@ function textbook(q){
 }
 function enlargePlate(i){popup(bank[i][8],'<div class="magnify">'+textbook(bank[i])+'</div>')}
 const route=[0,8,1,2,3,4,5,6,7]
-const routeKeys=m=>[...(m===0?introTitles.map((_,i)=>'intro-'+i):[]),...Array.from({length:m===8?5:25},(_,i)=>m+'-'+i)]
+const routeKeys=m=>[...(m===0?introTitles.map((_,i)=>'intro-'+i):[]),...Array.from({length:m===8?5:25},(_,i)=>m+'-'+i),...extensions[m].map((_,i)=>m+'-ext-'+i)]
 const completed=m=>routeKeys(m).filter(id=>u.done.includes(id)).length
 const openModule=m=>m===0||completed(m)>0||routeKeys(route[route.indexOf(m)-1]).slice(0,5).every(id=>u.done.includes(id))
 const pendingId=m=>routeKeys(m).find(id=>!u.done.includes(id))
 const allowed=(m,id)=>openModule(m)&&(u.done.includes(id)||pendingId(m)===id)
 function titleOf(id){
- const [m,k]=id.split('-')
+ const [m,k,j]=id.split('-')
+ if(k==='ext')return extensions[m][j]
  return m==='intro'?introTitles[k]:modules[m][3].split('|')[k%5]
 }
 function pathLesson(m,id){
  if(!allowed(m,id))return toast('Aprueba la lección anterior para desbloquear esta etapa.')
+ if(id.includes('-ext-')){
+  const title=titleOf(id)
+  const rows=applied.filter(q=>q.moduleId===m&&q[8]===title)
+  return start(title,shuffle(rows).map(q=>qTask(q)),{m,lessonId:id})
+ }
  const k=Number(id.split('-')[1])
  if(m!==8&&!id.startsWith('intro-'))return lesson(m,k)
  const offset=(m===8?25:0)+5*k
@@ -90,7 +96,8 @@ function pathButton(m,id,label,cls='primary wide'){
 function moduleView(m){
  const title=modules[m][0],pending=pendingId(m),keys=routeKeys(m)
  if(!openModule(m))return toast('Completa las primeras cinco lecciones de '+modules[route[route.indexOf(m)-1]][0]+'.')
- const groups=m===8?['Microscopía']:m===0?['Guía ilustrada',...levels]:levels
+ const groups=m===8?['Microscopía']:m===0?['Guía ilustrada',...levels]:[...levels]
+ for(let i=0;i<extensions[m].length;i+=5)groups.push('Aplicación regional · '+(i/5+1))
  page(title,`<div class="spread"><span class="tag">${completed(m)}/${keys.length} lecciones</span>${btn(icon('download')+' Guardar','downloadModule('+m+')','soft')}</div>
  <progress max="${keys.length}" value="${completed(m)}"></progress><p>Aprueba con 60 % y al menos un corazón. Las primeras cinco lecciones abren el siguiente módulo.</p>
  ${pending?pathButton(m,pending,'Continuar · '+titleOf(pending)):'<p>✓ Módulo completado</p>'}

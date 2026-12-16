@@ -1,6 +1,7 @@
 const cloud={url:'',anonKey:''}
 async function downloadLayers(keys,volume=false){
  const all=systems.every(s=>keys.includes(s.k))
+ if(!premium()&&(all||volume))return plans()
  if(all){keys=unique([...filesFor(keys),...organFiles,'gyn','fem','Regions']);volume=true}
  else keys=unique([...filesFor(keys),...keys])
 
