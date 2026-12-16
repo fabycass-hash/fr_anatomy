@@ -16,12 +16,26 @@ with sync_playwright() as pw:
  p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
  ev=p.evaluate
  p.goto('http://127.0.0.1:%s/'%server.server_port)
- ev('window.paid=true')
+ ev("u.layers=systems.map(s=>s.k);atlas('car')")
+ p.wait_for_selector('#body3[data-meshes]')
+ assert ev("layers.join()==='esq'&&!$('#spec')&&!$('#search')")
+ ev("sections()")
+ assert ev("!$('#views')&&!scan.data")
+ ev("window.paid=true")
  def model(expr):
   ev(expr)
   p.wait_for_selector('#body3[data-meshes]')
   assert ev("document.documentElement.scrollWidth<=390"),expr
   assert ev("Number($('#body3').dataset.meshes)>0"),expr
+ model("atlas('ner')")
+ assert ev('!visibleIds().includes(128)&&!visibleIds().includes(104)')
+ model("atlas('hearing')")
+ assert ev('visibleIds().includes(104)&&visibleIds().includes(extraIds.Cochlea)')
+ model("isolate(extraIds.Cochlea)")
+ p.get_by_text('Pantalla completa',exact=True).click()
+ p.wait_for_selector('#fullNote:visible')
+ assert 'órgano espiral' in p.locator('#fullNote').inner_text()
+ p.get_by_text('Salir',exact=True).click()
  for state in ['false','true']:
   model("u.female="+state+";atlas('teg')")
   assert ev("document.querySelectorAll('.atlasPins button').length")==26
@@ -56,6 +70,12 @@ with sync_playwright() as pw:
  ev("window.paid=true;sections()")
  p.wait_for_selector('#slice0')
  p.wait_for_function("document.querySelector('#ctStatus').innerText.includes('520 × 552')")
+ assert ev("masks.length===260*276*469")
+ ev("chooseTissue(52,0)")
+ assert ev("tracked===52&&tissueAt(scan.p)===52")
+ ev("stepSlice(2,-1)")
+ assert ev("tracked===52&&$('#trackName').innerText.includes('Aorta')")
+ ev("resetSections()")
  assert ev("ctLabels.length") == 62
  ev("selectPlane(0)")
  assert p.locator('.slice:visible').count()==1
@@ -70,11 +90,11 @@ with sync_playwright() as pw:
  p.locator('.plate').first.tap()
  p.wait_for_selector('#plateZoom')
  ev("modal.close();finish(false,true)")
- for i in range(0,48,4):
+ for i in range(0,128,4):
   ev("start('Prueba',[qTask(applied[%s])])"%i)
   p.wait_for_selector('#stage[data-meshes]')
   ev('answer(game.options.indexOf(game.key));next()')
  assert not errors,errors
- print('OK · 11 sistemas, 19 despieces, 30 territorios, puntos cutáneos, TC sin conexión y 12 talleres')
+ print('OK · 13 sistemas, 19 despieces, 65 territorios, puntos cutáneos, TC sin conexión y 32 talleres')
  browser.close()
 server.shutdown()

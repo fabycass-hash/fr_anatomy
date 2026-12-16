@@ -7,16 +7,16 @@ const report=JSON.parse(fs.readFileSync('migration.json'))
 assert.equal(createHash('sha256').update(read('questions.js')).digest('hex'),report.sha256)
 const ctx=vm.createContext({})
 ctx.window=ctx
-for(const file of ['questions','atlas-data','extended','organs','pelvis','dissection','regions','system-data','hra','details','content','course','lessons','applied'])vm.runInContext(read(file+'.js').toString(),ctx)
+for(const file of ['questions','atlas-data','extended','organs','pelvis','dissection','regions','system-data','hra','details','branches','anatomy','content','course','lessons','applied','workshops'])vm.runInContext(read(file+'.js').toString(),ctx)
 const {modules,bank,concepts,parts,systems,moduleBank,cases}=vm.runInContext('({modules,bank,concepts,parts,systems,moduleBank,cases})',ctx)
-assert.equal(bank.length,report.total+8+modules.flatMap(m=>m[4].flat()).length+40+31+50+15+48)
+assert.equal(bank.length,report.total+8+modules.flatMap(m=>m[4].flat()).length+40+31+50+15+128)
 assert.equal(moduleBank.flat().length,bank.length)
 for(const q of bank){
  assert(q[3].length>=3&&q[3].length<=4)
  assert.equal(new Set(q[3].map(s=>s.trim().toLowerCase())).size,q[3].length,q[2])
 }
 const names=new Set()
-for(const {k} of [...systems,...['pns','vas','gyn','fem','Visceral','Cardio','Lymph','Nerv','Regions',...vm.runInContext('organFiles',ctx)].map(k=>({k}))]){
+for(const {k} of [...systems.filter(s=>!['vision','hearing'].includes(s.k)),...['ExtraNerv','ExtraSkeletal','ExtraCardio','pns','vas','gyn','fem','Visceral','Cardio','Lymph','Nerv','Regions',...vm.runInContext('organFiles',ctx)].map(k=>({k}))]){
  const glb=read('models/'+k+'.glb')
  const meta=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)))
  for(const node of meta.nodes){names.add(node.name);names.add(k+":"+node.name)}
@@ -42,6 +42,11 @@ const unique=a=>[...new Set(a)]
 vm.runInContext(read('game.js').toString(),ctx)
 ctx.verify=(title,deck,{lessonId})=>{
  if(lessonId.startsWith('intro-')||lessonId.startsWith('8-')){assert.equal(deck.length,5);for(const t of deck){assert.equal(bank[t.i][8],title);assert(!stems.has(bank[t.i][2]));stems.add(bank[t.i][2])}return}
+ if(lessonId.includes('-ext-')){
+  assert.equal(deck.length,4)
+  for(const t of deck){const q=bank[t.i];assert.equal(q[8],title);assert(!stems.has(q[2]));stems.add(q[2])}
+  return
+ }
  const [m,k]=lessonId.split('-').map(Number)
  const group=modules[m][4][k%5]
  assert(deck.length>0)
@@ -83,3 +88,23 @@ for(let i=0;i<59;i++)assert.equal(gunzipSync(read('axial/'+i+'.bin')).length,520
 const marks=vm.runInContext(read('ct-labels.js').toString()+';ctLabels',ctx)
 for(const [z,x,y,n] of marks)assert(z>=0&&z<469&&x>=0&&x<260&&y>=0&&y<276&&n)
 console.log(marks.length,'referencias en',new Set(marks.map(m=>m[0])).size,'niveles axiales')
+vm.runInContext(read('segmentation.js').toString(),ctx)
+const labels=vm.runInContext('tissueNames',ctx),runs=read('labels.bin'),classes=new Set(),slices=new Set()
+let offset=0
+for(let j=0;j<runs.length;j+=3){
+ const size=runs.readUInt16LE(j),id=runs[j+2]
+ assert(size>0)
+ if(id){
+  assert(labels[id])
+  classes.add(id)
+  for(let k=Math.floor(offset/71760);k<=Math.floor((offset+size-1)/71760);k++)slices.add(k)
+ }
+ offset+=size
+}
+assert.equal(offset,469*260*276)
+assert.equal(classes.size,118)
+assert.equal(slices.size,464)
+console.log(classes.size,'etiquetas de segmentación en',slices.size,'cortes')
+assert.equal(concepts[128].s,'vision')
+assert.equal(concepts[104].s,'hearing')
+assert.equal(vm.runInContext('extensions[2].length',ctx),15)

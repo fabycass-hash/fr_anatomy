@@ -1,0 +1,207 @@
+#vision|Globo ocular
+Cornea|Córnea|Superficie transparente anterior que proporciona la mayor parte de la refracción ocular.
+Lens|Cristalino|Lente biconvexa que modifica su curvatura en la acomodación.
+Iris|Iris|Diafragma pigmentado que regula el diámetro de la pupila.
+Sclera|Esclera|Cubierta fibrosa opaca donde se insertan los músculos extrínsecos.
+Retina|Retina|Su porción óptica contiene fotorreceptores. Los axones de las células ganglionares convergen en el disco óptico.
+Vitreous body|Cuerpo vítreo|Gel transparente situado entre el cristalino y la retina.
+Zonular fibres|Fibras zonulares|Transmiten tensión desde el cuerpo ciliar a la cápsula del cristalino.
+Anterior chamber of eyeball|Cámara anterior|Espacio con humor acuoso entre la córnea y el iris.
+#vision|Aparato lagrimal
+Lacrimal gland|Glándula lagrimal|Se aloja en la zona superolateral de la órbita y vierte su secreción en el fórnix superior.
+Lacrimal canaliculus|Canalículo lagrimal|Desde el punto lagrimal conduce las lágrimas hacia el saco.
+Lacrimal sac|Saco lagrimal|Recibe los canalículos y continúa en el conducto nasolagrimal.
+Nasolacrimal duct|Conducto nasolagrimal|Desemboca en el meato nasal inferior.
+#hearing|Oído medio
+Tympanic membrane|Membrana timpánica|Separa el conducto auditivo externo de la cavidad timpánica. Transmite vibraciones al martillo.
+Malleus|Martillo|Su manubrio se fija a la membrana timpánica y su cabeza se articula con el yunque.
+Incus|Yunque|Interpuesto entre la cabeza del martillo y la cabeza del estribo.
+Stapes|Estribo|Su base se inserta en la ventana vestibular mediante el ligamento anular.
+Auditory tube|Tuba auditiva|Comunica la cavidad timpánica con la nasofaringe para equilibrar presiones.
+#hearing|Oído interno
+Cochlea|Cóclea|El conducto coclear contiene el órgano espiral, receptor de la audición.
+Vestibule|Vestíbulo del oído interno|Contiene el utrículo y el sáculo, sensibles a la aceleración lineal y a la inclinación.
+#car|Órbita y cara profunda
+Short posterior ciliary arteries|Arterias ciliares posteriores cortas|Ramas oftálmicas que atraviesan la esclera alrededor del nervio óptico e irrigan la coroides.
+Long posterior ciliary arteries|Arterias ciliares posteriores largas|Avanzan hacia el cuerpo ciliar y participan en el círculo arterial mayor del iris.
+Lacrimal artery|Arteria lagrimal|Rama de la oftálmica hacia la glándula lagrimal y párpados.
+Supra-orbital artery|Arteria supraorbitaria|Acompaña al nervio supraorbitario desde la órbita hacia la frente.
+Supratrochlear artery|Arteria supratroclear|Rama terminal de la oftálmica que asciende por la frente medial.
+Anterior ethmoidal artery|Arteria etmoidal anterior|Rama de la oftálmica que atraviesa el foramen etmoidal anterior y alcanza la cavidad nasal.
+Posterior ethmoidal artery|Arteria etmoidal posterior|Irriga celdillas etmoidales posteriores y parte del seno esfenoidal.
+Middle meningeal artery|Arteria meníngea media|Rama de la maxilar que entra por el foramen espinoso e irriga la duramadre.
+Infra-orbital artery|Arteria infraorbitaria|Rama de la maxilar que atraviesa el canal infraorbitario hasta la cara.
+Greater palatine artery|Arteria palatina mayor|Procede de la palatina descendente e irriga el paladar duro.
+Buccal artery|Arteria bucal|Rama maxilar para el buccinador y la mucosa de la mejilla.
+Submental artery|Arteria submentoniana|Rama de la facial que avanza bajo el milohioideo hacia el mentón.
+#car|Senos de la duramadre
+Superior sagittal sinus|Seno sagital superior|Recorre el borde adherido de la hoz del cerebro hasta la confluencia de los senos.
+Inferior sagittal sinus|Seno sagital inferior|Recorre el borde libre de la hoz y se une a la vena cerebral magna para formar el seno recto.
+Straight sinus|Seno recto|En la unión de la hoz y la tienda cerebelosa conduce el flujo hacia la confluencia.
+Transverse sinus|Seno transverso|Discurre por la inserción de la tienda cerebelosa y continúa en el sigmoideo.
+Sigmoid sinus|Seno sigmoideo|Surco en forma de S que llega al foramen yugular y continúa con la yugular interna.
+Cavernous sinus|Seno cavernoso|A ambos lados de la silla turca, recibe venas oftálmicas y drena hacia los senos petrosos.
+Superior petrosal sinus|Seno petroso superior|Comunica el cavernoso con la unión transverso-sigmoidea sobre el borde petroso.
+Inferior petrosal sinus|Seno petroso inferior|Conduce sangre del cavernoso al bulbo superior de la yugular interna.
+Occipital sinus|Seno occipital|En la hoz cerebelosa comunica la confluencia con el plexo venoso vertebral.
+Basilar venous plexus|Plexo venoso basilar|Red sobre el clivus comunicada con los senos petrosos inferiores y plexos vertebrales.
+Anterior intercavernous sinus|Seno intercavernoso anterior|Comunica ambos senos cavernosos por delante de la hipófisis.
+Posterior intercavernous sinus|Seno intercavernoso posterior|Comunica ambos senos cavernosos por detrás de la hipófisis.
+#car|Ramas corticales y profundas
+Callosomarginal artery|Arteria callosomarginal|Rama variable de la cerebral anterior que recorre el surco del cíngulo.
+Pericallosal artery|Arteria pericallosa|Continuación distal de la cerebral anterior sobre el cuerpo calloso.
+Proximal lateral striate branches|Lenticuloestriadas laterales proximales|Perforantes de la cerebral media para núcleos basales y cápsula interna.
+Distal lateral striate branches|Lenticuloestriadas laterales distales|Ramas perforantes de la cerebral media que atraviesan la sustancia perforada anterior.
+Artery of central sulcus|Arteria del surco central|Rama cortical de la cerebral media para regiones precentral y poscentral.
+Artery of precentral sulcus|Arteria del surco precentral|Rama frontal de la cerebral media para la corteza motora lateral.
+Branch to angular gyrus|Rama del giro angular|Rama de la cerebral media para el lobulillo parietal inferior.
+Medial pontine branches of basilar artery|Ramas pontinas mediales|Ramas basilares que penetran el puente cerca de la línea media.
+Lateral pontine branches of basilar artery|Ramas pontinas laterales|Rodean el puente desde el tronco basilar hacia su cara lateral.
+Parieto-occipital artery|Arteria parietooccipital|Rama de la cerebral posterior próxima al surco parietooccipital.
+#car|Pared torácica y cintura escapular
+Internal thoracic artery|Arteria torácica interna|De la subclavia desciende junto al esternón y termina en musculofrénica y epigástrica superior.
+Musculophrenic artery|Arteria musculofrénica|Rama terminal de la torácica interna que sigue el reborde costal.
+Superior epigastric artery|Arteria epigástrica superior|Entra en la vaina del recto y se anastomosa con la epigástrica inferior.
+Internal thoracic veins|Venas torácicas internas|Acompañan la arteria homónima y drenan hacia las braquiocefálicas.
+Posterior intercostal arteries|Arterias intercostales posteriores|Las inferiores proceden de la aorta torácica y discurren por el surco costal.
+Thyrocervical trunk|Tronco tirocervical|Surge de la subclavia y da ramas para tiroides, cuello y región escapular.
+Inferior thyroid artery|Arteria tiroidea inferior|Rama tirocervical en relación estrecha con el nervio laríngeo recurrente.
+Suprascapular artery|Arteria supraescapular|Cruza habitualmente sobre el ligamento transverso superior y alcanza las fosas escapulares.
+Circumflex scapular artery|Arteria circunfleja escapular|Rama de la subescapular que atraviesa el espacio triangular medial.
+Subscapular artery|Arteria subescapular|Rama de la tercera porción de la axilar que origina la circunfleja escapular y la toracodorsal.
+Lateral thoracic artery|Arteria torácica lateral|Rama axilar que desciende junto al pectoral menor hacia la pared torácica.
+Thoracodorsal vein|Vena toracodorsal|Drena el dorsal ancho hacia el sistema venoso subescapular.
+Subscapular vein|Vena subescapular|Tributaria de la vena axilar que recibe drenaje escapular.
+#car|Red del codo
+Radial collateral artery|Arteria colateral radial|Rama de la braquial profunda que se une con la recurrente radial.
+Middle collateral artery|Arteria colateral media|Rama de la braquial profunda que participa en la red posterior del codo.
+Superior ulnar collateral artery|Arteria colateral cubital superior|Acompaña al nervio cubital detrás del epicóndilo medial.
+Inferior ulnar collateral artery|Arteria colateral cubital inferior|Rama braquial proximal al codo que se une con ramas recurrentes cubitales.
+Posterior interosseous artery|Arteria interósea posterior|Rama de la interósea común hacia el compartimento extensor.
+Recurrent interosseous artery|Arteria interósea recurrente|Rama de la interósea posterior que asciende hacia la red periarticular del codo.
+#car|Rodilla y drenaje distal
+Superior medial genicular artery|Arteria superior medial de la rodilla|Rama de la poplítea que rodea el fémur por encima del cóndilo medial.
+Superior lateral genicular artery|Arteria superior lateral de la rodilla|Rama de la poplítea que rodea el fémur por encima del cóndilo lateral.
+Inferior medial genicular artery|Arteria inferior medial de la rodilla|Rodea el extremo proximal de la tibia profunda al ligamento colateral tibial.
+Inferior lateral genicular artery|Arteria inferior lateral de la rodilla|Rodea el cóndilo lateral tibial profunda al ligamento colateral fibular.
+Middle genicular artery|Arteria media de la rodilla|Penetra la cápsula posterior e irriga ligamentos cruzados y sinovial.
+Patellar anastomosis|Red arterial patelar|Anastomosis periarticular que mantiene la perfusión anterior durante la flexión.
+Genicular veins|Venas de la rodilla|Drenan la red periarticular en la vena poplítea.
+Anterior tibial veins|Venas tibiales anteriores|Acompañan la arteria homónima en el compartimento anterior y contribuyen a la poplítea.
+Posterior tibial veins|Venas tibiales posteriores|Reciben el drenaje plantar y ascienden por la región posterior profunda.
+Fibular veins|Venas fibulares|Acompañan a la arteria fibular y suelen terminar en las tibiales posteriores.
+Lateral plantar veins|Venas plantares laterales|Drenan el territorio lateral de la planta en las tibiales posteriores.
+Medial plantar veins|Venas plantares mediales|Drenan la parte medial de la planta hacia las tibiales posteriores.
+Dorsal digital veins of foot|Venas digitales dorsales del pie|Drenan los dedos hacia las venas metatarsianas dorsales.
+Proper plantar digital arteries|Arterias digitales plantares propias|Se distribuyen a los bordes de los dedos desde las digitales comunes.
+Dorsal digital arteries of foot|Arterias digitales dorsales del pie|Ramas terminales de las metatarsianas dorsales que irrigan los dedos.
+#car|Circulación coronaria
+Septal branches of anterior interventricular artery|Ramas septales de la interventricular anterior|Penetran el tabique interventricular y nutren sus dos tercios anteriores.
+Right inferolateral branch of right coronary artery|Rama inferolateral derecha|Rama coronaria para la superficie diafragmática ventricular.
+Great cardiac vein|Vena cardíaca magna|Asciende por el surco interventricular anterior antes de continuar hacia el seno coronario.
+Middle cardiac vein|Vena cardíaca media|Acompaña a la interventricular posterior y desemboca en el seno coronario.
+Coronary sinus|Seno coronario|Recoge el drenaje venoso miocárdico y desemboca en la aurícula derecha.
+#car|Vasos pulmonares segmentarios
+Apical segmental artery of left lung|Arteria segmentaria apical del pulmón izquierdo|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Posterior segmental artery of left lung|Arteria segmentaria posterior del pulmón izquierdo|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Anterior segmental artery of left lung|Arteria segmentaria anterior del pulmón izquierdo|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Superior segmental artery of left lung|Arteria segmentaria superior del pulmón izquierdo|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Lateral basal segmental artery of left lung|Arteria segmentaria lateral basal del pulmón izquierdo|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Posterior basal segmental artery of left lung|Arteria segmentaria posterior basal del pulmón izquierdo|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Medial basal segmental artery of left lung|Arteria segmentaria medial basal del pulmón izquierdo|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Anterior basal segmental artery of left lung|Arteria segmentaria anterior basal del pulmón izquierdo|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Apical segmental artery of right lung|Arteria segmentaria apical del pulmón derecho|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Anterior segmental artery of right lung|Arteria segmentaria anterior del pulmón derecho|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Posterior segmental artery of right lung|Arteria segmentaria posterior del pulmón derecho|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Superior lobar artery of right lung|Arteria lobar superior del pulmón derecho|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Medial segmental artery of right lung|Arteria segmentaria medial del pulmón derecho|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Lateral segmental artery of right lung|Arteria segmentaria lateral del pulmón derecho|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Middle lobar artery of right lung|Arteria lobar media del pulmón derecho|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Posterior basal segmental artery of right lung|Arteria segmentaria posterior basal del pulmón derecho|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Lateral basal segmental artery of right lung|Arteria segmentaria lateral basal del pulmón derecho|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Anterior basal segmental artery of right lung|Arteria segmentaria anterior basal del pulmón derecho|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Medial basal segmental artery of right lung|Arteria segmentaria medial basal del pulmón derecho|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Superior segmental artery of right lung|Arteria segmentaria superior del pulmón derecho|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Inferior lobar artery of right lung|Arteria lobar inferior del pulmón derecho|Conduce sangre desde la arteria pulmonar hacia su territorio broncopulmonar.
+Medial vein of right lung|Vena medial del pulmón derecho|Recoge sangre oxigenada hacia las venas pulmonares y la aurícula izquierda.
+Apical vein of right lung|Vena apical del pulmón derecho|Recoge sangre oxigenada hacia las venas pulmonares y la aurícula izquierda.
+Posterior vein of right lung|Vena posterior del pulmón derecho|Recoge sangre oxigenada hacia las venas pulmonares y la aurícula izquierda.
+Anterior vein of right lung|Vena anterior del pulmón derecho|Recoge sangre oxigenada hacia las venas pulmonares y la aurícula izquierda.
+Lateral vein of right lung|Vena lateral del pulmón derecho|Recoge sangre oxigenada hacia las venas pulmonares y la aurícula izquierda.
+Inferior basal vein of right lung|Vena inferior basal del pulmón derecho|Recoge sangre oxigenada hacia las venas pulmonares y la aurícula izquierda.
+Superior vein of right lung|Vena superior del pulmón derecho|Recoge sangre oxigenada hacia las venas pulmonares y la aurícula izquierda.
+Superior basal vein of right lung|Vena superior basal del pulmón derecho|Recoge sangre oxigenada hacia las venas pulmonares y la aurícula izquierda.
+Superior basal vein of left lung|Vena superior basal del pulmón izquierdo|Recoge sangre oxigenada hacia las venas pulmonares y la aurícula izquierda.
+Superior vein of left lung|Vena superior del pulmón izquierdo|Recoge sangre oxigenada hacia las venas pulmonares y la aurícula izquierda.
+Inferior basal vein of left lung|Vena inferior basal del pulmón izquierdo|Recoge sangre oxigenada hacia las venas pulmonares y la aurícula izquierda.
+Anterior vein of left lung|Vena anterior del pulmón izquierdo|Recoge sangre oxigenada hacia las venas pulmonares y la aurícula izquierda.
+Apicoposterior vein of left lung|Vena apicoposterior del pulmón izquierdo|Recoge sangre oxigenada hacia las venas pulmonares y la aurícula izquierda.
+Inferior lingular vein of left lung|Vena inferior lingular del pulmón izquierdo|Recoge sangre oxigenada hacia las venas pulmonares y la aurícula izquierda.
+Superior lingular vein of left lung|Vena superior lingular del pulmón izquierdo|Recoge sangre oxigenada hacia las venas pulmonares y la aurícula izquierda.
+Lingular vein of left lung|Vena lingular del pulmón izquierdo|Recoge sangre oxigenada hacia las venas pulmonares y la aurícula izquierda.
+#car|Retorno de cara y cuello
+Occipital vein|Vena occipital|Recoge sangre posterior del cuero cabelludo y comunica con plexos suboccipitales.
+Vertebral vein|Vena vertebral|Desciende por los forámenes transversos y suele terminar en la braquiocefálica.
+Submental vein|Vena submentoniana|Drena el suelo de la boca y la región submentoniana hacia la facial.
+Superficial temporal veins|Venas temporales superficiales|Se unen a las maxilares en la parótida para formar la retromandibular.
+Maxillary veins|Venas maxilares|Recogen sangre del plexo pterigoideo y contribuyen a la retromandibular.
+Anterior division of retromandibular vein|División anterior de la retromandibular|Suele unirse a la vena facial para formar la facial común.
+Posterior division of retromandibular vein|División posterior de la retromandibular|Suele unirse a la auricular posterior para formar la yugular externa.
+Posterior auricular vein|Vena auricular posterior|Desciende por detrás del pabellón auricular y participa en el origen de la yugular externa.
+Inferior ophthalmic vein|Vena oftálmica inferior|Drena la órbita inferior y comunica con el plexo pterigoideo y el seno cavernoso.
+#car|Conexiones venosas del miembro superior
+Median cubital vein|Vena mediana cubital|Comunica habitualmente cefálica y basílica superficial a la aponeurosis bicipital.
+Suprascapular vein|Vena supraescapular|Drena las fosas escapulares y suele desembocar en la yugular externa o la subclavia.
+Anterior circumflex humeral vein|Vena circunfleja humeral anterior|Rodea anteriormente el cuello quirúrgico y conduce sangre hacia la axilar.
+Posterior circumflex humeral vein|Vena circunfleja humeral posterior|Acompaña a la arteria homónima por el espacio cuadrangular.
+Lateral thoracic vein|Vena torácica lateral|Tributaria de la axilar que comunica con la vena epigástrica superficial por la toracoepigástrica.
+Circumflex scapular vein|Vena circunfleja escapular|Cruza el espacio triangular y drena en la vena subescapular.
+#car|Pared posterior y drenaje lumbar
+Left ascending lumbar vein|Vena lumbar ascendente izquierda|Se comunica con las lumbares e interviene en el origen de la hemiácigos.
+Right ascending lumbar vein|Vena lumbar ascendente derecha|Forma una vía entre el sistema ilíaco y la vena ácigos.
+Left subcostal vein|Vena subcostal izquierda|Discurre inferior a la duodécima costilla y suele contribuir a la hemiácigos.
+Right subcostal vein|Vena subcostal derecha|Se une habitualmente a la lumbar ascendente derecha en el origen de la ácigos.
+Right superior intercostal vein|Vena intercostal superior derecha|Conduce sangre de espacios intercostales superiores al arco de la ácigos.
+Left superior intercostal vein|Vena intercostal superior izquierda|Cruza el lado izquierdo del arco aórtico para terminar en la braquiocefálica izquierda.
+Lumbar veins|Venas lumbares|Drenan la pared abdominal posterior a la cava inferior y comunican con las lumbares ascendentes.
+Lumbar arteries|Arterias lumbares|Ramas pares de la aorta abdominal para la pared posterior y el conducto vertebral.
+Subcostal artery|Arteria subcostal|Nace en la aorta torácica y discurre bajo la última costilla.
+Anterior spinal artery|Arteria espinal anterior|Se forma por ramas vertebrales y desciende por la fisura media anterior de la médula.
+#car|Abdomen y retorno portal
+Intrarenal veins of right kidney|Venas intrarrenales derechas|El drenaje cortical converge en venas arqueadas e interlobares hacia la vena renal derecha.
+Intrarenal veins of left kidney|Venas intrarrenales izquierdas|Confluyen hacia el seno renal y la vena renal izquierda.
+Intrarenal arteries of right kidney|Arterias intrarrenales derechas|Ramas segmentarias que dan origen a arterias interlobares entre pirámides renales.
+Intrarenal arteries of left kidney|Arterias intrarrenales izquierdas|El flujo interlobar se distribuye por las arterias arqueadas en la unión corticomedular.
+Middle colic vein|Vena cólica media|Drena el colon transverso hacia la mesentérica superior.
+Right colic vein|Vena cólica derecha|Recoge sangre del colon ascendente hacia el sistema mesentérico superior.
+Right gastro-omental vein|Vena gastro-omental derecha|Drena la curvatura mayor derecha hacia la mesentérica superior.
+Left gastro-omental vein|Vena gastro-omental izquierda|Drena la curvatura mayor izquierda hacia la esplénica.
+Sigmoid veins|Venas sigmoideas|Drenan el mesocolon sigmoide hacia la mesentérica inferior.
+Marginal artery|Arteria marginal del colon|Arcada próxima al borde mesentérico del colon que conecta ramas cólicas.
+Inferior pancreaticoduodenal artery|Arteria pancreaticoduodenal inferior|Proviene de la mesentérica superior y se anastomosa con las ramas superiores de la gastroduodenal.
+Inferior phrenic artery|Arteria frénica inferior|Irriga el diafragma desde su cara inferior y aporta ramas suprarrenales superiores.
+#car|Vasos de pelvis y muslo
+Internal pudendal artery|Arteria pudenda interna|Sale de la pelvis por el foramen ciático mayor y regresa por el menor hacia el periné.
+Internal pudendal vein|Vena pudenda interna|Acompaña a la arteria en el canal pudendo y desemboca en la ilíaca interna.
+Obturator artery|Arteria obturatriz|Cruza el conducto obturador para alcanzar la región medial del muslo.
+Iliolumbar artery|Arteria iliolumbar|Asciende desde la ilíaca interna y se divide en ramas lumbar e ilíaca.
+Iliolumbar vein|Vena iliolumbar|Recoge sangre de la región ilíaca posterior hacia el sistema ilíaco.
+Median sacral artery|Arteria sacra media|Rama impar de la aorta distal que desciende por la cara anterior del sacro.
+Lateral sacral veins|Venas sacras laterales|Comunican con plexos vertebrales y drenan en las ilíacas internas.
+Inferior gluteal veins|Venas glúteas inferiores|Abandonan la región glútea por debajo del piriforme y drenan en la ilíaca interna.
+Superior gluteal veins|Venas glúteas superiores|Atraviesan el foramen ciático mayor sobre el piriforme hacia la ilíaca interna.
+Inferior epigastric artery|Arteria epigástrica inferior|Nace de la ilíaca externa y asciende medial al anillo inguinal profundo.
+Inferior epigastric vein|Vena epigástrica inferior|Vena profunda de la pared abdominal anterior que drena en la ilíaca externa.
+Superficial epigastric artery|Arteria epigástrica superficial|Rama femoral para el tejido superficial de la pared abdominal inferior.
+Superficial epigastric vein|Vena epigástrica superficial|Desciende en el tejido subcutáneo hacia la safena mayor o la femoral.
+Deep femoral vein|Vena profunda del muslo|Recibe venas perforantes y termina en la femoral.
+Perforating femoral arteries|Arterias perforantes del muslo|Ramas de la profunda del muslo que atraviesan el aductor mayor hacia el compartimento posterior.
+Lateral circumflex femoral veins|Venas circunflejas femorales laterales|Drenan la región anterolateral proximal hacia el sistema femoral profundo.
+Medial circumflex femoral veins|Venas circunflejas femorales mediales|Recogen sangre de la cadera y la región medial proximal hacia el sistema femoral profundo.
+#car|Circulación pulmonar central
+Right pulmonary artery|Arteria pulmonar derecha|Pasa detrás de la aorta ascendente y cava superior hacia el hilio derecho.
+Left pulmonary artery|Arteria pulmonar izquierda|Se arquea por encima del bronquio principal izquierdo y se ramifica en el hilio.
+Right superior pulmonary vein|Vena pulmonar superior derecha|Drena habitualmente los lóbulos superior y medio en la aurícula izquierda.
+Right inferior pulmonary vein|Vena pulmonar inferior derecha|Drena el lóbulo inferior derecho en la aurícula izquierda.
+Left superior pulmonary vein|Vena pulmonar superior izquierda|Recibe sangre del lóbulo superior izquierdo incluida la língula.
+Left inferior pulmonary vein|Vena pulmonar inferior izquierda|Drena el lóbulo inferior izquierdo en la aurícula izquierda.
