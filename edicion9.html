@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.svg">
+<title>FR-ANATOMY · Edición 9</title>
+<style>body{font:17px system-ui;color:#34272b;background:#faf7f6;margin:18vh auto;padding:24px;max-width:420px}b,a{color:#9c2c37}progress{width:100%;accent-color:#9c2c37}</style>
+<img src="logo.svg" width="62" alt=""><h1>FR-ANATOMY <b>9</b></h1>
+<p>Preparando las ocho rutas de exploración…</p><progress></progress>
+<script>
+async function launch(){
+ if('serviceWorker' in navigator){
+  const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
+  await reg.update()
+  const worker=reg.installing||reg.waiting||reg.active
+  if(worker&&worker.state!=='activated')await new Promise((resolve,reject)=>{
+   worker.addEventListener('statechange',()=>{
+    if(worker.state==='activated')resolve()
+    if(worker.state==='redundant')reject()
+   })
+  })
+ }
+ location.replace('./?v=9')
+}
+launch().catch(()=>{
+ document.querySelector('progress').remove()
+ document.querySelector('p').innerHTML='No se pudo verificar la actualización. Comprueba la conexión y <a href="./edicion9.html">vuelve a intentarlo</a>.'
+})
+</script></html>

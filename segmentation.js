@@ -50,7 +50,7 @@ function labelPlane(canvas,i,a,b,c){
   const point=p.slice();point[a]=x;point[b]=y;canvas.references.set(id,point)
  }
  const list=$('#names'+i)
- list.innerHTML=scan.labels?[...map.keys()].sort((x,y)=>x===tracked?-1:y===tracked?1:tissueNames[x].localeCompare(tissueNames[y],'es')).map(id=>btn(esc(tissueNames[id]),'chooseTissue('+id+','+i+')',id===tracked?'selected':'soft')).join('')||'<small>Sin regiones identificadas en este plano.</small>':''
+ list.innerHTML=scan.labels?[...map.keys()].sort((x,y)=>x===tracked?-1:y===tracked?1:Number(isMuscleCT(y))-Number(isMuscleCT(x))||tissueNames[x].localeCompare(tissueNames[y],'es')).map(id=>btn(esc(tissueNames[id]),'chooseTissue('+id+','+i+')',id===tracked?'selected':'soft')).join('')||'<small>Sin regiones identificadas en este plano.</small>':''
  if(map.has(tracked))list.scrollTop=0
  return map.has(tracked)
 }
@@ -85,6 +85,15 @@ function trackFor(id){
  currentTrack={id,paths:paths.map(rows=>rows.filter(r=>r.n).map(r=>r.point))}
  return currentTrack.paths
 }
+const isMuscleCT=id=>id>=80&&id<=89
+function followCT(id){
+ scan.labels=true
+ tracked=id
+ if(!id)return renderSections()
+ const axis=planes[Math.max(0,scan.plane)][3]
+ const points=trackFor(id)[axis]
+ jumpSection(points[Math.floor(points.length/2)].slice())
+}
 function trackControls(){
  const host=$('#follow')
  host.hidden=!scan.labels
@@ -98,12 +107,7 @@ function trackControls(){
  }
  const [menu,bar,caption]=host.children
  menu.value=tracked
- menu.onchange=()=>{
-  tracked=Number(menu.value)
-  if(!tracked)return renderSections()
-  const points=trackFor(tracked)[axis]
-  jumpSection(points[Math.floor(points.length/2)].slice())
- }
+ menu.onchange=()=>followCT(Number(menu.value))
  bar.hidden=!path.length
  caption.textContent=''
  if(!path.length)return
@@ -118,22 +122,39 @@ function overlayNames(canvas,ctx,a,b){
  canvas.tags=[]
  if(!scan.labels)return
  const {x,y,dx,dy}=canvas.base
- const choices=[...canvas.references].map(([id,p])=>({id,u:x+(p[a]+.5)*dx,v:y+(p[b]+.5)*dy}))
-  .filter(t=>t.u>0&&t.u<600&&t.v>0&&t.v<680)
-  .sort((s,t)=>Number(t.id===tracked)-Number(s.id===tracked)||Math.abs(s.v-340)-Math.abs(t.v-340))
- const tags=choices.slice(0,tracked?1:3).sort((s,t)=>s.u-t.u)
+ const choices=[...canvas.references].map(([id,p])=>{
+  const q=id===tracked&&tissueAt(scan.p)===tracked?scan.p:p
+  return {id,u:x+(q[a]+.5)*dx,v:y+(q[b]+.5)*dy}
+ }).filter(t=>t.u>0&&t.u<600&&t.v>0&&t.v<680)
+ .sort((s,t)=>Number(t.id===tracked)-Number(s.id===tracked)||
+  Number(isMuscleCT(t.id))-Number(isMuscleCT(s.id))||Math.abs(s.v-340)-Math.abs(t.v-340))
+ // Keep text in two margins and order by anchor to limit line crossings.
+ const tags=choices.slice(0,6).sort((s,t)=>s.v-t.v)
+ const mid=Math.ceil(tags.length/2)
+ const slots=[[0,34],[302,34],[0,79],[302,79],[0,603],[302,603],[0,558],[302,558]]
+ for(const [row,group] of [tags.slice(0,mid),tags.slice(mid).reverse()].entries()){
+  group.forEach((tag,i)=>{
+   const left=tag.u<300
+   const slot=slots.find(s=>s&&!s.used&&(s[1]<300)===(row===0)&&(s[0]===0)===left)||slots.find(s=>!s.used&&(s[1]<300)===(row===0))
+   slot.used=true
+   ;[tag.l,tag.top]=slot
+   tag.w=298
+  })
+ }
  ctx.save()
- ctx.font='bold 20px sans-serif';ctx.textAlign='center'
- tags.forEach(({id,u,v},i)=>{
-  const w=590/tags.length,l=5+w*i,top=tracked?595:34
-  const color=id===tracked?'#ffdf8c':'#d6faff'
-  ctx.beginPath();ctx.moveTo(l+w/2,top+18);ctx.lineTo(u,v)
-  ctx.lineWidth=4;ctx.strokeStyle='#142030';ctx.stroke()
-  ctx.lineWidth=2;ctx.strokeStyle=color;ctx.stroke()
-  ctx.beginPath();ctx.arc(u,v,5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()
-  ctx.fillStyle='#101b29ed';ctx.fillRect(l,top,w-2,36)
-  ctx.fillStyle=color;ctx.fillText(tissueNames[id],l+w/2,top+25,w-12)
-  canvas.tags.push({id,l,top,w})
- })
+ for(const {id,u,v,l,top} of tags){
+  ctx.beginPath();ctx.moveTo(l+149,top+20);ctx.lineTo(u,v)
+  ctx.lineWidth=5;ctx.strokeStyle='#09111ed0';ctx.stroke()
+  ctx.lineWidth=2.2;ctx.strokeStyle=id===tracked?'#ffdf70':isMuscleCT(id)?'#ffaba2':'#dcf4ff';ctx.stroke()
+  ctx.beginPath();ctx.arc(u,v,5,0,Math.PI*2);ctx.fillStyle=ctx.strokeStyle;ctx.fill()
+ }
+ ctx.font='bold 24px sans-serif';ctx.textAlign='center'
+ for(const tag of tags){
+  const {id,l,top,w}=tag
+  ctx.fillStyle=id===tracked?'#ffdf70':'#101b29f5';ctx.fillRect(l,top,w,40)
+  ctx.fillStyle=id===tracked?'#171717':isMuscleCT(id)?'#ffaba2':'#dcf4ff'
+  ctx.fillText(tissueNames[id],l+w/2,top+28,w-12)
+  canvas.tags.push(tag)
+ }
  ctx.restore()
 }
