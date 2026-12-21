@@ -21,7 +21,7 @@ function labFigure(q,options=null){
  const H=Math.max(150,h*scale+56),dx=(376-w*scale)/2,dy=(H-h*scale)/2
  const coords=name=>[dx+pins[name][0]*scale,dy+pins[name][1]*scale]
  const [x,y]=coords(q[3][0])
- const ring=`<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="#083646" stroke-width="5"/><circle cx="${x}" cy="${y}" r="10" fill="none" stroke="#43ffe6" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="2" fill="#062b35" stroke="white"/>`
+ const ring=`<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="#083646" stroke-width="5"/><circle cx="${x}" cy="${y}" r="10" fill="none" stroke="#46e881" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="2" fill="#062b35" stroke="white"/>`
  let marks='',buttons=''
  if(options){
   const anchors=options.map(coords),placed=[]

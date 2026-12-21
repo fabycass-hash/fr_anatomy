@@ -9,6 +9,7 @@ const tissueNames=['','Bazo','Riñón derecho','Riñón izquierdo','Vesícula bi
  'Esternón','Cartílagos costales','Grupo óseo del pie derecho','Grupo óseo del pie izquierdo','Tibia derecha','Tibia izquierda','Fíbula derecha','Fíbula izquierda','Grupo óseo de la pierna derecha','Grupo óseo de la pierna izquierda']
 const stridesCT=[1,260,260*276]
 let masks,tracked=0
+const presentTissues=new Set()
 async function loadMasks(){
  if(masks)return
  const r=await fetch('labels.bin')
@@ -18,6 +19,7 @@ async function loadMasks(){
  for(let j=0;j<runs.byteLength;j+=3){
   const end=offset+runs.getUint16(j,true),id=runs.getUint8(j+2)
   if(end>data.length||end===offset||id&&!tissueNames[id])throw Error('Rótulo inválido')
+  if(id)presentTissues.add(id)
   data.fill(id,offset,end);offset=end
  }
  if(offset!==data.length)throw Error('Volumen de regiones incompleto')
@@ -57,4 +59,81 @@ function tissueFeedback(){
  if(!scan.labels){info.innerHTML='';return}
  const id=tissueAt(scan.p)
  info.innerHTML=tracked?'<strong>'+esc(tissueNames[tracked])+'</strong> · '+(id===tracked?'en la cruz':$('#slice'+(scan.plane<0?0:scan.plane)).references.has(tracked)?'visible fuera de la cruz':'fuera de este corte')+' '+btn('Quitar','tracked=0;renderSections()','quiet'):scan.index>=0?esc(ctLabels[scan.index][3]):id?'En la cruz · '+esc(tissueNames[id]):'Toca una región coloreada o elige su nombre.'
+}
+
+// For each occupied plane pick an actual voxel closest to the class centroid.
+// Disconnected segments stay disconnected: never interpolate an unlabelled slice.
+let currentTrack
+function trackFor(id){
+ if(currentTrack?.id===id)return currentTrack.paths
+ const paths=extent.map(n=>Array.from({length:n},()=>({n:0,sum:[0,0,0],distance:Infinity})))
+ for(let pass=0;pass<2;pass++){
+  for(let j=masks.indexOf(id);j>=0;j=masks.indexOf(id,j+1)){
+   const p=[j%260,Math.floor(j/260)%276,Math.floor(j/71760)]
+   for(let k=0;k<3;k++){
+    const row=paths[k][p[k]]
+    if(!pass){
+     row.n++
+     for(let d=0;d<3;d++)row.sum[d]+=p[d]
+    }else{
+     const dist=(row.sum[0]/row.n-p[0])**2+(row.sum[1]/row.n-p[1])**2+4.55*(row.sum[2]/row.n-p[2])**2
+     if(dist<row.distance){row.distance=dist;row.point=p}
+    }
+   }
+  }
+ }
+ currentTrack={id,paths:paths.map(rows=>rows.filter(r=>r.n).map(r=>r.point))}
+ return currentTrack.paths
+}
+function trackControls(){
+ const host=$('#follow')
+ host.hidden=!scan.labels
+ if(!scan.labels)return
+ const axis=planes[Math.max(0,scan.plane)][3],path=tracked?trackFor(tracked)[axis]:[]
+ const near=path.reduce((best,p,i)=>Math.abs(p[axis]-scan.p[axis])<Math.abs(path[best][axis]-scan.p[axis])?i:best,0)
+ const goto=i=>jumpSection(path[i].slice())
+ if(!host.childElementCount){
+  const ids=[...presentTissues].filter(Boolean).sort((a,b)=>tissueNames[a].localeCompare(tissueNames[b],'es'))
+  host.innerHTML='<select aria-label="Seguir estructura"><option value="0">Seguir estructura…</option>'+ids.map(i=>'<option value="'+i+'">'+esc(tissueNames[i])+'</option>').join('')+'</select><div class="line"><button aria-label="Anterior con rótulo">−</button><input type="range" min="0" aria-label="Cortes con rótulo"><button aria-label="Siguiente con rótulo">+</button></div><small></small>'
+ }
+ const [menu,bar,caption]=host.children
+ menu.value=tracked
+ menu.onchange=()=>{
+  tracked=Number(menu.value)
+  if(!tracked)return renderSections()
+  const points=trackFor(tracked)[axis]
+  jumpSection(points[Math.floor(points.length/2)].slice())
+ }
+ bar.hidden=!path.length
+ caption.textContent=''
+ if(!path.length)return
+ const [prev,slider,next]=bar.children
+ slider.max=path.length-1;slider.value=near
+ slider.oninput=()=>goto(Number(slider.value))
+ prev.disabled=near===0;next.disabled=near===path.length-1
+ prev.onclick=()=>goto(near-1);next.onclick=()=>goto(near+1)
+ caption.textContent=planes[Math.max(0,scan.plane)][0]+' · '+path.length+' cortes rotulados · Se omiten los cortes sin detección.'
+}
+function overlayNames(canvas,ctx,a,b){
+ canvas.tags=[]
+ if(!scan.labels)return
+ const {x,y,dx,dy}=canvas.base
+ const choices=[...canvas.references].map(([id,p])=>({id,u:x+(p[a]+.5)*dx,v:y+(p[b]+.5)*dy}))
+  .filter(t=>t.u>0&&t.u<600&&t.v>0&&t.v<680)
+  .sort((s,t)=>Number(t.id===tracked)-Number(s.id===tracked)||Math.abs(s.v-340)-Math.abs(t.v-340))
+ const tags=choices.slice(0,tracked?1:3).sort((s,t)=>s.u-t.u)
+ ctx.save()
+ ctx.font='bold 20px sans-serif';ctx.textAlign='center'
+ tags.forEach(({id,u,v},i)=>{
+  const w=590/tags.length,l=5+w*i,top=tracked?595:34
+  const color=id===tracked?'#ffdf8c':'#d6faff'
+  ctx.beginPath();ctx.moveTo(l+w/2,top+18);ctx.lineTo(u,v)
+  ctx.lineWidth=4;ctx.strokeStyle='#142030';ctx.stroke()
+  ctx.lineWidth=2;ctx.strokeStyle=color;ctx.stroke()
+  ctx.beginPath();ctx.arc(u,v,5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()
+  ctx.fillStyle='#101b29ed';ctx.fillRect(l,top,w-2,36)
+  ctx.fillStyle=color;ctx.fillText(tissueNames[id],l+w/2,top+25,w-12)
+  canvas.tags.push({id,l,top,w})
+ })
+ ctx.restore()
 }

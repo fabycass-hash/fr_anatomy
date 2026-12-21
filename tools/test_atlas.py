@@ -59,10 +59,19 @@ with sync_playwright() as pw:
  p.get_by_text('Solo vasos',exact=True).click()
  p.wait_for_selector('#body3[data-meshes="34"]')
  model("openOrgan(0)")
+ ev('turnBody(.7);zoom3(.38);window.savedPose=cameraPose()')
  model('mask(visibleIds().slice(23,30))')
+ assert ev('cameraPose().every((x,i)=>Math.abs(x-savedPose[i])<1e-7)')
  assert ev("$('#body3').dataset.meshes")=='25'
  model('isolate(visibleIds()[18])')
  assert ev("nameOf(piece)")=='Retina'
+ model("atlas('mus')")
+ model("isolate(visibleIds()[0])")
+ p.get_by_text('Explorar por dentro',exact=True).click()
+ for name in ['Sarcómero','ATP']:
+  p.locator('#scales').get_by_text(name,exact=True).click()
+  assert p.locator('#microInfo').inner_text().startswith(name)
+ ev('modal.close()')
  ev("downloadLayers(systems.map(s=>s.k))")
  p.wait_for_function("document.querySelector('output').textContent.includes('Guardado')",timeout=75000)
  p.context.set_offline(True)
@@ -73,6 +82,11 @@ with sync_playwright() as pw:
  assert ev("masks.length===260*276*469")
  ev("chooseTissue(52,0)")
  assert ev("tracked===52&&tissueAt(scan.p)===52")
+ for i in range(3):
+  ev('selectPlane(%s)'%i)
+  p.locator('#follow button').last.click()
+  assert ev('tissueAt(scan.p)===52')
+ ev('selectPlane(-1)')
  ev("stepSlice(2,-1)")
  assert ev("tracked===52&&$('#trackName').innerText.includes('Aorta')")
  ev("resetSections()")
@@ -94,6 +108,12 @@ with sync_playwright() as pw:
   ev("start('Prueba',[qTask(applied[%s])])"%i)
   p.wait_for_selector('#stage[data-meshes]')
   ev('answer(game.options.indexOf(game.key));next()')
+ ev("start('Test',[qTask(bank[0]),qTask(bank[1])])")
+ for correct in ['true','false']:
+  ev("answer(game.options.findIndex(x=>(x===game.key)==="+correct+"))")
+  assert ev("getComputedStyle($('.ans.good')).color")== 'rgb(18, 100, 56)'
+  assert p.locator('.ans.bad').count()==int(correct=='false')
+  ev("next()")
  assert not errors,errors
  print('OK · 13 sistemas, 19 despieces, 65 territorios, puntos cutáneos, TC sin conexión y 32 talleres')
  browser.close()

@@ -1,3 +1,5 @@
+import {surface} from "./surface.js"
+import "./micro.js"
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -29,6 +31,7 @@ function model(key){
     o.geometry.setAttribute('color',new T.BufferAttribute(colors,3))
     m.material.vertexColors=true
    }
+   surface(m,ANAT_DATA.concepts[part.c].s)
    m.userData=part
    m.applyMatrix4(o.matrixWorld)
    result.push(m)
@@ -46,7 +49,11 @@ function clear(){
  root?.clear()
 }
 window.clearScene=clear
-window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=false,hero=false,female=false,split=false,hidden=[],onlyPart=null,skinHit=null}={})=>{
+window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=false,hero=false,female=false,split=false,hidden=[],onlyPart=null,skinHit=null,preserve=false,slots=null,solved=false}={})=>{
+ const saved=preserve&&host===el&&controls&&cam&&root?{
+  eye:cam.position.clone().sub(root.position),target:controls.target.clone().sub(root.position),
+  pan:controls.mouseButtons.LEFT===T.MOUSE.PAN
+ }:null
  clear()
  const token=run
  host=el
@@ -77,7 +84,7 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   const objects=groups.flat().filter(m=>(ids?ids.includes(m.userData.c):layers.includes(ANAT_DATA.concepts[m.userData.c].s))&&!hidden.includes(m.userData.c)&&(!onlyPart||m.userData.id===onlyPart)).map(o=>o.clone())
 
   if(split){
-   const visible=[...new Set(objects.map(o=>o.userData.c))]
+   const visible=slots||[...new Set(objects.map(o=>o.userData.c))]
    const columns=Math.ceil(Math.sqrt(visible.length))
    visible.forEach((id,i)=>{
     const meshes=objects.filter(o=>o.userData.c===id)
@@ -167,7 +174,7 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
    controls.touches.ONE=enabled?T.TOUCH.PAN:T.TOUCH.ROTATE
    canvas.style.cursor=enabled?'move':'grab'
   }
-  window.panMode(false)
+  window.panMode(saved?.pan)
   controls.enableZoom=!hero
   controls.minDistance=.00015
   controls.zoomSpeed=1.35
@@ -191,8 +198,8 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   }
   paint=(id,mesh)=>{
    for(const m of objects){
-    const active=m.userData.c===id&&(!mesh||mesh===m.userData.id)
-    m.material.color.set(active?(document.body.classList.contains('contrast')?'#ffb812':'#00aada'):m.userData.col)
+    const active=(ids?.length!==1||solved||!preserve&&el.id!=="body3")&&m.userData.c===id&&(!mesh||mesh===m.userData.id)
+    m.material.color.set(active?solved?"#13b55a":(document.body.classList.contains('contrast')?'#ffb812':'#00aada'):m.userData.col)
     m.material.emissive.set(active?'#174442':'#000000')
     m.material.transparent=focus!=null&&m.userData.c!==focus
     m.material.opacity=m.material.transparent?.12:1
@@ -200,7 +207,14 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
    }
    render()
   }
-  frame();paint(highlight)
+  frame()
+  if(saved){
+   cam.position.copy(saved.eye).add(root.position)
+   controls.target.copy(saved.target).add(root.position)
+   controls.update()
+  }
+  window.cameraPose=()=>[...cam.position.clone().sub(root.position).toArray(),...controls.target.clone().sub(root.position).toArray()]
+  paint(highlight)
   observer=new ResizeObserver(()=>{
    const w=el.clientWidth,h=el.clientHeight
    if(!w||!h)return
