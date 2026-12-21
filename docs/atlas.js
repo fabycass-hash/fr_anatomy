@@ -1,4 +1,4 @@
-let zone=null
+let zone=null,selectedMesh=null
 let layers=['esq'],piece=null,hiddenStructures=[],splitView=false,alone=null,organ=null,sidePart=null
 const modelTools=()=>'<div class="tools">'+btn('− Alejar','zoom3(1.33)')+btn('Centrar','reframe()')+btn('+ Acercar','zoom3(.75)')+'</div>'
 function canLayer(k){return premium()||k==='esq'}
@@ -28,7 +28,7 @@ function atlas(layer,detail=null,region=null){
  show(`<div class="atlasTitle"><h1>Cuerpo Humano 3D</h1>${btn('Imagen médica','sections()','soft')}</div>
  <div class="atlasSearch"><input id="search" type="search" placeholder="Buscar estructura, porción o reparo…" aria-label="Buscar en el atlas"><div id="results" class="list"></div></div>
  <div class="atlasLayout"><div class="atlasStage">
- <div id="viewer"><div class="model" id="body3"></div><div class="tools">${btn('Mover','moveView(this)')+btn('Pantalla completa','fullView(this)')+btn('−','zoom3(1.35)')+btn('+','zoom3(.74)')+btn('Centrar','reframe()')}</div>
+ <div id="viewer"><div id="microTrail" aria-label="Ruta anatómica"></div><div class="model" id="body3"></div><div class="tools">${btn('Mover','moveView(this)')+btn('Pantalla completa','fullView(this)')+btn('−','zoom3(1.35)')+btn('+','zoom3(.74)')+btn('Centrar','reframe()')}</div>
  <div class="angles">${['Anterior','Derecha','Posterior','Izquierda'].map((n,j)=>btn(n,'turnBody('+(-j*Math.PI/2)+')','quiet')).join('')}</div>
  <div id="picked" aria-live="polite"></div><article id="fullNote"></article></div>
  <div id="cuts"></div></div>
@@ -76,7 +76,7 @@ function openZone(i){
  atlas(null,null,i)
 }
 function openOrgan(i){if(!premium())return plans();if(i<0)atlas('teg');else atlas(null,i)}
-function isolate(i){
+function isolate(i,mesh=null){
  if(!premium())return plans()
  const c=concepts[i]
  if(!canLayer(c.s))return plans()
@@ -88,7 +88,8 @@ function isolate(i){
   save();atlas(c.s)
  }
  $('#results').innerHTML='';$('#search').value=''
- piece=i;alone=i;hiddenStructures=[];sidePart=null;splitView=false;drawAtlas();describe(i);$('#viewer').scrollIntoView({block:'nearest'})
+ sidePart=parts.find(p=>p.c===i&&p.id===(mesh||selectedMesh))?.id||parts.find(p=>p.c===i)?.id||null
+ piece=i;alone=i;hiddenStructures=[];splitView=false;drawAtlas();describe(i);$('#viewer').scrollIntoView({block:'nearest'})
 }
 function visibleIds(){
  if(zone!=null)return zoneSets[zone].ids
@@ -116,6 +117,7 @@ function selectPart(i){
 }
 function drawAtlas(preserve=false){
  if(!premium())return basicAtlas()
+ resetMicro()
  $('#fullNote').replaceChildren()
  $('#picked').innerHTML=''
 
@@ -160,6 +162,8 @@ function drawAtlas(preserve=false){
  })
 }
 function pickMesh(p,others=[],highlight=true){
+ selectedMesh=p.id
+ microTrail(p.c)
  piece=p.c
  if(highlight){tint(piece,p.id);$('#body3 .boneTarget')?.remove()}
  describe(piece,p.sd,p.id)
@@ -170,7 +174,7 @@ function pickMesh(p,others=[],highlight=true){
   const m=parts.find(o=>o.id===id)
   return '<option value="'+esc(id)+'">'+esc(nameOf(m.c))+' '+esc(m.sd)+'</option>'
  }).join('')
- $('#picked').innerHTML=(alone!=null?btn('Reunir','restoreView()','soft'):'')+'<strong>'+esc(nameOf(piece)+side)+'</strong><div class="actions">'+btn('Enfocar','centerPiece(piece,'+JSON.stringify(p.id)+')','primary')+(alone!=null?btn('Explorar por dentro','exploreInside(piece)','primary'):btn('Aislar','isolate(piece)','soft'))+btn('Ocultar','mask([piece])','soft')+btn('Ficha','openDescription()','soft fichaBtn')+'</div>'+
+ $('#picked').innerHTML=(alone!=null?btn('Mostrar todo','restoreView()','soft'):'')+'<strong>'+esc(nameOf(piece)+side)+'</strong><div class="actions">'+btn('Enfocar','centerPiece(piece,'+JSON.stringify(p.id)+')','primary')+(alone!=null?'':btn('Aislar','isolate(piece)','soft'))+microButton(piece)+btn('Ocultar','mask([piece])','soft')+btn('Ficha','openDescription()','soft fichaBtn')+'</div>'+
  (options?'<select aria-label="Seleccionar otra estructura" onchange="chooseMesh(this.value)"><option value="">Otro lado o estructura en profundidad…</option>'+options+'</select>':'')+
  (boneGuide[piece]?'<select aria-label="Reparos" onchange="landmark(piece,Number(this.value),'+(p.sd==='I'?'&quot;I&quot;':'&quot;D&quot;')+')"><option disabled selected>Reparos óseos…</option>'+boneGuide[piece].map(([name],j)=>'<option value="'+j+'">'+name+'</option>').join('')+'</select>':'')
 }
@@ -218,7 +222,7 @@ function describe(i,side,mesh){
  $('#note').innerHTML=`<div class="overline">${esc(c.g)} ${side==='I'?'· Izquierda':side==='D'?'· Derecha':''}</div><h2>${esc(c.n)}</h2><p>${esc(c.d)}</p>${c.f.map(([a,b])=>'<p><b>'+esc(a)+'</b> · '+esc(b)+'</p>').join('')}
  ${target?btn(target[1],'openZone('+territoryIndex(target[1])+')','soft wide'):''}
  ${reference>=0&&organ==null?btn('Disección · '+organGroups[reference].title,'openOrgan('+reference+')','primary wide'):''}
- <div class="frag">${btn('Enfocar','centerPiece('+i+')')+btn('Aislar','isolate('+i+')','soft')+btn('Ocultar','mask(['+i+'])')+btn('Contexto','selectPart('+i+')')+(mesh&&side?btn('Solo este lado','sidePart='+JSON.stringify(mesh)+';alone='+i+';drawAtlas()'):'')+btn(icon('volume-2')+' ES','speak('+i+')')+(latin[i]?btn('Latín','speak('+i+',true)'):'')}</div>`
+ <div class="frag">${btn('Enfocar','centerPiece('+i+')')+btn('Aislar','isolate('+i+')','soft')+microButton(i)+btn('Ocultar','mask(['+i+'])')+btn('Contexto','selectPart('+i+')')+(mesh&&side?btn('Solo este lado','sidePart='+JSON.stringify(mesh)+';alone='+i+';drawAtlas()'):'')+btn(icon('volume-2')+' ES','speak('+i+')')+(latin[i]?btn('Latín','speak('+i+',true)'):'')}</div>`
 }
 
 function speak(i,la=false){
@@ -246,7 +250,7 @@ document.addEventListener('fullscreenchange',()=>{
  const b=$('#viewer .tools button:nth-child(2)')
  if(b&&!document.fullscreenElement)b.textContent='Pantalla completa'
 })
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#viewer.maximized button:nth-child(2)')?.click()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#viewer.maximized .tools button:nth-child(2)')?.click()})
 
 let showMarkers=true
 function toggleMarkers(){showMarkers=!showMarkers;window.markerMode?.(showMarkers)}

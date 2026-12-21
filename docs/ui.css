@@ -236,3 +236,12 @@ body.night{--correct:#8df2b0;--correct-bg:#123c2e}
 #exercise button.bad:after{content:' ✕'}
 #exercise button.bad,#exercise button.bad b,.feedback.retry h3{color:var(--bad);background:var(--paper);border-color:var(--bad);opacity:1}
 .feedback>b{display:inline-block;padding:8px;border-radius:8px}
+#body3{transition:opacity .3s}
+#body3.changing{opacity:0;pointer-events:none}
+#microTrail{font-size:.9rem;padding:5px 0;overflow-wrap:anywhere}
+#microTrail button{padding:5px;min-height:36px;font-size:inherit}
+#viewer.inside .angles,#viewer.inside .tools button:first-child{display:none}
+#viewer.inside:is(:fullscreen,.maximized){display:flex;flex-direction:column}
+#viewer.inside:is(:fullscreen,.maximized) #picked{max-height:39dvh}
+#microInfo{padding:12px 0}
+#microControls{width:100%}
