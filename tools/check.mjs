@@ -7,9 +7,9 @@ const report=JSON.parse(fs.readFileSync('migration.json'))
 assert.equal(createHash('sha256').update(read('questions.js')).digest('hex'),report.sha256)
 const ctx=vm.createContext({})
 ctx.window=ctx
-for(const file of ['questions','atlas-data','extended','organs','pelvis','dissection','regions','system-data','hra','details','branches','anatomy','content','course','lessons','applied','workshops'])vm.runInContext(read(file+'.js').toString(),ctx)
+for(const file of ['questions','atlas-data','extended','organs','pelvis','dissection','regions','system-data','hra','details','branches','anatomy','content','course','lessons','applied','workshops','terminology','micro-exploration'])vm.runInContext(read(file+'.js').toString(),ctx)
 const {modules,bank,concepts,parts,systems,moduleBank,cases}=vm.runInContext('({modules,bank,concepts,parts,systems,moduleBank,cases})',ctx)
-assert.equal(bank.length,report.total+8+modules.flatMap(m=>m[4].flat()).length+40+31+50+15+128)
+assert.equal(bank.length,report.total+8+modules.flatMap(m=>m[4].flat()).length+40+31+50+15+128+14)
 assert.equal(moduleBank.flat().length,bank.length)
 for(const q of bank){
  assert(q[3].length>=3&&q[3].length<=4)
@@ -108,3 +108,12 @@ console.log(classes.size,'etiquetas de segmentación en',slices.size,'cortes')
 assert.equal(concepts[128].s,'vision')
 assert.equal(concepts[104].s,'hearing')
 assert.equal(vm.runInContext('extensions[2].length',ctx),15)
+for(const [i,c] of concepts.entries()){
+ const n=ctx.MICRO_TREE[i]
+ assert(n)
+ if(i!==129&&i!==551){assert(!n.childrenIds.length);assert.equal(n.modelType,'none')}
+}
+for(const n of Object.values(ctx.MICRO_TREE)){
+ for(const child of ctx.getMicroChildren(n.id))assert.equal(ctx.getMicroParent(child.id),n)
+ if(n.level>1)assert.equal(vm.runInContext('microLessons',ctx)[n.id].length,2)
+}

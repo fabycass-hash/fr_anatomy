@@ -1,5 +1,4 @@
 import {surface} from "./surface.js"
-import "./micro.js"
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -41,6 +40,7 @@ function model(key){
  return cache[key]
 }
 function clear(){
+ stopMicro?.();stopMicro=null
  run++
  pins?.remove();pins=null
  observer?.disconnect()
@@ -291,5 +291,67 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   window.zoom3=f=>{cam.position.sub(controls.target).multiplyScalar(f).add(controls.target);controls.update();render()}
  }catch(err){
   if(token===run){el.innerHTML='<p>Modelo no disponible. Comprueba WebGL y la descarga de la capa.</p>';console.error(err)}
+ }
+}
+
+// Exchange the model without allocating another canvas or WebGL context.
+let stopMicro
+window.microStage=build=>{
+ clear()
+ host=document.querySelector('#body3')
+ delete host.dataset.meshes
+ const canvas=renderer.domElement
+ canvas.onpointercancel=canvas.onpointermove=canvas.onpointerup=canvas.onpointerdown=null
+ host.replaceChildren(canvas)
+ root=new T.Group()
+ scene.clear()
+ const sun=new T.DirectionalLight(0xfff9ee,2.25)
+ sun.position.set(3,4,6)
+ scene.add(root,sun,new T.HemisphereLight(0xfff7f5,0x93879b,2))
+ cam=new T.PerspectiveCamera(34,1,.01,60)
+ controls=new OrbitControls(cam,canvas)
+ controls.minDistance=.4;controls.maxDistance=35
+ const render=()=>{renderer.render(scene,cam);model.project?.(cam)}
+ const model=build(T,root,render)
+ const size=()=>{
+  const w=host.clientWidth,h=host.clientHeight
+  if(!w||!h)return
+  renderer.setSize(w,h,false)
+  cam.aspect=w/h;cam.updateProjectionMatrix()
+ }
+ const distance=()=>Math.max(4.3,4.5/cam.aspect)
+ window.reframe=()=>{
+  controls.target.set(0,0,0)
+  cam.position.set(0,0,distance())
+  controls.update();render()
+ }
+ window.zoom3=f=>{cam.position.sub(controls.target).multiplyScalar(f).add(controls.target);controls.update();render()}
+ size();reframe()
+ controls.addEventListener('change',render)
+ observer=new ResizeObserver(()=>{size();render()})
+ observer.observe(host)
+ let frame,down
+ const started=performance.now()
+ function enter(now){
+  const t=Math.max(0,1-(now-started)/360)
+  cam.position.z=distance()*(1+.38*t*t)
+  controls.update();render()
+  if(t)frame=requestAnimationFrame(enter)
+ }
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)enter(started)
+ canvas.onpointerdown=e=>{cancelAnimationFrame(frame);down=e.isPrimary?[e.clientX,e.clientY]:null}
+ canvas.onpointerup=e=>{
+  if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return
+  const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster()
+  ray.setFromCamera({x:2*(e.clientX-rect.left)/rect.width-1,y:1-2*(e.clientY-rect.top)/rect.height},cam)
+  model.pick(ray.intersectObject(root).map(hit=>hit.object.userData.key).filter(Boolean))
+ }
+ stopMicro=()=>{
+  cancelAnimationFrame(frame)
+  model.dispose?.()
+  const resources=new Set()
+  root.traverse(o=>{if(o.isMesh){resources.add(o.geometry);resources.add(o.material)}})
+  resources.forEach(o=>o.dispose())
+  canvas.onpointerdown=canvas.onpointerup=null
  }
 }

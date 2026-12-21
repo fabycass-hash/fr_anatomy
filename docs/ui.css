@@ -245,3 +245,6 @@ body.night{--correct:#8df2b0;--correct-bg:#123c2e}
 #viewer.inside:is(:fullscreen,.maximized) #picked{max-height:39dvh}
 #microInfo{padding:12px 0}
 #microControls{width:100%}
+.microLabel{position:absolute;transform:translate(-50%,-50%);background:#242032e6;color:white;font-size:.78rem;border-radius:6px;padding:2px 5px;pointer-events:none;white-space:nowrap}
+#microControls input{width:100%;accent-color:var(--sea)}
+#measures{font-size:.88rem;margin-top:8px}

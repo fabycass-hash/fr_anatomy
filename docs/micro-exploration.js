@@ -65,3 +65,4 @@ async function visitMicro(id){
  host.classList.remove('changing')
  $('#viewer').scrollIntoView({block:'nearest'})
 }
+registerMicroLessons()

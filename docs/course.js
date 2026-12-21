@@ -118,3 +118,36 @@ orders.push(
  ['Capas de la pared cardíaca de dentro hacia fuera','Endocardio','Miocardio','Epicardio'],
  ['Desde el encéfalo hacia la columna por la línea media posterior','Occipital','Atlas','Axis','Tercera vértebra cervical']
 )
+
+// Append after the other modules so saved review indices remain stable.
+const microLessons={}
+function registerMicroLessons(){
+ const rows=[
+ ['myocardium','¿Qué capa de la pared cardíaca produce la fuerza de eyección?','Miocardio','Endocardio','Epicardio','Pericardio fibroso'],
+ ['myocardium','¿Qué estructura une cardiomiocitos adyacentes y permite acoplamiento eléctrico?','Disco intercalar','Disco Z','Línea M','Túbulo T'],
+ ['cardiomyocyte','¿Qué rasgo orienta a músculo cardíaco en un corte longitudinal?','Células estriadas ramificadas con núcleo central','Fibras estriadas con numerosos núcleos periféricos','Células fusiformes sin estriación transversal','Células discoidales anucleadas'],
+ ['cardiomyocyte','¿Qué orgánulo aporta la mayor parte del ATP al cardiomiocito en condiciones aeróbicas?','Mitocondria','Retículo sarcoplásmico','Lisosoma','Aparato de Golgi'],
+ ['sarcomere','¿Qué dos límites definen un sarcómero?','Dos discos Z sucesivos','Dos extremos de una banda A','Dos límites de la zona H','Una línea M y el disco Z más cercano'],
+ ['sarcomere','Durante el acortamiento, ¿qué región conserva su longitud?','Banda A','Zona H','Banda I','Intervalo Z–Z'],
+ ['actin','¿A qué estructura se ancla el filamento delgado en el sarcómero?','Disco Z','Línea M','Membrana nuclear','Disco intercalar'],
+ ['actin','¿Qué proteína cubre sitios de unión a la miosina sobre la actina en reposo?','Tropomiosina','Titina','Desmina','Distrofina'],
+ ['myosin','¿Qué componente del filamento grueso hidroliza ATP?','Cabeza de miosina','Cola de miosina','Tropomiosina','Troponina C'],
+ ['myosin','¿Qué evento desencadena la separación de la cabeza de miosina de la actina?','Unión de ATP','Liberación de fosfato','Unión de calcio a troponina C','Liberación de ADP'],
+ ['osteon','¿Qué disposición caracteriza la osteona secundaria?','Laminillas concéntricas alrededor de un conducto','Trabéculas delimitando espacios medulares','Condrocitos en grupos isógenos','Fibras colágenas paralelas sin conducto central'],
+ ['osteon','¿Qué suele alojar el conducto central de una osteona?','Vasos y fibras nerviosas','Osteocitos dentro de lagunas','Condrocitos hipertróficos','Miofibrillas estriadas'],
+ ['osteocyte','¿Dónde se aloja el cuerpo del osteocito?','Laguna de la matriz mineralizada','Luz del conducto central','Capa fibrosa del periostio','Cavidad medular'],
+ ['osteocyte','¿Qué espacios alojan las prolongaciones de los osteocitos?','Canalículos óseos','Conductos de Havers','Conductos de Volkmann','Espacios intertrabeculares']
+ ]
+ for(const [id,stem,...options] of rows){
+  const node=MICRO_TREE[id]
+  const q=['Microscopía','Histología',stem,options,node.description+' '+node.importance,null,2,null,node.name,'FR-ANATOMY · Histología']
+  q.moduleId=8
+  bank.push(q);moduleBank[8].push(q)
+  ;(microLessons[id]??=[]).push(q)
+ }
+}
+function microQuiz(id){
+ if(!premium())return plans()
+ const tasks=shuffle(microLessons[id]).map(q=>qTask(q))
+ start('Histología · '+MICRO_TREE[id].name,tasks,{m:8})
+}
