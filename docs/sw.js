@@ -1,5 +1,5 @@
-const version="fr-atlas-v7-eval1"
-const shell='./ index.html manifest.json logo.svg icon.png font.woff2 visual.css ui.css icons.js questions.js atlas-data.js extended.js organs.js pelvis.js dissection.js regions.js system-data.js hra.js details.js branches.js anatomy.js scene.min.js owner.js visual.js reader.js pathology.js content.js course.js lessons.js applied.js workshops.js terminology.js ct-labels.js segmentation.js sections.js app.js atlas.js game.js community.js cloud.js start.js models/esq.glb CREDITS.txt'.split(' ')
+const version="fr-atlas-v8-pilot1"
+const shell='./ index.html manifest.json logo.svg icon.png font.woff2 visual.css ui.css icons.js questions.js atlas-data.js extended.js organs.js pelvis.js dissection.js regions.js system-data.js hra.js details.js branches.js anatomy.js scene.min.js owner.js visual.js reader.js pathology.js content.js course.js lessons.js applied.js workshops.js terminology.js ct-labels.js segmentation.js sections.js app.js micro-exploration.js atlas.js game.js community.js cloud.js start.js models/esq.glb CREDITS.txt'.split(' ')
 self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(shell)).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith('fr-atlas-')&&k!==version)await caches.delete(k)
