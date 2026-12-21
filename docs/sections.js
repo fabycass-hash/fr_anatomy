@@ -12,8 +12,9 @@ async function sections(){
  <div class="cttools"><label>Referencia anatómica<select id="ctMarks"><option value="-1">Exploración libre</option>${ctLabels.map(([z,x,y,name],i)=>'<option value="'+i+'">'+esc(name)+' · '+z*4+'</option>').join('')}</select></label>
  <label>Contraste<select id="ctWindow"><option value="108,70">General</option><option value="104,30">Tejidos blandos</option><option value="141,166">Hueso</option><option value="62,129">Pulmón</option></select></label>
  <label>Zoom <input type="range" aria-label="Zoom de los cortes" min="1" max="6" step=".25" value="${scan.scale}" id="ctZoom"></label></div>
- <div class="frag">${btn('Rótulos','scan.labels=!scan.labels;renderSections()','selected')+btn('Color por intensidad','scan.color=!scan.color;renderSections()','soft')+btn('Guías','scan.lines=!scan.lines;renderSections()','soft')+btn('Guardar punto','saveSpot()','soft')+btn('Mis puntos','spots()','quiet')+btn('Restablecer','resetSections()','quiet')}</div>
+ <div class="frag">${btn('Color por intensidad','scan.color=!scan.color;renderSections()','soft')+btn('Guías','scan.lines=!scan.lines;renderSections()','soft')+btn('Guardar punto','saveSpot()','soft')+btn('Mis puntos','spots()','quiet')+btn('Restablecer','resetSections()','quiet')}</div>
  <small>Arrastra la cruz en cualquier plano para sincronizar las tres vistas. Desliza la barra para recorrer cortes. El zoom se centra en la cruz.</small></details></div>
+ <div class="frag">${btn('Rótulos','scan.labels=!scan.labels;renderSections()','selected')}<select id="muscleList" aria-label="Seguir músculo"><option value="">Seguir músculo…</option></select></div>
  <div id="follow"></div><div id="trackName" role="status"></div><small>Segmentación automática aproximada · Cobertura parcial. Los números indican referencias manuales.</small><div id="ctTags" class="frag"></div><div id="ctStatus" role="status">Cargando volumen local…</div><div id="views" class="ctgrid"></div>
  <div class="panel" id="ctInfo"></div>
  <small>Visible Human Male · NLM y University of Denver · 469 cortes axiales, uno de cada cuatro. La superposición muestra estimaciones anatómicas. El filtro de intensidad es independiente. Selecciona los puntos numerados o sus nombres en los cortes rotulados. Los planos longitudinales son reconstrucciones con escala aproximada. Índices e intensidad de pantalla sin calibración diagnóstica. La segmentación puede contener errores. Los grupos musculares no están subdivididos en su totalidad.</small>`,5)
@@ -29,7 +30,10 @@ async function sections(){
   }
  }catch{if(ticket===screen)$('#ctStatus').innerHTML='No se pudo cargar el volumen. '+btn('Reintentar','sections()');return}
  if(ticket!==screen)return
- $('#regions').innerHTML=[['Cabeza',445],['Cuello',410],['Tórax',380],['Abdomen',325],['Pelvis',275],['Muslo',184],['Rodilla',144],['Pierna',96],['Pie',33]].map(([n,z])=>btn(n,'jumpSection([130,138,'+z+'])','quiet')).join('')
+ const muscles=$('#muscleList')
+ for(const id of presentTissues)if(isMuscleCT(id))muscles.add(new Option(tissueNames[id],id))
+ muscles.onchange=()=>{if(muscles.value)followCT(Number(muscles.value))}
+ $('#regions').innerHTML=[['Cabeza',445],['Cuello',410],['Tórax',380],['Abdomen',325],['Pelvis',275],['Muslo',184],['Rodilla',144],['Pierna',96],['Pie',33]].map(([n,z])=>btn(n,'tracked=0;jumpSection([130,138,'+z+'])','quiet')).join('')
  $('#ctZoom').oninput=e=>{scan.scale=Number(e.target.value);renderSections()}
  $('#ctMarks').value=scan.index
  $('#ctMarks').onchange=e=>markSection(Number(e.target.value))
@@ -43,12 +47,12 @@ async function sections(){
   const point=e=>{
    const r=canvas.getBoundingClientRect()
    const x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*680/r.height
-   const tag=canvas.tags.find(t=>x>=t.l&&x<t.l+t.w&&y>=t.top&&y<t.top+36)
+   const tag=canvas.tags.find(t=>x>=t.l&&x<t.l+t.w&&y>=t.top&&y<t.top+40)
    if(tag)return chooseTissue(tag.id,i)
    const pos=[...scan.p]
    pos[a]=bound(Math.round((x-base.x)/base.dx-.5),a)
    pos[b]=bound(Math.round((y-base.y)/base.dy-.5),b)
-   tracked=scan.labels?tissueAt(pos):0
+   if(scan.labels&&tissueAt(pos))tracked=tissueAt(pos)
    jumpSection(pos)
   }
   const fingers=new Map()
@@ -85,7 +89,13 @@ async function sections(){
 }
 const extent=[260,276,469],planes=[['Axial',0,1,2],['Coronal',0,2,1],['Sagital',1,2,0]]
 const bound=(v,i)=>Math.max(0,Math.min(extent[i]-1,v))
-function stepSlice(i,d){const p=[...scan.p];p[i]=bound(p[i]+d,i);jumpSection(p)}
+function stepSlice(i,d){
+ if(scan.labels&&tracked&&d){
+  const path=trackFor(tracked)[i],goal=bound(scan.p[i]+d,i)
+  const point=d>0?path.find(p=>p[i]>=goal):path.findLast(p=>p[i]<=goal)
+  return jumpSection((point||path[d>0?path.length-1:0]).slice())
+ }
+ const p=[...scan.p];p[i]=bound(p[i]+d,i);jumpSection(p)}
 function jumpSection(p,index=-1){scan.p=p;scan.index=index;$('#ctMarks').value=index;renderSections()}
 function resetSections(){tracked=0;Object.assign(scan,{scale:1,center:108,width:70,lines:true,plane:-1,labels:true,color:false});$('#ctZoom').value=1;$('#ctWindow').value='108,70';jumpSection([130,138,380])}
 function markSection(i){
@@ -136,6 +146,8 @@ function renderSections(){
  document.querySelector('button[onclick^="scan.color"]').className=scan.color?'selected':'soft'
  document.querySelector('button[onclick^="scan.lines"]').className=scan.lines?'selected':'soft'
  labelButton.classList.toggle('selected',scan.labels)
+ labelButton.textContent=scan.labels?'Rótulos activos':'Mostrar rótulos'
+ $('#muscleList').value=isMuscleCT(tracked)?String(tracked):''
  $('#ctTags').innerHTML=scan.labels&&scan.plane<1&&!tracked?marks.map(({name,j},k)=>btn((k+1)+' · '+name,'markSection('+j+')',index===j?'selected':'soft')).join(''):''
  $('#ctInfo').innerHTML=index<0?'<h3>Exploración libre</h3><p>Elige una región o pulsa una referencia en el corte axial.</p>':'<h2>'+esc(ctLabels[index][3])+'</h2><p>Referencia puntual · Corte axial '+p[2]*4+'</p>'
  planes.forEach(([,a,b,c],i)=>{

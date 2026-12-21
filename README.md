@@ -74,3 +74,12 @@ Para reproducir las mallas usa `blender -b -P tools/branches.py -- directorio_fb
 - Para recalcular el ATP, instala RDKit 2026.09.3 y ejecuta `python tools/atp.py` y `npm run build`. Modelo de ATP⁴⁻ en una conformación calculada con UFF, sin solvente ni magnesio. Los enlaces representan conectividad.
 - En TC, **Seguir estructura** recorre exclusivamente los cortes con detecciones de la clase elegida. La cruz se sitúa dentro de la máscara cerca de su centroide. Puede saltar entre porciones desconectadas. No reconstruye el trayecto de un nervio o vaso ausente ni sustituye la revisión por un especialista.
 - Para verificar la versión ejecuta `node tools/check.mjs`, `node tools/check_tracks.mjs` y `python tools/test_atlas.py` con Chromium y Playwright. Los controles automáticos comprueban coherencia de los datos y comportamiento en pantalla. No constituyen validación clínica.
+
+## Piloto microscópico en main
+
+En Premium, busca **Corazón (pared)** o **Fémur** y pulsa **Explorar por dentro →**. El acceso se limita a las piezas BodyParts3D 551 y 129. El fémur conserva la lateralidad seleccionada. La ruta superior vuelve a cualquier nivel o a la combinación de capas de origen.
+
+- El miocardio conduce al cardiomiocito y al sarcómero. Toca los filamentos rosados para abrir actina y los morados para abrir miosina. La barra inferior central representa la banda A y las dos porciones laterales representan la suma indicada de banda I.
+- El fémur conduce a una osteona y al osteocito. Los modelos son esquemas normalizados por escena. Las medidas del sarcómero ilustran un ejemplo de deslizamiento, sin pretender ser constantes universales. Los modelos de proteínas representan su organización y no coordenadas atómicas.
+- La versión de caché es `fr-atlas-v8-pilot1`. Los dos scripts nuevos están incluidos en el núcleo sin conexión. Guarda los sistemas esquelético y cardiovascular antes de desconectarte para disponer de las piezas de origen.
+- En TC, usa **Seguir músculo** para los glúteos mayor, medio y menor, el grupo paravertebral y el iliopsoas de ambos lados. Al seguir una máscara, los controles de corte recorren las detecciones. Pulsa **Quitar** para volver al desplazamiento libre. Se muestran hasta seis nombres en cada imagen y la lista de detecciones del corte debajo.

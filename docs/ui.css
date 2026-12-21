@@ -248,3 +248,8 @@ body.night{--correct:#8df2b0;--correct-bg:#123c2e}
 .microLabel{position:absolute;transform:translate(-50%,-50%);background:#242032e6;color:white;font-size:.78rem;border-radius:6px;padding:2px 5px;pointer-events:none;white-space:nowrap}
 #microControls input{width:100%;accent-color:var(--sea)}
 #measures{font-size:.88rem;margin-top:8px}
+#follow,#muscleList{max-width:100%;min-width:0}
+#follow .line{display:flex;flex-wrap:nowrap}
+#follow input{flex:1;min-width:0}
+#follow [hidden]{display:none}
+#muscleList{flex:1;border:2px solid var(--sea)}
