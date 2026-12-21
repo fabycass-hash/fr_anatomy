@@ -229,3 +229,10 @@ summary{cursor:pointer;font-weight:600}
 #trackName{margin:9px 0;background:var(--pale);padding:10px 14px;border-radius:12px;color:var(--sea)}
 #trackName:empty{display:none}
 #trackName button{min-height:30px;margin-left:8px}
+body{--correct:#126438;--correct-bg:#def6e6}
+body.night{--correct:#8df2b0;--correct-bg:#123c2e}
+#exercise button.good,#exercise button.good b,.feedback>b,.feedback.success h3{color:var(--correct);background:var(--correct-bg);border-color:var(--correct);opacity:1}
+#exercise button.good:after{content:' ✓'}
+#exercise button.bad:after{content:' ✕'}
+#exercise button.bad,#exercise button.bad b,.feedback.retry h3{color:var(--bad);background:var(--paper);border-color:var(--bad);opacity:1}
+.feedback>b{display:inline-block;padding:8px;border-radius:8px}

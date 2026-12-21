@@ -101,12 +101,12 @@ function mask(ids){
  if(visibleIds().every(i=>set.has(i)))return toast('Mantén al menos una pieza visible.')
  hiddenStructures=[...set];alone=null;sidePart=null
  if(hiddenStructures.includes(piece))piece=null
- drawAtlas()
+ drawAtlas(true)
 }
 function filterVessels(venous){
  const keep=new Set(parts.filter(p=>concepts[p.c].s==='car'&&(venous?/vein|vena|sinus|venous/i:/arter|aort|arterial|trunk|arteriole/i).test(p.en+' '+nameOf(p.c))).map(p=>p.c))
  hiddenStructures=visibleIds().filter(i=>!keep.has(i))
- piece=sidePart=alone=null;splitView=false;drawAtlas()
+ piece=sidePart=alone=null;splitView=false;drawAtlas(true)
 }
 function restoreView(){
  hiddenStructures=[];alone=null;sidePart=null;splitView=false;piece=null;drawAtlas()
@@ -114,13 +114,13 @@ function restoreView(){
 function selectPart(i){
  piece=i;hiddenStructures=hiddenStructures.filter(k=>k!==i);alone=null;sidePart=null;drawAtlas().then(()=>{if(piece===i)centerPiece(i)});describe(i);$('#viewer').scrollIntoView({block:'nearest'})
 }
-function drawAtlas(){
+function drawAtlas(preserve=false){
  if(!premium())return basicAtlas()
  $('#fullNote').replaceChildren()
  $('#picked').innerHTML=''
 
  const move=$('#viewer .tools button')
- move.classList.remove('selected');move.textContent='Mover'
+ if(!preserve){move.classList.remove('selected');move.textContent='Mover'}
  const pool=visibleIds(),visible=pool.filter(i=>!hiddenStructures.includes(i))
  const toggle=(list,title)=>btn((list.every(i=>hiddenStructures.includes(i))?'Mostrar ':'Ocultar ')+title,'mask(['+list+'])','soft')
  $('#cuts').innerHTML='<div class="frag">'+btn('Restaurar','restoreView()')+(visible.length>1?btn(splitView?'Reunir':'Separar','alone=null;sidePart=null;splitView=!splitView;drawAtlas()'):'')+(organ===0?toggle(pool.slice(23,30),'músculos')+toggle(pool.slice(0,3),'conjuntiva'):'')+'</div><small>'+ (alone==null?visible.length:1)+' de '+pool.length+' estructuras visibles'+(splitView?' · Tamaños normalizados, sin escala':'')+'</small>'
@@ -151,7 +151,7 @@ function drawAtlas(){
  const list=pool.map(i=>'<div class="partrow">'+btn(esc(nameOf(i)),'selectPart('+i+')',i===piece?'selected':'quiet')+btn('Aislar','isolate('+i+')','quiet')+btn(hiddenStructures.includes(i)?'Mostrar':'Ocultar','mask(['+i+'])','soft')+'</div>').join('')
  $('#layerButtons').innerHTML=(organ==null?systems.map(s=>btn((canLayer(s.k)?'':icon('lock'))+s.n,'toggleLayer("'+s.k+'")',layers.includes(s.k)?'selected':'')).join(''):'')+'<details class="wide" '+(organ!=null||zone!=null?'open':'')+'><summary>Despiece · '+pool.length+'</summary>'+list+'</details>'
  if(piece==null)$('#note').innerHTML='<h2>'+esc(zone!=null?zoneSets[zone].name:organ!=null?organGroups[organ].title:'Explora el cuerpo')+'</h2><p>Toca una pieza para aislarla, ocultarla o acercarla. Usa el despiece para ver estructuras profundas.</p>'
- return drawBody($('#body3'),{skinHit:splitView?null:surfaceInfo,female:u.female,layers,ids:alone!=null?[alone]:visible,onlyPart:sidePart,split:splitView,highlight:piece,hit:pickMesh}).then(()=>{
+ return drawBody($('#body3'),{preserve,slots:splitView?pool:null,skinHit:splitView?null:surfaceInfo,female:u.female,layers,ids:alone!=null?[alone]:visible,onlyPart:sidePart,split:splitView,highlight:piece,hit:pickMesh}).then(()=>{
   if(!$('#body3')?.dataset.meshes)return
   if(piece!=null){
    const m=parts.find(p=>p.c===piece&&(!sidePart||p.id===sidePart))
@@ -170,7 +170,7 @@ function pickMesh(p,others=[],highlight=true){
   const m=parts.find(o=>o.id===id)
   return '<option value="'+esc(id)+'">'+esc(nameOf(m.c))+' '+esc(m.sd)+'</option>'
  }).join('')
- $('#picked').innerHTML=(alone!=null?btn('Reunir','restoreView()','soft'):'')+'<strong>'+esc(nameOf(piece)+side)+'</strong><div class="actions">'+btn('Enfocar','centerPiece(piece,'+JSON.stringify(p.id)+')','primary')+(alone!=null?'':btn('Aislar','isolate(piece)','soft'))+btn('Ocultar','mask([piece])','soft')+btn('Ficha','openDescription()','soft fichaBtn')+'</div>'+
+ $('#picked').innerHTML=(alone!=null?btn('Reunir','restoreView()','soft'):'')+'<strong>'+esc(nameOf(piece)+side)+'</strong><div class="actions">'+btn('Enfocar','centerPiece(piece,'+JSON.stringify(p.id)+')','primary')+(alone!=null?btn('Explorar por dentro','exploreInside(piece)','primary'):btn('Aislar','isolate(piece)','soft'))+btn('Ocultar','mask([piece])','soft')+btn('Ficha','openDescription()','soft fichaBtn')+'</div>'+
  (options?'<select aria-label="Seleccionar otra estructura" onchange="chooseMesh(this.value)"><option value="">Otro lado o estructura en profundidad…</option>'+options+'</select>':'')+
  (boneGuide[piece]?'<select aria-label="Reparos" onchange="landmark(piece,Number(this.value),'+(p.sd==='I'?'&quot;I&quot;':'&quot;D&quot;')+')"><option disabled selected>Reparos óseos…</option>'+boneGuide[piece].map(([name],j)=>'<option value="'+j+'">'+name+'</option>').join('')+'</select>':'')
 }

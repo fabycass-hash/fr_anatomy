@@ -14,7 +14,7 @@ async function sections(){
  <label>Zoom <input type="range" aria-label="Zoom de los cortes" min="1" max="6" step=".25" value="${scan.scale}" id="ctZoom"></label></div>
  <div class="frag">${btn('Rótulos','scan.labels=!scan.labels;renderSections()','selected')+btn('Color por intensidad','scan.color=!scan.color;renderSections()','soft')+btn('Guías','scan.lines=!scan.lines;renderSections()','soft')+btn('Guardar punto','saveSpot()','soft')+btn('Mis puntos','spots()','quiet')+btn('Restablecer','resetSections()','quiet')}</div>
  <small>Arrastra la cruz en cualquier plano para sincronizar las tres vistas. Desliza la barra para recorrer cortes. El zoom se centra en la cruz.</small></details></div>
- <div id="trackName" role="status"></div><small>Segmentación automática aproximada · Cobertura parcial. Los números indican referencias manuales.</small><div id="ctTags" class="frag"></div><div id="ctStatus" role="status">Cargando volumen local…</div><div id="views" class="ctgrid"></div>
+ <div id="follow"></div><div id="trackName" role="status"></div><small>Segmentación automática aproximada · Cobertura parcial. Los números indican referencias manuales.</small><div id="ctTags" class="frag"></div><div id="ctStatus" role="status">Cargando volumen local…</div><div id="views" class="ctgrid"></div>
  <div class="panel" id="ctInfo"></div>
  <small>Visible Human Male · NLM y University of Denver · 469 cortes axiales, uno de cada cuatro. La superposición muestra estimaciones anatómicas. El filtro de intensidad es independiente. Selecciona los puntos numerados o sus nombres en los cortes rotulados. Los planos longitudinales son reconstrucciones con escala aproximada. Índices e intensidad de pantalla sin calibración diagnóstica. La segmentación puede contener errores. Los grupos musculares no están subdivididos en su totalidad.</small>`,5)
  const ticket=screen
@@ -43,6 +43,8 @@ async function sections(){
   const point=e=>{
    const r=canvas.getBoundingClientRect()
    const x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*680/r.height
+   const tag=canvas.tags.find(t=>x>=t.l&&x<t.l+t.w&&y>=t.top&&y<t.top+36)
+   if(tag)return chooseTissue(tag.id,i)
    const pos=[...scan.p]
    pos[a]=bound(Math.round((x-base.x)/base.dx-.5),a)
    pos[b]=bound(Math.round((y-base.y)/base.dy-.5),b)
@@ -189,13 +191,8 @@ function renderSections(){
   ctx.font='bold 23px sans-serif';ctx.fillStyle='white';ctx.textAlign='center'
   ctx.fillText(i===2?'A':'D',15,347);ctx.fillText(i===2?'P':'I',585,347)
   ctx.fillText(i===0?'A':'S',300,24);ctx.fillText(i===0?'P':'Inf',300,672)
-  if(scan.labels&&tracked&&canvas.references.has(tracked)){
-   ctx.font='bold 19px sans-serif'
-   const title=tissueNames[tracked],labelWidth=Math.min(540,ctx.measureText(title).width+28)
-   ctx.fillStyle='#141519df';ctx.fillRect(300-labelWidth/2,600,labelWidth,40)
-   ctx.fillStyle='#ffdf8c';ctx.fillText(title,300,627,510)
-  }
+  overlayNames(canvas,ctx,a,b)
   $('#sl'+i).value=p[c];$('#place'+i).textContent=(p[c]+1)+' / '+extent[c]
  })
- tissueFeedback()
+ tissueFeedback();trackControls()
 }

@@ -1,18 +1,18 @@
 const introTitles=['Posición anatómica','Decúbitos','Planos y cortes','Direcciones anatómicas','Cavidades y membranas']
 const histTitles=['Epitelios','Tejido conjuntivo','Cartílago y sangre','Músculo','Tejido nervioso']
 modules.push(['Histología','layers','teg',histTitles.join('|'),[[],[],[],[],[]]])
-const illustrated=`108|En la figura de frente, ¿hacia dónde miran las palmas en posición anatómica?|Hacia delante|Hacia los muslos|Hacia atrás|Hacia el suelo|El antebrazo está en supinación y la palma mira anteriormente.
-107|El paciente está de frente. ¿Dónde se proyecta su hombro derecho para el observador?|A la izquierda del observador|A la derecha del observador|En el plano medio|Detrás del esternón|La lateralidad se establece desde el cuerpo examinado.
-108|Al adoptar la posición de referencia, ¿qué dedo queda más lateral?|Pulgar|Índice|Anular|Meñique|El pulgar apunta hacia fuera, del lado radial.
+const illustrated=`108|En la figura de frente, ¿cómo se orientan las superficies palmares en posición anatómica?|Anteriormente|Medialmente|Posteriormente|Inferiormente|El antebrazo está en supinación y la palma mira anteriormente.
+107|En posición anatómica, ¿cómo se sitúa el hombro respecto al esternón?|Lateral|Medial|Distal|Profundo|La distancia al plano mediano es mayor en el hombro que en el esternón.
+108|Al adoptar la posición de referencia, ¿qué dedo queda más lateral?|Pulgar|Índice|Anular|Meñique|El pulgar apunta lateralmente, en el lado radial.
 108|¿Qué detalle de la figura de perfil corresponde a la postura de referencia?|Mirada horizontal y anterior|Cuello en flexión máxima|Cabeza girada a la derecha|Mentón sobre el esternón|La cabeza está erguida y la mirada se dirige al frente.
-107|Con las palmas hacia delante, ¿qué superficie del antebrazo queda posterior?|Extensora|Flexora|Palmar|Volar|El compartimento extensor ocupa la región posterior del antebrazo.
-sup|Identifica la posición representada con la cara hacia arriba.|Decúbito supino|Decúbito prono|Decúbito lateral derecho|Bipedestación|En supino el dorso se apoya en la superficie.
+107|Con las palmas hacia delante, ¿qué superficie del antebrazo queda posterior?|Extensora|Flexora|Radial|Ulnar|El compartimento extensor ocupa la región posterior del antebrazo.
+sup|Identifica la posición representada con el dorso apoyado.|Decúbito supino|Decúbito prono|Decúbito lateral derecho|Bipedestación|En supino el dorso se apoya en la superficie.
 pro|Identifica la posición de la figura con el abdomen apoyado.|Decúbito prono|Decúbito supino|Sedestación|Decúbito lateral izquierdo|En prono la parte anterior del tronco queda hacia el soporte.
 sup|Una persona acostada sobre la espalda eleva el brazo hacia el techo. ¿En qué dirección anatómica lo mueve respecto al tronco?|Anterior|Posterior|Caudal|Lateral|La dirección anterior se mantiene aunque cambie la orientación respecto al suelo.
-pro|En la posición ilustrada, ¿qué relieve es más accesible desde arriba en la línea media dorsal?|Apófisis espinosas|Apófisis xifoides|Sínfisis púbica|Manubrio esternal|Las espinosas se proyectan hacia el dorso, expuesto en prono.
+pro|En la posición ilustrada, ¿qué relieve es palpable superficialmente en la línea media dorsal?|Apófisis espinosas|Apófisis xifoides|Sínfisis púbica|Manubrio esternal|Las espinosas se proyectan hacia el dorso, expuesto en prono.
 107|Al girar desde supino hasta apoyar el hombro y la cadera izquierdos, ¿cómo se denomina la postura final?|Decúbito lateral izquierdo|Decúbito lateral derecho|Decúbito prono|Posición anatómica|El lado apoyado da nombre al decúbito lateral.
-109|¿Qué plano divide el cuerpo en mitades derecha e izquierda iguales?|Sagital medio|Parasagital|Coronal|Transversal|Solo el plano mediano pasa por la línea media dividiendo el cuerpo en mitades laterales.
-109|Un corte separa las porciones anterior y posterior del tórax. ¿Qué plano sigue?|Coronal|Sagital|Transversal|Axial|El plano frontal o coronal se extiende de lado a lado en sentido vertical.
+109|¿Qué plano divide el cuerpo en mitades derecha e izquierda?|Sagital medio|Parasagital|Coronal|Transversal|Solo el plano mediano pasa por la línea media dividiendo el cuerpo en mitades laterales.
+109|Un corte separa las porciones anterior y posterior del tórax. ¿Qué plano sigue?|Coronal|Sagital|Transversal|Oblicuo|El plano frontal o coronal se extiende de lado a lado en sentido vertical.
 109|Una TC muestra un corte horizontal por el ombligo. ¿Qué plano se representa?|Transversal|Frontal|Mediano|Parasagital|Un plano transversal separa porciones superior e inferior.
 109|El corte es paralelo al plano medio y atraviesa el ojo derecho. ¿Qué término es más preciso?|Parasagital|Mediano|Coronal|Axial|Los cortes parasagitales están desplazados respecto al plano mediano.
 109|Una reconstrucción atraviesa los tres planos principales sin ser paralela a ninguno. ¿Cómo se clasifica?|Oblicua|Coronal|Axial|Sagital|Un corte oblicuo forma ángulos distintos a los de los planos de referencia.
@@ -100,6 +100,13 @@ function moduleView(m){
  for(let i=0;i<extensions[m].length;i+=5)groups.push('Aplicación regional · '+(i/5+1))
  page(title,`<div class="spread"><span class="tag">${completed(m)}/${keys.length} lecciones</span>${btn(icon('download')+' Guardar','downloadModule('+m+')','soft')}</div>
  <progress max="${keys.length}" value="${completed(m)}"></progress><p>Aprueba con 60 % y al menos un corazón. Las primeras cinco lecciones abren el siguiente módulo.</p>
+ ${m===0?`<details class="card"><summary>Planos y direcciones anatómicas</summary>
+ <img src="plates/109.jpg" alt="Planos de referencia del cuerpo" style="width:100%;max-height:310px;object-fit:contain">
+ <p>En posición anatómica, el cuerpo está erguido, con la mirada y las palmas orientadas anteriormente. Derecha e izquierda corresponden al paciente, incluso en decúbito.</p>
+ <p><b>Sagital</b> separa porciones derecha e izquierda. El mediano pasa por la línea media. Un parasagital es paralelo a él y está desplazado lateralmente.</p>
+ <p><b>Frontal o coronal</b> separa anterior de posterior. <b>Transversal o axial</b> separa superior de inferior en el tronco. Un corte oblicuo está inclinado respecto de los planos principales.</p>
+ <p><b>Medial y lateral</b> indican proximidad y lejanía del plano mediano. El esternón es medial respecto del hombro. En el tronco, craneal apunta hacia la cabeza y caudal hacia el cóccix.</p>
+ <p><b>Superficial y profundo</b> se refieren a la distancia desde la superficie corporal. La piel es superficial a la fascia profunda. <b>Proximal y distal</b> se refieren al origen o unión del miembro. El codo es distal al hombro y proximal a la muñeca.</p></details>`:''}
  ${pending?pathButton(m,pending,'Continuar · '+titleOf(pending)):'<p>✓ Módulo completado</p>'}
  ${groups.map((lv,l)=>'<details '+(Math.floor(keys.indexOf(pending)/5)===l?'open':'')+'><summary>'+(l+1)+' · '+lv+'</summary><div class="list">'+keys.slice(l*5,l*5+5).map(id=>allowed(m,id)?pathButton(m,id,icon(u.done.includes(id)?'circle-check':'play')+titleOf(id),'option'):'<button class="option" disabled>'+icon('lock')+titleOf(id)+'</button>').join('')+'</div></details>').join('')}
  ${labs.map(([mid,name],i)=>mid===m?row('Taller 3D · '+name,'labStart('+i+')','box'):'').join('')}

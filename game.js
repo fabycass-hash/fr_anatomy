@@ -94,7 +94,7 @@ async function start(title,tasks,opts={}){
 }
 function taskView(){
  const g=game,t=g.tasks[g.at];g.ref='';g.options=[]
- g.done=false;g.task=t;g.mark=null;g.view=null
+ g.choice=null;g.done=false;g.task=t;g.mark=null;g.view=null
  if(!t)return finish()
  show(`<div class="narrow"><div class="spread">${btn(icon('x')+' Salir','quit()','quiet')}<b id="clock"></b><span class="hearts">${g.exam?'Examen':'♥'.repeat(g.lives)}</span></div>
  <progress max="${g.tasks.length}" value="${g.at+1}"></progress>
@@ -155,7 +155,7 @@ function separate(b){
  drawBody($('#stage'),v)
 }
 function buttons(opts){return '<div class="list">'+opts.map((s,i)=>btn('<b>'+'ABCD'[i]+'</b> '+esc(s),'answer('+i+')','option ans')).join('')+'</div>'}
-function answer(i){if(game&&!game.done)grade(game.options[i]===game.key)}
+function answer(i){if(game&&!game.done){game.choice=i;grade(game.options[i]===game.key)}}
 function dragTask(e,q){
  const {pins,size:[w,h],lab}=q[5]
  e.innerHTML='<h2>Etiqueta · '+esc(game.key)+'</h2><p>Arrastra el nombre al punto o tócalo.</p><div id="board" style="position:relative"></div>'+btn(esc(game.key),'','primary wide drag')
@@ -236,11 +236,11 @@ function grade(ok){
  if(t.type==='drag'||t.loc)$('.labFrame').outerHTML=labFigure(bank[t.i])
  if(g.view){
   if($('#stage')?.dataset.meshes)window.tint?.(g.mark)
-  if(!ok||t.i!=null)drawBody($('#stage'),{...g.view,split:false,highlight:g.mark,focus:g.mark,hit:null})
+  drawBody($('#stage'),{...g.view,solved:true,split:false,highlight:g.mark,focus:g.mark,hit:null})
  }
- document.querySelectorAll('#exercise .ans').forEach((b,i)=>{b.disabled=true;if(g.options[i]===g.key)b.classList.add('good')})
+ document.querySelectorAll('#exercise .ans').forEach((b,i)=>{b.disabled=true;if(g.options[i]===g.key)b.classList.add('good');else if(i===g.choice)b.classList.add('bad')})
  const last=g.at+1===g.tasks.length||!g.lives
- $('#feedback').innerHTML=`<section class="feedback"><h3>${ok?'✓ Correcto · Racha '+g.combo:'✕ Para repasar mañana'}</h3><b>${esc(g.key)}</b><p>${esc(g.why)}</p><small>${esc(g.ref)}</small>${btn(last?'Ver resumen':'Continuar','next()','primary wide')}${btn('Reportar pregunta','report()','quiet')}</section>`
+ $('#feedback').innerHTML=`<section class="feedback ${ok?"success":"retry"}"><h3>${ok?'✓ Correcto · Racha '+g.combo:'✕ Para repasar mañana'}</h3><b>${esc(g.key)}</b><p>${esc(g.why)}</p><small>${esc(g.ref)}</small>${btn(last?'Ver resumen':'Continuar','next()','primary wide')}${btn('Reportar pregunta','report()','quiet')}</section>`
  $('.hearts').textContent=g.exam?'Examen':'♥'.repeat(g.lives)
  $('#feedback').scrollIntoView({block:'nearest'})
  if(g.seconds&&!last&&g.seconds===60)setTimeout(()=>{if(game===g&&g.task===t&&g.done)next()},650)
