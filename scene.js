@@ -307,19 +307,45 @@ window.microStage=build=>{
  scene.clear()
  const sun=new T.DirectionalLight(0xfff9ee,2.25)
  sun.position.set(3,4,6)
- scene.add(root,sun,new T.HemisphereLight(0xfff7f5,0x93879b,2))
+ const edge=new T.DirectionalLight(0xffc498,3.1)
+ edge.position.set(-3,2,-3)
+ scene.add(root,sun,edge,new T.HemisphereLight(0xfff7f5,0x877389,1.45))
  cam=new T.PerspectiveCamera(34,1,.01,60)
  controls=new OrbitControls(cam,canvas)
  controls.minDistance=.4;controls.maxDistance=35
  const render=()=>{renderer.render(scene,cam);model.project?.(cam)}
- const model=build(T,root,render)
+ const model=build(T,root,render,renderer)
+ const seen=new Set()
+ root.traverse(o=>{
+  if(!o.isMesh||seen.has(o.material))return
+  seen.add(o.material)
+  o.material.roughness=.44
+  o.material.onBeforeCompile=shader=>{
+   shader.vertexShader='varying vec3 tissue;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntissue=(modelMatrix*vec4(position,1.)).xyz;')
+   shader.fragmentShader=`varying vec3 tissue;
+   float hash9(vec2 p){vec3 a=fract(p.xyx*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+   float field9(vec2 p){
+    vec2 q=floor(p),s=smoothstep(vec2(0.),vec2(1.),fract(p));
+    return mix(mix(hash9(q),hash9(q+vec2(1.,0.)),s.x),mix(hash9(q+vec2(0.,1.)),hash9(q+vec2(1.,1.)),s.x),s.y)-.5;
+   }
+   `+shader.fragmentShader.replace('#include <color_fragment>',`
+   #include <color_fragment>
+   vec2 uv9=tissue.xy+vec2(.6,.75)*tissue.z;
+   float pore=field9(uv9*135.)*.20+field9(uv9*38.)*.19+field9(uv9*8.)*.29;
+   diffuseColor.rgb*=1.+pore;
+   `)
+  }
+ })
+ window.centerPiece=()=>window.reframe()
+ window.turnBody=a=>{cam.position.set(Math.sin(a)*distance(),0,Math.cos(a)*distance());controls.target.set(0,0,0);controls.update();render()}
+ window.panMode=on=>{controls.mouseButtons.LEFT=on?T.MOUSE.PAN:T.MOUSE.ROTATE;controls.touches.ONE=on?T.TOUCH.PAN:T.TOUCH.ROTATE}
  const size=()=>{
   const w=host.clientWidth,h=host.clientHeight
   if(!w||!h)return
   renderer.setSize(w,h,false)
   cam.aspect=w/h;cam.updateProjectionMatrix()
  }
- const distance=()=>Math.max(4.3,4.5/cam.aspect)
+ const distance=()=>Math.max(4.1,4.24/cam.aspect)
  window.reframe=()=>{
   controls.target.set(0,0,0)
   cam.position.set(0,0,distance())
@@ -344,13 +370,23 @@ window.microStage=build=>{
   if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return
   const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster()
   ray.setFromCamera({x:2*(e.clientX-rect.left)/rect.width-1,y:1-2*(e.clientY-rect.top)/rect.height},cam)
-  model.pick(ray.intersectObject(root).map(hit=>hit.object.userData.key).filter(Boolean))
+  let hits=ray.intersectObject(root)
+  if(window.currentMicroNodeId==='synapse'&&!hits.some(h=>h.object.userData.key)){
+   for(const [x,y] of [[7,0],[-7,0],[0,7],[0,-7],[9,9],[-9,-9],[9,-9],[-9,9]]){
+    ray.setFromCamera({x:2*(e.clientX+x-rect.left)/rect.width-1,y:1-2*(e.clientY+y-rect.top)/rect.height},cam)
+    const nearby=ray.intersectObject(root)
+    if(nearby.some(h=>h.object.userData.key)){hits=nearby;break}
+   }
+  }
+  if(!hits.length||controls.mouseButtons.LEFT===T.MOUSE.PAN)return
+  const point=100*(e.clientX-rect.left)/rect.width+'% '+100*(e.clientY-rect.top)/rect.height+'%'
+  model.pick(hits.map(hit=>hit.object.userData.key).filter(Boolean),point)
  }
  stopMicro=()=>{
   cancelAnimationFrame(frame)
   model.dispose?.()
   const resources=new Set()
-  root.traverse(o=>{if(o.isMesh){resources.add(o.geometry);resources.add(o.material)}})
+  root.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.isMesh){resources.add(o.geometry);resources.add(o.material)}})
   resources.forEach(o=>o.dispose())
   canvas.onpointerdown=canvas.onpointerup=null
  }

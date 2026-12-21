@@ -108,12 +108,27 @@ console.log(classes.size,'etiquetas de segmentación en',slices.size,'cortes')
 assert.equal(concepts[128].s,'vision')
 assert.equal(concepts[104].s,'hearing')
 assert.equal(vm.runInContext('extensions[2].length',ctx),15)
-for(const [i,c] of concepts.entries()){
- const n=ctx.MICRO_TREE[i]
- assert(n)
- if(i!==129&&i!==551){assert(!n.childrenIds.length);assert.equal(n.modelType,'none')}
+const entries=vm.runInContext('journeys',ctx)
+assert.equal(entries.length,8)
+const reachable=new Set()
+function visit(n,path){
+ assert(n&&!path.includes(n.id))
+ reachable.add(n.id)
+ for(const key of n.childrenIds)visit(ctx.MICRO_TREE[key],[...path,n.id])
+}
+for(const [key] of entries){
+ assert(ctx.getMicroChildren(key).length)
+ visit(ctx.MICRO_TREE[key],[])
 }
 for(const n of Object.values(ctx.MICRO_TREE)){
- for(const child of ctx.getMicroChildren(n.id))assert.equal(ctx.getMicroParent(child.id),n)
- if(n.level>1)assert.equal(vm.runInContext('microLessons',ctx)[n.id].length,2)
+ if(n.level===1)assert.equal(n.modelType,n.childrenIds.length?'existing-glb':'none')
+ if(n.level>1)assert(reachable.has(n.id),n.name)
 }
+for(const id of ['actin','myosin','matrix','gas','transmitter','filter','enterocyte','melanocyte'])assert(reachable.has(id))
+vm.runInContext(read('bodyparts9.js').toString(),ctx)
+const raw=Buffer.from(vm.runInContext('bpPacked',ctx),'base64')
+for(const [id,type,start,n,m] of Object.values(vm.runInContext('bpSurfaces',ctx)).flat()){
+ assert(start+18*n+2*m<=raw.length,id)
+ for(let i=0;i<m;i++)assert(raw.readUInt16LE(start+18*n+i*2)<n,id)
+}
+console.log('8 rutas, '+(reachable.size-8)+' escenas interiores')

@@ -253,3 +253,19 @@ body.night{--correct:#8df2b0;--correct-bg:#123c2e}
 #follow input{flex:1;min-width:0}
 #follow [hidden]{display:none}
 #muscleList{flex:1;border:2px solid var(--sea)}
+.journeys{margin:12px 0;padding:14px 16px;border-radius:18px;background:linear-gradient(130deg,#271d28,#57252d);color:#fff}
+.journeys small{color:#f3cbba;display:block;margin:4px 0 10px}
+.journeys>div+div{display:flex;gap:6px;flex-wrap:wrap}
+.journeys button.quiet{background:#ffffff14;color:white;border:1px solid #ffffff47;min-height:40px;padding:7px 13px}
+.journeys button:hover{background:#a93844}
+#viewer:is(.inside,.specimen) #body3{background:radial-gradient(ellipse at 47% 44%,#472835,#161422 68%,#090b14);height:clamp(360px,58dvh,750px)}
+#viewer:is(.inside,.specimen):is(.maximized,:fullscreen) #body3{height:auto;flex:1;min-height:210px}
+#body3 canvas{transition:transform .32s ease-in;transform-origin:inherit}
+#body3.changing canvas{transform:scale(2.6)}
+.nextScale{pointer-events:none;position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;font-size:.81rem;text-align:center;color:white;background:#100e19d9;padding:8px 12px;border-radius:20px;border:1px solid #ffffff4a}
+#microTrail{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+#microTrail button{color:var(--sea);min-height:36px}
+@media(max-width:520px){.journeys>div+div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.journeys button.quiet{font-size:.78rem;padding:4px 1px}.journeys{padding:10px}}
+@media(prefers-reduced-motion:reduce){#body3.changing canvas{transform:none}#body3,#body3 canvas{transition:none}}
+.heartSlice{width:100%;display:grid;gap:4px;font-size:.85rem}
+.heartSlice input{width:100%;accent-color:var(--sea)}

@@ -66,8 +66,8 @@ with sync_playwright() as pw:
  model('isolate(visibleIds()[18])')
  assert ev("nameOf(piece)")=='Retina'
  model("atlas('mus')")
- model("isolate(visibleIds()[0])")
- assert not p.locator('#picked').get_by_text('Explorar por dentro →').count()
+ model("isolate(267)")
+ assert p.locator('#picked').get_by_text('Explorar por dentro →').count()==1
  model("isolate(551)")
  ev("window.originalCanvas=$('#body3 canvas')")
  p.locator('#picked').get_by_text('Explorar por dentro →').click()

@@ -26,7 +26,7 @@ function atlas(layer,detail=null,region=null){
  if(!layers.length)layers=['esq']
  piece=null
  show(`<div class="atlasTitle"><h1>Cuerpo Humano 3D</h1>${btn('Imagen médica','sections()','soft')}</div>
- <div class="atlasSearch"><input id="search" type="search" placeholder="Buscar estructura, porción o reparo…" aria-label="Buscar en el atlas"><div id="results" class="list"></div></div>
+ ${journeyBar()}<div class="atlasSearch"><input id="search" type="search" placeholder="Buscar estructura, porción o reparo…" aria-label="Buscar en el atlas"><div id="results" class="list"></div></div>
  <div class="atlasLayout"><div class="atlasStage">
  <div id="viewer"><div id="microTrail" aria-label="Ruta anatómica"></div><div class="model" id="body3"></div><div class="tools">${btn('Mover','moveView(this)')+btn('Pantalla completa','fullView(this)')+btn('−','zoom3(1.35)')+btn('+','zoom3(.74)')+btn('Centrar','reframe()')}</div>
  <div class="angles">${['Anterior','Derecha','Posterior','Izquierda'].map((n,j)=>btn(n,'turnBody('+(-j*Math.PI/2)+')','quiet')).join('')}</div>
@@ -158,10 +158,16 @@ function drawAtlas(preserve=false){
   if(piece!=null){
    const m=parts.find(p=>p.c===piece&&(!sidePart||p.id===sidePart))
    if(m)pickMesh(m,[],false)
+   if(alone!=null&&getMicroChildren(alone).length){
+    $('#viewer').classList.add('specimen')
+    if(bpSurfaces[alone])showSpecimen(alone)
+    microHint(MICRO_TREE[alone])
+   }
   }else $('#picked').innerHTML=hiddenStructures.length?btn('Restaurar piezas','restoreView()','soft'):'<small>Arrastra para girar · Pellizca para acercar · Toca para seleccionar</small>'
  })
 }
 function pickMesh(p,others=[],highlight=true){
+ if(highlight&&alone===p.c&&getMicroChildren(p.c).length)return exploreInside(p.c)
  selectedMesh=p.id
  microTrail(p.c)
  piece=p.c

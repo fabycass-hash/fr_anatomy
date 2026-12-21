@@ -42,7 +42,7 @@ function TissueViewer(g,id){
  }
 }
 function CellViewer(g,{nucleus=true,mitochondriaCount=12,color=red,cardiac=false}={}){
- const {oval,block}=g,key=cardiac?'sarcomere':null
+ const {oval,block}=g,key=cardiac?'sarcomere':'matrix'
  oval(null,color,0,0,0,cardiac?1.12:.48,.42,.38,.32)
  if(nucleus)oval(null,0x604179,0,0,.15,.23,.15,.115)
  if(cardiac){
@@ -155,13 +155,13 @@ function SarcomereViewer(g,render){
     el.style.left=50*(1+pos.x)+'%';el.style.top=50*(1-pos.y)+'%'
    }
   },
-  pick([key]){
+  pick([key],point){
    if(quiz){
     const ok=key==='A'
     if(ok)practice(false)
     $('#bandResult').textContent=ok?'✓ Correcto. La banda A abarca los filamentos gruesos.':'Intenta otra vez. Busca el tramo que mantiene su longitud.'
     $('#bandResult').style.color=ok?'var(--correct)':'var(--bad)'
-   }else if(key==='actin'||key==='myosin')visitMicro(key)
+   }else if(key==='actin'||key==='myosin')visitMicro(key,point)
   },
   dispose(){cancelAnimationFrame(frame)}
  }
@@ -169,11 +169,14 @@ function SarcomereViewer(g,render){
 function MicroExplorer(node){
  window.microStage((T,root,render)=>{
   const g=shapes(T,root)
+  const detail=landscape(g,node,render)
+  if(detail)return detail
   if(node.id==='sarcomere')return SarcomereViewer(g,render)
   if(node.level===2)TissueViewer(g,node.id)
-  if(node.level===3)CellViewer(g,{cardiac:node.id==='cardiomyocyte',mitochondriaCount:node.id==='osteocyte'?6:14,color:node.id==='osteocyte'?0x519caa:red})
+  if(node.id==="osteocyte")CellViewer(g,{mitochondriaCount:6,color:0x519caa})
+  if(node.id==="cardiomyocyte")CellViewer(g,{cardiac:node.id==='cardiomyocyte',mitochondriaCount:node.id==='osteocyte'?6:14,color:node.id==='osteocyte'?0x519caa:red})
   if(node.level===5)ProteinViewer(g,node.id)
-  return {pick([key]){if(node.childrenIds.includes(key))visitMicro(key)}}
+  return {pick(keys,point){const key=keys.find(k=>node.childrenIds.includes(k))||node.childrenIds[0];if(key)visitMicro(key,point)}}
  })
 }
 Object.assign(window,{MicroExplorer,CellViewer,TissueViewer,SarcomereViewer})

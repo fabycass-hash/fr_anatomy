@@ -76,3 +76,13 @@ https://github.com/wasserth/TotalSegmentator/releases/tag/v2.0.0-weights
 No se incluyen los pesos. Las máscaras se generaron a resolución reducida
 con un procedimiento de inferencia adaptado. Cobertura parcial y posibles
 errores de límites, identificación y lateralidad. Uso exclusivamente educativo.
+
+Rutas inmersivas · Corazón y yeyuno
+BodyParts3D 4.0, © The Database Center for Life Science, CC Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+Mitsuhashi et al. (2009), https://doi.org/10.1093/nar/gkn613
+Geometría adaptada por ashemag/human-atlas (ejes, unidades, simplificación y normales)
+https://github.com/ashemag/human-atlas/blob/1c38bf35c254a891200d3cedecfd57abebe83d8d/public/ATTRIBUTION.md
+Selección local de 141 mallas de referencia masculina, índices de 16 bits, escala normalizada y materiales nuevos.
+Los esquemas celulares y moleculares son modelos educativos propios de FR-ANATOMY.

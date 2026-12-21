@@ -83,3 +83,11 @@ En Premium, busca **Corazón (pared)** o **Fémur** y pulsa **Explorar por dentr
 - El fémur conduce a una osteona y al osteocito. Los modelos son esquemas normalizados por escena. Las medidas del sarcómero ilustran un ejemplo de deslizamiento, sin pretender ser constantes universales. Los modelos de proteínas representan su organización y no coordenadas atómicas.
 - La versión de caché es `fr-atlas-v8-pilot1`. Los dos scripts nuevos están incluidos en el núcleo sin conexión. Guarda los sistemas esquelético y cardiovascular antes de desconectarte para disponer de las piezas de origen.
 - En TC, usa **Seguir músculo** para los glúteos mayor, medio y menor, el grupo paravertebral y el iliopsoas de ambos lados. Al seguir una máscara, los controles de corte recorren las detecciones. Pulsa **Quitar** para volver al desplazamiento libre. Se muestran hasta seis nombres en cada imagen y la lista de detecciones del corte debajo.
+
+## Edición 9 · Exploración por escalas
+
+Abrir `edicion9.html` para activar la caché `fr-atlas-v9-journeys`. Con acceso Premium, entrar en 3D, escoger una de las ocho rutas en **Explorar por dentro** y tocar la geometría. La ruta superior permite volver a una escala anterior. El corazón tiene un plano de corte desplazable. En la sinapsis se pueden seleccionar las vesículas violetas o las partículas doradas. En el sarcómero se seleccionan los filamentos rosados o morados. Los controles de práctica se mantienen para las escenas que tienen lección.
+
+- Modelos de entrada del atlas local y dos vistas de referencia adicionales con 141 mallas BodyParts3D, acreditadas en docs/CREDITS.txt. Las escenas microscópicas se generan en Three.js. No hay registro geométrico continuo ni correspondencia clínica entre una coordenada de una malla y un espécimen microscópico. Algunas transiciones muestran relaciones entre células o cambios a una escala mayor.
+- Para regenerar la selección, obtener de ashemag/human-atlas en el commit indicado en los créditos los archivos public/models/atlas.json, body-8.bin y body-9.bin. Guardarlos como body9.json, bp8.bin y bp9.bin en una carpeta temporal y ejecutar `python tools/bodyparts9.py CARPETA`. Este paso ya está resuelto en la distribución.
+- Ejecutar `npm run build`, `node tools/check.mjs`, `node tools/check_tracks.mjs`, `python tools/test_atlas.py` y `python tools/test_journeys.py`.
