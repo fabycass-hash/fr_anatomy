@@ -1,0 +1,37 @@
+name: Verificar accesos públicos
+on:
+  push:
+    branches: [descargas-v11]
+    paths: ['.github/workflows/verifica.yml']
+permissions: {}
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Abrir aplicación pública
+        run: |
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/?v=11' -o index.html
+          grep -q "immersive.js" index.html
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/edicion11.html -o edition
+          grep -q "v=11" edition
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/bodyparts9.js -o bodyparts9.js
+          echo "b09106ea3d9357d13375f23853b3dae778425c6591c0e2eef16608917af3a3e5  bodyparts9.js" | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/labels.bin -o labels.bin
+          echo '7a2375fa82c0fc26d157dfdd1d9628d84e7bffe620678e1d1fb9c3891ce1d032  labels.bin' | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/atomic.js -o atomic.js
+          echo 'a26568b5cbec0e653313495522b78a87679cd67bdb32c286d4e556f3dd9164ac  atomic.js' | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/atlas.js -o atlas.js
+          echo 'a638785fc7e2cf36dabdf722a7a531edf3c63b51c891fb733024ed17f791c41e  atlas.js' | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/scene.min.js -o scene.min.js
+          echo '01c7fc14cd73d3a06ed100072673974a00dbb9fc34633d46a6cb86f99d7392f5  scene.min.js' | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/icon.png -o icon.png
+          echo '5bc703658f5f14fbb43b24d170a62bcbabf7e0537da5548094f57468a5d94345  icon.png' | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/axial/47.bin | gzip -t
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/models/fem.glb -o fem.glb
+          test $(stat -c%s fem.glb) = 22959832
+      - name: Descargar y verificar sin cuenta
+        run: |
+          for f in FR-Atlas-Test.apk FR-Atlas-Windows.zip verify.txt; do
+            curl --retry 2 -fsSLO "https://github.com/fabycass-hash/fr_anatomy/releases/download/v11.0-test/$f"
+          done
+          sha256sum -c verify.txt
