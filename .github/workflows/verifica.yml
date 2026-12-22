@@ -1,0 +1,49 @@
+name: Verificar accesos públicos
+on:
+  push:
+    branches: [descargas-v13]
+    paths: ['.github/workflows/verifica.yml']
+permissions: {}
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Abrir aplicación pública
+        run: |
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/?v=13' -o index.html
+          grep -q "immersive.js" index.html
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/edicion13.html -o edition
+          grep -q "v=13" edition
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/bodyparts9.js -o bodyparts9.js
+          echo "b09106ea3d9357d13375f23853b3dae778425c6591c0e2eef16608917af3a3e5  bodyparts9.js" | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/labels.bin -o labels.bin
+          echo '7a2375fa82c0fc26d157dfdd1d9628d84e7bffe620678e1d1fb9c3891ce1d032  labels.bin' | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/atomic.js -o atomic.js
+          echo 'a26568b5cbec0e653313495522b78a87679cd67bdb32c286d4e556f3dd9164ac  atomic.js' | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/atlas.js -o atlas.js
+          echo '0b4f9e37771757501cd58e95feb5b5d68671ebb365cef76a981d4bc4a4158950  atlas.js' | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/scene.min.js -o scene.min.js
+          echo '58adfd09f0e761251bcce885d79b42feeab6f0f05353383098dde4c2f55ad7ae  scene.min.js' | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/icon.png -o icon.png
+          echo '5bc703658f5f14fbb43b24d170a62bcbabf7e0537da5548094f57468a5d94345  icon.png' | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/landmarks.js -o asset
+          echo '648968ab3ae2076a0f7de34d4701fb00f401283401210f8f01e687c5e90079d1  asset' | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/models/Myology.glb -o asset
+          echo '73bcd3ad796ed51baf5a196e87d4098f47f4863c94845c2142d204249b00dcee  asset' | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/models/OrganRefs.glb -o asset
+          echo 'df86691479ce7765102328aa177430819e07f0d1a05a7c842420c3a3cd848807  asset' | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/models/Osteology.glb -o asset
+          echo '1434137f9e7d9d266c79f7cd872f2a1fcc949dc82127e329cda17a34f1a203cc  asset' | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/history.js -o asset
+          echo 'd7c4d08b4c615da14808f7693ed01b7b8aa617185d782daade95e73bf093513b  asset' | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/micro-exploration.js -o asset
+          echo '26058206cedabf8fce1392720e9cf93828d5dd8bd920b4bd260b8fad4a2f36e8  asset' | sha256sum -c -
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/axial/47.bin | gzip -t
+          curl --retry 2 -fsSL https://fabycass-hash.github.io/fr_anatomy/models/fem.glb -o fem.glb
+          test $(stat -c%s fem.glb) = 22959832
+      - name: Descargar y verificar sin cuenta
+        run: |
+          for f in FR-Atlas-Test.apk FR-Atlas-Windows.zip verify.txt; do
+            curl --retry 2 -fsSLO "https://github.com/fabycass-hash/fr_anatomy/releases/download/v13.0-test/$f"
+          done
+          sha256sum -c verify.txt
