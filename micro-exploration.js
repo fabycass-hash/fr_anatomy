@@ -85,9 +85,10 @@ function exploreInside(id,point){
  microMesh=sidePart||selectedMesh
  visitMicro(child.id,point)
 }
-async function visitMicro(id,point){
+async function visitMicro(id,point,replay=false){
  const n=MICRO_TREE[id],host=$('#body3')
  if(!premium()||!n||n.modelType==='none'||!host)return
+ if(!replay)snapshotView()
  const token=++microEpoch
  host.style.transformOrigin=point||'center'
  $('#systemDock').hidden=true
@@ -99,7 +100,9 @@ async function visitMicro(id,point){
  $('#viewer').classList.remove('specimen')
  $('#viewer').classList.add('inside')
  host.style.transformOrigin=''
+ if(!replay)pushUndo(lastView)
  microTrail(id)
+ lastView={...captureView(),path:currentMicroPath.slice()}
  $('#fullNote').replaceChildren()
  $('#note').replaceChildren()
  $('#picked').innerHTML='<div id="microControls"></div><div class="frag">'+getMicroChildren(id).map(c=>btn(c.name,'visitMicro('+JSON.stringify(c.id)+')','primary')).join('')+'</div><article id="microInfo"><strong>'+n.name+'</strong> · <i>'+n.nameLatin+'</i><p>'+n.description+'</p><p>'+n.importance+'</p><small>Modelo didáctico · Escala normalizada por nivel</small></article>'+(microLessons[id]?btn('Hacer quiz de esta estructura','microQuiz(currentMicroNodeId)','soft'):'')
