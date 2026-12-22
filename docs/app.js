@@ -10,11 +10,13 @@ const stat=(v,k)=>'<div class="stat"><strong>'+v+'</strong><small>'+k+'</small><
 const day=(offset=0)=>{const d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
 const read=(k,f={})=>JSON.parse(localStorage.getItem('fra:'+k)||'null')??f
 const write=(k,v)=>localStorage.setItem('fra:'+k,JSON.stringify(v))
+const remembered=read('rememberSession',null)
+if(!sessionStorage.frAlias&&remembered){sessionStorage.frAlias=remembered.n;sessionStorage.frPro=remembered.pro||''}
 let alias=sessionStorage.frAlias||'visitante',tab=0,timer,toastTimer,screen=0,game,plan={}
 function empty(){return {days:{},reviews:{},done:[],master:{},xp:0,correct:0,total:0,minutes:10,seconds:0,roles:{},seen:[],layers:['esq'],pinned:[],club:'',history:[]}}
 let u=read('p:'+alias,empty())
 const save=()=>write('p:'+alias,u)
-const premium=()=>alias==='fr.castro'&&sessionStorage.frPro==='yes'||!!window.paid
+const premium=()=>(alias==='fr.castro'&&sessionStorage.frPro==='yes'||sessionStorage.frPro==='lifetime'&&alias!=='fr.castro')||!!window.paid
 const today=()=>u.days[day()]||{xp:0,time:0,count:0}
 function streak(){let i=u.days[day()]?0:1,n=0;while(u.days[day(-i++)])n++;return n}
 function week(p=u){let x=0;for(let i=0;i<=(new Date().getDay()+6)%7;i++)x+=p.days[day(-i)]?.xp||0;return x}
@@ -41,7 +43,7 @@ function page(title,html,back='home()',t=tab){
 function onboarding(n=0){
  const steps=[['¿Quién eres?',['Estudiante','Profesional','Curioso'],['graduation-cap','stethoscope','sparkles']],['¿Qué quieres aprender?',['Un sistema','Preparar un examen','Repasar'],['layers','clipboard-list','refresh-cw']],['¿Cuánto tiempo al día?',[5,10,15],['clock-3','target','zap']]]
  const [title,options,icons]=steps[n]
- show(`<div class="duo"><div class="flow"><div class="panel"><div class="overline">Tu plan personal · ${n+1} de 3</div><progress value="${n+1}" max="3"></progress><h1>${title}</h1><div class="list">${options.map((x,i)=>tile(icons[i],n===2?x+' minutos':x,[['Aprende paso a paso','Actualiza conocimientos','Descubre el cuerpo humano'],['Sigue el camino de aprendizaje','Practica casos clínicos','Vuelve a tus puntos débiles'],['Una sesión breve','Ritmo recomendado','Práctica intensiva']][n][i],'planChoice('+n+','+i+')')).join('')}</div></div>${btn(n?'Paso anterior':'Ya tengo cuenta',n?'onboarding('+(n-1)+')':'login()','quiet')}</div><section class="hero" style="min-height:325px"><div><div class="overline">Cuerpo Humano 3D</div><h1>Aprende con las manos.</h1><p>Gira el modelo y explora el cuerpo por capas.</p></div><div class="model" id="intro"></div></section></div>`,-1)
+ show(`<div class="duo"><div class="flow"><div class="panel"><div class="overline">Tu plan personal · ${n+1} de 3</div><progress value="${n+1}" max="3"></progress><h1>${title}</h1><div class="list">${options.map((x,i)=>tile(icons[i],n===2?x+' minutos':x,[['Aprende paso a paso','Actualiza conocimientos','Descubre el cuerpo humano'],['Sigue el camino de aprendizaje','Practica casos clínicos','Vuelve a tus puntos débiles'],['Una sesión breve','Ritmo recomendado','Práctica intensiva']][n][i],'planChoice('+n+','+i+')')).join('')}</div></div>${btn(n?'Paso anterior':'Ya tengo cuenta',n?'onboarding('+(n-1)+')':'login()','quiet')}</div><section class="hero" style="min-height:325px"><div><div class="overline">Cuerpo Humano 3D</div><h1>Explora el cuerpo humano</h1><p>Gira el modelo y explora el cuerpo por capas.</p></div><div class="model" id="intro"></div></section></div>`,-1)
  drawBody($('#intro'),{layers:[['esq','mus','ner'][n]],hero:true,angle:.32,close:true})
  window.planChoice=(step,i)=>{
   plan[['kind','goal','minutes'][step]]=options[i]
@@ -60,9 +62,9 @@ function home(){
  <section class="card"><div class="spread"><strong>Objetivo diario</strong><small>${Math.floor(today().time/60)} / ${u.minutes} min</small></div><progress value="${today().time}" max="${u.minutes*60}"></progress><div class="stats">${stat(streak(),'Días de racha')+stat(today().xp,'XP hoy')+stat(u.done.length+'/210','Lecciones')}</div></section>
  ${tile("rotate-3d","Cuerpo Humano 3D","Sistemas, regiones y órganos","atlas()")}
  ${tile("layers","Cuerpo Humano en Imagen Médica","TC axial, coronal y sagital","sections()")}
- ${tile('timer','Contrarreloj','10 preguntas · 60 segundos','sprint()')}
- ${tile('layers','Juegos de práctica','Pares, etiquetas, tarjetas y recorridos','gamesMenu()')}
- ${premium()?'':btn('Patrocinio propio · Conoce Premium','plans()','soft wide')}
+ ${tile('timer','Evaluación cronometrada','10 preguntas · 60 segundos','sprint()')}
+ ${tile('layers','Práctica interactiva','Pares, etiquetas, tarjetas y recorridos','gamesMenu()')}
+ ${premium()?'':btn('Ver funciones Premium','plans()','soft wide')}
  </div><section class="card"><div class="overline">Tu recorrido</div><h2>Aprende por sistemas</h2><div class="path">${route.map(m=>{
  const [s,i]=modules[m],n=completed(m),total=routeKeys(m).length,open=openModule(m)
  return btn('<span class="disc">'+icon(!open?'lock':n===total?'check':i)+'</span><div><strong>'+s+'</strong><small>'+n+' / '+total+' lecciones'+(open?'':' · Bloqueado')+'</small></div>'+icon('chevron-right'),'moduleView('+m+')','node '+(!open?'locked':n===total?'done':''))
@@ -70,7 +72,7 @@ function home(){
  drawBody($('#hero'),{layers:[modules[recommended][2]],close:true,angle:-.35,hero:true})
 }
 function gamesMenu(){
- page('Juegos de práctica','<div class="list">'+labs.map(([,title],i)=>row('Taller 3D · '+title,'labStart('+i+')','box')).join('')+['Toca la estructura','Etiqueta','Flashcards 3D','Memoria y función','Casos clínicos','Ordena el trayecto','Contrarreloj','Duelo local'].map((s,i)=>row(s,'practice('+i+')',['hand','target','rotate-3d','puzzle','stethoscope','route','timer','swords'][i])).join('')+'</div>')
+ page('Práctica interactiva','<div class="list">'+labs.map(([,title],i)=>row('Taller 3D · '+title,'labStart('+i+')','box')).join('')+['Toca la estructura','Etiqueta','Flashcards 3D','Memoria y función','Casos clínicos','Ordena el trayecto','Contrarreloj','Duelo local'].map((s,i)=>row(s,'practice('+i+')',['hand','target','rotate-3d','puzzle','stethoscope','route','timer','swords'][i])).join('')+'</div>')
 }
 const assetPromises={}
 async function assets(...files){

@@ -110,8 +110,8 @@ with sync_playwright() as pw:
  p.wait_for_selector('#slice0')
  p.wait_for_function("document.querySelector('#ctStatus').innerText.includes('520 × 552')")
  assert ev("masks.length===260*276*469")
- assert p.locator("#muscleList option").count()==11
- for i in range(80,90):
+ assert p.locator("#muscleList option").count()==40
+ for i in ev("[...presentTissues].filter(isMuscleCT)"):
   p.select_option("#muscleList",str(i))
   ev("stepSlice(2,1)")
   assert ev("tracked===tissueAt(scan.p)&&[0,1,2].every(i=>document.getElementById('slice'+i).tags.some(t=>t.id===tracked))")

@@ -49,7 +49,7 @@ function clear(){
  root?.clear()
 }
 window.clearScene=clear
-window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=false,hero=false,female=false,split=false,hidden=[],onlyPart=null,skinHit=null,preserve=false,slots=null,solved=false}={})=>{
+window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=false,hero=false,female=false,split=false,hidden=[],excluded=[],pose=null,onlyPart=null,skinHit=null,preserve=false,slots=null,solved=false}={})=>{
  const saved=preserve&&host===el&&controls&&cam&&root?{
   eye:cam.position.clone().sub(root.position),target:controls.target.clone().sub(root.position),
   pan:controls.mouseButtons.LEFT===T.MOUSE.PAN
@@ -81,13 +81,14 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   rim.position.set(-3,1,-2)
   scene.add(rim)
   const box=new T.Box3()
-  const objects=groups.flat().filter(m=>(ids?ids.includes(m.userData.c):layers.includes(ANAT_DATA.concepts[m.userData.c].s))&&!hidden.includes(m.userData.c)&&(!onlyPart||m.userData.id===onlyPart)).map(o=>o.clone())
+  const objects=groups.flat().filter(m=>(ids?ids.includes(m.userData.c):layers.includes(ANAT_DATA.concepts[m.userData.c].s))&&!excluded.includes(m.userData.id)&&!hidden.includes(m.userData.c)&&(!onlyPart||m.userData.id===onlyPart)).map(o=>o.clone())
 
   if(split){
    const visible=slots||[...new Set(objects.map(o=>o.userData.c))]
    const columns=Math.ceil(Math.sqrt(visible.length))
    visible.forEach((id,i)=>{
     const meshes=objects.filter(o=>o.userData.c===id)
+    if(!meshes.length)return
     const bounds=new T.Box3()
     meshes.forEach(o=>bounds.expandByObject(o,true))
     const offset=bounds.getCenter(new T.Vector3()).negate()
@@ -208,12 +209,21 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
    render()
   }
   frame()
-  if(saved){
+  if(pose){
+   cam.position.fromArray(pose).add(root.position)
+   controls.target.fromArray(pose,3).add(root.position)
+   controls.update()
+  }else if(saved){
    cam.position.copy(saved.eye).add(root.position)
    controls.target.copy(saved.target).add(root.position)
    controls.update()
   }
   window.cameraPose=()=>[...cam.position.clone().sub(root.position).toArray(),...controls.target.clone().sub(root.position).toArray()]
+  let initialPose
+  if(!hero){
+   controls.addEventListener("start",()=>initialPose=window.cameraPose())
+   controls.addEventListener("end",()=>window.recordAtlasPose?.(initialPose))
+  }
   paint(highlight)
   observer=new ResizeObserver(()=>{
    const w=el.clientWidth,h=el.clientHeight
@@ -319,6 +329,7 @@ window.microStage=build=>{
  root.traverse(o=>{
   if(!o.isMesh||seen.has(o.material))return
   seen.add(o.material)
+  if(!o.material.isMeshStandardMaterial)return
   o.material.roughness=.44
   o.material.onBeforeCompile=shader=>{
    shader.vertexShader='varying vec3 tissue;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntissue=(modelMatrix*vec4(position,1.)).xyz;')
@@ -380,7 +391,7 @@ window.microStage=build=>{
   }
   if(!hits.length||controls.mouseButtons.LEFT===T.MOUSE.PAN)return
   const point=100*(e.clientX-rect.left)/rect.width+'% '+100*(e.clientY-rect.top)/rect.height+'%'
-  model.pick(hits.map(hit=>hit.object.userData.key).filter(Boolean),point)
+  model.pick(hits.map(hit=>hit.object.userData.key).filter(Boolean),point,hits)
  }
  stopMicro=()=>{
   cancelAnimationFrame(frame)
@@ -389,5 +400,26 @@ window.microStage=build=>{
   root.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.isMesh){resources.add(o.geometry);resources.add(o.material)}})
   resources.forEach(o=>o.dispose())
   canvas.onpointerdown=canvas.onpointerup=null
+ }
+}
+
+// Approach the actual hit in world space before exchanging scales.
+window.approachSurface=async point=>{
+ if(!cam||!root||!controls||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const camera=cam,orbit=controls,start=performance.now(),from=cam.position.clone()
+ const [x,y]=(point||'50% 50%').split(' ').map(parseFloat)
+ const ray=new T.Raycaster()
+ ray.setFromCamera(new T.Vector2(x/50-1,1-y/50),camera)
+ const destination=ray.intersectObject(root,true).find(h=>h.object.isMesh&&h.object.visible)?.point||orbit.target.clone()
+ const target=orbit.target.clone()
+ while(camera===cam&&orbit===controls){
+  const t=Math.min(1,(performance.now()-start)/320)
+  const progress=t*t*(3-2*t)
+  camera.position.lerpVectors(from,destination,progress*.8)
+  orbit.target.lerpVectors(target,destination,progress)
+  camera.lookAt(orbit.target)
+  renderer.render(scene,camera)
+  if(t>=1)break
+  await new Promise(requestAnimationFrame)
  }
 }

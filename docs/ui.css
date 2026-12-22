@@ -261,7 +261,7 @@ body.night{--correct:#8df2b0;--correct-bg:#123c2e}
 #viewer:is(.inside,.specimen) #body3{background:radial-gradient(ellipse at 47% 44%,#472835,#161422 68%,#090b14);height:clamp(360px,58dvh,750px)}
 #viewer:is(.inside,.specimen):is(.maximized,:fullscreen) #body3{height:auto;flex:1;min-height:210px}
 #body3 canvas{transition:transform .32s ease-in;transform-origin:inherit}
-#body3.changing canvas{transform:scale(2.6)}
+#body3.changing{transition:opacity 120ms 200ms}
 .nextScale{pointer-events:none;position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;font-size:.81rem;text-align:center;color:white;background:#100e19d9;padding:8px 12px;border-radius:20px;border:1px solid #ffffff4a}
 #microTrail{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 #microTrail button{color:var(--sea);min-height:36px}
@@ -269,3 +269,74 @@ body.night{--correct:#8df2b0;--correct-bg:#123c2e}
 @media(prefers-reduced-motion:reduce){#body3.changing canvas{transform:none}#body3,#body3 canvas{transition:none}}
 .heartSlice{width:100%;display:grid;gap:4px;font-size:.85rem}
 .heartSlice input{width:100%;accent-color:var(--sea)}
+/* Study workspace */
+body:not(.night){--ink:#252933;--sub:#596170;--bg:#f5f6f8;--line:#e1e4ea;--shadow:0 3px 16px #19263808}
+body:not(.night,.contrast){--sea:#98323b;--pale:#fbebec}
+h1,h2,h3{line-height:1.18;letter-spacing:-.018em;text-wrap:balance}
+button,select,input,textarea{border-radius:11px}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3989c9;outline-offset:3px}
+.card,.panel,.tile,.node,.atlasSide,#viewer{box-shadow:var(--shadow);border:1px solid var(--line)}
+summary{font-weight:600;cursor:pointer}
+.remember{display:flex;align-items:center;gap:10px}
+#auth input{margin:0}
+#auth small:empty{display:none}
+#auth #error{color:var(--bad)}
+.historyBar,.ctToolbar,.proteinMode,.zoomCT,#planeButtons{display:flex;align-items:center;gap:5px}
+.historyBar,.ctToolbar{justify-content:space-between;flex-wrap:wrap}
+.historyBar{padding-bottom:6px;border-bottom:1px solid var(--line)}
+.historyBar button,.ctToolbar button,#viewer .tools button,.angles button,.proteinMode button,#follow button{min-height:38px;padding:7px 11px;font-size:.87rem}
+.historyBar button:not(:last-child){border-color:transparent;color:var(--sea)}
+.historyBar button:last-child{margin-left:auto}
+#viewer .angles{background:var(--bg);border-radius:11px;padding:4px}
+#viewer .angles button{background:none;border:0;flex:auto;color:var(--sub)}
+#viewer .model{border-radius:12px}
+#cuts details{background:var(--paper);margin:12px 0;border:1px solid var(--line);padding:13px;border-radius:12px}
+#cuts details[open] summary{margin-bottom:12px}
+#layerButtons .frag{padding:6px 0}
+#layerButtons summary{color:var(--sea)}
+#layerButtons details+details{border-top:1px solid var(--line)}
+#picked .actions{justify-content:center}
+#microControls p{margin:8px 0}
+#residue{padding:8px;background:var(--bg);border-radius:8px}
+.journeys{padding:11px 15px;background:linear-gradient(110deg,#392932,#6c3039)}
+.journeys>div+div{display:flex;flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}
+.journeys button.quiet{flex:auto;white-space:nowrap;font-size:.9rem;min-height:38px;padding:7px 12px}
+#ctWorkspace{position:relative;max-width:100%}
+.ctToolbar{margin:6px 0}
+.ctToolbar .selected,.proteinMode .selected{background:var(--sea);color:var(--paper)}
+#ctWorkspace .ctPanel{background:none;box-shadow:none;border:none;padding:3px 0}
+#ctWorkspace .ctPanel details{margin:4px 0}
+.ctPick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#follow{display:contents}
+#follow .line,#follow small{grid-column:1/-1}
+#follow small:empty{display:none}
+.ctPick select,#muscleList{min-width:0;border:1px solid var(--line);padding:10px 6px;margin:0}
+#trackName{padding:3px 0;color:var(--sea)}
+#trackName:empty{display:none}
+#ctStatus{font-size:.88rem;color:var(--sub);padding:5px 0 0}
+#ctWorkspace .slice .line button{min-height:40px;white-space:nowrap;font-size:.84rem;padding:7px}
+#ctWorkspace .slice input{margin:0}
+#ctWorkspace .slice canvas{max-height:72dvh;width:auto;max-width:100%;margin:auto}
+#ctWorkspace:is(:fullscreen,.expanded){position:fixed;inset:0;z-index:10000;background:var(--bg);overflow:auto;padding:12px}
+#ctWorkspace:is(:fullscreen,.expanded) .ctToolbar:first-child{position:sticky;top:0;z-index:1;background:var(--bg);padding-bottom:6px}
+#ctWorkspace:is(:fullscreen,.expanded) .ctPanel:not(:has(details[open])),#ctWorkspace:is(:fullscreen,.expanded)>small{display:none}
+#ctWorkspace:is(:fullscreen,.expanded) .ctgrid.single{grid-template-columns:1fr}
+#ctWorkspace:is(:fullscreen,.expanded) .slice canvas{max-height:81dvh}
+#ctWorkspace:is(:fullscreen,.expanded) .slice{padding:10px}
+#ctWorkspace:is(:fullscreen,.expanded) .slice .line{position:sticky;bottom:0;background:#070e17;padding:5px}
+@media(max-width:640px){
+ .historyBar button,.ctToolbar button,#viewer .tools button,#viewer .angles button,#planeButtons button{font-size:.8rem;padding:6px 8px;min-height:38px}
+ .ctToolbar,.historyBar{gap:3px}
+ .ctToolbar #planeButtons{width:100%;gap:3px}
+ #planeButtons button{flex:auto}
+ .ctToolbar:first-child{display:contents}
+ #ctExpand{margin:6px 0}
+ .ctPick select{font-size:.87rem}
+ #ctWorkspace .slice{padding:9px}
+ #ctWorkspace .slice .line{gap:4px}
+ #viewer .actions{flex-wrap:wrap}
+ #viewer .model{height:48dvh}
+ .atlasTitle h1{font-size:1.4rem}
+ #viewer:is(:fullscreen,.maximized){display:flex;flex-direction:column;overflow:auto}
+ .journeys{padding:10px}
+}

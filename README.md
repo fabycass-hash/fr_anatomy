@@ -91,3 +91,11 @@ Abrir `edicion9.html` para activar la caché `fr-atlas-v9-journeys`. Con acceso 
 - Modelos de entrada del atlas local y dos vistas de referencia adicionales con 141 mallas BodyParts3D, acreditadas en docs/CREDITS.txt. Las escenas microscópicas se generan en Three.js. No hay registro geométrico continuo ni correspondencia clínica entre una coordenada de una malla y un espécimen microscópico. Algunas transiciones muestran relaciones entre células o cambios a una escala mayor.
 - Para regenerar la selección, obtener de ashemag/human-atlas en el commit indicado en los créditos los archivos public/models/atlas.json, body-8.bin y body-9.bin. Guardarlos como body9.json, bp8.bin y bp9.bin en una carpeta temporal y ejecutar `python tools/bodyparts9.py CARPETA`. Este paso ya está resuelto en la distribución.
 - Ejecutar `npm run build`, `node tools/check.mjs`, `node tools/check_tracks.mjs`, `python tools/test_atlas.py` y `python tools/test_journeys.py`.
+
+## Evaluación 10
+
+En el atlas, Ocultar ofrece los lados que tienen mallas independientes. El historial conserva hasta 50 pasos durante la exploración. En el interior, las migas permiten cambiar de escala. Las superficies moleculares aproximan el contorno a partir de carbonos alfa de 1ATN y 1MYS. Para regenerarlas, ejecutar `python tools/molecules.py 1atn.pdb 1mys.pdb` con NumPy, SciPy y scikit-image. Ver los límites de los modelos en docs/CREDITS.txt.
+
+La TC incorpora 29 grupos adicionales de cabeza y cuello, para un total de 147 etiquetas y 39 opciones en el selector muscular, contando lados por separado. Sobre la base de la edición 6, extraer los modelos TotalSegmentator v2.3.0-weights en una carpeta y ejecutar `python tools/segment_neck.py ct.npy carpeta ID` para cada ID 777, 778 y 779. Ejecutar después `python tools/merge_neck.py /tmp/mask6.npy carpeta` y `node tools/check_tracks.mjs`. Las etiquetas son aproximaciones educativas.
+
+Los perfiles se conservan en el dispositivo. La opción Recordar mantiene la sesión hasta salir o borrar datos. El guardado de claves depende del gestor del navegador. Evitar esta opción en equipos compartidos. Conservar las entradas de docs/owner.js al actualizar. El acceso local sin caducidad no proporciona autenticación de servidor.

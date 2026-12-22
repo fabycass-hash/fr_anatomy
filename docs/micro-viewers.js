@@ -59,17 +59,71 @@ function CellViewer(g,{nucleus=true,mitochondriaCount=12,color=red,cardiac=false
   oval(null,amber,(cardiac?.78:.35)*Math.cos(a),.186*Math.sin(a),.22,.054,.024,.023).rotation.z=a
  }
 }
-function ProteinViewer({oval},id){
- for(const s of [-1,1]){
-  for(let j=0;j<34;j++){
-   const a=j*.49,r=id==='actin'?.112:.048
-   oval(null,id==='actin'?pink:purple,j*.056-.98,s*r*Math.sin(a),s*r*Math.cos(a),r,r,r)
+function ProteinViewer({T,root},id,render){
+ const {verts,faces,atoms,nearest,scale}=proteins[id]
+ const decode=(s,Type=Uint16Array)=>new Type(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer)
+ const geo=new T.BufferGeometry()
+ const xyz=Float32Array.from(decode(verts,Int16Array),n=>n/30000)
+ geo.setAttribute('position',new T.BufferAttribute(xyz,3))
+ geo.setIndex(new T.BufferAttribute(decode(faces),1))
+ geo.computeVertexNormals()
+ const ids=decode(nearest),palette=id==='actin'?[0xa72749,0xf48563,0xffca85]:[0x4e458e,0x9684d0,0xe5b1da]
+ const ramp=palette.map(v=>new T.Color(v))
+ const points=atoms.map(a=>new T.Vector3(...a.slice(3)))
+ const colors=atoms.map(([c],i)=>{
+  if(c==='B')return new T.Color(0x3abcae)
+  if(c==='C')return new T.Color(0xf3af54)
+  const t=i/(id==='actin'?370:799)*2
+  return ramp[t<1?0:1].clone().lerp(ramp[t<1?1:2],t%1||Number(t===2))
+ })
+ const rgb=new Float32Array(ids.length*3)
+ ids.forEach((k,i)=>colors[k].toArray(rgb,i*3))
+ geo.setAttribute('color',new T.BufferAttribute(rgb,3))
+ const shell=new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.45}))
+ root.add(shell)
+ const trace=new T.Group()
+ root.add(trace)
+ let begin=0
+ for(let i=1;i<=points.length;i++){
+  if(i<points.length&&atoms[i][0]===atoms[i-1][0]&&points[i].distanceTo(points[i-1])<4.6*scale)continue
+  if(i-begin>=2){
+   const curve=new T.CatmullRomCurve3(points.slice(begin,i))
+   const tube=new T.TubeGeometry(curve,(i-begin)*4,scale*.67,8,false)
+   const attr=tube.getAttribute('position'),shades=new Float32Array(attr.count*3)
+   for(let j=0;j<attr.count;j++)colors[Math.min(i-1,begin+Math.floor(j/36))].toArray(shades,j*3)
+   tube.setAttribute('color',new T.BufferAttribute(shades,3))
+   trace.add(new T.Mesh(tube,new T.MeshStandardMaterial({vertexColors:true})))
   }
-  if(id==='myosin'){
-   oval(null,purple,.88,s*.14,0,.23,.06,.07).rotation.z=s*.84
-   oval(null,0xa765e8,.75,s*.34,0,.21,.13,.13).rotation.z=-s*.35
-  }
+  begin=i
  }
+ const marker=new T.Mesh(new T.SphereGeometry(scale*1.4,20,14),new T.MeshBasicMaterial({color:0x68fff2,depthTest:false}))
+ marker.renderOrder=4;marker.visible=false;root.add(marker)
+ const modes=['Superficie','Traza Cα','Ambas']
+ const title=id==='actin'?'Actina G · 1ATN · cadena A':'Miosina S1 · 1MYS · cadenas A, B y C'
+ $('#microControls').innerHTML='<div class="proteinMode"></div><p><strong>'+title+'</strong> · '+atoms.length+' carbonos alfa</p><div id="residue">Toca la proteína para localizar un residuo.</div><small>Coordenadas experimentales de referencia. La superficie es una envolvente aproximada de la traza Cα.</small>'
+ function mode(i){
+  trace.visible=i!==0;shell.visible=i!==1
+  shell.material.transparent=i===2;shell.material.opacity=i===2?.21:1;shell.material.depthWrite=i!==2
+  shell.material.needsUpdate=true
+  for(const [j,b] of [...$('.proteinMode').children].entries())b.classList.toggle('selected',j===i)
+ }
+ modes.forEach((name,i)=>{
+  const b=document.createElement('button')
+  b.textContent=name;b.onclick=()=>{mode(i);render()}
+  $('.proteinMode').append(b)
+ })
+ mode(0)
+ return {pick(keys,origin,hits){
+  const hit=hits.find(h=>h.object!==marker&&h.object.visible&&h.object.parent.visible)
+  if(!hit)return
+  const p=root.worldToLocal(hit.point.clone())
+  let nearest=0
+  points.forEach((v,i)=>{if(v.distanceToSquared(p)<points[nearest].distanceToSquared(p))nearest=i})
+  marker.position.copy(points[nearest]);marker.visible=true
+  const [chain,name,index]=atoms[nearest]
+  $('#residue').textContent='Cadena '+chain+' · '+name+' '+index+' · Cα más cercano'
+  render()
+ }}
 }
 function SarcomereViewer(g,render){
  const {block,rod,oval,T}=g
@@ -175,7 +229,7 @@ function MicroExplorer(node){
   if(node.level===2)TissueViewer(g,node.id)
   if(node.id==="osteocyte")CellViewer(g,{mitochondriaCount:6,color:0x519caa})
   if(node.id==="cardiomyocyte")CellViewer(g,{cardiac:node.id==='cardiomyocyte',mitochondriaCount:node.id==='osteocyte'?6:14,color:node.id==='osteocyte'?0x519caa:red})
-  if(node.level===5)ProteinViewer(g,node.id)
+  if(node.level===5)return ProteinViewer(g,node.id,render)
   return {pick(keys,point){const key=keys.find(k=>node.childrenIds.includes(k))||node.childrenIds[0];if(key)visitMicro(key,point)}}
  })
 }
