@@ -13,6 +13,12 @@ function model(key){
   g.scene.traverse(o=>{
    if(!o.isMesh)return
    let parent=o
+   if(key==='Osteology'||key==='OrganRefs'){
+    const [,id,sd]=/^Bone(\d+)([DI]?)$/.exec(o.name)
+    const ref=ANAT_DATA.parts.find(p=>p.c===+id&&(p.sd||'')===sd)
+    if(!ref)throw Error(o.name)
+    parts.set(key+':'+o.name,ref)
+   }
    while(parent&&!parts.has(parent.name)&&!parts.has(key+":"+parent.name))parent=parent.parent
    if(!parent)throw Error('Pieza sin referencia')
    const part=parts.get(key+":"+parent.name)||parts.get(parent.name)
@@ -150,8 +156,56 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
     anchors.push({dot,point})
    }
   }
+  const measures=[]
+  let measuring=false,output
+  if(!hero&&!split&&el.id==='body3'&&hit){
+   const button=document.createElement('button')
+   button.className='measureButton'
+   button.textContent='Medir'
+   output=document.createElement('span')
+   output.className='measureResult'
+   output.hidden=true
+   button.onclick=()=>{
+    measuring=!measuring
+    measures.splice(0).forEach(m=>m.pin.remove())
+    button.textContent=measuring?'Salir de medición':'Medir'
+    output.hidden=!measuring
+    output.textContent='Toca dos puntos de la superficie'
+   }
+   el.append(button,output)
+  }
+  function measure(point){
+   if(measures.length===2)measures.splice(0).forEach(m=>m.pin.remove())
+   const pin=document.createElement('span')
+   pin.className='distancePin'
+   pin.textContent=measures.length?'B':'A'
+   el.append(pin)
+   measures.push({point,pin})
+   output.textContent=measures.length===1?'Toca el segundo punto':(1000*point.distanceTo(measures[0].point)).toFixed(1)+' mm · distancia recta en el modelo'
+   render()
+  }
   let pointer
+  if(output){
+   const ruler=document.createElement('small')
+   ruler.className='scaleBar'
+   el.append(ruler)
+   pointer=null
+  }
   const render=()=>{
+   const ruler=el.querySelector('.scaleBar')
+   if(ruler){
+    const mm=2000*cam.position.distanceTo(controls.target)*Math.tan(cam.fov*Math.PI/360)/Math.max(1,el.clientHeight)
+    const unit=10**Math.floor(Math.log10(mm*76))
+    const span=[5,2,1].find(v=>v*unit<=mm*76)*unit
+    ruler.style.width=span/mm+'px'
+    ruler.textContent=Number(span.toPrecision(3))+' mm'
+    ruler.title='Escala del modelo en el plano de enfoque'
+   }
+   for(const {point,pin} of measures){
+    const q=point.clone().project(cam)
+    pin.style.left=(q.x+1)*50+'%';pin.style.top=(1-q.y)*50+'%'
+    pin.hidden=q.z>1||q.z< -1
+   }
    if(pointer){
     const v=pointer.pos.clone().project(cam)
     pointer.el.style.left=(v.x+1)*50+'%'
@@ -255,25 +309,41 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
    controls.update();render()
   }
   // Landmarks are surface references, not boundaries of segmented bones.
-  window.focusLandmark=(id,sd,[lateral,height,depth])=>{
-   const obj=objects.find(o=>o.userData.c===id&&o.userData.sd===sd)
+  window.focusLandmark=(id,sd,row)=>{
+   const obj=objects.find(o=>o.userData.c===id&&(o.userData.sd||'')===sd)
    if(!obj)return
-   const box=new T.Box3().setFromObject(obj,true),size=box.getSize(new T.Vector3())
-   const target=size.clone().multiply(new T.Vector3(sd==='I'?lateral:1-lateral,height,depth)).add(box.min)
-   const v=new T.Vector3(),pos=obj.geometry.attributes.position
-   let best=Infinity
-   for(let j=0;j<pos.count;j++){
-    v.fromBufferAttribute(pos,j).applyMatrix4(obj.matrixWorld)
-    const dist=v.distanceToSquared(target)
-    if(dist<best){best=dist;controls.target.copy(v)}
+   const [position,direction]=row.points[sd]
+   root.updateMatrixWorld(true)
+   const target=new T.Vector3(...position).add(root.position)
+   const dir=new T.Vector3(...direction).normalize()
+   const vertex=new T.Vector3()
+   const vertices=o=>o.geometry.attributes.position
+   const nearest=(o,q)=>{
+    let best=Infinity,result=new T.Vector3()
+    for(let i=0;i<vertices(o).count;i++){
+     vertex.fromBufferAttribute(vertices(o),i).applyMatrix4(o.matrixWorld)
+     const d=vertex.distanceToSquared(q)
+     if(d<best){best=d;result.copy(vertex)}
+    }
+    return result
    }
+   if(row.other){
+    const adjacent=objects.find(o=>o!==obj&&o.userData.c===row.other)
+    if(!adjacent)return
+    let a=nearest(obj,target),b=nearest(adjacent,a)
+    for(let n=0;n<3;n++){a=nearest(obj,b);b=nearest(adjacent,a)}
+    target.lerpVectors(a,b,.5)
+    adjacent.material.color.set('#a9c9d1')
+   }else if(row.manual&&!row.opening)target.copy(nearest(obj,target))
    const mark=document.createElement('span')
    mark.className='boneTarget'
+   mark.title=row.name
    el.append(mark)
-   pointer={pos:controls.target.clone(),el:mark}
-   const d=size.length()*.57
-   cam.position.copy(controls.target);cam.position.z+=depth<.45?-d:d
-   if(id===194&&(lateral<.39||lateral>.9)&&height<.15)cam.position.x+=(sd==="I"?1:-1)*(lateral<.39?-d:d)
+   pointer={pos:target,el:mark}
+   const size=new T.Box3().setFromObject(obj,true).getSize(new T.Vector3())
+   const d=T.MathUtils.clamp(size.length()*1.25,.15,.4)
+   controls.target.copy(target)
+   cam.position.copy(target).addScaledVector(dir,d)
    controls.update();render()
   }
   let down
@@ -283,6 +353,12 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   canvas.onpointerup=e=>{
    if(controls.mouseButtons.LEFT===T.MOUSE.PAN||!hit||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return
    const r=canvas.getBoundingClientRect(),ray=new T.Raycaster()
+   if(measuring){
+    ray.setFromCamera({x:(e.clientX-r.left)*2/r.width-1,y:1-(e.clientY-r.top)*2/r.height},cam)
+    const selected=ray.intersectObjects(objects.filter(o=>o.visible),false)[0]
+    if(selected)measure(selected.point)
+    return
+   }
    const hits=new Map()
    const sample=(x,y)=>{
     ray.setFromCamera({x:(e.clientX+x-r.left)*2/r.width-1,y:1-(e.clientY+y-r.top)*2/r.height},cam)
@@ -335,7 +411,7 @@ window.microStage=build=>{
  root.traverse(o=>{
   if(!o.isMesh||seen.has(o.material))return
   seen.add(o.material)
-  if(!o.material.isMeshStandardMaterial)return
+  if(!o.material.isMeshStandardMaterial||o.isInstancedMesh)return
   o.material.roughness=.44
   o.material.onBeforeCompile=shader=>{
    shader.vertexShader='varying vec3 tissue;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntissue=(modelMatrix*vec4(position,1.)).xyz;')
@@ -391,7 +467,7 @@ window.microStage=build=>{
  const started=performance.now()
  function enter(now){
   const t=Math.max(0,1-(now-started)/480)
-  cam.position.z=distance()*(1+.74*t*t)
+  cam.position.z=distance()*Math.pow(1.8,t*t*t*(10-15*t+6*t*t))
   controls.update();render()
   if(t)frame=requestAnimationFrame(enter)
  }
@@ -430,12 +506,12 @@ window.approachSurface=async point=>{
  const [x,y]=(point||'50% 50%').split(' ').map(parseFloat)
  const ray=new T.Raycaster()
  ray.setFromCamera(new T.Vector2(x/50-1,1-y/50),camera)
- const destination=ray.intersectObject(root,true).find(h=>h.object.isMesh&&h.object.visible)?.point||orbit.target.clone()
+ const destination=ray.intersectObject(root,true).find(h=>h.object.isMesh&&h.object.visible&&h.object.parent.visible)?.point||orbit.target.clone()
  const target=orbit.target.clone()
  while(camera===cam&&orbit===controls){
   const t=Math.min(1,(performance.now()-start)/490)
-  const progress=t*t*(3-2*t)
-  camera.position.lerpVectors(from,destination,progress*.92)
+  const progress=t*t*t*(10+t*(-15+6*t))
+  camera.position.lerpVectors(from,destination,1-Math.pow(.08,progress))
   orbit.target.lerpVectors(target,destination,progress)
   camera.lookAt(orbit.target)
   renderer.render(scene,camera)

@@ -1,7 +1,7 @@
 // The last rendered state is kept separately from the edits awaiting a redraw.
 let hiddenMeshes=[],undoAtlas=[],redoAtlas=[],lastView=null,restoringView=null
 function captureView(){
- return {layers:[...layers],zone,organ,hiddenStructures:[...hiddenStructures],hiddenMeshes:[...hiddenMeshes],
+ return {activeReparo,layers:[...layers],zone,organ,hiddenStructures:[...hiddenStructures],hiddenMeshes:[...hiddenMeshes],
   splitView,alone,sidePart,piece,selectedMesh,female:!!u.female}
 }
 function poseForView(){
@@ -46,7 +46,7 @@ function historyMove(forward=false){
 }
 function applyView(){
  const t=restoringView
- layers=t.layers.slice();hiddenStructures=t.hiddenStructures.slice();hiddenMeshes=t.hiddenMeshes.slice()
+ activeReparo=t.activeReparo;layers=t.layers.slice();hiddenStructures=t.hiddenStructures.slice();hiddenMeshes=t.hiddenMeshes.slice()
  splitView=t.splitView;alone=t.alone;sidePart=t.sidePart;piece=t.piece;selectedMesh=t.selectedMesh
 }
 function sideParts(i){return parts.filter(p=>p.c===i&&(p.sd==='I'||p.sd==='D'))}

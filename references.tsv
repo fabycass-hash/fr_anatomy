@@ -1,0 +1,640 @@
+Estructura	Referencia	Tipo	Lados	Latín
+Lóbulo inferior del pulmón izquierdo	Fisura oblicua del pulmón izquierdo	Z-Anatomy		Fissura obliqua pulmonis sinistri
+Lóbulo inferior del pulmón izquierdo	Segmento basal anterior del pulmón izquierdo SVIII	Z-Anatomy		Segmentum basale anterius pulmonis sinistri (SVIII)
+Lóbulo inferior del pulmón izquierdo	Segmento basal lateral del pulmón izquierdo SIX	Z-Anatomy		Segmentum basale laterale pulmonis sinistri (SIX)
+Lóbulo inferior del pulmón izquierdo	Segmento basal medial del pulmón izquierdo SVII	Z-Anatomy		Segmentum basale mediale pulmonis sinistri (SVII)
+Lóbulo inferior del pulmón izquierdo	Segmento basal posterior del pulmón izquierdo SX	Z-Anatomy		Segmentum basale posterius pulmonis sinistri (SX)
+Lóbulo inferior del pulmón izquierdo	Segmento superior del pulmón izquierdo SVI	Z-Anatomy		Segmentum superius pulmonis sinistri (SVI)
+Lóbulo inferior del pulmón derecho	Base del pulmón	Z-Anatomy		Basis pulmonis
+Lóbulo inferior del pulmón derecho	Cara diafragmática del pulmón	Z-Anatomy		Facies diaphragmatica pulmonis
+Lóbulo inferior del pulmón derecho	Cara medial del pulmón	Z-Anatomy		Facies medialis pulmonis
+Lóbulo inferior del pulmón derecho	Fisura oblicua del pulmón derecho	Z-Anatomy		Fissura obliqua pulmonis dextri
+Lóbulo inferior del pulmón derecho	Lóbulo del pulmón	Z-Anatomy		Lobus pulmonis
+Lóbulo inferior del pulmón derecho	Segmento basal anterior del pulmón derecho SVIII	Z-Anatomy		Segmentum basale anterius pulmonis dextri (SVIII)
+Lóbulo inferior del pulmón derecho	Segmento basal lateral del pulmón derecho SIX	Z-Anatomy		Segmentum basale laterale pulmonis dextri (SIX)
+Lóbulo inferior del pulmón derecho	Segmento basal medial del pulmón derecho SVII	Z-Anatomy		Segmentum basale mediale pulmonis dextri (SVII)
+Lóbulo inferior del pulmón derecho	Segmento basal posterior del pulmón derecho SX	Z-Anatomy		Segmentum basale posterius pulmonis dextri (SX)
+Lóbulo inferior del pulmón derecho	Segmento superior del pulmón derecho SVI	Z-Anatomy		Segmentum superius pulmonis dextri (SVI)
+Lóbulo medio del pulmón derecho	Cara interlobar del pulmón	Z-Anatomy		Facies interlobaris pulmonis
+Lóbulo medio del pulmón derecho	Fisura horizontal del pulmón derecho	Z-Anatomy		Fissura horizontalis pulmonis dextri
+Lóbulo medio del pulmón derecho	Margen inferior del pulmón	Z-Anatomy		Margo inferior pulmonis
+Lóbulo medio del pulmón derecho	Segmento lateral del pulmón derecho SIV	Z-Anatomy		Segmentum laterale pulmonis dextri (SIV)
+Lóbulo medio del pulmón derecho	Segmento medial del pulmón derecho SV	Z-Anatomy		Segmentum mediale pulmonis dextri (SV)
+Lóbulo superior del pulmón izquierdo	Incisura cardíaca del pulmón izquierdo	Z-Anatomy		Incisura cardiaca pulmonis sinistri
+Lóbulo superior del pulmón izquierdo	Lingula del pulmón izquierdo	Z-Anatomy		Lingula pulmonis sinistri
+Lóbulo superior del pulmón izquierdo	Segmento anterior del pulmón izquierdo SIII	Z-Anatomy		Segmentum anterius pulmonis sinistri (SIII)
+Lóbulo superior del pulmón izquierdo	Segmento apicoposterior del pulmón izquierdo SI+SII	Z-Anatomy		Segmentum apicoposterius pulmonis sinistri (SI+SII)
+Lóbulo superior del pulmón izquierdo	Segmento lingular inferior del pulmón izquierdo SV	Z-Anatomy		Segmentum lingulare inferius pulmonis sinistri (SV)
+Lóbulo superior del pulmón izquierdo	Segmento lingular superior del pulmón izquierdo SIV	Z-Anatomy		Segmentum lingulare superius pulmonis sinistri (SIV)
+Lóbulo superior del pulmón derecho	Ápice del pulmón	Z-Anatomy		Apex pulmonis
+Lóbulo superior del pulmón derecho	Cara costal del pulmón	Z-Anatomy		Facies costalis pulmonis
+Lóbulo superior del pulmón derecho	Cara mediastínica del pulmón	Z-Anatomy		Facies mediastinalis pulmonis
+Lóbulo superior del pulmón derecho	Hilio de pulmón	Z-Anatomy		Hilum pulmonis
+Lóbulo superior del pulmón derecho	Impresión cardíaca de pulmón	Z-Anatomy		Impressio cardiaca pulmonis
+Lóbulo superior del pulmón derecho	Margen anterior del pulmón	Z-Anatomy		Margo anterior pulmonis
+Lóbulo superior del pulmón derecho	Raíz de pulmón	Z-Anatomy		Radix pulmonis
+Lóbulo superior del pulmón derecho	Segmento anterior del pulmón derecho SIII	Z-Anatomy		Segmentum anterius pulmonis dextri (SIII)
+Lóbulo superior del pulmón derecho	Segmento apical del pulmón derecho SI	Z-Anatomy		Segmentum apicale pulmonis dextri (SI)
+Lóbulo superior del pulmón derecho	Segmento posterior del pulmón derecho SII	Z-Anatomy		Segmentum posterius pulmonis dextri (SII)
+Glándula suprarrenal	Cara anterior de la glándula suprarrenal	Z-Anatomy	D	Facies anterior glandulae suprarenalis
+Glándula suprarrenal	Cara posterior de la glándula suprarrenal	Z-Anatomy	D	Facies posterior glandulae suprarenalis
+Glándula suprarrenal	Cara renal de la glándula suprarrenal	Z-Anatomy	D	Facies renalis glandulae suprarenalis
+Glándula suprarrenal	Hilio de la glándula suprarrenal	Z-Anatomy	D	Hilum glandulae suprarenalis
+Glándula suprarrenal	Margen medial de la glándula suprarrenal	Z-Anatomy	D	Margo medialis glandulae suprarenalis
+Glándula suprarrenal	Margen superior de la glándula suprarrenal	Z-Anatomy	D	Margo superior glandulae suprarenalis
+Atlas (C1)	Arco anterior del atlas	Z-Anatomy		Arcus anterior atlantis
+Atlas (C1)	Arco posterior del atlas	Z-Anatomy		Arcus posterior atlantis
+Atlas (C1)	Canal de la arteria vertebral	Z-Anatomy		(Canalis arteriae vertebralis)
+Atlas (C1)	Cara articular inferior del atlas	Z-Anatomy		Facies articularis inferior atlantis
+Atlas (C1)	Cara articular para el diente	Z-Anatomy		Fovea dentis
+Atlas (C1)	Cara articular superior del atlas	Z-Anatomy		Facies articularis superior atlantis
+Atlas (C1)	Foramen transverso	Región aproximada		—
+Atlas (C1)	Foramen vertebral	Región aproximada		—
+Atlas (C1)	Masa lateral	Z-Anatomy		Massa lateralis atlantis
+Atlas (C1)	Proceso transverso	Región aproximada		—
+Atlas (C1)	Surco de la arteria vertebral	Z-Anatomy		Sulcus arteriae vertebralis
+Atlas (C1)	Tubérculo anterior del atlas	Z-Anatomy		Tuberculum anterius atlantis
+Atlas (C1)	Tubérculo del ligamento transverso	Z-Anatomy		Tuberculum ligamenti transversi
+Atlas (C1)	Tubérculo posterior del atlas	Z-Anatomy		Tuberculum posterius atlantis
+Axis (C2)	Ápice del diente del axis	Z-Anatomy		Apex dentis axis
+Axis (C2)	Arco vertebral	Región aproximada		—
+Axis (C2)	Cara articular anterior del diente del axis	Z-Anatomy		Facies articularis anterior dentis axis
+Axis (C2)	Cara articular inferior	Región aproximada		—
+Axis (C2)	Cara articular posterior del diente del axis	Z-Anatomy		Facies articularis posterior dentis axis
+Axis (C2)	Cara articular superior	Región aproximada		—
+Axis (C2)	Cuerpo vertebral	Región aproximada		—
+Axis (C2)	Diente del axis	Z-Anatomy		Dens axis
+Axis (C2)	Foramen transverso	Región aproximada		—
+Axis (C2)	Foramen vertebral	Región aproximada		—
+Axis (C2)	Proceso articular inferior	Región aproximada		—
+Axis (C2)	Proceso espinoso	Región aproximada		—
+Axis (C2)	Proceso transverso	Región aproximada		—
+Axis (C2)	Superficie intervertebral inferior	Región aproximada		—
+Cuerpo del esternón	Ángulo esternal	Z-Anatomy		Angulus sterni
+Cuerpo del esternón	Incisuras costales	Z-Anatomy		Incisurae costales
+Calcáneo	Cara articular cuboidea	Z-Anatomy	D / I	Facies articularis cuboidea
+Calcáneo	Proceso anterior del calcáneo	Z-Anatomy	I	Processus anterior calcanei
+Calcáneo	Proceso lateral de tuberosidad calcánea	Z-Anatomy	D / I	Processus lateralis tuberis calcanei
+Calcáneo	Proceso medial de la tuberosidad del calcáneo	Z-Anatomy	D / I	Processus medialis tuberis calcanei
+Calcáneo	Seno del tarso	Z-Anatomy	D / I	Sinus tarsi
+Calcáneo	Surco calcáneo	Z-Anatomy	D / I	Sulcus calcanei
+Calcáneo	Surco calcáneo del tendón del flexor largo del hallux	Z-Anatomy	D / I	Sulcus tendinis flexoris longi hallucis calcanei
+Calcáneo	Sustentáculo del talo	Z-Anatomy	D / I	Sustentaculum tali
+Calcáneo	Tubérculo calcáneo	Z-Anatomy	D / I	Tuberculum calcanei
+Calcáneo	Tuberosidad calcánea	Z-Anatomy	D / I	Tuber calcanei
+Clavícula	Cara articular acromial	Z-Anatomy	D / I	Facies articularis acromialis
+Clavícula	Cara articular esternal	Z-Anatomy	D / I	Facies articularis sternalis
+Clavícula	Cuerpo de la clavícula	Z-Anatomy	D / I	Corpus claviculae
+Clavícula	Extremidad acromial	Z-Anatomy	D / I	Extremitas acromialis
+Clavícula	Extremidad esternal	Z-Anatomy	D / I	Extremitas sternalis
+Clavícula	Impresión del ligamento costoclavicular	Z-Anatomy	D / I	Impressio ligamenti costoclavicularis
+Clavícula	Línea trapezoidal	Z-Anatomy	D / I	Linea trapezoidea
+Clavícula	Surco para el músculo subclavio	Z-Anatomy	D / I	Sulcus musculi subclavii
+Clavícula	Tubérculo conoide	Z-Anatomy	D / I	Tuberculum conoideum
+Clavícula	Tuberosidad para el ligamento coracoclavicular	Z-Anatomy	D / I	Tuberositas ligamenti coracoclavicularis
+Cuboides	Surco cuboideo del tendón del músculo fibular largo	Z-Anatomy	D / I	Sulcus tendinis musculi fibularis longi ossis cuboidei
+Cuboides	Tuberosidad del hueso cuboide	Z-Anatomy	D / I	Tuberositas ossis cuboidei
+Vértebra T8	Faceta costal del proceso transverso	Z-Anatomy		Fovea costalis processus transversi
+Vértebra T8	Faceta costal inferior	Z-Anatomy		Fovea costalis inferior
+Vértebra T8	Faceta costal superior	Z-Anatomy		Fovea costalis superior
+Vértebra T8	Vértebra torácica	Z-Anatomy		Vertebra thoracica
+Hueso etmoides	Cornete nasal medio	Región aproximada		—
+Hueso etmoides	Lámina perpendicular del etmoides	Región aproximada		—
+Fémur	Cabeza del hueso fémur	Z-Anatomy	D / I	Caput ossis femoris
+Fémur	Cara patelar del hueso fémur	Z-Anatomy	D / I	Facies patellaris ossis femoris
+Fémur	Cóndilo lateral del fémur	Z-Anatomy	D / I	Condylus lateralis femoris
+Fémur	Cóndilo medial del hueso fémur	Z-Anatomy	D / I	Condylus medialis ossis femoris
+Fémur	Cresta intertrocantérica	Z-Anatomy	D / I	Crista intertrochanterica
+Fémur	Cuello del hueso fémur	Z-Anatomy	D / I	Collum ossis femoris
+Fémur	Cuerpo del fémur	Z-Anatomy	D / I	Corpus ossis femoris
+Fémur	Epicóndilo lateral del hueso fémur	Z-Anatomy	D / I	Epicondylus lateralis ossis femoris
+Fémur	Epicóndilo medial del hueso fémur	Z-Anatomy	D / I	Epicondylus medialis ossis femoris
+Fémur	Fosa intercondilar	Z-Anatomy	D / I	Fossa intercondylaris
+Fémur	Fosa trocantérica	Z-Anatomy	D / I	Fossa trochanterica
+Fémur	Fóvea de la cabeza del hueso fémur	Z-Anatomy	D / I	Fovea capitis ossis femoris
+Fémur	Labio lateral de la línea áspera	Z-Anatomy	D / I	Labium laterale lineae asperae
+Fémur	Labio medial de la línea áspera	Z-Anatomy	D / I	Labium mediale lineae asperae
+Fémur	Línea áspera	Z-Anatomy	D / I	Linea aspera
+Fémur	Línea intercondilar	Z-Anatomy	D / I	Linea intercondylaris
+Fémur	Línea intertrocantérica	Z-Anatomy	D / I	Linea intertrochanterica
+Fémur	Línea pectínea	Z-Anatomy	D / I	Linea pectinea
+Fémur	Línea supracondilar lateral	Z-Anatomy	D / I	Linea supracondylaris lateralis
+Fémur	Línea supracondilar medial	Z-Anatomy	D / I	Linea supracondylaris medialis
+Fémur	Surco poplíteo	Z-Anatomy	D / I	Sulcus popliteus
+Fémur	Tercer trocánter	Z-Anatomy	D / I	(Trochanter tertius)
+Fémur	Trocánter mayor	Z-Anatomy	D / I	Trochanter major
+Fémur	Trocánter menor	Z-Anatomy	D / I	Trochanter minor
+Fémur	Tubérculo aductor	Z-Anatomy	D / I	Tuberculum adductorium
+Fémur	Tubérculo cuadrado	Z-Anatomy	D / I	Tuberculum quadratum
+Fémur	Tuberosidad glútea	Z-Anatomy	D / I	Tuberositas glutea
+Peroné (fíbula)	Ápice de la cabeza de la fíbula	Z-Anatomy	D / I	Apex capitis fibulae
+Peroné (fíbula)	Cabeza de la fibula	Z-Anatomy	D / I	Caput fibulae
+Peroné (fíbula)	Cara anteromedial de la fibula	Z-Anatomy	D / I	Facies anteromedialis fibulae
+Peroné (fíbula)	Cara articular del maléolo lateral	Z-Anatomy	D / I	Facies articularis malleoli lateralis
+Peroné (fíbula)	Cara lateral de la fíbula	Z-Anatomy	D / I	Facies lateralis fibulae
+Peroné (fíbula)	Cara medial de la fibula	Z-Anatomy	D / I	Facies medialis fibulae
+Peroné (fíbula)	Cara posterior de la fibula	Z-Anatomy	D / I	Facies posterior fibulae
+Peroné (fíbula)	Cara posteromedial de la fibula	Z-Anatomy	D / I	Facies posteromedialis fibulae
+Peroné (fíbula)	Cresta interósea de la fibula	Z-Anatomy	D / I	Crista interossea fibulae
+Peroné (fíbula)	Cuello de la fibula	Z-Anatomy	D / I	Collum fibulae
+Peroné (fíbula)	Cuerpo de la fibula	Z-Anatomy	D / I	Corpus fibulae
+Peroné (fíbula)	Faceta articular de la cabeza de la fibula	Z-Anatomy	D / I	Facies articularis capitis fibulae
+Peroné (fíbula)	Fosa del maléolo lateral	Z-Anatomy	D / I	Fossa malleoli lateralis
+Peroné (fíbula)	Maléolo lateral	Z-Anatomy	D	Malleolus lateralis
+Peroné (fíbula)	Margen anterior de la fíbula	Z-Anatomy	D / I	Margo anterior fibulae
+Peroné (fíbula)	Margen medial de la fibula	Z-Anatomy	D / I	Margo medialis fibulae
+Peroné (fíbula)	Margen posterior de la fibula	Z-Anatomy	D / I	Margo posterior fibulae
+Peroné (fíbula)	Surco maleolar de la fibula	Z-Anatomy	D / I	Sulcus malleolaris fibulae
+Vértebra C4	Foramen transverso	Z-Anatomy		Foramen transversarium
+Vértebra C4	Proceso uncinado de la vértebra	Z-Anatomy		Processus uncinatus vertebrae
+Vértebra C4	Surco del nervio espinal	Z-Anatomy		Sulcus nervi spinalis
+Vértebra C4	Tubérculo anterior del proceso transverso	Z-Anatomy		Tuberculum anterius processus transversi
+Vértebra C4	Tubérculo posterior del proceso transverso	Z-Anatomy		Tuberculum posterius processus transversi
+Vértebra C4	Vértebra cervical	Z-Anatomy		Vertebra cervicalis
+Hueso frontal	Abertura del seno del hueso frontal	Z-Anatomy		Apertura sinus frontalis
+Hueso frontal	Arco superciliar	Z-Anatomy		Arcus superciliaris
+Hueso frontal	Cara externa de la escama del hueso frontal	Z-Anatomy		Facies externa squamae frontalis
+Hueso frontal	Cara interna de la escama del hueso frontal	Z-Anatomy		Facies interna squamae frontalis
+Hueso frontal	Cara orbitaria del hueso frontal	Z-Anatomy		Facies orbitalis ossis frontalis
+Hueso frontal	Cara temporal del hueso frontal	Z-Anatomy		Facies temporalis ossis frontalis
+Hueso frontal	Cresta frontal	Z-Anatomy		Crista frontalis
+Hueso frontal	Eminencia frontal	Z-Anatomy		Eminentia frontalis
+Hueso frontal	Escama del hueso frontal	Z-Anatomy		Squama frontalis
+Hueso frontal	Espina nasal del hueso frontal	Z-Anatomy		Spina nasalis ossis frontalis
+Hueso frontal	Espina troclear	Z-Anatomy		(Spina trochlearis)
+Hueso frontal	Foramen ciego del hueso frontal	Z-Anatomy		Foramen caecum ossis frontalis
+Hueso frontal	Fosa de la glándula lacrimal	Z-Anatomy		Fossa glandulae lacrimalis
+Hueso frontal	Fóvea troclear	Z-Anatomy		Fovea trochlearis
+Hueso frontal	Glabela	Z-Anatomy		Glabella
+Hueso frontal	Incisura etmoidal	Z-Anatomy		Incisura ethmoidea
+Hueso frontal	Incisura supraorbitaria	Z-Anatomy		(Incisura supraorbitalis)
+Hueso frontal	Lámina orbitaria del hueso frontal	Z-Anatomy		Lamina orbitalis ossis frontalis
+Hueso frontal	Línea temporal	Z-Anatomy		Linea temporalis
+Hueso frontal	Margen esfenoidal del hueso frontal	Z-Anatomy		Margo sphenoideus ossis frontalis
+Hueso frontal	Margen nasal del hueso frontal	Z-Anatomy		Margo nasalis ossis frontalis
+Hueso frontal	Margen parietal del hueso frontal	Z-Anatomy		Margo parietalis ossis frontalis
+Hueso frontal	Margen supraorbitario	Z-Anatomy		Pars frontalis marginis orbitalis
+Hueso frontal	Porción nasal del hueso frontal	Z-Anatomy		Pars nasalis ossis frontalis
+Hueso frontal	Porción orbitaria del hueso frontal	Z-Anatomy		Pars orbitalis ossis frontalis
+Hueso frontal	Proceso cigomático del hueso frontal	Z-Anatomy		Processus zygomaticus ossis frontalis
+Vesícula biliar	Cuello de la vesícula biliar	Z-Anatomy		Collum vesicae biliaris
+Vesícula biliar	Cuerpo de la vesícula biliar	Z-Anatomy		Corpus vesicae biliaris
+Vesícula biliar	Fondo de la vesícula biliar	Z-Anatomy		Fundus vesicae biliaris
+Vesícula biliar	Infundíbulo de la vesícula biliar	Z-Anatomy		Infundibulum vesicae biliaris
+Hueso coxal	Acetábulo	Z-Anatomy	D / I	Acetabulum
+Hueso coxal	Ala del hueso ilion	Z-Anatomy	D / I	Ala ossis ilium
+Hueso coxal	Cara auricular del ilion	Z-Anatomy	D / I	Facies auricularis ossis ilium
+Hueso coxal	Cara glútea del hueso ilion	Z-Anatomy	D / I	Facies glutea ossis ilium
+Hueso coxal	Cara sacropélvica del hueso ilion	Z-Anatomy	D / I	Facies sacropelvica ossis ilium
+Hueso coxal	Cara semilunar	Z-Anatomy	D / I	Facies lunata
+Hueso coxal	Cara sinfisaria del hueso pubis	Z-Anatomy	D / I	Facies symphysialis ossis pubis
+Hueso coxal	Cresta ilíaca	Z-Anatomy	D / I	Crista iliaca
+Hueso coxal	Cresta obturadora	Z-Anatomy	D / I	Crista obturatoria
+Hueso coxal	Cresta púbica	Z-Anatomy	D / I	Crista pubica
+Hueso coxal	Cuerpo del hueso ilion	Z-Anatomy	D / I	Corpus ossis ilium
+Hueso coxal	Cuerpo del hueso isquion	Z-Anatomy	D / I	Corpus ossis ischii
+Hueso coxal	Cuerpo del hueso pubis	Z-Anatomy	D / I	Corpus ossis pubis
+Hueso coxal	Eminencia iliopúbica	Z-Anatomy	D / I	Eminentia iliopubica
+Hueso coxal	Espina iliaca antero-inferior	Z-Anatomy	D / I	Spina iliaca anterior inferior
+Hueso coxal	Espina iliaca anterosuperior	Z-Anatomy	D / I	Spina iliaca anterior superior
+Hueso coxal	Espina iliaca postero-inferior	Z-Anatomy	D / I	Spina iliaca posterior inferior
+Hueso coxal	Espina iliaca posterosuperior	Z-Anatomy	D / I	Spina iliaca posterior superior
+Hueso coxal	Espina isquiática	Z-Anatomy	D / I	Spina ischiadica
+Hueso coxal	Foramen obturador	Z-Anatomy	D / I	Foramen obturatum
+Hueso coxal	Fosa acetabular	Z-Anatomy	D / I	Fossa acetabuli
+Hueso coxal	Fosa ilíaca	Z-Anatomy	D / I	Fossa iliaca
+Hueso coxal	Hueso Ilion	Z-Anatomy	D / I	Os ilium
+Hueso coxal	Hueso Isquion	Z-Anatomy	D / I	Os ischii
+Hueso coxal	Hueso Pubis	Z-Anatomy	D / I	Os pubis
+Hueso coxal	Incisura acetabular	Z-Anatomy	D / I	Incisura acetabuli
+Hueso coxal	Incisura isquiática mayor	Z-Anatomy	D / I	Incisura ischiadica major
+Hueso coxal	Incisura isquiática menor	Z-Anatomy	D / I	Incisura ischiadica minor
+Hueso coxal	Labio externo de la cresta ilíaca	Z-Anatomy	D / I	Labium externum cristae iliacae
+Hueso coxal	Labio interno de la cresta ilíaca	Z-Anatomy	D / I	Labium internum cristae iliacae
+Hueso coxal	Línea arqueada del hueso ilion	Z-Anatomy	D / I	Linea arcuata ossis ilium
+Hueso coxal	Línea glútea anterior	Z-Anatomy	D / I	Linea glutea anterior
+Hueso coxal	Línea glútea inferior	Z-Anatomy	D / I	Linea glutea inferior
+Hueso coxal	Línea glútea posterior	Z-Anatomy	D / I	Linea glutea posterior
+Hueso coxal	Línea intermedia	Z-Anatomy	D / I	Linea intermedia
+Hueso coxal	Margen acetabular	Z-Anatomy	D / I	Margo acetabuli
+Hueso coxal	Pecten del hueso pubis	Z-Anatomy	D / I	Pecten ossis pubis
+Hueso coxal	Ramo del hueso isquion	Z-Anatomy	D / I	Ramus ossis ischii
+Hueso coxal	Ramo inferior del hueso pubis	Z-Anatomy	D / I	Ramus inferior ossis pubis
+Hueso coxal	Ramo isquiopúbico	Z-Anatomy	D / I	Ramus ischiopubicus
+Hueso coxal	Ramo superior del hueso pubis	Z-Anatomy	D / I	Ramus superior ossis pubis
+Hueso coxal	Surco obturador	Z-Anatomy	D / I	Sulcus obturatorius
+Hueso coxal	Surco supra-acetabular	Z-Anatomy	D / I	Sulcus supraacetabularis
+Hueso coxal	Tubérculo ilíaco	Z-Anatomy	D / I	Tuberculum iliacum
+Hueso coxal	Tubérculo obturador anterior	Z-Anatomy	D / I	Tuberculum obturatorium anterius
+Hueso coxal	Tubérculo obturador posterior	Z-Anatomy	D / I	(Tuberculum obturatorium posterius)
+Hueso coxal	Tubérculo púbico	Z-Anatomy	D / I	Tuberculum pubicum
+Hueso coxal	Tuberosidad ilíaca	Z-Anatomy	D / I	Tuberositas iliaca
+Hueso coxal	Tuberosidad isquiática	Z-Anatomy	D / I	Tuber ischiadicum
+Húmero	Cabeza del húmero	Z-Anatomy	D / I	Caput humeri
+Húmero	Tubérculo mayor	Z-Anatomy	D / I	Tuberculum majus
+Húmero	Cuello quirúrgico del húmero	Z-Anatomy	D / I	Collum chirurgicum humeri
+Húmero	Surco del nervio radial	Z-Anatomy	D / I	Sulcus nervi radialis
+Húmero	Epicóndilo medial del húmero	Z-Anatomy	D / I	Epicondylus medialis humeri
+Húmero	Epicóndilo lateral del húmero	Z-Anatomy	D / I	Epicondylus lateralis humeri
+Húmero	Fosa del olécranon	Z-Anatomy	D / I	Fossa olecrani
+Húmero	Capitulo del húmero	Z-Anatomy	D / I	Capitulum humeri
+Húmero	Cara anterolateral del húmero	Z-Anatomy	D / I	Facies anterolateralis humeri
+Húmero	Cara anteromedial del húmero	Z-Anatomy	D / I	Facies anteromedialis humeri
+Húmero	Cara posterior del húmero	Z-Anatomy	D / I	Facies posterior humeri
+Húmero	Cóndilo del húmero	Z-Anatomy	D / I	Condylus humeri
+Húmero	Cresta del tubérculo mayor	Z-Anatomy	D / I	Crista tuberculi majoris
+Húmero	Cresta del tubérculo menor	Z-Anatomy	D / I	Crista tuberculi minoris
+Húmero	Cresta supracondilar lateral	Z-Anatomy	D / I	Crista supracondylaris lateralis crista
+Húmero	Cresta supracondilar medial	Z-Anatomy	D / I	Crista supracondylaris medialis crista
+Húmero	Cuello anatómico del húmero	Z-Anatomy	D / I	Collum anatomicum humeri
+Húmero	Cuerpo del húmero	Z-Anatomy	D / I	Corpus humeri
+Húmero	Fosa coronoidea	Z-Anatomy	D / I	Fossa coronoidea
+Húmero	Fosa radial	Z-Anatomy	D / I	Fossa radialis
+Húmero	Margen anterior del húmero	Z-Anatomy	D / I	Margo anterior humeri
+Húmero	Margen lateral del húmero	Z-Anatomy	D / I	Margo lateralis humeri
+Húmero	Margen medial del húmero	Z-Anatomy	D / I	Margo medialis humeri
+Húmero	Surco del nervio ulnar	Z-Anatomy	D / I	Sulcus nervi ulnaris
+Húmero	Surco intertubercular	Z-Anatomy	D / I	Sulcus intertubercularis
+Húmero	Tróclea del húmero	Z-Anatomy	D / I	Trochlea humeri
+Húmero	Tubérculo menor	Z-Anatomy	D / I	Tuberculum minus
+Húmero	Tuberosidad deltoidea	Z-Anatomy	D / I	Tuberositas deltoidea
+Hueso hioides	Cuerno mayor del hueso hioides	Z-Anatomy		Cornu majus ossis hyoidei
+Hueso hioides	Cuerno menor del hueso hioides	Z-Anatomy		Cornu minus ossis hyoidei
+Hueso hioides	Cuerpo del hueso hioides	Z-Anatomy		Corpus ossis hyoidei
+Riñón	Cara anterior del riñón	Z-Anatomy	D	Facies anterior renis
+Riñón	Cara posterior del riñón	Z-Anatomy	D	Facies posterior renis
+Riñón	Hilio del riñón	Z-Anatomy	D	Hilum renis
+Riñón	Margen lateral del riñón	Z-Anatomy	D	Margo lateralis renis
+Riñón	Margen medial del riñón	Z-Anatomy	D	Margo medialis renis
+Riñón	Polo inferior del riñón	Z-Anatomy	D	Polus inferior renis
+Riñón	Polo superior del riñón	Z-Anatomy	D	Polus superior renis
+Riñón	Seno renal	Z-Anatomy	D	Sinus renalis
+Hígado	Apéndice fibroso del hígado	Z-Anatomy		Appendix fibrosa hepatis
+Hígado	Área desnuda del hígado	Z-Anatomy		Area nuda hepatis
+Hígado	Cara anterior del hígado	Z-Anatomy		Facies anterior hepatis
+Hígado	Cara derecha del hígado	Z-Anatomy		Facies dextra hepatis
+Hígado	Cara diafragmática del hígado	Z-Anatomy		Facies diaphragmatica hepatis
+Hígado	Cara posterior del hígado	Z-Anatomy		Facies posterior hepatis
+Hígado	Cara superior del hígado	Z-Anatomy		Facies superior hepatis
+Hígado	Cara visceral del hígado	Z-Anatomy		Facies visceralis hepatis
+Hígado	División lateral izquierda del hígado	Z-Anatomy		Divisio lateralis sinistra hepatis
+Hígado	División medial derecha del hígado	Z-Anatomy		Divisio medialis dextra hepatis
+Hígado	División medial izquierda del hígado	Z-Anatomy		Divisio medialis sinistra hepatis
+Hígado	Fisura para el ligamento redondo	Z-Anatomy		Fissura ligamenti teretis
+Hígado	Fisura para el ligamento venoso	Z-Anatomy		Fissura ligamenti venosi
+Hígado	Fisura portal derecho	Z-Anatomy		Fissura portalis dextra
+Hígado	Fisura portal principal	Z-Anatomy		Fissura portalis principalis
+Hígado	Fisura umbilical	Z-Anatomy		Fissura umbilicalis
+Hígado	Fosa para la vesícula biliar	Z-Anatomy		Fossa vesicae biliaris
+Hígado	Impresión cardíaca del hígado	Z-Anatomy		Impressio cardiaca hepatis
+Hígado	Impresión cólica del hígado	Z-Anatomy		Impressio colica hepatis
+Hígado	Impresión duodenal del hígado	Z-Anatomy		Impressio duodenalis hepatis
+Hígado	Impresión esofágica del hígado	Z-Anatomy		Impressio oesophagea hepatis
+Hígado	Impresión gástrica del hígado	Z-Anatomy		Impressio gastrica hepatis
+Hígado	Impresión renal del hígado	Z-Anatomy		Impressio renalis hepatis
+Hígado	Impresión suprarrenal del hígado	Z-Anatomy		Impressio suprarenalis hepatis
+Hígado	Incisura para el ligamento redondo	Z-Anatomy		Incisura ligamenti teretis
+Hígado	Lóbulo cuadrado	Z-Anatomy		Lobus quadratus
+Hígado	Lóbulo derecho del hígado	Z-Anatomy		Lobus dexter hepatis
+Hígado	Lóbulo izquierdo del hígado	Z-Anatomy		Lobus sinister hepatis
+Hígado	Margen inferior del hígado	Z-Anatomy		Margo inferior hepatis
+Hígado	Porción derecha del hígado	Z-Anatomy		Pars dextra hepatis
+Hígado	Porción izquierda del hígado	Z-Anatomy		Pars sinistra hepatis
+Hígado	Porción posterior del hígado	Z-Anatomy		Pars posterior hepatis
+Hígado	Porta hepática	Z-Anatomy		Porta hepatis
+Hígado	Proceso caudado	Z-Anatomy		Processus caudatus
+Hígado	Tuberosidad omental del hígado	Z-Anatomy		Tuber omentale hepatis
+Mandíbula	Ángulo mandibular	Región aproximada		—
+Mandíbula	Arco dental mandibular	Z-Anatomy		Arcus dentalis mandibularis
+Mandíbula	Base de la mandíbula	Z-Anatomy		Basis mandibulae
+Mandíbula	Cuerpo de la mandíbula	Z-Anatomy		Corpus mandibulae
+Mandíbula	Espina mental inferior	Z-Anatomy		Spina mentalis inferior
+Mandíbula	Espina mental superior	Z-Anatomy		Spina mentalis superior
+Mandíbula	Foramen mandibular	Región aproximada		—
+Mandíbula	Foramen mentoniano	Z-Anatomy		Foramen mentale
+Mandíbula	Fosa digástrica	Z-Anatomy		Fossa digastrica
+Mandíbula	Fosa sublingual	Z-Anatomy		Fovea sublingualis
+Mandíbula	Genion	Z-Anatomy		Genion
+Mandíbula	Incisura mandibular	Región aproximada		—
+Mandíbula	Línea milohioidea	Z-Anatomy		Linea mylohyoidea
+Mandíbula	Línea oblicua de la mandíbula	Z-Anatomy		Linea obliqua mandibulae
+Mandíbula	Porción alveolar de la mandíbula	Región aproximada		—
+Mandíbula	Proceso condíleo	Región aproximada		—
+Mandíbula	Proceso coronoides	Región aproximada		—
+Mandíbula	Protuberancia mental	Z-Anatomy		Protuberantia mentalis
+Mandíbula	Tubérculo mental	Z-Anatomy		Tuberculum mentale
+Manubrio del esternón	Incisura clavicular	Z-Anatomy		Incisura clavicularis
+Maxilar	Apertura piriforme · borde inferior	Región aproximada	D / I	—
+Maxilar	Arco dental maxilar	Z-Anatomy	D / I	Arcus dentalis maxillaris
+Maxilar	Espina nasal anterior	Región aproximada	D / I	—
+Maxilar	Foramen incisivo · región anterior	Región aproximada	D / I	—
+Maxilar	Foramen infraorbitario	Región aproximada	D / I	—
+Maxilar	Margen infraorbitario	Región aproximada	D / I	—
+Maxilar	Proceso alveolar del maxilar	Región aproximada	D / I	—
+Hueso nasal	Sutura frontonasal	Contacto estimado	D / I	—
+Hueso occipital	Canal condíleo	Z-Anatomy		Canalis condylaris
+Hueso occipital	Canal del nervio hipogloso	Z-Anatomy		Canalis hypoglossus
+Hueso occipital	Cóndilo occipital	Z-Anatomy		Condylus occipitalis
+Hueso occipital	Cresta occipital externa	Z-Anatomy		(Crista occipitalis externa)
+Hueso occipital	Cresta occipital interna	Z-Anatomy		(Crista occipitalis interna)
+Hueso occipital	Eminencia cruciforme	Z-Anatomy		Eminentia cruciformis
+Hueso occipital	Escama del hueso occipital	Z-Anatomy		Squama occipitalis
+Hueso occipital	Foramen magno	Z-Anatomy		Foramen magnum
+Hueso occipital	Fosa cerebelar	Z-Anatomy		Fossa cerebellaris
+Hueso occipital	Fosa cerebral	Z-Anatomy		Fossa cerebralis
+Hueso occipital	Fosa condilar	Z-Anatomy		Fossa condylaris
+Hueso occipital	Fosa vermiana	Z-Anatomy		(Fossa vermiana)
+Hueso occipital	Incisura yugular del hueso occipital	Z-Anatomy		Incisura jugularis ossis occipitalis
+Hueso occipital	Línea nucal inferior	Z-Anatomy		Linea nuchalis inferior
+Hueso occipital	Línea nucal superior	Z-Anatomy		Linea nuchalis superior
+Hueso occipital	Línea nucal suprema	Z-Anatomy		Linea nuchalis suprema
+Hueso occipital	Margen mastoideo del hueso occipital	Z-Anatomy		Margo mastoideus ossis occipitalis
+Hueso occipital	Plano occipital	Z-Anatomy		Planum occipitale
+Hueso occipital	Porción basilar del hueso occipital	Z-Anatomy		Pars basilaris ossis occipitalis
+Hueso occipital	Porción lateral del hueso occipital	Z-Anatomy		Pars lateralis ossis occipitalis
+Hueso occipital	Proceso intrayugular del hueso occipital	Z-Anatomy		Processus intrajugularis ossis occipitalis
+Hueso occipital	Proceso yugular	Z-Anatomy		Processus jugularis
+Hueso occipital	Protuberancia occipital externa	Z-Anatomy		Protuberantia occipitalis externa
+Hueso occipital	Protuberancia occipital interna	Z-Anatomy		Protuberantia occipitalis interna
+Hueso occipital	Surco del seno marginal	Z-Anatomy		Sulcus sinus marginalis
+Hueso occipital	Surco del seno occipital	Z-Anatomy		Sulcus sinus occipitalis
+Hueso occipital	Surco del seno transverso	Z-Anatomy		Sulcus sinus transversi
+Hueso occipital	Tubérculo faríngeo	Z-Anatomy		Tuberculum pharyngeum
+Hueso palatino	Foramen palatino mayor · región	Región aproximada	D / I	—
+Hueso palatino	Sutura palatina media	Contacto estimado	D / I	—
+Páncreas	Cabeza del páncreas	Z-Anatomy		Caput pancreatis
+Páncreas	Cara anteroinferior del páncreas	Z-Anatomy		Facies anteroinferior pancreatis
+Páncreas	Cara anterosuperior del páncreas	Z-Anatomy		Facies anterosuperior pancreatis
+Páncreas	Cara posterior del páncreas	Z-Anatomy		Facies posterior pancreatis
+Páncreas	Cola del páncreas	Z-Anatomy		Cauda pancreatis
+Páncreas	Cuello del páncreas	Z-Anatomy		Collum pancreatis
+Páncreas	Cuerpo del páncreas	Z-Anatomy		Corpus pancreatis
+Páncreas	Eminencia omental del páncreas	Z-Anatomy		Tuber omentale pancreatis
+Páncreas	Incisura pancreática	Z-Anatomy		Incisura pancreatis
+Páncreas	Margen anterior del páncreas	Z-Anatomy		Margo anterior pancreatis
+Páncreas	Margen inferior del páncreas	Z-Anatomy		Margo inferior pancreatis
+Páncreas	Margen superior del páncreas	Z-Anatomy		Margo superior pancreatis
+Páncreas	Proceso uncinado del páncreas	Z-Anatomy		Processus uncinatus pancreatis
+Hueso parietal	Ángulo esfenoidal del hueso parietal	Z-Anatomy	D	Angulus sphenoideus ossis parietalis
+Hueso parietal	Ángulo frontal del hueso parietal	Z-Anatomy	D	Angulus frontalis ossis parietalis
+Hueso parietal	Ángulo mastoideo del hueso parietal	Z-Anatomy	D	Angulus mastoideus ossis parietalis
+Hueso parietal	Ángulo occipital del hueso parietal	Z-Anatomy	D	Angulus occipitalis ossis parietalis
+Hueso parietal	Cara externa del hueso parietal	Z-Anatomy	D	Facies externa ossis parietalis
+Hueso parietal	Cara interna del hueso parietal	Z-Anatomy	D	Facies interna ossis parietalis
+Hueso parietal	Eminencia parietal	Z-Anatomy	D	Eminentia parietalis
+Hueso parietal	Foramen parietal	Z-Anatomy	D	Foramen parietale
+Hueso parietal	Línea temporal inferior	Z-Anatomy	D	Linea temporalis inferior
+Hueso parietal	Línea temporal superior	Z-Anatomy	D	Linea temporalis superior
+Hueso parietal	Margen escamoso del hueso parietal	Z-Anatomy	D	Margo squamosus ossis parietalis
+Hueso parietal	Margen frontal del hueso parietal	Z-Anatomy	D	Margo frontalis ossis parietalis
+Hueso parietal	Margen occipital del hueso parietal	Z-Anatomy	D	Margo occipitalis ossis parietalis
+Hueso parietal	Margen sagital del hueso parietal	Z-Anatomy	D	Margo sagittalis ossis parietalis
+Hueso parietal	Surco de la arteria meníngea media	Z-Anatomy	D	Sulcus arteriae meningeae mediae
+Hueso parietal	Sutura coronal	Contacto estimado	D / I	—
+Hueso parietal	Sutura escamosa	Contacto estimado	D / I	—
+Hueso parietal	Sutura esfenoparietal del pterion	Contacto estimado	D / I	—
+Hueso parietal	Sutura lambdoidea	Contacto estimado	D / I	—
+Hueso parietal	Sutura sagital	Contacto estimado	D / I	—
+Radio	Cabeza del radio	Z-Anatomy	D / I	Caput radii
+Radio	Cara anterior del radio	Z-Anatomy	D / I	Facies anterior radii
+Radio	Cara articular del carpo	Z-Anatomy	D / I	Facies articularis carpea
+Radio	Cara lateral del radio	Z-Anatomy	D / I	Facies lateralis radii
+Radio	Cara posterior del radio	Z-Anatomy	D / I	Facies posterior radii
+Radio	Circunferencia articular de la cabeza del radio	Z-Anatomy	D / I	Circumferentia articularis capitis radii
+Radio	Cresta suprastiloidea	Z-Anatomy	D / I	Crista suprastyloidea
+Radio	Cuello del radio	Z-Anatomy	D / I	Collum radii
+Radio	Cuerpo del radio	Z-Anatomy	D / I	Corpus radii
+Radio	Faceta articular de la cabeza del radio	Z-Anatomy	D / I	Fovea articularis capitis radii
+Radio	Incisura ulnar	Z-Anatomy	D / I	Incisura ulnaris
+Radio	Margen anterior del radio	Z-Anatomy	D / I	Margo anterior radii
+Radio	Margen interóseo del radio	Z-Anatomy	D / I	Margo interosseus radii
+Radio	Margen posterior del radio	Z-Anatomy	D / I	Margo posterior radii
+Radio	Proceso estiloides radial	Z-Anatomy	D / I	Processus styloideus radii
+Radio	Surcos de los tendones extensores	Z-Anatomy	D / I	Sulci tendinum extensorum
+Radio	Tubérculo radial dorsal	Z-Anatomy	D / I	Tuberculum dorsale radii
+Radio	Tuberosidad del pronador	Z-Anatomy	D / I	Tuberositas pronatoria
+Radio	Tuberosidad radial	Z-Anatomy	D / I	Tuberositas radii
+Sacro	Ala del hueso sacro	Z-Anatomy		Ala ossis sacri
+Sacro	Ápice del sacro	Z-Anatomy		Apex ossis sacri
+Sacro	Base del hueso sacro	Z-Anatomy		Basis ossis sacri
+Sacro	Cara auricular del hueso sacro	Z-Anatomy		Facies auricularis ossis sacri
+Sacro	Cara dorsal del hueso sacro	Z-Anatomy		Facies dorsalis ossis sacri
+Sacro	Cara pélvica del hueso sacro	Z-Anatomy		Facies pelvica ossis sacri
+Sacro	Cresta sacra lateral	Z-Anatomy		Crista sacralis lateralis
+Sacro	Cresta sacra medial	Z-Anatomy		Crista sacralis medialis
+Sacro	Cresta sacra mediana	Z-Anatomy		Crista sacralis mediana
+Sacro	Cuerno sacral	Z-Anatomy		Cornu sacrale
+Sacro	Forámenes intervertebrales	Z-Anatomy		Foramina intervertebralia
+Sacro	Líneas transversales	Z-Anatomy		Lineae transversae
+Sacro	Porción lateral del hueso sacro	Z-Anatomy		Pars lateralis ossis sacri
+Sacro	Proceso articular superior del hueso sacro	Z-Anatomy		Processus articularis superior ossis sacri
+Sacro	Promontorio	Z-Anatomy		Promontorium
+Sacro	Tuberosidad del hueso sacro	Z-Anatomy		Tuberositas ossis sacri
+Escápula (omóplato)	Acromion	Z-Anatomy	D / I	Acromion
+Escápula (omóplato)	Ángulo acromial	Z-Anatomy	D / I	Angulus acromii
+Escápula (omóplato)	Ángulo inferior de la escápula	Z-Anatomy	D / I	Angulus inferior scapulae
+Escápula (omóplato)	Ángulo lateral de la escápula	Z-Anatomy	D / I	Angulus lateralis scapulae
+Escápula (omóplato)	Ángulo superior de la escápula	Z-Anatomy	D / I	Angulus superior scapulae
+Escápula (omóplato)	Cara articular clavicular	Z-Anatomy	D / I	Facies articularis clavicularis
+Escápula (omóplato)	Cara costal de la escápula	Z-Anatomy	D / I	Facies costalis scapulae
+Escápula (omóplato)	Cara posterior de la escápula	Z-Anatomy	D / I	Facies posterior scapulae
+Escápula (omóplato)	Cuello de la escápula	Z-Anatomy	D / I	Collum scapulae
+Escápula (omóplato)	Espina de la escápula	Z-Anatomy	D / I	Spina scapulae
+Escápula (omóplato)	Fosa glenoidea	Z-Anatomy	D / I	Fossa glenoidea
+Escápula (omóplato)	Fosa infra-espinosa	Z-Anatomy	D / I	Fossa infraspinata
+Escápula (omóplato)	Fosa subescapular	Z-Anatomy	D / I	Fossa subscapularis
+Escápula (omóplato)	Fosa supra-espinosa	Z-Anatomy	D / I	Fossa supraspinata
+Escápula (omóplato)	Incisura escapular	Z-Anatomy	D / I	Incisura scapulae
+Escápula (omóplato)	Incisura espinoglenoidea	Z-Anatomy	D / I	Incisura spinoglenoidea
+Escápula (omóplato)	Margen lateral de la escápula	Z-Anatomy	D / I	Margo lateralis scapulae
+Escápula (omóplato)	Margen medial de la escápula	Z-Anatomy	D / I	Margo medialis scapulae
+Escápula (omóplato)	Margen superior de la escápula	Z-Anatomy	D / I	Margo superior scapulae
+Escápula (omóplato)	Proceso coracoides	Z-Anatomy	D / I	Processus coracoideus
+Escápula (omóplato)	Proceso glenoideo de la escápula	Z-Anatomy	D / I	Processus glenoideus scapulae
+Escápula (omóplato)	Tubérculo deltoideo	Z-Anatomy	D / I	Tuberculum deltoideum
+Escápula (omóplato)	Tubérculo infraglenoideo	Z-Anatomy	D / I	Tuberculum infraglenoideum
+Escápula (omóplato)	Tubérculo supraglenoideo	Z-Anatomy	D / I	Tuberculum supraglenoideum
+Sexta costilla	Ángulo costal	Z-Anatomy	D / I	Angulus costae
+Sexta costilla	Cabeza de la costilla	Z-Anatomy	D / I	Caput costae
+Sexta costilla	Cara articular del tubérculo de la costilla	Z-Anatomy	D / I	Facies articularis tuberculi costae
+Sexta costilla	Caras articulares de la cabeza de la costilla	Z-Anatomy	D / I	Facies articulares capitis costae
+Sexta costilla	Cresta de la cabeza de la costilla	Z-Anatomy	D / I	Crista capitis costae
+Sexta costilla	Cresta del cuello de la costilla	Z-Anatomy	D / I	Crista colli costae
+Sexta costilla	Cuello de la costilla	Z-Anatomy	D / I	Collum costae
+Sexta costilla	Cuerpo de la costilla	Z-Anatomy	D / I	Corpus costae
+Sexta costilla	Surco costal	Z-Anatomy	D / I	Sulcus costae
+Sexta costilla	Tubérculo costal	Z-Anatomy	D / I	Tuberculum costae
+Hueso esfenoides	Ala mayor del esfenoides	Z-Anatomy		Ala major
+Hueso esfenoides	Ala menor del esfenoides	Z-Anatomy		Ala minor
+Hueso esfenoides	Canal óptico	Z-Anatomy		Canalis opticus
+Hueso esfenoides	Canal pterigoideo	Z-Anatomy		Canalis pterygoideus
+Hueso esfenoides	Cara cerebral del ala mayor	Z-Anatomy		Facies cerebralis alae majoris
+Hueso esfenoides	Cara infratemporal del ala mayor	Z-Anatomy		Facies infratemporalis alae majoris
+Hueso esfenoides	Cara maxilar del ala mayor	Z-Anatomy		Facies maxillaris alae majoris
+Hueso esfenoides	Cara orbitaria del ala mayor	Z-Anatomy		Facies orbitalis alae majoris
+Hueso esfenoides	Cara temporal del ala mayor	Z-Anatomy		Facies temporalis alae majoris
+Hueso esfenoides	Cresta esfenoidal	Z-Anatomy		Crista sphenoidea
+Hueso esfenoides	Cuerpo del hueso esfenoides	Z-Anatomy		Corpus ossis sphenoidei
+Hueso esfenoides	Dorso de la silla	Z-Anatomy		Dorsum sellae
+Hueso esfenoides	Espina del hueso esfenoides	Z-Anatomy		Spina ossis sphenoidei
+Hueso esfenoides	Foramen espinoso	Z-Anatomy		Foramen spinosum
+Hueso esfenoides	Foramen oval	Z-Anatomy		Foramen ovale
+Hueso esfenoides	Foramen redondo	Z-Anatomy		Foramen rotundum
+Hueso esfenoides	Fosa escafoidea	Z-Anatomy		Fossa scaphoidea
+Hueso esfenoides	Fosa hipofisiaria	Z-Anatomy		Fossa hypophysialis
+Hueso esfenoides	Fosa pterigoidea	Z-Anatomy		Fossa pterygoidea
+Hueso esfenoides	Hámulo pterigoideo	Z-Anatomy		Hamulus pterygoideus
+Hueso esfenoides	Incisura pterigoidea	Z-Anatomy		Incisura pterygoidea
+Hueso esfenoides	Lámina lateral del proceso pterigoideo	Z-Anatomy		Lamina lateralis processus pterygoidei
+Hueso esfenoides	Lámina medial del proceso pterigoideo	Z-Anatomy		Lamina medialis processus pterygoidei
+Hueso esfenoides	Limbo esfenoidal	Z-Anatomy		Limbus sphenoideus
+Hueso esfenoides	Língula esfenoidal	Z-Anatomy		Lingula sphenoidea
+Hueso esfenoides	Margen cigomático del ala mayor	Z-Anatomy		Margo zygomaticus alae majoris
+Hueso esfenoides	Margen escamoso del ala mayor	Z-Anatomy		Margo squamosus alae majoris
+Hueso esfenoides	Margen frontal del ala mayor	Z-Anatomy		Margo frontalis alae majoris
+Hueso esfenoides	Margen parietal del ala mayor	Z-Anatomy		Margo parietalis alae majoris
+Hueso esfenoides	Proceso clinoide anterior	Z-Anatomy		Processus clinoideus anterior
+Hueso esfenoides	Proceso clinoide posterior	Z-Anatomy		Processus clinoideus posterior
+Hueso esfenoides	Proceso clinoideo medio	Z-Anatomy		(Processus clinoideus medius)
+Hueso esfenoides	Proceso pterigoespinoso	Z-Anatomy		Processus pterygospinosus
+Hueso esfenoides	Proceso pterigoideo	Z-Anatomy		Processus pterygoideus
+Hueso esfenoides	Proceso vaginal del hueso esfenoides	Z-Anatomy		Processus vaginalis ossis sphenoidei
+Hueso esfenoides	Silla turca	Z-Anatomy		Sella turcica
+Hueso esfenoides	Surco carotídeo	Z-Anatomy		Sulcus carotidis
+Hueso esfenoides	Surco de la tuba auditiva	Z-Anatomy		Sulcus tubae auditivae
+Hueso esfenoides	Surco del hámulo pterigoideo	Z-Anatomy		Sulcus hamuli pterygoidei
+Hueso esfenoides	Surco quiasmático	Z-Anatomy		Sulcus chiasmaticus
+Hueso esfenoides	Sutura esfenofrontal	Contacto estimado		—
+Hueso esfenoides	Tubérculo de la silla	Z-Anatomy		Tuberculum sellae
+Hueso esfenoides	Yugo esfenoidal	Z-Anatomy		Jugum sphenoideum
+Estómago	Antro pilórico	Z-Anatomy		Antrum pyloricum
+Estómago	Cardia	Z-Anatomy		Cardia
+Estómago	Cuerpo del estómago	Z-Anatomy		Corpus gastris
+Estómago	Curvatura mayor del estómago	Z-Anatomy		Curvatura major gastris
+Estómago	Curvatura menor del estómago	Z-Anatomy		Curvatura minor gastris
+Estómago	Fondo del estómago	Z-Anatomy		Fundus gastris
+Estómago	Incisura angular	Z-Anatomy		Incisura angularis
+Estómago	Incisura cardial	Z-Anatomy		Incisura cardialis
+Estómago	Pared anterior del estómago	Z-Anatomy		Paries anterior gastris
+Estómago	Porción pilórica	Z-Anatomy		Pars pylorica
+Astrágalo (talus)	Cabeza del talo	Z-Anatomy	D / I	Caput ossis tali
+Astrágalo (talus)	Cara articular calcánea posterior	Z-Anatomy	D / I	Facies articularis calcanea posterior
+Astrágalo (talus)	Cara articular media para el calcáneo	Z-Anatomy	D / I	Facies articularis calcanea media
+Astrágalo (talus)	Cara articular navicular	Z-Anatomy	D / I	Facies articularis navicularis
+Astrágalo (talus)	Cara de la parte calcaneonavicular del ligamento bifurcado	Z-Anatomy	D / I	Facies art.. partis calcaneonavicularis ligamenti bifurcati
+Astrágalo (talus)	Cara del ligamento calcaneonavicular plantar	Z-Anatomy	D / I	Facies articularis ligamenti calcaneonavicularis plantaris
+Astrágalo (talus)	Cara maleolar lateral	Z-Anatomy	D / I	Facies malleolaris lateralis
+Astrágalo (talus)	Cara maleolar medial	Z-Anatomy	D / I	Facies malleolaris medialis
+Astrágalo (talus)	Cara superior del talo	Z-Anatomy	D / I	Facies superior ossis tali
+Astrágalo (talus)	Cuello del hueso talo	Z-Anatomy	D / I	Collum ossis tali
+Astrágalo (talus)	Cuerpo del hueso talo	Z-Anatomy	D / I	Corpus ossis tali
+Astrágalo (talus)	Proceso lateral del hueso talo	Z-Anatomy	D / I	Processus lateralis ossis tali
+Astrágalo (talus)	Proceso posterior del hueso talo	Z-Anatomy	D / I	Processus posterior ossis tali
+Astrágalo (talus)	Surco del hueso talo	Z-Anatomy	D / I	Sulcus ossis tali
+Astrágalo (talus)	Surco del talus por el tendón del flexor largo del hallux	Z-Anatomy	D / I	Sulcus tendinis flexoris longi hallucis ossis tali
+Astrágalo (talus)	Tróclea del hueso talo	Z-Anatomy	D / I	Trochlea ossis tali
+Astrágalo (talus)	Tubérculo lateral	Z-Anatomy	D / I	Tuberculum laterale
+Astrágalo (talus)	Tubérculo medial	Z-Anatomy	D / I	Tuberculum mediale
+Hueso temporal	Ápice de la parte petrosa	Z-Anatomy	D / I	Apex partis petrosae
+Hueso temporal	Cara anterior de la porción petrosa	Z-Anatomy	D / I	Facies anterior partis petrosae
+Hueso temporal	Cara posterior de la porción petrosa	Z-Anatomy	D / I	Facies posterior partis petrosae
+Hueso temporal	Conducto auditivo externo · entrada ósea	Región aproximada	D / I	—
+Hueso temporal	Eminencia arqueada	Z-Anatomy	D / I	Eminentia arcuata
+Hueso temporal	Incisura mastoidea	Z-Anatomy	D / I	Incisura mastoidea
+Hueso temporal	Margen occipital del hueso temporal	Z-Anatomy	D / I	Margo occipitalis ossis temporalis
+Hueso temporal	Porción escamosa del hueso temporal	Z-Anatomy	D / I	Pars squamosa ossis temporalis
+Hueso temporal	Porción petrosa del hueso temporal	Z-Anatomy	D / I	Pars petrosa ossis temporalis
+Hueso temporal	Porción timpánica del hueso temporal	Z-Anatomy	D / I	Pars tympanica ossis temporalis
+Hueso temporal	Proceso cigomático del temporal	Región aproximada	D / I	—
+Hueso temporal	Proceso estiloide del hueso temporal	Z-Anatomy	D / I	Processus styloideus ossis temporalis
+Hueso temporal	Proceso mastoideo	Z-Anatomy	D / I	Processus mastoideus
+Hueso temporal	Tegmen timpánico	Z-Anatomy	D / I	Tegmen tympani
+Hueso temporal	Tubérculo articular	Región aproximada	D / I	—
+Testículo	Cara lateral del testículo	Z-Anatomy	D	Facies lateralis testis
+Testículo	Cara medial del testículo	Z-Anatomy	D	Facies medialis testis
+Testículo	Margen anterior del testículo	Z-Anatomy	D	Margo anterior testis
+Testículo	Margen posterior del testículo	Z-Anatomy	D	Margo posterior testis
+Testículo	Polo inferior del testículo	Z-Anatomy	D	Polus inferior testis
+Testículo	Polo superior del testículo	Z-Anatomy	D	Polus superior testis
+Vértebra L3	Arco vertebral	Z-Anatomy		Arcus vertebrae
+Vértebra L3	Cara articular inferior de la vértebra	Z-Anatomy		Facies articularis inferior vertebrae
+Vértebra L3	Cara articular superior de la vértebra	Z-Anatomy		Facies articularis superior vertebrae
+Vértebra L3	Cara intervertebral	Z-Anatomy		Facies intervertebralis
+Vértebra L3	Cuerpo vertebral	Z-Anatomy		Corpus vertebrae
+Vértebra L3	Epífisis anular	Z-Anatomy		Epiphysis anularis
+Vértebra L3	Foramen vertebral	Z-Anatomy		Foramen vertebrale
+Vértebra L3	Incisura inferior de la vértebra	Z-Anatomy		Incisura inferior vertebrae
+Vértebra L3	Incisura superior de la vértebra	Z-Anatomy		Incisura superior vertebrae
+Vértebra L3	Lamina del arco vertebral	Z-Anatomy		Lamina arcus vertebrae
+Vértebra L3	Pedículo del arco vertebral	Z-Anatomy		Pediculus arcus vertebrae
+Vértebra L3	Porción costal del proceso transverso	Z-Anatomy		Pars costalis processus transversi
+Vértebra L3	Porción interarticular del arco vertebral	Z-Anatomy		Pars interarticularis arcus vertebrae
+Vértebra L3	Porción lateral del proceso transverso	Z-Anatomy		Pars lateralis processus transversi
+Vértebra L3	Proceso articular superior de la vértebra	Z-Anatomy		Processus articularis superior vertebrae
+Vértebra L3	Proceso espinoso	Z-Anatomy		Processus spinosus
+Vértebra L3	Proceso transverso	Z-Anatomy		Processus transversus
+Tercer metacarpiano	Base del hueso metacarpiano	Z-Anatomy	D / I	Basis ossis metacarpi
+Tercer metacarpiano	Cabeza del hueso metacarpiano	Z-Anatomy	D / I	Caput ossis metacarpi
+Tercer metacarpiano	Cuerpo del hueso metacarpiano	Z-Anatomy	D / I	Corpus ossis metacarpi
+Tercer metacarpiano	Proceso estiloides del tercer hueso metacarpiano	Z-Anatomy	D / I	Processus styloideus ossis tertii metacarpi
+Tercer metatarsiano	Base del hueso metatarsiano	Z-Anatomy	D / I	Basis ossis metatarsi
+Tercer metatarsiano	Cabeza de hueso metatarsiano	Z-Anatomy	D / I	Caput ossis metatarsi
+Tercer metatarsiano	Cuerpo del hueso metatarsiano	Z-Anatomy	D / I	Corpus ossis metatarsi
+Tibia	Área intercondilar	Z-Anatomy	D / I	Area intercondylaris
+Tibia	Área intercondilar anterior	Z-Anatomy	D / I	Area intercondylaris anterior
+Tibia	Área intercondilar posterior	Z-Anatomy	D / I	Area intercondylaris posterior
+Tibia	Cara articular del cóndilo medial	Z-Anatomy	D / I	Facies articularis condyli medialis
+Tibia	Cara articular fibular	Z-Anatomy	D / I	Facies articularis fibularis
+Tibia	Cara articular inferior de la tibia	Z-Anatomy	D / I	Facies articularis inferior tibiae
+Tibia	Cara articular superior del cóndilo lateral	Z-Anatomy	D / I	Facies articularis superior condyli lateralis
+Tibia	Cara lateral de la tibia	Z-Anatomy	D / I	Facies lateralis tibiae
+Tibia	Cara medial de la tibia	Z-Anatomy	D / I	Facies medialis tibiae
+Tibia	Cara posterior de la tibia	Z-Anatomy	D / I	Facies posterior tibiae
+Tibia	Caras articulares superiores de la tibia	Z-Anatomy	D / I	Facies articulares superiores tibiae
+Tibia	Cóndilo lateral de la tibia	Z-Anatomy	D / I	Condylus lateralis tibiae
+Tibia	Cóndilo medial de la tibia	Z-Anatomy	D / I	Condylus medialis tibiae
+Tibia	Cuerpo de la tibia	Z-Anatomy	D / I	Corpus tibiae
+Tibia	Eminencia intercondilar	Z-Anatomy	D / I	Eminentia intercondylaris
+Tibia	Faceta articular del maléolo medial	Z-Anatomy	D / I	Facies articularis malleoli
+Tibia	Incisura fibular	Z-Anatomy	D / I	Incisura fibularis
+Tibia	Línea del músculo sóleo	Z-Anatomy	D / I	Linea musculi solei
+Tibia	Maléolo medial	Z-Anatomy	D / I	Malleolus medialis
+Tibia	Maléolo posterior	Z-Anatomy	D / I	Malleolus posterior
+Tibia	Margen anterior de la tibia	Z-Anatomy	D / I	Margo anterior tibiae
+Tibia	Margen interóseo de la tibia	Z-Anatomy	D / I	Margo interosseus tibiae
+Tibia	Margen medial de la tibia	Z-Anatomy	D / I	Margo medialis tibiae
+Tibia	Plano tibial	Z-Anatomy	D / I	Planum tibiae
+Tibia	Surco maleolar de la tibia	Z-Anatomy	D / I	Sulcus malleolaris tibiae
+Tibia	Tubérculo del tracto iliotibial	Z-Anatomy	D / I	Tuberculum tractus iliotibialis
+Tibia	Tubérculo intercondilar lateral	Z-Anatomy	D / I	Tuberculum intercondylare laterale
+Tibia	Tubérculo intercondilar medial	Z-Anatomy	D / I	Tuberculum intercondylare mediale
+Tibia	Tuberosidad de la tibia	Z-Anatomy	D / I	Tuberositas tibiae
+Cúbito (ulna)	Cabeza de la ulna	Z-Anatomy	D / I	Caput ulnae
+Cúbito (ulna)	Cara medial de la ulna	Z-Anatomy	D / I	Facies medialis ulnae
+Cúbito (ulna)	Cara posterior de la ulna	Z-Anatomy	D / I	Facies posterior ulnae
+Cúbito (ulna)	Circunferencia articular de la cabeza de la ulna	Z-Anatomy	D / I	Circumferentia articularis capitis ulnae
+Cúbito (ulna)	Cresta del supinador	Z-Anatomy	D / I	Crista supinatoria
+Cúbito (ulna)	Cuerpo de la ulna	Z-Anatomy	D / I	Corpus ulnae
+Cúbito (ulna)	Incisura radial	Z-Anatomy	D / I	Incisura radialis
+Cúbito (ulna)	Incisura troclear	Z-Anatomy	D / I	Incisura trochlearis
+Cúbito (ulna)	Margen anterior de la ulna	Z-Anatomy	D / I	Margo anterior ulnae
+Cúbito (ulna)	Margen interóseo de la ulna	Z-Anatomy	D / I	Margo interosseus ulnae
+Cúbito (ulna)	Margen posterior de la ulna	Z-Anatomy	D / I	Margo posterior ulnae
+Cúbito (ulna)	Olécranon	Z-Anatomy	D / I	Olecranon
+Cúbito (ulna)	Proceso coronoides de la ulna	Z-Anatomy	D / I	Processus coronoideus ulnae
+Cúbito (ulna)	Proceso estiloides ulnar	Z-Anatomy	D / I	Processus styloideus ulnae
+Cúbito (ulna)	Tubérculo sublime	Z-Anatomy	D / I	Tuberculum sublime
+Cúbito (ulna)	Tuberosidad de la ulna	Z-Anatomy	D / I	Tuberositas ulnae
+Vejiga urinaria	Ápice de la vejiga	Z-Anatomy		Apex vesicae
+Vejiga urinaria	Cuerpo de la vejiga	Z-Anatomy		Corpus vesicae
+Vejiga urinaria	Fondo de la vejiga	Z-Anatomy		Fundus vesicae
+Vómer	Vómer · vista anterior	Región aproximada		—
+Vómer	Vómer · vista posterior	Región aproximada		—
+Hueso cigomático	Proceso temporal del cigomático	Región aproximada	D / I	—
+Hueso temporal	Foramen lacerum · agujero rasgado	Guía sin marcador		—
+Hueso occipital	Foramen yugular	Guía sin marcador		—
+Hueso esfenoides	Fisura orbitaria inferior	Guía sin marcador		—
+Hueso temporal	Foramen mastoideo	Guía sin marcador		—
+Hueso temporal	Foramen estilomastoideo · orificio estilomastoideo	Guía sin marcador		—
+Hueso temporal	Canal carotídeo del temporal	Guía sin marcador		—
+Hueso frontal	Foramen supraorbitario · variante de la incisura	Guía sin marcador		—

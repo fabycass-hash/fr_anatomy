@@ -152,6 +152,6 @@ with sync_playwright() as pw:
   assert p.locator('.ans.bad').count()==int(correct=='false')
   ev("next()")
  assert not errors,errors
- print('OK · 13 sistemas, 19 despieces, 65 territorios, puntos cutáneos, TC sin conexión y 32 talleres')
+ print(f'OK · 13 sistemas, 19 despieces, {len(ev("zoneSets"))} territorios, puntos cutáneos, TC sin conexión y 32 talleres')
  browser.close()
 server.shutdown()

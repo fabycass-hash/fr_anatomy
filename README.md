@@ -109,3 +109,24 @@ En Imagen médica, seleccionar una estructura y pulsar Fijar. Repetir con otras 
 La vista de ADN se abre desde el cardiomiocito. Para generar los átomos locales, ejecutar `python tools/atomic.py 1BNA.pdb 1ATN.pdb`. Los datos estructurales no simulan la dinámica real de las moléculas. Las referencias se detallan en docs/CREDITS.txt.
 
 Validación con `npm run build`, `node tools/check.mjs`, `node tools/check_tracks.mjs`, `python tools/test_atlas.py`, `python tools/test_layers.py` y `python tools/test_journeys.py`.
+
+## Edición 12 · Anatomía regional
+
+En 3D → Región o territorio, elegir Cráneo y mandíbula, Atlas y axis o una de las siete vistas de miología. Al seleccionar una pieza, el menú Reparos y porciones muestra las referencias disponibles. El buscador admite términos españoles, sinónimos y términos latinos de la fuente.
+
+* [Inventario geométrico](geometry.tsv). Incluye las tres extensiones de la caja alineada con los ejes del modelo en milímetros, tras aplicar las matrices del GLB. Una misma estructura puede tener más de un espécimen. Las extensiones no equivalen a longitudes anatómicas ni prueban que las fuentes estén alineadas. Medir calcula la distancia euclidiana entre dos puntos visibles en la geometría activa, fuera del modo separado. La barra corresponde al plano de enfoque.
+* [Inventario de referencias](references.tsv). Las 590 referencias de Z-Anatomy proceden de líneas de rotulación, no de segmentos independientes. Hay además ocho contactos aproximados entre huesos y 34 regiones manuales. Las siete guías regionales no sitúan un punto sin verificar. Los marcadores segmentarios del hígado del FBX se descartaron por una inconsistencia de lateralidad del segmento II. Se conserva la disección HRA.
+* Las medidas de las vistas atómicas son distancias entre centros en ångströms. Los enlaces son inferencias por proximidad y radios covalentes. Las transiciones entre tejidos y moléculas cambian de sistema de coordenadas y no representan un desplazamiento a escala continua.
+
+Reproducción con Blender 4.3 y archivos de LluisV/Z-Anatomy, Resources/Models/FBX y Resources/Translations0.txt. Mantener los nombres indicados en los comandos.
+
+```sh
+blender -b -P tools/osteology.py -- SkeletalSystem100.fbx Translations0.txt
+blender -b -P tools/osteology.py -- VisceralSystem100.fbx Translations0.txt
+blender -b -P tools/myology.py -- MuscularSystem100.fbx Translations0.txt
+node tools/audit_geometry.mjs
+node tools/check.mjs
+python tools/test_references.py
+```
+
+Las comprobaciones técnicas detectan índices fuera de rango, dimensiones nulas, coordenadas no finitas y piezas sin correspondencia. No constituyen una validación clínica de anatomía, normalidad dimensional ni exhaustividad. Los nuevos recursos derivados y sus atribuciones figuran en docs/CREDITS.txt.

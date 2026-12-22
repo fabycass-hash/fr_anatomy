@@ -61,24 +61,69 @@ function CellViewer(g,{nucleus=true,mitochondriaCount=12,color=red,cardiac=false
 }
 function atomCloud(T,root,key){
  const {rows,scale}=atomicModels[key]
- const cloud=new T.InstancedMesh(new T.SphereGeometry(1,18,12),new T.MeshStandardMaterial({roughness:.39}),rows.length)
- const radii={C:1.7,O:1.52,N:1.55,P:1.8,S:1.8}
- const matrix=new T.Matrix4()
- rows.forEach(([chain,res,num,name,x,y,z],i)=>{
-  const element=name[0],r=scale*radii[element]
-  cloud.setMatrixAt(i,matrix.makeScale(r,r,r).setPosition(x,y,z))
-  cloud.setColorAt(i,new T.Color(({C:chain==='B'?0x45b5b8:0xf2b580,N:0x568bef,O:0xd54855,S:0xf4db55,P:0xff892a})[element]))
+ const radii={C:1.7,O:1.52,N:1.55,P:1.8,S:1.8},covalent={C:.76,N:.71,O:.66,P:1.07,S:1.05}
+ const chemical=rows.map(([chain,res,num,name,x,y,z])=>({
+  el:name[0],point:new T.Vector3(x,y,z),
+  color:new T.Color(({C:chain==='B'?0x45b5b8:0xf2b580,N:0x568bef,O:0xd54855,S:0xf4db55,P:0xff892a})[name[0]])
+ }))
+ const cloud=new T.InstancedMesh(new T.SphereGeometry(1,20,14),new T.MeshStandardMaterial({roughness:.37}),rows.length)
+ // Infer nearby covalent neighbours in angstroms. No hydrogen bonds or bond orders.
+ const edges=[],cells=new Map(),step=scale*2.5
+ for(const a of chemical){
+  const [x,y,z]=a.point.toArray().map(t=>Math.floor(t/step))
+  for(let i=x-1;i<=x+1;i++)for(let j=y-1;j<=y+1;j++)for(let k=z-1;k<=z+1;k++){
+   for(const b of cells.get([i,j,k].join())||[]){
+    const d=b.point.distanceTo(a.point)/scale
+    if(d>.75&&d<covalent[a.el]+covalent[b.el]+.35)edges.push([a,b])
+   }
+  }
+  const key=[x,y,z].join()
+  if(!cells.has(key))cells.set(key,[])
+  cells.get(key).push(a)
+ }
+ const bonds=new T.InstancedMesh(new T.CylinderGeometry(1,1,1,10),new T.MeshStandardMaterial({roughness:.48}),2*edges.length)
+ const matrix=new T.Matrix4(),axis=new T.Vector3(0,1,0)
+ edges.forEach(([a,b],i)=>{
+  const diff=b.point.clone().sub(a.point)
+  const dims=new T.Vector3(.14*scale,diff.length()/2,.14*scale)
+  const q=new T.Quaternion().setFromUnitVectors(axis,diff.normalize())
+  for(let j=0;j<2;j++){
+   bonds.setMatrixAt(i*2+j,matrix.compose(a.point.clone().lerp(b.point,.25+.5*j),q,dims))
+   bonds.setColorAt(i*2+j,j?b.color:a.color)
+  }
  })
- root.add(cloud)
- return {cloud,select(hit){
+ bonds.raycast=()=>{}
+ root.add(cloud,bonds)
+ let prior
+ function mode(on,sticks){
+  cloud.visible=on;bonds.visible=on&&sticks
+  chemical.forEach(({el,point,color},i)=>{
+   const r=scale*radii[el]*(sticks?.32:1)
+   cloud.setMatrixAt(i,matrix.makeScale(r,r,r).setPosition(point))
+   cloud.setColorAt(i,color)
+  })
+  cloud.instanceMatrix.needsUpdate=cloud.instanceColor.needsUpdate=true
+  cloud.computeBoundingSphere()
+ }
+ mode(true,false)
+ return {cloud,mode,select(hit){
   const [chain,res,num,name,x,y,z]=rows[hit.instanceId]
-  $('#residue').textContent='Cadena '+chain+' · '+res+' '+num+' · átomo '+name
-  window.focusAtom(new T.Vector3(x,y,z),scale*12)
+  const point=new T.Vector3(x,y,z)
+  const distance=prior?' · '+(prior.distanceTo(point)/scale).toFixed(2)+' Å al anterior':''
+  $('#residue').textContent='Cadena '+chain+' · '+res+' '+num+' · átomo '+name+distance
+  prior=point
+  window.focusAtom(point,scale*12)
  }}
 }
-function DNAViewer({T,root}){
+function DNAViewer({T,root},render){
  const dna=atomCloud(T,root,'dna')
- $('#microControls').innerHTML='<strong>ADN B · 1BNA</strong><p>12 pares de bases · Toca un átomo para acercarte.</p><div id="residue">Carbono en dos tonos por cadena · N azul · O rojo · P naranja</div>'
+ $('#microControls').innerHTML='<strong>ADN B · 1BNA</strong> <button id="bonds">Ver enlaces</button><p>12 pares de bases · Toca dos átomos para medir la distancia entre sus centros.</p><div id="residue">Carbono en dos tonos por cadena · N azul · O rojo · P naranja</div><small>Enlaces covalentes estimados por distancia. Se omiten hidrógenos y órdenes de enlace.</small>'
+ let sticks=false
+ $('#bonds').onclick=e=>{
+  sticks=!sticks;dna.mode(true,sticks)
+  e.target.textContent=sticks?'Ver volumen':'Ver enlaces'
+  render()
+ }
  return {pick(keys,point,hits){if(hits.length)dna.select(hits[0])}}
 }
 function ProteinViewer({T,root},id,render){
@@ -122,11 +167,11 @@ function ProteinViewer({T,root},id,render){
  marker.renderOrder=4;marker.visible=false;root.add(marker)
  const modes=['Superficie','Traza Cα','Ambas']
  const atom=id==='actin'?atomCloud(T,root,id):null
- if(atom)modes.push('Átomos')
+ if(atom)modes.push('Átomos','Enlaces')
  const title=id==='actin'?'Actina G · 1ATN · cadena A':'Miosina S1 · 1MYS · cadenas A, B y C'
- $('#microControls').innerHTML='<div class="proteinMode"></div><p><strong>'+title+'</strong> · '+atoms.length+' carbonos alfa</p><div id="residue">Toca la proteína para localizar un residuo.</div><small>Coordenadas experimentales de referencia. La superficie es una envolvente aproximada de la traza Cα.</small>'
+ $('#microControls').innerHTML='<div class="proteinMode"></div><p><strong>'+title+'</strong> · '+atoms.length+' carbonos alfa</p><div id="residue">Toca la proteína para localizar un residuo.</div><small>Coordenadas experimentales de referencia. La superficie es una envolvente aproximada de la traza Cα.</small>'+ (atom?'<small>Enlaces estimados por distancia. Toca dos átomos para medir en Å.</small>':'')+''
  function mode(i){
-  if(atom)atom.cloud.visible=i===3
+  if(atom)atom.mode(i>=3,i===4)
   marker.visible=false;trace.visible=i===1||i===2;shell.visible=i===0||i===2
   shell.material.transparent=i===2;shell.material.opacity=i===2?.21:1;shell.material.depthWrite=i!==2
   shell.material.needsUpdate=true
@@ -250,7 +295,7 @@ function SarcomereViewer(g,render){
 function MicroExplorer(node){
  window.microStage((T,root,render)=>{
   const g=shapes(T,root)
-  if(node.id==='dna')return DNAViewer(g)
+  if(node.id==='dna')return DNAViewer(g,render)
   const detail=landscape(g,node,render)
   if(detail)return detail
   if(node.id==='sarcomere')return SarcomereViewer(g,render)
