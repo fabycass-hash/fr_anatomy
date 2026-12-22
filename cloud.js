@@ -5,6 +5,9 @@ async function downloadLayers(keys,volume=false){
  if(all){keys=unique([...filesFor(keys),...organFiles,'gyn','fem','Regions']);volume=true}
  else keys=unique([...filesFor(keys),...keys])
 
+ if(keys.includes('esq'))keys=unique([...keys,'Osteology'])
+ if(keys.includes('mus'))keys=unique([...keys,'Myology'])
+ if(keys.some(k=>['dig','res','uri','rep','end'].includes(k)))keys=unique([...keys,'OrganRefs'])
  if(bundled)return toast('Todos los recursos están incluidos en el APK.')
  if(!navigator.serviceWorker||!window.caches)return toast('Necesitas HTTPS y compatibilidad con descargas.')
  toast('Descargando recursos…')

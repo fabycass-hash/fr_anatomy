@@ -99,3 +99,10 @@ FR-HumanBody3D 11
 Coordenadas de átomos pesados. PDB 1BNA, Drew et al., 1981, doi:10.2210/pdb1BNA/pdb. Copia de hmjvalineY/dna-teaching-kit/data/1BNA.pdb. Dodecámero de referencia, sin moléculas de agua. Actina 1ATN, cadena A, doi:10.2210/pdb1ATN/pdb. Radios de representación aproximados. Los desplazamientos de cámara son ilustrativos, sin simulación de dinámica molecular.
 Referencias visuales consultadas: BradyAJohnston/MolecularNodes (mn-cartoon-example.gif), SorenKyhl/dna-simulation (ladder/videos/10ps.mp4). No se distribuyen las animaciones.
 Las marcas 160 a 167 en la TC son regiones indicativas manuales de algunos cortes, limitadas por intensidad. No corresponden a la segmentación de un músculo completo.
+
+FR-HumanBody3D 12 · Mallas regionales y referencias
+Z-Anatomy, The open source atlas of anatomy (CC BY-SA 4.0), sobre BodyParts3D del DBCLS (CC BY-SA 2.1 Japón).
+https://github.com/LluisV/Z-Anatomy/tree/main/Resources
+SkeletalSystem100.fbx, VisceralSystem100.fbx, MuscularSystem100.fbx y Translations0.txt. Adaptación de etiquetas, selección de mallas y conversión a glTF por FR-HumanBody3D. Material adaptado bajo CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+Los puntos de origen corresponden a extremos de líneas de rotulación. Las regiones manuales y los contactos estimados están identificados en la interfaz. La escala y las mediciones en milímetros describen las mallas en su sistema de coordenadas. Los modelos proceden de individuos, estudios y alineaciones diferentes y no tienen calibración clínica conjunta.
