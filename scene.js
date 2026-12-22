@@ -5,7 +5,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const parts=new Map(ANAT_DATA.parts.map(p=>[p.id,p])),cache={}
-let pins,controlsEnabled=true,renderer,controls,cam,scene,root,host,observer,run=0,paint
+let removeWheel,liveSignature,frameRequest,pins,controlsEnabled=true,renderer,controls,cam,scene,root,host,observer,run=0,paint
 function model(key){
  if(!cache[key])cache[key]=loader.loadAsync('models/'+key+'.glb').then(g=>{
   const result=[]
@@ -46,6 +46,8 @@ function model(key){
  return cache[key]
 }
 function clear(){
+ removeWheel?.();removeWheel=null
+ liveSignature=null;cancelAnimationFrame(frameRequest);frameRequest=0
  stopMicro?.();stopMicro=null
  run++
  pins?.remove();pins=null
@@ -56,6 +58,19 @@ function clear(){
 }
 window.clearScene=clear
 window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=false,hero=false,female=false,split=false,hidden=[],excluded=[],pose=null,onlyPart=null,skinHit=null,preserve=false,slots=null,solved=false}={})=>{
+ // Only the outer surface and eyes can be seen through an intact skin.
+ const covered=el.id==='body3'&&!split&&!onlyPart&&layers.length>1&&ids?.includes(female?614:455)&&layers.includes('teg')
+ let effective=covered?layers.filter(k=>k==='teg'||k==='vision'):layers
+ if(onlyPart&&layers.length>1){
+  const system=ANAT_DATA.concepts[parts.get(onlyPart)?.c]?.s
+  if(layers.includes(system)&&ANAT_DATA.systems.some(s=>s.k===system))effective=[system]
+ }
+ if(covered)ids=ids.filter(i=>effective.includes(ANAT_DATA.concepts[i].s))
+ const signature=covered?JSON.stringify([female,effective,ids,excluded,highlight]):null
+ if(signature&&signature===liveSignature&&host===el&&el.dataset.meshes&&(preserve||pose)){
+  if(pose)window.restoreCamera(pose)
+  return
+ }
  const saved=preserve&&host===el&&controls&&cam&&root?{
   eye:cam.position.clone().sub(root.position),target:controls.target.clone().sub(root.position),
   pan:controls.mouseButtons.LEFT===T.MOUSE.PAN
@@ -65,7 +80,7 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
  host=el
  delete el.dataset.meshes;el.innerHTML='<span class="loading">Preparando modelo 3D…</span>'
  try{
-  const keys=filesFor(layers,female).filter(k=>!female||k!=='teg')
+  const keys=filesFor(effective,female).filter(k=>!female||k!=='teg')
   const groups=await Promise.all(keys.map(model))
   if(keys.includes('fem')){
    // Fit the separate BodyParts3D hair mesh to the HRA scalp in world space.
@@ -87,13 +102,25 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   rim.position.set(-3,1,-2)
   scene.add(rim)
   const box=new T.Box3()
-  const objects=groups.flat().filter(m=>(ids?ids.includes(m.userData.c):layers.includes(ANAT_DATA.concepts[m.userData.c].s))&&!excluded.includes(m.userData.id)&&!hidden.includes(m.userData.c)&&(!onlyPart||m.userData.id===onlyPart)).map(o=>o.clone())
+  const allowed=ids&&new Set(ids)
+  const objects=groups.flat().filter(m=>(allowed?allowed.has(m.userData.c):layers.includes(ANAT_DATA.concepts[m.userData.c].s))&&!excluded.includes(m.userData.id)&&!hidden.includes(m.userData.c)&&(!onlyPart||m.userData.id===onlyPart)).map(o=>{
+   // Only the separated layout mutates the source transform.
+   const mesh=split?o.clone():o
+   mesh.visible=true
+   return mesh
+  })
 
   if(split){
    const visible=slots||[...new Set(objects.map(o=>o.userData.c))]
+   const byConcept=new Map()
+   for(const mesh of objects){
+    const id=mesh.userData.c
+    if(!byConcept.has(id))byConcept.set(id,[])
+    byConcept.get(id).push(mesh)
+   }
    const columns=Math.ceil(Math.sqrt(visible.length))
    visible.forEach((id,i)=>{
-    const meshes=objects.filter(o=>o.userData.c===id)
+    const meshes=byConcept.get(id)||[]
     if(!meshes.length)return
     const bounds=new T.Box3()
     meshes.forEach(o=>bounds.expandByObject(o,true))
@@ -118,6 +145,7 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   el.replaceChildren(canvas)
   const nodes=objects.filter(o=>o.userData.id.startsWith('ZA')&&ANAT_DATA.concepts[o.userData.c].s==='lin')
   const anchors=[]
+  let buildPins
   const surface=objects.find(o=>[455,614].includes(o.userData.c))
   // The intact opaque skin occludes internal layers. Avoid drawing vessels through the skin.
   if(surface&&!split&&layers.length>1){
@@ -128,33 +156,38 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
    pins=document.createElement('div')
    pins.className='atlasPins'
    el.append(pins)
-   if(surface&&skinHit){
+   buildPins=()=>{
+    if(anchors.length)return
+    if(surface&&skinHit){
+     root.updateMatrixWorld(true)
+     const bounds=new T.Box3().setFromObject(surface,true)
+     const h=bounds.max.y-bounds.min.y,mid=bounds.getCenter(new T.Vector3())
+     for(const [name,mx,my,fx,fy,side=1] of skinTargets){
+      const id=regionIds[name]
+      const x=mid.x+h*(female?fx:mx),y=bounds.min.y+h*(female?fy:my)
+      const ray=new T.Raycaster(new T.Vector3(x,y,side*2),new T.Vector3(0,0,-side))
+      const contact=ray.intersectObject(surface,false)[0]
+      if(!contact)continue
+      const dot=document.createElement('button')
+      dot.type='button';dot.title=ANAT_DATA.concepts[id].n
+      dot.setAttribute('aria-label',dot.title)
+      dot.onclick=()=>skinHit(id)
+      anchors.push({point:contact.point,dot,side});pins.append(dot)
+     }
+    }
     root.updateMatrixWorld(true)
-    const bounds=new T.Box3().setFromObject(surface,true)
-    const h=bounds.max.y-bounds.min.y,mid=bounds.getCenter(new T.Vector3())
-    for(const [name,mx,my,fx,fy,side=1] of skinTargets){
-     const id=regionIds[name]
-     const x=mid.x+h*(female?fx:mx),y=bounds.min.y+h*(female?fy:my)
-     const ray=new T.Raycaster(new T.Vector3(x,y,side*2),new T.Vector3(0,0,-side))
-     const contact=ray.intersectObject(surface,false)[0]
-     if(!contact)continue
-     const dot=document.createElement('button')
-     dot.type='button';dot.title=ANAT_DATA.concepts[id].n
+    for(const obj of nodes){
+     const dot=document.createElement('button'),info=obj.userData
+     dot.type='button'
+     dot.title=ANAT_DATA.concepts[info.c].n
      dot.setAttribute('aria-label',dot.title)
-     dot.onclick=()=>skinHit(id)
-     anchors.push({point:contact.point,dot,side});pins.append(dot)
+     dot.onclick=()=>{if(controlsEnabled)hit(info)}
+     pins.append(dot)
+     const point=new T.Box3().setFromObject(obj,true).getCenter(new T.Vector3())
+     anchors.push({dot,point})
     }
    }
-   for(const obj of nodes){
-    const dot=document.createElement('button'),info=obj.userData
-    dot.type='button'
-    dot.title=ANAT_DATA.concepts[info.c].n
-    dot.setAttribute('aria-label',dot.title)
-    dot.onclick=()=>{if(controlsEnabled)hit(info)}
-    pins.append(dot)
-    root.updateMatrixWorld(true);const point=new T.Box3().setFromObject(obj,true).getCenter(new T.Vector3())
-    anchors.push({dot,point})
-   }
+   if(controlsEnabled)buildPins()
   }
   const measures=[]
   let measuring=false,output
@@ -192,6 +225,13 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
    pointer=null
   }
   const render=()=>{
+   if(token!==run||frameRequest)return
+   frameRequest=requestAnimationFrame(()=>{frameRequest=0;drawFrame()})
+  }
+  const drawFrame=()=>{
+   cam.near=Math.max(.00001,cam.position.distanceTo(controls.target)*.012)
+   cam.updateProjectionMatrix()
+   renderer.render(scene,cam)
    const ruler=el.querySelector('.scaleBar')
    if(ruler){
     const mm=2000*cam.position.distanceTo(controls.target)*Math.tan(cam.fov*Math.PI/360)/Math.max(1,el.clientHeight)
@@ -212,11 +252,9 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
     pointer.el.style.top=(1-v.y)*50+'%'
     pointer.el.hidden=v.z>1||v.z< -1
    }
-   cam.near=Math.max(.00001,cam.position.distanceTo(controls.target)*.012)
-   cam.updateProjectionMatrix()
-   renderer.render(scene,cam)
    if(pins){
     pins.hidden=!controlsEnabled
+    if(!controlsEnabled)return
     for(const {dot,point,side} of anchors){
      const p=point.clone().project(cam)
      dot.hidden=!!side&&(cam.position.z-controls.target.z)*side<0||p.z>1||p.z< -1||Math.abs(p.x)>1||Math.abs(p.y)>1
@@ -224,7 +262,7 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
     }
    }
   }
-  window.markerMode=enabled=>{controlsEnabled=enabled;render()}
+  window.markerMode=enabled=>{controlsEnabled=enabled;if(enabled)buildPins?.();render()}
   controls=new OrbitControls(cam,canvas)
   controls.enablePan=!hero
   controls.screenSpacePanning=true
@@ -278,15 +316,24 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
    controls.update()
   }
   window.cameraPose=()=>[...cam.position.clone().sub(root.position).toArray(),...controls.target.clone().sub(root.position).toArray()]
-  let initialPose
+  window.restoreCamera=values=>{
+   if(window.cameraPose().every((v,i)=>Math.abs(v-values[i])<1e-8))return
+   cam.position.fromArray(values).add(root.position)
+   controls.target.fromArray(values,3).add(root.position)
+   controls.update();render()
+  }
+  let initialPose,wheel=false
+  const markWheel=()=>{wheel=true}
+  canvas.addEventListener("wheel",markWheel,{capture:true})
+  removeWheel=()=>canvas.removeEventListener("wheel",markWheel,true)
   if(!hero){
    controls.addEventListener("start",()=>initialPose=window.cameraPose())
-   controls.addEventListener("end",()=>window.recordAtlasPose?.(initialPose))
+   controls.addEventListener("end",()=>{window.recordAtlasPose?.(initialPose,wheel);wheel=false})
   }
   paint(highlight)
   observer=new ResizeObserver(()=>{
    const w=el.clientWidth,h=el.clientHeight
-   if(!w||!h)return
+   if(!w||!h||renderer.getSize(new T.Vector2()).equals(new T.Vector2(w,h)))return
    renderer.setSize(w,h,false)
    const aspect=w/h
    if(aspect<cam.aspect)cam.position.sub(controls.target).multiplyScalar(cam.aspect/aspect).add(controls.target)
@@ -363,6 +410,7 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
    const sample=(x,y)=>{
     ray.setFromCamera({x:(e.clientX+x-r.left)*2/r.width-1,y:1-(e.clientY+y-r.top)*2/r.height},cam)
     for(const {object:o} of ray.intersectObjects(objects,false)){
+     if(!o.visible)continue
      if(!hits.has(o.userData.id))hits.set(o.userData.id,o.userData)
      if(!skinHit)break
     }
@@ -377,9 +425,10 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
    const [first,...rest]=hits.values()
    if(first)hit(first,rest)
   }
+  liveSignature=signature
   el.dataset.meshes=objects.length
   window.reframe=frame
-  window.tint=paint
+  window.tint=(...args)=>{liveSignature=null;paint(...args)}
   window.zoom3=f=>{cam.position.sub(controls.target).multiplyScalar(f).add(controls.target);controls.update();render()}
  }catch(err){
   if(token===run){el.innerHTML='<p>Modelo no disponible. Comprueba WebGL y la descarga de la capa.</p>';console.error(err)}

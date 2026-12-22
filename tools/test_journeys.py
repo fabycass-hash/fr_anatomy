@@ -16,8 +16,8 @@ with sync_playwright() as pw:
  p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
  ev=p.evaluate
  p.set_default_timeout(60000)
- p.goto('http://127.0.0.1:%s/edicion12.html'%server.server_port,wait_until='commit')
- p.wait_for_url('**/?v=12')
+ p.goto('http://127.0.0.1:%s/edicion13.html'%server.server_port,wait_until='commit')
+ p.wait_for_url('**/?v=13')
  ev("window.paid=true;atlas('esq')")
  def tap(x,y):
   p.wait_for_timeout(500)

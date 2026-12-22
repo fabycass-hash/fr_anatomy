@@ -1,5 +1,6 @@
-// The last rendered state is kept separately from the edits awaiting a redraw.
+// Snapshots belong to completed user actions, never to intermediate scene mounts.
 let hiddenMeshes=[],undoAtlas=[],redoAtlas=[],lastView=null,restoringView=null
+let wheelGroup=0
 function captureView(){
  return {activeReparo,layers:[...layers],zone,organ,hiddenStructures:[...hiddenStructures],hiddenMeshes:[...hiddenMeshes],
   splitView,alone,sidePart,piece,selectedMesh,female:!!u.female}
@@ -9,40 +10,75 @@ function poseForView(){
  return window.cameraPose?.()
 }
 function snapshotView(){
- if(lastView){
-  const pose=poseForView()
-  if(pose)lastView.pose=pose
- }
+ const pose=poseForView()
+ if(lastView&&pose)lastView={...lastView,pose}
+}
+function sameView(a,b){
+ const {pose:x,...left}=a,{pose:y,...right}=b
+ return JSON.stringify(left)===JSON.stringify(right)
+}
+function pushUndo(view){
+ undoAtlas.push(view)
+ if(undoAtlas.length>50)undoAtlas.shift()
+ redoAtlas=[]
+ wheelGroup=0
 }
 function rememberView(){
+ const next=captureView()
  if(!restoringView&&lastView){
   snapshotView()
-  undoAtlas.push(lastView)
-  if(undoAtlas.length>50)undoAtlas.shift()
-  redoAtlas=[]
+  if(!sameView(lastView,next))pushUndo(lastView)
  }
- lastView=captureView()
  const pose=restoringView?.pose
+ lastView={...next,pose}
  restoringView=null
  updateUndo()
  return pose
 }
 function updateUndo(){
  if(!$('#undo3'))return
- $('#undo3').disabled=!undoAtlas.length&&currentMicroPath.length<3
- $('#redo3').disabled=!redoAtlas.length||currentMicroPath.length>2
+ $('#undo3').disabled=!undoAtlas.length&&!lastView?.path
+ $('#redo3').disabled=!redoAtlas.length
 }
-function historyMove(forward=false){
- if(currentMicroPath.length>2)return visitMicro(currentMicroPath.at(-2))
+async function historyMove(forward=false){
  const source=forward?redoAtlas:undoAtlas
  if(!source.length)return
+ wheelGroup=0
  snapshotView()
  ;(forward?undoAtlas:redoAtlas).push(lastView)
  const target=source.pop()
+ if(target.path){
+  lastView=target
+  currentMicroPath=target.path.slice(0,-1)
+  microMesh=target.selectedMesh
+  updateUndo()
+  return visitMicro(target.path.at(-1),null,true)
+ }
+ if(target.pose&&sameView(target,lastView)&&poseForView()){
+  lastView=target
+  window.restoreCamera(target.pose)
+  updateUndo()
+  return
+ }
  restoringView=target
  if(organ===target.organ&&zone===target.zone&&!!u.female===target.female){applyView();return drawAtlas()}
  u.female=target.female;save()
  return atlas(null,target.organ,target.zone)
+}
+function recordAtlasPose(pose,wheel=false){
+ if(!pose||!lastView||restoringView)return
+ const next=poseForView()
+ if(!next||!next.some((v,i)=>Math.abs(v-pose[i])>1e-7))return
+ const now=performance.now()
+ if(!wheel||now-wheelGroup>220||!wheelGroup)pushUndo({...lastView,pose})
+ wheelGroup=wheel?now:0
+ lastView={...lastView,pose:next}
+ updateUndo()
+}
+function cameraAction(fn){
+ const before=poseForView()
+ fn()
+ recordAtlasPose(before)
 }
 function applyView(){
  const t=restoringView
@@ -75,12 +111,3 @@ function hideSide(i,sd){
  return drawAtlas(keep)
 }
 function hasSideHidden(i){return sideParts(i).some(p=>hiddenMeshes.includes(p.id))}
-function recordAtlasPose(pose){
- if(!pose||!lastView||restoringView)return
- const next=poseForView()
- if(!next||!next.some((v,i)=>Math.abs(v-pose[i])>1e-7))return
- undoAtlas.push({...lastView,pose})
- if(undoAtlas.length>50)undoAtlas.shift()
- redoAtlas=[]
- updateUndo()
-}
