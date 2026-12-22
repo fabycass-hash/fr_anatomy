@@ -67,6 +67,7 @@ function microTrail(id){
   prior>=0?currentMicroPath.slice(0,prior+1):[...currentMicroPath,key]
  currentMicroPath=path
  currentMicroNodeId=String(id)
+ updateUndo()
  $('#microTrail').innerHTML=path.map((key,j)=>j===path.length-1?'<strong>'+esc(MICRO_TREE[key].name)+'</strong>':btn(esc(MICRO_TREE[key].name),'visitMicro('+JSON.stringify(key)+')','quiet')).join(' › ')
 }
 function resetMicro(){
@@ -89,7 +90,7 @@ async function visitMicro(id,point){
  const token=++microEpoch
  host.style.transformOrigin=point||'center'
  host.classList.add('changing')
- await new Promise(resolve=>setTimeout(resolve,300))
+ await window.approachSurface(point)
  if(token!==microEpoch||!host.isConnected)return
  if(id==='body')return restoreView()
  if(n.level===1)return isolate(Number(id),microMesh)
@@ -108,7 +109,7 @@ async function visitMicro(id,point){
 registerMicroLessons()
 const journeys=[[551,'Corazón'],[129,'Hueso'],[267,'Músculo'],[16,'Pulmón'],[61,'Neurona'],[249,'Nefrona'],[248,'Intestino'],[455,'Piel']]
 function journeyBar(){
- return '<section class="journeys"><div><b>Explorar por dentro</b> <small>Edición 9 · Toca una ruta y después el modelo</small></div><div>'+journeys.map(([id,name])=>btn(name,'beginJourney('+id+')','quiet')).join('')+'</div></section>'
+ return '<section class="journeys"><div><b>Explorar por dentro</b> <small>Edición 10 · Toca una ruta y después el modelo</small></div><div>'+journeys.map(([id,name])=>btn(name,'beginJourney('+id+')','quiet')).join('')+'</div></section>'
 }
 async function beginJourney(id){
  if(!premium())return plans()

@@ -2,29 +2,37 @@ const accounts=()=>read('accounts',[])
 const admin=()=>alias==='fr.castro'&&premium()
 const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')
 function login(){
- popup('Cuenta local',`<p>Perfil actual · ${esc(alias)}. Usa un alias y una clave exclusiva para este navegador.</p>
- <form id="auth" class="list"><input required autocomplete="username" placeholder="Usuario" pattern="[A-Za-z0-9_.]{3,30}" aria-label="Usuario"><input autocomplete="current-password" type="password" placeholder="Clave" required minlength="8" aria-label="Clave"><small id="error"></small><button class="primary">Ingresar</button><button value="new">Crear cuenta gratuita</button></form>${alias==='visitante'?'':btn('Cerrar sesión',"switchTo('visitante')",'wide')}`)
+ popup('Cuenta local',`<p>Perfil actual · ${esc(alias)}</p>
+ <form id="auth" class="list" autocomplete="on"><input name="username" value="${esc(read('rememberUser',''))}" required autocomplete="username" autocapitalize="none" placeholder="Usuario" pattern="[A-Za-z0-9_.]{3,30}|mj,nelidow" aria-label="Usuario"><input name="password" autocomplete="current-password" type="password" placeholder="Clave" required minlength="8" aria-label="Clave"><label class="remember"><input type="checkbox" id="remember" ${read('rememberUser','')?'checked':''}> Recordar cuenta y mantener sesión</label><small>Solo en dispositivos privados. Para autocompletar la clave, usa el gestor de contraseñas del dispositivo.</small><small id="error" role="alert"></small><button class="primary">Ingresar</button><button value="new">Crear cuenta gratuita</button></form>${alias==='visitante'?'':btn('Cerrar sesión',"switchTo('visitante')",'wide')}`)
  $('#auth').onsubmit=async e=>{
   e.preventDefault()
-  const [a,b]=e.target.elements,n=a.value.toLowerCase(),password=b.value,create=e.submitter?.value==='new'
+  const [a,b]=e.target.elements,n=a.value.toLowerCase().replace(/^mj,nelidow$/,'mj.nelidow'),password=b.value,create=e.submitter?.value==='new'
   const err=s=>$('#error').textContent=s,encode=x=>new TextEncoder().encode(x)
   if(!crypto.subtle)return err('Se necesita HTTPS o localhost.')
-  const list=accounts(),item=list.find(x=>x.n===n)
+  const keep=$('#remember').checked
+  const list=accounts(),grant=lifetimeAccounts[hex(await crypto.subtle.digest('SHA-256',encode(n)))]
+  const item=grant||list.find(x=>x.n===n)
   if(n==='visitante'||create&&(item||n==='fr.castro'))return err('Alias reservado.')
   if(n==='fr.castro'){
    if(hex(await crypto.subtle.digest('SHA-256',encode(n+':'+password)))!==ownerHash)return err('Clave incorrecta.')
   }else{
    const salt=item?.salt||hex(crypto.getRandomValues(new Uint8Array(16)))
    const key=await crypto.subtle.importKey('raw',encode(password),'PBKDF2',false,['deriveBits'])
-   const hash=hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:encode(salt),iterations:180000,hash:'SHA-256'},key,256))
+   const hash=hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:encode(salt),iterations:grant?310000:180000,hash:'SHA-256'},key,256))
    if(create)write('accounts',[...list,{n,salt,hash}])
    else if(!item||hash!==item.hash)return err('Verifica tu usuario y clave.')
   }
-  switchTo(n)
+  if(keep&&window.PasswordCredential&&navigator.credentials?.store){
+   try{navigator.credentials.store(new PasswordCredential({id:n,password})).catch(()=>{})}catch{}
+  }
+  switchTo(n,grant?'lifetime':n==='fr.castro'?'yes':'',keep)
  }
 }
-function switchTo(n){
- sessionStorage.frPro=n==='fr.castro'?'yes':''
+function switchTo(n,pro='',keep=false){
+ sessionStorage.frPro=pro
+ write('rememberSession',keep?{n,pro}:null)
+ if(n!=='visitante')write('rememberUser',keep?n:'')
+ else navigator.credentials?.preventSilentAccess?.().catch(()=>{})
  connection=null;sessionStorage.frAlias=n;layers=["esq"];piece=null
  alias=n;plan={};u=read('p:'+n,empty());home()
 }

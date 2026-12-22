@@ -7,6 +7,12 @@ const tissueNames=['','Bazo','Riñón derecho','Riñón izquierdo','Vesícula bi
  ...['Glúteo mayor','Glúteo medio','Glúteo menor','Grupo paravertebral','Iliopsoas'].flatMap(n=>[n+' izquierdo',n+' derecho']),
  'Encéfalo','Cráneo',...['izquierda','derecha'].flatMap(s=>Array.from({length:12},(_,i)=>'Costilla '+(i+1)+' '+s)),
  'Esternón','Cartílagos costales','Grupo óseo del pie derecho','Grupo óseo del pie izquierdo','Tibia derecha','Tibia izquierda','Fíbula derecha','Fíbula izquierda','Grupo óseo de la pierna derecha','Grupo óseo de la pierna izquierda']
+const bilateralCT=name=>[name+' derecho',name+' izquierdo']
+tissueNames.push(...bilateralCT('Masetero'),...bilateralCT('Temporal'),...bilateralCT('Pterigoideo lateral'),
+ ...bilateralCT('Pterigoideo medial'),'Lengua',...bilateralCT('Digástrico'),...bilateralCT('Esternocleidomastoideo'),
+ ...['superior','medio','inferior'].map(s=>'Constrictor '+s+' de la faringe'),
+ ...['Trapecio','Platisma','Elevador de la escápula','Escaleno anterior','Escaleno medio','Escaleno posterior',
+ 'Esternotiroideo','Tirohioideo','Grupo prevertebral'].flatMap(bilateralCT))
 const stridesCT=[1,260,260*276]
 let masks,tracked=0
 const presentTissues=new Set()
@@ -56,7 +62,7 @@ function labelPlane(canvas,i,a,b,c){
 }
 function tissueFeedback(){
  const info=$('#trackName')
- if(!scan.labels){info.innerHTML='';return}
+ if(!scan.labels&&!tracked){info.innerHTML='';return}
  const id=tissueAt(scan.p)
  info.innerHTML=tracked?'<strong>'+esc(tissueNames[tracked])+'</strong> · '+(id===tracked?'en la cruz':$('#slice'+(scan.plane<0?0:scan.plane)).references.has(tracked)?'visible fuera de la cruz':'fuera de este corte')+' '+btn('Quitar','tracked=0;renderSections()','quiet'):scan.index>=0?esc(ctLabels[scan.index][3]):id?'En la cruz · '+esc(tissueNames[id]):'Toca una región coloreada o elige su nombre.'
 }
@@ -85,7 +91,7 @@ function trackFor(id){
  currentTrack={id,paths:paths.map(rows=>rows.filter(r=>r.n).map(r=>r.point))}
  return currentTrack.paths
 }
-const isMuscleCT=id=>id>=80&&id<=89
+const isMuscleCT=id=>(id>=80&&id<=89)||id>=126
 function followCT(id){
  scan.labels=true
  tracked=id
@@ -96,8 +102,7 @@ function followCT(id){
 }
 function trackControls(){
  const host=$('#follow')
- host.hidden=!scan.labels
- if(!scan.labels)return
+ host.hidden=false
  const axis=planes[Math.max(0,scan.plane)][3],path=tracked?trackFor(tracked)[axis]:[]
  const near=path.reduce((best,p,i)=>Math.abs(p[axis]-scan.p[axis])<Math.abs(path[best][axis]-scan.p[axis])?i:best,0)
  const goto=i=>jumpSection(path[i].slice())
@@ -114,6 +119,8 @@ function trackControls(){
  const [prev,slider,next]=bar.children
  slider.max=path.length-1;slider.value=near
  slider.oninput=()=>goto(Number(slider.value))
+ prev.textContent=axis===2?'↓ Inferior':'−'
+ next.textContent=axis===2?'Superior ↑':'+'
  prev.disabled=near===0;next.disabled=near===path.length-1
  prev.onclick=()=>goto(near-1);next.onclick=()=>goto(near+1)
  caption.textContent=planes[Math.max(0,scan.plane)][0]+' · '+path.length+' cortes rotulados · Se omiten los cortes sin detección.'
@@ -129,7 +136,7 @@ function overlayNames(canvas,ctx,a,b){
  .sort((s,t)=>Number(t.id===tracked)-Number(s.id===tracked)||
   Number(isMuscleCT(t.id))-Number(isMuscleCT(s.id))||Math.abs(s.v-340)-Math.abs(t.v-340))
  // Keep text in two margins and order by anchor to limit line crossings.
- const tags=choices.slice(0,6).sort((s,t)=>s.v-t.v)
+ const tags=choices.slice(0,tracked?1:scan.leaders?6:4).sort((s,t)=>s.v-t.v)
  const mid=Math.ceil(tags.length/2)
  const slots=[[0,34],[302,34],[0,79],[302,79],[0,603],[302,603],[0,558],[302,558]]
  for(const [row,group] of [tags.slice(0,mid),tags.slice(mid).reverse()].entries()){
@@ -142,7 +149,7 @@ function overlayNames(canvas,ctx,a,b){
   })
  }
  ctx.save()
- for(const {id,u,v,l,top} of tags){
+ if(scan.leaders)for(const {id,u,v,l,top} of tags){
   ctx.beginPath();ctx.moveTo(l+149,top+20);ctx.lineTo(u,v)
   ctx.lineWidth=5;ctx.strokeStyle='#09111ed0';ctx.stroke()
   ctx.lineWidth=2.2;ctx.strokeStyle=id===tracked?'#ffdf70':isMuscleCT(id)?'#ffaba2':'#dcf4ff';ctx.stroke()

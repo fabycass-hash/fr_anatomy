@@ -1,21 +1,26 @@
 // x and y are samples at two source pixels per sample, z is the caudal-to-cranial slice index.
 const sectionCases=bank.filter(q=>q[5]?.file?.startsWith('vh'))
 const paletteCT=[[245,123,122],[55,199,225],[225,175,84],[161,138,255],[92,222,162],[247,143,96],[161,211,255]]
-const scan={labels:true,plane:-1,p:[130,138,380],scale:1,center:108,width:70,lines:true,index:-1,data:null}
+const scan={leaders:false,offsets:[[0,0],[0,0],[0,0]],labels:true,plane:-1,p:[130,138,380],scale:1,center:108,width:70,lines:true,index:-1,data:null}
 async function sections(){
  if(!premium()){
   show(`<section class="narrow panel"><span class="tag">Premium</span><h1>Cuerpo Humano en Imagen Médica</h1><p>La navegación por cortes, las estructuras seleccionables y las vistas multiplanares están disponibles con Premium.</p>${btn('Ver planes','plans()','primary wide')}${btn('Abrir vista básica 3D','atlas()','soft wide')}</section>`,5)
   return
  }
  show(`<div class="atlasTitle ctTitle"><h1>Cuerpo Humano en Imagen Médica</h1><div class="line">${btn('Guardar TC','downloadLayers([],true)','soft')}${btn('Cuerpo Humano 3D','atlas()','soft')}</div></div>
- <div class="card ctPanel"><div class="frag" id="regions"></div><div class="line" id="planeButtons"></div><details><summary>Contraste, zoom y referencias</summary>
+ <section id="ctWorkspace">
+ <div class="ctToolbar"><div id="planeButtons"></div><button id="ctExpand" onclick="expandCT()">Pantalla completa</button></div>
+ <div class="ctToolbar"><div class="zoomCT"><button aria-label="Alejar" onclick="zoomCT(-.5)">−</button><button id="scaleCT" onclick="zoomCT(0)">1×</button><button aria-label="Acercar" onclick="zoomCT(.5)">+</button></div>
+ ${btn('Rótulos','scan.labels=!scan.labels;renderSections()','selected')}
+ <button id="leaders" onclick="scan.leaders=!scan.leaders;renderSections()">Líneas</button></div>
+ <div class="card ctPanel"><details><summary>Región, contraste y referencias</summary><div class="frag" id="regions"></div>
  <div class="cttools"><label>Referencia anatómica<select id="ctMarks"><option value="-1">Exploración libre</option>${ctLabels.map(([z,x,y,name],i)=>'<option value="'+i+'">'+esc(name)+' · '+z*4+'</option>').join('')}</select></label>
  <label>Contraste<select id="ctWindow"><option value="108,70">General</option><option value="104,30">Tejidos blandos</option><option value="141,166">Hueso</option><option value="62,129">Pulmón</option></select></label>
  <label>Zoom <input type="range" aria-label="Zoom de los cortes" min="1" max="6" step=".25" value="${scan.scale}" id="ctZoom"></label></div>
  <div class="frag">${btn('Color por intensidad','scan.color=!scan.color;renderSections()','soft')+btn('Guías','scan.lines=!scan.lines;renderSections()','soft')+btn('Guardar punto','saveSpot()','soft')+btn('Mis puntos','spots()','quiet')+btn('Restablecer','resetSections()','quiet')}</div>
- <small>Arrastra la cruz en cualquier plano para sincronizar las tres vistas. Desliza la barra para recorrer cortes. El zoom se centra en la cruz.</small></details></div>
- <div class="frag">${btn('Rótulos','scan.labels=!scan.labels;renderSections()','selected')}<select id="muscleList" aria-label="Seguir músculo"><option value="">Seguir músculo…</option></select></div>
- <div id="follow"></div><div id="trackName" role="status"></div><small>Segmentación automática aproximada · Cobertura parcial. Los números indican referencias manuales.</small><div id="ctTags" class="frag"></div><div id="ctStatus" role="status">Cargando volumen local…</div><div id="views" class="ctgrid"></div>
+ <small>Toca una estructura para seguirla. Con aumento, arrastra para mover la imagen. Pulsa el nivel de zoom para centrar.</small></details></div>
+ <div class="ctPick"><select id="muscleList" aria-label="Seguir músculo"><option value="">Seguir músculo…</option></select>
+ <div id="follow"></div></div><div id="trackName" role="status"></div><small>Segmentación automática aproximada · Cobertura parcial. Los números indican referencias manuales.</small><div id="ctTags" class="frag"></div><div id="ctStatus" role="status">Cargando volumen local…</div><div id="views" class="ctgrid"></div></section>
  <div class="panel" id="ctInfo"></div>
  <small>Visible Human Male · NLM y University of Denver · 469 cortes axiales, uno de cada cuatro. La superposición muestra estimaciones anatómicas. El filtro de intensidad es independiente. Selecciona los puntos numerados o sus nombres en los cortes rotulados. Los planos longitudinales son reconstrucciones con escala aproximada. Índices e intensidad de pantalla sin calibración diagnóstica. La segmentación puede contener errores. Los grupos musculares no están subdivididos en su totalidad.</small>`,5)
  const ticket=screen
@@ -31,7 +36,7 @@ async function sections(){
  }catch{if(ticket===screen)$('#ctStatus').innerHTML='No se pudo cargar el volumen. '+btn('Reintentar','sections()');return}
  if(ticket!==screen)return
  const muscles=$('#muscleList')
- for(const id of presentTissues)if(isMuscleCT(id))muscles.add(new Option(tissueNames[id],id))
+ for(const id of [...presentTissues].sort((a,b)=>tissueNames[a].localeCompare(tissueNames[b],"es")))if(isMuscleCT(id))muscles.add(new Option(tissueNames[id],id))
  muscles.onchange=()=>{if(muscles.value)followCT(Number(muscles.value))}
  $('#regions').innerHTML=[['Cabeza',445],['Cuello',410],['Tórax',380],['Abdomen',325],['Pelvis',275],['Muslo',184],['Rodilla',144],['Pierna',96],['Pie',33]].map(([n,z])=>btn(n,'tracked=0;jumpSection([130,138,'+z+'])','quiet')).join('')
  $('#ctZoom').oninput=e=>{scan.scale=Number(e.target.value);renderSections()}
@@ -39,7 +44,7 @@ async function sections(){
  $('#ctMarks').onchange=e=>markSection(Number(e.target.value))
  $('#ctWindow').value=scan.center+','+scan.width
  $('#ctWindow').onchange=e=>{[scan.center,scan.width]=e.target.value.split(',').map(Number);renderSections()}
- $('#views').innerHTML=planes.map(([name,a,b,c],i)=>`<section class="slice"><div class="spread"><strong>${name}</strong><span id="place${i}"></span></div><canvas aria-label="Corte ${name}" id="slice${i}" width="600" height="680"></canvas><div class="line">${btn('−','stepSlice('+c+',-1)')}<input aria-label="Índice ${name}" type="range" min="0" max="${extent[c]-1}" id="sl${i}">${btn('+','stepSlice('+c+',1)')}</div><div class="ctNames" id="names${i}"></div></section>`).join('')
+ $('#views').innerHTML=planes.map(([name,a,b,c],i)=>`<section class="slice"><div class="spread"><strong>${name}</strong><span id="place${i}"></span></div><canvas aria-label="Corte ${name}" id="slice${i}" width="600" height="680"></canvas><div class="line">${btn(c===2?'↓ Inferior':'−','stepSlice('+c+',-1)')}<input aria-label="Índice ${name}" type="range" min="0" max="${extent[c]-1}" id="sl${i}">${btn(c===2?'Superior ↑':'+','stepSlice('+c+',1)')}</div><div class="ctNames" id="names${i}"></div></section>`).join('')
  planes.forEach(([,a,b,c],i)=>{
   const canvas=$('#slice'+i),slider=$('#sl'+i)
   slider.oninput=()=>stepSlice(c,Number(slider.value)-scan.p[c])
@@ -57,12 +62,13 @@ async function sections(){
   }
   const fingers=new Map()
   const distance=()=>{const [r,s]=fingers.values();return Math.hypot(r.clientX-s.clientX,r.clientY-s.clientY)}
-  let initial=0,zoom,gesture=false
+  let initial=0,zoom,gesture=false,drag=null,moved=false
   canvas.onpointerdown=e=>{
    canvas.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e)
    if(fingers.size===2){gesture=true;initial=distance()||1;zoom=scan.scale;return}
    if(fingers.size!==1)return
-   gesture=false;base=canvas.base
+   gesture=false;base=canvas.base;moved=false
+   drag=[e.clientX,e.clientY,...scan.offsets[i]]
    const r=canvas.getBoundingClientRect()
    const mark=canvas.marks.find(m=>Math.hypot((e.clientX-r.left)*600/r.width-m.x,(e.clientY-r.top)*680/r.height-m.y)<20)
    if(mark){gesture=true;markSection(mark.index)}
@@ -73,9 +79,17 @@ async function sections(){
    if(fingers.size===2){
     scan.scale=Math.max(1,Math.min(6,Math.round(zoom*distance()/initial*4)/4))
     $('#ctZoom').value=scan.scale;renderSections()
-   }else if(!gesture)point(e)
+   }else if(!gesture&&drag){
+    if(Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5)return
+    moved=true
+    if(scan.scale>1){
+     const r=canvas.getBoundingClientRect()
+     scan.offsets[i]=[Math.max(-300*scan.scale,Math.min(300*scan.scale,drag[2]+600*(e.clientX-drag[0])/r.width)),Math.max(-340*scan.scale,Math.min(340*scan.scale,drag[3]+680*(e.clientY-drag[1])/r.height))]
+     renderSections()
+    }else if(!tracked)point(e)
+   }
   }
-  canvas.onpointerup=e=>{if(!gesture&&fingers.has(e.pointerId))point(e);fingers.delete(e.pointerId)}
+  canvas.onpointerup=e=>{if(!moved&&!gesture&&fingers.has(e.pointerId))point(e);fingers.delete(e.pointerId)}
   canvas.onpointercancel=e=>fingers.delete(e.pointerId)
   canvas.onwheel=e=>{
    e.preventDefault()
@@ -90,14 +104,15 @@ async function sections(){
 const extent=[260,276,469],planes=[['Axial',0,1,2],['Coronal',0,2,1],['Sagital',1,2,0]]
 const bound=(v,i)=>Math.max(0,Math.min(extent[i]-1,v))
 function stepSlice(i,d){
- if(scan.labels&&tracked&&d){
+ if(!d)return
+ if(tracked){
   const path=trackFor(tracked)[i],goal=bound(scan.p[i]+d,i)
   const point=d>0?path.find(p=>p[i]>=goal):path.findLast(p=>p[i]<=goal)
   return jumpSection((point||path[d>0?path.length-1:0]).slice())
  }
  const p=[...scan.p];p[i]=bound(p[i]+d,i);jumpSection(p)}
-function jumpSection(p,index=-1){scan.p=p;scan.index=index;$('#ctMarks').value=index;renderSections()}
-function resetSections(){tracked=0;Object.assign(scan,{scale:1,center:108,width:70,lines:true,plane:-1,labels:true,color:false});$('#ctZoom').value=1;$('#ctWindow').value='108,70';jumpSection([130,138,380])}
+function jumpSection(p,index=-1){scan.offsets=[[0,0],[0,0],[0,0]];scan.p=p;scan.index=index;$('#ctMarks').value=index;renderSections()}
+function resetSections(){tracked=0;Object.assign(scan,{scale:1,center:108,width:70,lines:true,plane:-1,labels:true,color:false,leaders:false});$('#ctZoom').value=1;$('#ctWindow').value='108,70';jumpSection([130,138,380])}
 function markSection(i){
  tracked=0
  if(i<0)return jumpSection(scan.p)
@@ -136,6 +151,11 @@ function spots(){
 }
 function renderSections(){
  const {p,scale,data,center,width,index}=scan
+ if(!data||!$('#slice0'))return
+ if(scale===1)scan.offsets=[[0,0],[0,0],[0,0]]
+ $('#scaleCT').textContent=scale+'×'
+ $('#leaders').classList.toggle('selected',scan.leaders)
+ $('#leaders').disabled=!scan.labels
  loadAxial(p[2])
  const hd=axialBlock===Math.floor(p[2]/8)
  $('#ctStatus').textContent='Corte '+p[2]*4+' · '+scale+'× · Axial '+(hd?'520 × 552':'260 × 276')
@@ -146,7 +166,7 @@ function renderSections(){
  document.querySelector('button[onclick^="scan.color"]').className=scan.color?'selected':'soft'
  document.querySelector('button[onclick^="scan.lines"]').className=scan.lines?'selected':'soft'
  labelButton.classList.toggle('selected',scan.labels)
- labelButton.textContent=scan.labels?'Rótulos activos':'Mostrar rótulos'
+ labelButton.textContent='Rótulos';labelButton.setAttribute('aria-pressed',scan.labels)
  $('#muscleList').value=isMuscleCT(tracked)?String(tracked):''
  $('#ctTags').innerHTML=scan.labels&&scan.plane<1&&!tracked?marks.map(({name,j},k)=>btn((k+1)+' · '+name,'markSection('+j+')',index===j?'selected':'soft')).join(''):''
  $('#ctInfo').innerHTML=index<0?'<h3>Exploración libre</h3><p>Elige una región o pulsa una referencia en el corte axial.</p>':'<h2>'+esc(ctLabels[index][3])+'</h2><p>Referencia puntual · Corte axial '+p[2]*4+'</p>'
@@ -163,8 +183,8 @@ function renderSections(){
   for(let y=0;y<image.height;y++)for(let x=0;x<image.width;x++){
    const t=factor===2?axialValues[axialBytes[(p[2]%8*552+y)*520+x]]:data[x*strides[a]+y*strides[b]+p[c]*strides[c]]
    const v=Math.max(0,Math.min(255,(t-center)*255/width+128))
-   const id=scan.labels?masks[Math.floor(x/factor)*strides[a]+Math.floor(y/factor)*strides[b]+p[c]*strides[c]]:0
-   if(id){
+   const id=scan.labels||tracked?masks[Math.floor(x/factor)*strides[a]+Math.floor(y/factor)*strides[b]+p[c]*strides[c]]:0
+   if(id&&(scan.labels||id===tracked)){
     const selected=tracked===id
     const rgb=selected?[255,197,55]:paletteCT[id%paletteCT.length]
     const alpha=selected?.54:tracked?.055:.21
@@ -179,7 +199,7 @@ function renderSections(){
   ic.putImageData(pixels,0,0)
   const ratio=b===2?4/1.875:1
   const dx=scale*Math.min(570/w,640/(h*ratio)),dy=dx*ratio*(b===2?-1:1)
-  const x=300-(scale>1?p[a]+.5:w/2)*dx,y=340-(scale>1?p[b]+.5:h/2)*dy
+  const x=300+scan.offsets[i][0]-(scale>1?p[a]+.5:w/2)*dx,y=340+scan.offsets[i][1]-(scale>1?p[b]+.5:h/2)*dy
   canvas.base={x,y,dx,dy}
   ctx.fillStyle='#070e17';ctx.fillRect(0,0,600,680)
   ctx.save();ctx.translate(x,y);ctx.scale(dx,dy);ctx.drawImage(image,0,0,w,h);ctx.restore()
@@ -208,3 +228,25 @@ function renderSections(){
  })
  tissueFeedback();trackControls()
 }
+
+function zoomCT(delta){
+ scan.scale=delta?Math.max(1,Math.min(6,scan.scale+delta)):1
+ $('#ctZoom').value=scan.scale
+ renderSections()
+}
+async function expandCT(){
+ const host=$('#ctWorkspace')
+ if(document.fullscreenElement)return document.exitFullscreen()
+ if(host.classList.contains('expanded'))host.classList.remove('expanded')
+ else try{await host.requestFullscreen()}catch{host.classList.add('expanded')}
+ syncCT()
+}
+function syncCT(){
+ const host=$('#ctWorkspace')
+ if(!host)return
+ $('#ctExpand').textContent=(document.fullscreenElement===host||host.classList.contains('expanded'))?'Salir':'Pantalla completa'
+}
+document.addEventListener('fullscreenchange',syncCT)
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('#ctWorkspace.expanded'))expandCT()
+})

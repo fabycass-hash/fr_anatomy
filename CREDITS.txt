@@ -86,3 +86,11 @@ Geometría adaptada por ashemag/human-atlas (ejes, unidades, simplificación y n
 https://github.com/ashemag/human-atlas/blob/1c38bf35c254a891200d3cedecfd57abebe83d8d/public/ATTRIBUTION.md
 Selección local de 141 mallas de referencia masculina, índices de 16 bits, escala normalizada y materiales nuevos.
 Los esquemas celulares y moleculares son modelos educativos propios de FR-ANATOMY.
+
+Exploración molecular · Coordenadas del Protein Data Bank (CC0)
+1ATN · Kabsch et al., 1990, https://doi.org/10.2210/pdb1ATN/pdb
+Cadena A de actina, sin la DNasa I. Copia de kagrat17/Protein_Binding_Research, PRODIGY_Dataset/1ATN.pdb.
+1MYS · Rayment et al., 1993, https://doi.org/10.2210/pdb1MYS/pdb
+Subfragmento 1 de músculo pectoral de pollo, cadenas A, B y C. Copia de tacyas/Eos, src/Tools/filter/pdb2ucd/src/1mys.pdb.
+Trazas de carbonos alfa, envolventes gaussianas y colores didácticos. No representan un complejo humano ni una superficie de resolución atómica.
+TC · Cabeza y cuello. Segmentación automática con TotalSegmentator, modelos 777, 778 y 779 (wasserth/TotalSegmentator). Estimaciones educativas sin validación clínica individual. Los cortes sin máscara no demuestran ausencia anatómica.
