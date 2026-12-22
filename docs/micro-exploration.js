@@ -17,6 +17,7 @@ function getMicroParent(id){return MICRO_TREE[MICRO_TREE[id]?.parentId]||null}
  add('sarcomere','Sarcómero','Sarcomerum',4,'cardiomyocyte','procedural','Unidad contráctil delimitada por dos discos Z.','La superposición aumenta al contraerse. La banda A conserva su longitud.')
  add('actin','Actina','Actinum',5,'sarcomere','procedural','Subunidades globulares de actina forman dos hebras helicoidales en el filamento delgado.','La tropomiosina regula el acceso de la miosina a los sitios de unión.')
  add('myosin','Miosina','Myosinum',5,'sarcomere','procedural','La miosina II presenta dos cabezas motoras y una cola de cadenas enrolladas.','La unión e hidrólisis de ATP permiten ciclos de interacción con la actina.')
+ add('dna','ADN nuclear','Acidum deoxyribonucleicum',5,'cardiomyocyte','procedural','Fragmento de ADN de doble hélice de tipo B. La secuencia experimental es una referencia estructural.','Las dos cadenas son antiparalelas y sus bases se aparean por complementariedad.')
  add('osteon','Osteona','Osteon',2,'129','procedural','Unidad de hueso compacto con laminillas concéntricas alrededor del conducto central.','Los vasos del conducto central participan en la nutrición del tejido.')
  add('osteocyte','Osteocito','Osteocytus',3,'osteon','procedural','Célula ósea madura alojada en una laguna de la matriz mineralizada.','Sus prolongaciones recorren canalículos y participan en la detección de cargas.')
  add('matrix','Matriz ósea','Matrix ossea',4,'osteocyte','procedural','El osteocito mantiene la matriz extracelular que lo rodea.','El colágeno tipo I aporta resistencia a la tracción y los cristales de apatita contribuyen a la rigidez.')
@@ -59,7 +60,7 @@ window.currentMicroPath=['body']
 window.currentMicroNodeId='body'
 let microEpoch=0,microMesh=null
 function microButton(id){
- return getMicroChildren(id).length?btn('Explorar por dentro →','exploreInside('+id+')','primary'):''
+ return getMicroChildren(id).length?btn('Exploración interna','exploreInside('+id+')','primary'):''
 }
 function microTrail(id){
  const key=String(id),prior=currentMicroPath.indexOf(key)
@@ -89,6 +90,7 @@ async function visitMicro(id,point){
  if(!premium()||!n||n.modelType==='none'||!host)return
  const token=++microEpoch
  host.style.transformOrigin=point||'center'
+ $('#systemDock').hidden=true
  host.classList.add('changing')
  await window.approachSurface(point)
  if(token!==microEpoch||!host.isConnected)return
@@ -108,9 +110,6 @@ async function visitMicro(id,point){
 }
 registerMicroLessons()
 const journeys=[[551,'Corazón'],[129,'Hueso'],[267,'Músculo'],[16,'Pulmón'],[61,'Neurona'],[249,'Nefrona'],[248,'Intestino'],[455,'Piel']]
-function journeyBar(){
- return '<section class="journeys"><div><b>Explorar por dentro</b> <small>Edición 10 · Toca una ruta y después el modelo</small></div><div>'+journeys.map(([id,name])=>btn(name,'beginJourney('+id+')','quiet')).join('')+'</div></section>'
-}
 async function beginJourney(id){
  if(!premium())return plans()
  if(id===455&&u.female)id=614

@@ -59,7 +59,7 @@ const muscleUnits=[
  '¿Qué componente del cuádriceps cruza la cadera y la rodilla?',
  '¿Qué vasto está directamente profundo al recto femoral en la cara anterior del fémur?',
  '¿Qué componente nace en parte del trocánter mayor y del labio lateral de la línea áspera?',
- '¿Qué componente aporta fibras oblicuas distales que contrarrestan el desplazamiento lateral de la rótula?'],
+ '¿Qué componente aporta fibras oblicuas distales que contrarrestan el desplazamiento lateral de la patela?'],
  ['Muslo posterior',[268,450,415,420],
  '¿Qué cabeza del bíceps femoral nace en la tuberosidad isquiática y cruza la cadera?',
  '¿Qué porción del bíceps femoral recibe la división fibular del ciático y nace en el fémur?',

@@ -1,4 +1,4 @@
-# FR-ANATOMY
+# FR-HumanBody3D
 
 Aplicación web instalable de Fabian R. Castro. Abrir desde HTTPS o servir localmente con `python3 -m http.server 3050 --directory docs --bind 127.0.0.1` y visitar http://localhost:3050. El despliegue usa GitHub Pages.
 
@@ -99,3 +99,13 @@ En el atlas, Ocultar ofrece los lados que tienen mallas independientes. El histo
 La TC incorpora 29 grupos adicionales de cabeza y cuello, para un total de 147 etiquetas y 39 opciones en el selector muscular, contando lados por separado. Sobre la base de la edición 6, extraer los modelos TotalSegmentator v2.3.0-weights en una carpeta y ejecutar `python tools/segment_neck.py ct.npy carpeta ID` para cada ID 777, 778 y 779. Ejecutar después `python tools/merge_neck.py /tmp/mask6.npy carpeta` y `node tools/check_tracks.mjs`. Las etiquetas son aproximaciones educativas.
 
 Los perfiles se conservan en el dispositivo. La opción Recordar mantiene la sesión hasta salir o borrar datos. El guardado de claves depende del gestor del navegador. Evitar esta opción en equipos compartidos. Conservar las entradas de docs/owner.js al actualizar. El acceso local sin caducidad no proporciona autenticación de servidor.
+
+## Edición 11
+
+Abrir edicion11.html para actualizar la caché. En la edición Premium, Cuerpo completo activa los 13 sistemas. Con la piel intacta se evita dibujar órganos cubiertos. Desactiva Tegumentario para revelar las capas profundas. Los despieces por órgano son especímenes separados. El buscador admite «patela» y «rótula». Los reparos del húmero se proyectan sobre la superficie de cada malla y son orientativos.
+
+En Imagen médica, seleccionar una estructura y pulsar Fijar. Repetir con otras estructuras para compararlas. Cada una conserva su color durante el recorrido. La última seleccionada dirige el seguimiento. Las referencias parciales de deltoides, pectoral mayor, vasto lateral e intermedio solo orientan dentro de las zonas muestreadas. Para reproducir las 155 etiquetas se requiere el archivo labels.bin de la edición 10 como entrada de tools/study_regions.py.
+
+La vista de ADN se abre desde el cardiomiocito. Para generar los átomos locales, ejecutar `python tools/atomic.py 1BNA.pdb 1ATN.pdb`. Los datos estructurales no simulan la dinámica real de las moléculas. Las referencias se detallan en docs/CREDITS.txt.
+
+Validación con `npm run build`, `node tools/check.mjs`, `node tools/check_tracks.mjs`, `python tools/test_atlas.py`, `python tools/test_layers.py` y `python tools/test_journeys.py`.

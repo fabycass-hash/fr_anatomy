@@ -20,7 +20,7 @@ async function sections(){
  <div class="frag">${btn('Color por intensidad','scan.color=!scan.color;renderSections()','soft')+btn('Guías','scan.lines=!scan.lines;renderSections()','soft')+btn('Guardar punto','saveSpot()','soft')+btn('Mis puntos','spots()','quiet')+btn('Restablecer','resetSections()','quiet')}</div>
  <small>Toca una estructura para seguirla. Con aumento, arrastra para mover la imagen. Pulsa el nivel de zoom para centrar.</small></details></div>
  <div class="ctPick"><select id="muscleList" aria-label="Seguir músculo"><option value="">Seguir músculo…</option></select>
- <div id="follow"></div></div><div id="trackName" role="status"></div><small>Segmentación automática aproximada · Cobertura parcial. Los números indican referencias manuales.</small><div id="ctTags" class="frag"></div><div id="ctStatus" role="status">Cargando volumen local…</div><div id="views" class="ctgrid"></div></section>
+ <div id="follow"></div></div><div id="ctCompare"></div><div id="trackName" role="status"></div><small>Segmentación aproximada · Las referencias parciales son muestras interiores orientativas, sin contorno anatómico completo. Los números indican referencias manuales.</small><div id="ctTags" class="frag"></div><div id="ctStatus" role="status">Cargando volumen local…</div><div id="views" class="ctgrid"></div></section>
  <div class="panel" id="ctInfo"></div>
  <small>Visible Human Male · NLM y University of Denver · 469 cortes axiales, uno de cada cuatro. La superposición muestra estimaciones anatómicas. El filtro de intensidad es independiente. Selecciona los puntos numerados o sus nombres en los cortes rotulados. Los planos longitudinales son reconstrucciones con escala aproximada. Índices e intensidad de pantalla sin calibración diagnóstica. La segmentación puede contener errores. Los grupos musculares no están subdivididos en su totalidad.</small>`,5)
  const ticket=screen
@@ -112,7 +112,7 @@ function stepSlice(i,d){
  }
  const p=[...scan.p];p[i]=bound(p[i]+d,i);jumpSection(p)}
 function jumpSection(p,index=-1){scan.offsets=[[0,0],[0,0],[0,0]];scan.p=p;scan.index=index;$('#ctMarks').value=index;renderSections()}
-function resetSections(){tracked=0;Object.assign(scan,{scale:1,center:108,width:70,lines:true,plane:-1,labels:true,color:false,leaders:false});$('#ctZoom').value=1;$('#ctWindow').value='108,70';jumpSection([130,138,380])}
+function resetSections(){comparison.clear();tracked=0;Object.assign(scan,{scale:1,center:108,width:70,lines:true,plane:-1,labels:true,color:false,leaders:false});$('#ctZoom').value=1;$('#ctWindow').value='108,70';jumpSection([130,138,380])}
 function markSection(i){
  tracked=0
  if(i<0)return jumpSection(scan.p)
@@ -183,10 +183,10 @@ function renderSections(){
   for(let y=0;y<image.height;y++)for(let x=0;x<image.width;x++){
    const t=factor===2?axialValues[axialBytes[(p[2]%8*552+y)*520+x]]:data[x*strides[a]+y*strides[b]+p[c]*strides[c]]
    const v=Math.max(0,Math.min(255,(t-center)*255/width+128))
-   const id=scan.labels||tracked?masks[Math.floor(x/factor)*strides[a]+Math.floor(y/factor)*strides[b]+p[c]*strides[c]]:0
-   if(id&&(scan.labels||id===tracked)){
-    const selected=tracked===id
-    const rgb=selected?[255,197,55]:paletteCT[id%paletteCT.length]
+   const id=scan.labels||tracked||comparison.size?masks[Math.floor(x/factor)*strides[a]+Math.floor(y/factor)*strides[b]+p[c]*strides[c]]:0
+   if(id&&(scan.labels||id===tracked||comparison.has(id))){
+    const selected=tracked===id||comparison.has(id)
+    const rgb=comparison.get(id)||(selected?[255,197,55]:paletteCT[id%paletteCT.length])
     const alpha=selected?.54:tracked?.055:.21
     for(let ch=0;ch<3;ch++)pixels.data[k++]=v*(1-alpha)+alpha*rgb[ch]
     pixels.data[k++]=255
@@ -226,7 +226,7 @@ function renderSections(){
   overlayNames(canvas,ctx,a,b)
   $('#sl'+i).value=p[c];$('#place'+i).textContent=(p[c]+1)+' / '+extent[c]
  })
- tissueFeedback();trackControls()
+ tissueFeedback();trackControls();compareControls()
 }
 
 function zoomCT(delta){

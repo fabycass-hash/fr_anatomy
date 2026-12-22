@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100">
-<title>FR-ANATOMY · Anatomía de la cabeza</title>
-<rect width="100" height="100" rx="23" fill="#a62e38"/>
-<path fill="#fff9f6" d="M50 9C30 9 20 23 22 44c-7-5-6 13 2 15l4 11 13 13q9 6 18 0l13-13 4-11c8-2 9-20 2-15C80 23 70 9 50 9Z"/>
-<path fill="#922332" d="M28 43q8-6 17 1-7 8-17-1M45 58l-2 3 6 1-2-2M38 69q6-4 12-3v4zM43 73h7v2z"/>
-<path fill="#a62e38" d="M52 13Q73 15 74 38l-10-5-12 2zm0 26q12-7 20 3-9 13-19 5zm3 13q9 4 18-4l-2 6-11 9zm10 10 7-5-4 12-12 11zm-13 3 10 2-3 6-7 1zm0 12 5-1-5 6z"/>
-<path fill="#fff9f6" d="M55 43q6-6 14 0-7 7-14 0Z"/>
-<path fill="none" stroke="#fff9f6" stroke-width="1.5" d="M58 12v24m6-22-2 21m7-16-3 16M59 53l6 8m-2-9 5 7M53 69h8"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
+<defs><linearGradient id="r" x2=".9" y2="1"><stop stop-color="#cf4246"/><stop offset="1" stop-color="#80182c"/></linearGradient></defs>
+<rect width="128" height="128" rx="30" fill="url(#r)"/>
+<g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M64 13 109 38V90L64 115 19 90V38Z" opacity=".48"/>
+<circle cx="64" cy="34" r="8" fill="white" stroke="none"/>
+<path d="M32 42 Q64 58 96 42M64 50V73L46 97M64 73 82 97" stroke-width="7"/>
+<path d="M41 56Q64 69 87 56M46 66Q64 78 82 66" stroke-width="3"/>
+</g></svg>

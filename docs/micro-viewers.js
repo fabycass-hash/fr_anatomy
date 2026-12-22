@@ -59,6 +59,28 @@ function CellViewer(g,{nucleus=true,mitochondriaCount=12,color=red,cardiac=false
   oval(null,amber,(cardiac?.78:.35)*Math.cos(a),.186*Math.sin(a),.22,.054,.024,.023).rotation.z=a
  }
 }
+function atomCloud(T,root,key){
+ const {rows,scale}=atomicModels[key]
+ const cloud=new T.InstancedMesh(new T.SphereGeometry(1,18,12),new T.MeshStandardMaterial({roughness:.39}),rows.length)
+ const radii={C:1.7,O:1.52,N:1.55,P:1.8,S:1.8}
+ const matrix=new T.Matrix4()
+ rows.forEach(([chain,res,num,name,x,y,z],i)=>{
+  const element=name[0],r=scale*radii[element]
+  cloud.setMatrixAt(i,matrix.makeScale(r,r,r).setPosition(x,y,z))
+  cloud.setColorAt(i,new T.Color(({C:chain==='B'?0x45b5b8:0xf2b580,N:0x568bef,O:0xd54855,S:0xf4db55,P:0xff892a})[element]))
+ })
+ root.add(cloud)
+ return {cloud,select(hit){
+  const [chain,res,num,name,x,y,z]=rows[hit.instanceId]
+  $('#residue').textContent='Cadena '+chain+' · '+res+' '+num+' · átomo '+name
+  window.focusAtom(new T.Vector3(x,y,z),scale*12)
+ }}
+}
+function DNAViewer({T,root}){
+ const dna=atomCloud(T,root,'dna')
+ $('#microControls').innerHTML='<strong>ADN B · 1BNA</strong><p>12 pares de bases · Toca un átomo para acercarte.</p><div id="residue">Carbono en dos tonos por cadena · N azul · O rojo · P naranja</div>'
+ return {pick(keys,point,hits){if(hits.length)dna.select(hits[0])}}
+}
 function ProteinViewer({T,root},id,render){
  const {verts,faces,atoms,nearest,scale}=proteins[id]
  const decode=(s,Type=Uint16Array)=>new Type(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer)
@@ -99,10 +121,13 @@ function ProteinViewer({T,root},id,render){
  const marker=new T.Mesh(new T.SphereGeometry(scale*1.4,20,14),new T.MeshBasicMaterial({color:0x68fff2,depthTest:false}))
  marker.renderOrder=4;marker.visible=false;root.add(marker)
  const modes=['Superficie','Traza Cα','Ambas']
+ const atom=id==='actin'?atomCloud(T,root,id):null
+ if(atom)modes.push('Átomos')
  const title=id==='actin'?'Actina G · 1ATN · cadena A':'Miosina S1 · 1MYS · cadenas A, B y C'
  $('#microControls').innerHTML='<div class="proteinMode"></div><p><strong>'+title+'</strong> · '+atoms.length+' carbonos alfa</p><div id="residue">Toca la proteína para localizar un residuo.</div><small>Coordenadas experimentales de referencia. La superficie es una envolvente aproximada de la traza Cα.</small>'
  function mode(i){
-  trace.visible=i!==0;shell.visible=i!==1
+  if(atom)atom.cloud.visible=i===3
+  marker.visible=false;trace.visible=i===1||i===2;shell.visible=i===0||i===2
   shell.material.transparent=i===2;shell.material.opacity=i===2?.21:1;shell.material.depthWrite=i!==2
   shell.material.needsUpdate=true
   for(const [j,b] of [...$('.proteinMode').children].entries())b.classList.toggle('selected',j===i)
@@ -112,13 +137,15 @@ function ProteinViewer({T,root},id,render){
   b.textContent=name;b.onclick=()=>{mode(i);render()}
   $('.proteinMode').append(b)
  })
- mode(0)
+ mode(atom?3:0)
  return {pick(keys,origin,hits){
   const hit=hits.find(h=>h.object!==marker&&h.object.visible&&h.object.parent.visible)
   if(!hit)return
+  if(atom&&hit.object===atom.cloud)return atom.select(hit)
   const p=root.worldToLocal(hit.point.clone())
   let nearest=0
   points.forEach((v,i)=>{if(v.distanceToSquared(p)<points[nearest].distanceToSquared(p))nearest=i})
+  window.focusAtom(points[nearest],scale*14)
   marker.position.copy(points[nearest]);marker.visible=true
   const [chain,name,index]=atoms[nearest]
   $('#residue').textContent='Cadena '+chain+' · '+name+' '+index+' · Cα más cercano'
@@ -223,6 +250,7 @@ function SarcomereViewer(g,render){
 function MicroExplorer(node){
  window.microStage((T,root,render)=>{
   const g=shapes(T,root)
+  if(node.id==='dna')return DNAViewer(g)
   const detail=landscape(g,node,render)
   if(detail)return detail
   if(node.id==='sarcomere')return SarcomereViewer(g,render)

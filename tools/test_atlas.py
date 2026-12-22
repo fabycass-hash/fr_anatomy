@@ -15,6 +15,7 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
  ev=p.evaluate
+ p.set_default_timeout(100000)
  p.goto('http://127.0.0.1:%s/'%server.server_port)
  ev("u.layers=systems.map(s=>s.k);atlas('car')")
  p.wait_for_selector('#body3[data-meshes]')
@@ -67,10 +68,10 @@ with sync_playwright() as pw:
  assert ev("nameOf(piece)")=='Retina'
  model("atlas('mus')")
  model("isolate(267)")
- assert p.locator('#picked').get_by_text('Explorar por dentro →').count()==1
+ assert p.locator('#picked').get_by_text('Exploración interna').count()==1
  model("isolate(551)")
  ev("window.originalCanvas=$('#body3 canvas')")
- p.locator('#picked').get_by_text('Explorar por dentro →').click()
+ p.locator('#picked').get_by_text('Exploración interna').click()
  def micro(key):
   p.wait_for_function("currentMicroNodeId==='"+key+"'")
   assert ev("originalCanvas===$('#body3 canvas')")
@@ -110,7 +111,7 @@ with sync_playwright() as pw:
  p.wait_for_selector('#slice0')
  p.wait_for_function("document.querySelector('#ctStatus').innerText.includes('520 × 552')")
  assert ev("masks.length===260*276*469")
- assert p.locator("#muscleList option").count()==40
+ assert p.locator("#muscleList option").count()==48
  for i in ev("[...presentTissues].filter(isMuscleCT)"):
   p.select_option("#muscleList",str(i))
   ev("stepSlice(2,1)")

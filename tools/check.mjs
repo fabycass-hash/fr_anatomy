@@ -102,7 +102,7 @@ for(let j=0;j<runs.length;j+=3){
  offset+=size
 }
 assert.equal(offset,469*260*276)
-assert.equal(classes.size,147)
+assert.equal(classes.size,155)
 assert.equal(slices.size,464)
 console.log(classes.size,'etiquetas de segmentación en',slices.size,'cortes')
 assert.equal(concepts[128].s,'vision')

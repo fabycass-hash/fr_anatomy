@@ -16,8 +16,8 @@ with sync_playwright() as pw:
  p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
  ev=p.evaluate
  p.set_default_timeout(60000)
- p.goto('http://127.0.0.1:%s/edicion10.html'%server.server_port,wait_until='commit')
- p.wait_for_url('**/?v=10')
+ p.goto('http://127.0.0.1:%s/edicion11.html'%server.server_port,wait_until='commit')
+ p.wait_for_url('**/?v=11')
  ev("window.paid=true;atlas('esq')")
  def tap(x,y):
   p.wait_for_timeout(500)
@@ -30,7 +30,8 @@ with sync_playwright() as pw:
   assert ev('document.documentElement.scrollWidth<=390')
  # Touch the two alternate endpoints and confirm the actual breadcrumb.
  for route,steps in [(0,['myocardium','cardiomyocyte','sarcomere']),(4,['neuron','axon','synapse'])]:
-  p.locator('.journeys button').nth(route).tap()
+  assert not p.locator('.journeys').count()
+  ev(f"beginJourney(journeys[{route}][0])")
   p.wait_for_selector('#body3 .nextScale')
   if route==0:
    p.locator('.heartSlice input').fill('55')

@@ -1,4 +1,4 @@
-// Build from the project root with GOOS=windows GOARCH=amd64 go build -o FR-ANATOMY.exe windows.go
+// Build from the project root with GOOS=windows GOARCH=amd64 go build -o FR-HumanBody3D.exe windows.go
 package main
 
 import (
@@ -27,7 +27,7 @@ func main() {
 		log.Fatal(err)
 	}
 	url := "http://" + listener.Addr().String() + "/"
-	log.Println("FR-ANATOMY · Mantén esta ventana abierta mientras estudias.", url)
+	log.Println("FR-HumanBody3D · Mantén esta ventana abierta mientras estudias.", url)
 	exec.Command("rundll32", "url.dll,FileProtocolHandler", url).Start()
 	server := http.Server{ReadHeaderTimeout: 5 * time.Second, Handler: http.FileServer(http.FS(root))}
 	log.Fatal(server.Serve(listener))

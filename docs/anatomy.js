@@ -31,3 +31,16 @@ ANAT_DATA.concepts.forEach((c,id)=>{
  muscleRegions.get(name).push(id)
 })
 for(const [name,ids] of muscleRegions)zoneSets.push({s:'mus',name,ids})
+
+// Keep material families consistent across independent source models.
+for(const part of ANAT_DATA.parts){
+ const c=ANAT_DATA.concepts[part.c],name=c.n.toLowerCase()
+ const col=/^cartílago|^menisco/.test(name)?'#99ced2':
+ /^ligamento|^tendón|^entesis/.test(name)?'#e2d6b4':
+ /^arteria|^arteriola|^aorta|^arco aórtico/.test(name)?'#bf3543':
+ /^vena|^vénula/.test(name)?'#416eb5':
+ /^nervio/.test(name)?'#ecc56e':
+ c.s==='esq'||part.c>=747&&part.c<=765?'#ecdfc1':
+ c.s==='mus'||/^músculo/.test(name)?'#b14445':null
+ if(col)part.col=col
+}

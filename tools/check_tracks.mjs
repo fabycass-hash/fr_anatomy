@@ -8,7 +8,7 @@ const api=runInNewContext(code+';({loadMasks,presentTissues,trackFor,tissueAt})'
  extent:[260,276,469],fetch:async()=>new Response(data)
 })
 await api.loadMasks()
-assert.equal(api.presentTissues.size,147)
+assert.equal(api.presentTissues.size,155)
 let count=0
 for(const id of api.presentTissues){
  const paths=api.trackFor(id)

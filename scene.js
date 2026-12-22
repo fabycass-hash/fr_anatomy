@@ -113,7 +113,12 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   const nodes=objects.filter(o=>o.userData.id.startsWith('ZA')&&ANAT_DATA.concepts[o.userData.c].s==='lin')
   const anchors=[]
   const surface=objects.find(o=>[455,614].includes(o.userData.c))
+  // The intact opaque skin occludes internal layers. Avoid drawing vessels through the skin.
+  if(surface&&!split&&layers.length>1){
+   for(const o of objects)o.visible=["teg","vision"].includes(ANAT_DATA.concepts[o.userData.c].s)
+  }
   if((nodes.length||surface&&skinHit)&&hit){
+   controlsEnabled=layers.length===1
    pins=document.createElement('div')
    pins.className='atlasPins'
    el.append(pins)
@@ -268,6 +273,7 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
    pointer={pos:controls.target.clone(),el:mark}
    const d=size.length()*.57
    cam.position.copy(controls.target);cam.position.z+=depth<.45?-d:d
+   if(id===194&&(lateral<.39||lateral>.9)&&height<.15)cam.position.x+=(sd==="I"?1:-1)*(lateral<.39?-d:d)
    controls.update();render()
   }
   let down
@@ -368,10 +374,24 @@ window.microStage=build=>{
  observer=new ResizeObserver(()=>{size();render()})
  observer.observe(host)
  let frame,down
+ window.focusAtom=(point,radius)=>{
+  cancelAnimationFrame(frame)
+  const start=performance.now(),eye=cam.position.clone(),target=controls.target.clone()
+  const finish=eye.clone().sub(point).setLength(Math.max(radius,.41)).add(point)
+  function move(now){
+   const t=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,(now-start)/620)
+   const k=t*t*(3-2*t)
+   cam.position.lerpVectors(eye,finish,k)
+   controls.target.lerpVectors(target,point,k)
+   controls.update();render()
+   if(t<1)frame=requestAnimationFrame(move)
+  }
+  frame=requestAnimationFrame(move)
+ }
  const started=performance.now()
  function enter(now){
-  const t=Math.max(0,1-(now-started)/360)
-  cam.position.z=distance()*(1+.38*t*t)
+  const t=Math.max(0,1-(now-started)/480)
+  cam.position.z=distance()*(1+.74*t*t)
   controls.update();render()
   if(t)frame=requestAnimationFrame(enter)
  }
@@ -413,9 +433,9 @@ window.approachSurface=async point=>{
  const destination=ray.intersectObject(root,true).find(h=>h.object.isMesh&&h.object.visible)?.point||orbit.target.clone()
  const target=orbit.target.clone()
  while(camera===cam&&orbit===controls){
-  const t=Math.min(1,(performance.now()-start)/320)
+  const t=Math.min(1,(performance.now()-start)/490)
   const progress=t*t*(3-2*t)
-  camera.position.lerpVectors(from,destination,progress*.8)
+  camera.position.lerpVectors(from,destination,progress*.92)
   orbit.target.lerpVectors(target,destination,progress)
   camera.lookAt(orbit.target)
   renderer.render(scene,camera)
