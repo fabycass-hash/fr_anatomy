@@ -28,7 +28,7 @@ function toast(msg){$('output').textContent=msg;clearTimeout(toastTimer);toastTi
 function popup(title,content){modal.innerHTML='<div class="spread"><h2>'+esc(title)+'</h2>'+btn(icon('x'),'modal.close()','quiet')+'</div>'+content;if(!modal.open)modal.showModal()}
 function chrome(){
  document.body.className=['night','big','contrast'].filter(k=>u[k]).join(' ')
- $('header').innerHTML='<div class="top">'+btn('<img src="logo.svg" alt=""><span>FR-<b>ANATOMY</b></span>','home()','brand')+'<div class="line"><span class="pill">'+icon('flame')+streak()+'</span><span class="pill">'+icon('zap')+today().xp+' XP</span>'+btn(icon(premium()?'crown':'user'),'login()','quiet')+'</div></div>'
+ $('header').innerHTML='<div class="top">'+btn('<img src="logo.svg" alt=""><span>FR-<b>HumanBody3D</b></span>','home()','brand')+'<div class="line"><span class="pill">'+icon('flame')+streak()+'</span><span class="pill">'+icon('zap')+today().xp+' XP</span>'+btn(icon(premium()?'crown':'user'),'login()','quiet')+'</div></div>'
  $('nav').innerHTML=tab<0?'':[['house','Inicio','home()'],['rotate-3d','3D','atlas()'],['book-open','Test','library()'],['users','Social','social()'],['user','Perfil','profile()'],['layers','TC','sections()']].map(([i,t,f],n)=>btn(icon(i)+t,f,n===tab?'active':'')).join('')
  document.querySelectorAll('header button').forEach((b,i)=>b.setAttribute('aria-label',i?'Acceder a mi cuenta':'Inicio'))
  if(game)document.querySelectorAll('header button').forEach(b=>b.onclick=quit)

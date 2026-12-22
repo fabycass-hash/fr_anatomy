@@ -2,7 +2,7 @@
 const cues=`Hueso del brazo con el codo extendido|Eje óseo del muslo en bipedestación|Segmento plano y medio de la pared anterior torácica|Componente móvil de la cara inferior
 Superior al cuello y móvil al hablar|Inferior al manubrio y superior al xifoides|Inferior al tórax y lateral al sacro|Inferior al fémur y medial a la fíbula
 En la línea media anterior del tórax|Une el esqueleto axial con el acromion|Lateral a las costillas entre hombro y codo|Medial al radio con las palmas al frente
-Proximal al antebrazo|Distal al capítulo humeral|Proximal a la rótula y distal al acetábulo|Distal a los cóndilos femorales y medial a la fíbula
+Proximal al antebrazo|Distal al capítulo humeral|Proximal a la patela y distal al acetábulo|Distal a los cóndilos femorales y medial a la fíbula
 Fosa craneal posterior|Mediastino medio|Cavidad abdominal bajo el hemidiafragma derecho|Pelvis menor cuando está vacía
 Forma la frente y el techo orbitario|Contiene el conducto dentario inferior|Forma la pared superolateral de la bóveda|Rodea el foramen magno
 Carece de cuerpo y apófisis espinosa típica|Presenta una carilla completa para la primera costilla|Primera vértebra bajo T12|Cinco segmentos fusionados en el adulto típico
@@ -84,7 +84,7 @@ const course=clinicalRows.map((line,index)=>{
  const add=(i,stem,clinical=false)=>{
   const names=ids.map(id=>concepts[id].n)
   const alternatives=[names[i],...names.filter((_,a)=>a!==i)].slice(0,4)
-  const q=[clinical?'Caso de unidad':'Relaciones anatómicas',modules[m][0],stem,alternatives,cues[index][i]+'. '+concepts[ids[i]].d,null,clinical?3:2,null,unit,'FR-ANATOMY · '+concepts[ids[i]].g]
+  const q=[clinical?'Caso de unidad':'Relaciones anatómicas',modules[m][0],stem,alternatives,cues[index][i]+'. '+concepts[ids[i]].d,null,clinical?3:2,null,unit,'FR-HumanBody3D · '+concepts[ids[i]].g]
   q.moduleId=m;q.target=ids[i];q.context=ids
   bank.push(q);moduleBank[m].push(q)
   return bank.length-1
@@ -140,7 +140,7 @@ function registerMicroLessons(){
  ]
  for(const [id,stem,...options] of rows){
   const node=MICRO_TREE[id]
-  const q=['Microscopía','Histología',stem,options,node.description+' '+node.importance,null,2,null,node.name,'FR-ANATOMY · Histología']
+  const q=['Microscopía','Histología',stem,options,node.description+' '+node.importance,null,2,null,node.name,'FR-HumanBody3D · Histología']
   q.moduleId=8
   bank.push(q);moduleBank[8].push(q)
   ;(microLessons[id]??=[]).push(q)

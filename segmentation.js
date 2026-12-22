@@ -13,6 +13,7 @@ tissueNames.push(...bilateralCT('Masetero'),...bilateralCT('Temporal'),...bilate
  ...['superior','medio','inferior'].map(s=>'Constrictor '+s+' de la faringe'),
  ...['Trapecio','Platisma','Elevador de la escápula','Escaleno anterior','Escaleno medio','Escaleno posterior',
  'Esternotiroideo','Tirohioideo','Grupo prevertebral'].flatMap(bilateralCT))
+tissueNames.push(...["Deltoides","Pectoral mayor","Vasto lateral","Vasto intermedio"].flatMap(bilateralCT).map(n=>n+" · referencia parcial"))
 const stridesCT=[1,260,260*276]
 let masks,tracked=0
 const presentTissues=new Set()
@@ -164,4 +165,23 @@ function overlayNames(canvas,ctx,a,b){
   canvas.tags.push(tag)
  }
  ctx.restore()
+}
+
+// Pins survive a change of tracking target, plane or slice.
+const comparison=new Map()
+const pinColors=[[40,222,211],[245,110,172],[146,162,255],[137,226,85],[255,136,70],[210,130,255]]
+function pinTissue(id){
+ if(!id)return
+ if(comparison.has(id))comparison.delete(id)
+ else {
+  const color=pinColors.find(rgb=>![...comparison.values()].includes(rgb))
+  if(!color)return toast('Quita una de las seis marcas para añadir otra.')
+  comparison.set(id,color)
+ }
+ renderSections()
+}
+function compareControls(){
+ const panel=$('#ctCompare')
+ panel.innerHTML=(tracked&&!comparison.has(tracked)?btn('+ Fijar '+esc(tissueNames[tracked]),'pinTissue(tracked)','soft'):'')+
+ [...comparison].map(([id,rgb])=>'<span>'+btn('<b style="background:rgb('+rgb+')"></b> '+esc(tissueNames[id]),'followCT('+id+')','soft')+'<button aria-label="Quitar '+esc(tissueNames[id])+'" onclick="pinTissue('+id+')">×</button></span>').join('')
 }

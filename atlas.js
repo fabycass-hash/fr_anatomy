@@ -25,14 +25,15 @@ function atlas(layer,detail=null,region=null){
  if(detail!=null){layers=organGroups[detail].layers;if(detail===12){u.female=true;save()}}
  else if(zone==null&&layers.some(k=>organFiles.includes(k)||['Visceral','skin'].includes(k)))layers=['esq']
  if(layer)layers=[layer]
+ if(layer===undefined&&detail==null&&region==null)layers=systems.map(s=>s.k)
  layers=layers.filter(canLayer)
  if(!layers.length)layers=['esq']
  piece=selectedMesh=null
  if(restoringView)applyView()
  show(`<div class="atlasTitle"><h1>Cuerpo Humano 3D</h1>${btn('Imagen médica','sections()','soft')}</div>
- ${journeyBar()}<div class="atlasSearch"><input id="search" type="search" placeholder="Buscar estructura, porción o reparo…" aria-label="Buscar en el atlas"><div id="results" class="list"></div></div>
+ <div class="atlasSearch"><input id="search" type="search" placeholder="Buscar estructura, porción o reparo…" aria-label="Buscar en el atlas"><div id="results" class="list"></div></div>
  <div class="atlasLayout"><div class="atlasStage">
- <div id="viewer"><div class="historyBar"><button id="undo3" onclick="historyMove()">↶ Deshacer</button><button id="redo3" onclick="historyMove(true)">↷ Rehacer</button><button onclick="restoreView()">Restaurar</button></div><div id="microTrail" aria-label="Ruta anatómica"></div><div class="model" id="body3"></div><div class="tools">${btn('Mover','moveView(this)')+btn('Pantalla completa','fullView(this)')+btn('−','zoom3(1.35)')+btn('+','zoom3(.74)')+btn('Centrar','reframe()')}</div>
+ <div id="viewer"><div class="historyBar"><button id="undo3" onclick="historyMove()">↶ Deshacer</button><button id="redo3" onclick="historyMove(true)">↷ Rehacer</button><button onclick="restoreView()">Restaurar</button></div><div id="microTrail" aria-label="Ruta anatómica"></div><div class="viewport11"><div id="systemDock" role="group" aria-label="Sistemas visibles"></div><div class="model" id="body3"></div></div><div class="tools">${btn('Mover','moveView(this)')+btn('Pantalla completa','fullView(this)')+btn('−','zoom3(1.35)')+btn('+','zoom3(.74)')+btn('Centrar','reframe()')}</div>
  <div class="angles">${['Anterior','Derecha','Posterior','Izquierda'].map((n,j)=>btn(n,'turnBody('+(-j*Math.PI/2)+')','quiet')).join('')}</div>
  <div id="picked" aria-live="polite"></div><article id="fullNote"></article></div>
  <div id="cuts"></div></div>
@@ -41,7 +42,7 @@ function atlas(layer,detail=null,region=null){
  <label>Disección por órgano<select id="spec" onchange="openOrgan(Number(this.value))"><option value="-1">Cuerpo completo</option>${organGroups.map((o,i)=>'<option value="'+i+'" '+(i===organ?'selected':'')+'>'+o.title+'</option>').join('')}</select></label>
  <label>Región o territorio<select id="area3d" onchange="openZone(Number(this.value))"><option value="-1">Elegir territorio…</option>${zoneSets.map(({name,s},i)=>'<option value="'+i+'" '+(i===zone?'selected':'')+'>'+esc((systems.find(q=>q.k===s)?.n||'Despiece')+' · '+name)+'</option>').join('')}</select></label>
  <div class="panel" id="note"></div>
- <div class="spread"><h3>${organ==null?'Sistemas':organGroups[organ].title}</h3>${organ==null?btn('Ver órganos','organs()','soft'):btn('Volver','atlas("teg")','soft')}</div>
+ <div class="spread"><h3>${organ==null?'Sistemas':organGroups[organ].title}</h3>${organ==null?btn('Ver órganos','organs()','soft'):btn('Volver','atlas()','soft')}</div>
  <div class="frag" id="layerButtons"></div>
  ${btn(icon('download')+' Guardar sin conexión','downloadLayers(filesFor(layers,u.female))','soft wide')}
  <small>${organ!=null?'Espécimen de referencia independiente · HRA.':u.female?'Superficie y reproducción femeninas. Cabello adaptado. Los demás sistemas utilizan una referencia común.':'BodyParts3D · Z-Anatomy · HRA'} Las referencias de superficie son aproximadas.</small>
@@ -52,7 +53,7 @@ function atlas(layer,detail=null,region=null){
 function searchAtlas(){
  const query=norm($('#search').value).trim()
  if(!query){$('#results').innerHTML='';return}
- const match=t=>query.split(' ').every(w=>norm(t).includes(w))
+ const match=t=>query.replace(/rotula/g,'patela').split(/\s+/).filter(w=>!['de','del','la','el'].includes(w)).every(w=>norm(t).replace(/rotula/g,'patela').includes(w))
  const groups=zoneSets.map((z,i)=>match(z.name)?row('Territorio · '+z.name,'openZone('+i+')','layers'):'').join('')+organGroups.map((o,i)=>match(o.title)?row('Disección · '+o.title,'openOrgan('+i+')','layers'):'').join('')
  const found=concepts.map((c,i)=>[c,i]).filter(([c,i])=>(c.s!=='car'||primaryVessels.get(c.n)===i)&&match(c.n+' '+(c.s==='lin'?'ganglios ':'')+(latin[i]||'')+' '+' '+c.g))
  const bones=Object.entries(boneGuide).flatMap(([id,rows])=>rows.map(([name],j)=>match(name+' '+nameOf(id))?row(name+' · '+nameOf(id),'landmark('+id+','+j+',"D")','box'):'')).join('')
@@ -62,11 +63,11 @@ function singleLayer(){if(organ!=null)return atlas('teg');atlas(piece!=null?conc
 function organs(){
  const open=['res','dig','uri','car','lin','rep','end'].filter(canLayer)
  if(!open.length)return plans()
- layers=open;atlas()
+ layers=open;atlas(null)
 }
 function toggleLayer(k){
  if(!canLayer(k))return plans()
- if(layers.includes(k)&&layers.length===1)return
+ if(layers.includes(k)&&layers.length===1)return toast('Mantén un sistema visible.')
  if(zone!=null||organ!=null)return atlas(k)
  layers=layers.includes(k)?layers.filter(a=>a!==k):[...layers,k]
  if(!visibleIds().some(i=>!hiddenStructures.includes(i)))hiddenStructures=hiddenStructures.filter(i=>!visibleIds().includes(i))
@@ -77,13 +78,13 @@ function toggleLayer(k){
 }
 function openZone(i){
  if(!premium())return plans()
- if(i<0)return atlas('esq')
+ if(i<0)return atlas()
  const z=zoneSets[i]
  if((z.files||[z.s]).some(k=>!canLayer(k)))return plans()
  if(z.s==='rep'){u.female=false;save()}
  atlas(null,null,i)
 }
-function openOrgan(i){if(!premium())return plans();if(i<0)atlas('teg');else atlas(null,i)}
+function openOrgan(i){if(!premium())return plans();if(i<0)atlas();else atlas(null,i)}
 function isolate(i,mesh=null){
  if(!premium())return plans()
  const c=concepts[i]
@@ -164,7 +165,15 @@ function drawAtlas(preserve=false){
  if(zone!=null)shortcuts.push(btn('Volver al cuerpo','atlas('+JSON.stringify(systems.some(s=>s.k===layers[0])?layers[0]:'esq')+')','soft'))
  if(shortcuts.length)$('#cuts').insertAdjacentHTML('beforeend','<details '+(organ!=null?'open':'')+'><summary>Vistas y filtros · '+shortcuts.length+'</summary><div class="frag">'+shortcuts.join('')+'</div></details>')
  const list=pool.map(i=>'<div class="partrow">'+btn(esc(nameOf(i)),'selectPart('+i+')',i===piece?'selected':'quiet')+btn('Aislar','isolate('+i+')','quiet')+btn(hiddenStructures.includes(i)?'Mostrar':hasSideHidden(i)?'Lados':'Ocultar','askHide('+i+')','soft')+'</div>').join('')
- $('#layerButtons').innerHTML=(organ==null?'<details class="wide"><summary>Capas activas · '+layers.length+'</summary><div class="frag">'+systems.map(s=>btn((canLayer(s.k)?'':icon('lock'))+s.n,'toggleLayer("'+s.k+'")',layers.includes(s.k)?'selected':'')).join('')+'</div></details>':'')+'<details class="wide" '+(organ!=null||zone!=null?'open':'')+'><summary>Despiece · '+pool.length+'</summary>'+list+'</details>'
+ const dock=$('#systemDock')
+ showMarkers=layers.length===1
+ dock.hidden=zone!=null||organ!=null||alone!=null
+ dock.innerHTML=systems.map(({k,n})=>{
+  const active=layers.includes(k)
+  const label=n.replace(/^Sistema /,'').replace('Linfático e inmunitario','Linfático').replace('auditivo y vestibular','auditivo')
+  return '<button title="'+esc(n)+'" aria-pressed="'+active+'" onclick="toggleLayer(\''+k+'\')"><i>'+(active?'✓':'')+'</i>'+esc(label)+'</button>'
+ }).join('')+'<button onclick="atlas()">Todos</button>'
+ $('#layerButtons').innerHTML=''+'<details class="wide" '+(organ!=null||zone!=null?'open':'')+'><summary>Despiece · '+pool.length+'</summary>'+list+'</details>'
  if(piece==null)$('#note').innerHTML='<h2>'+esc(zone!=null?zoneSets[zone].name:organ!=null?organGroups[organ].title:'Explora el cuerpo')+'</h2><p>Toca una pieza para aislarla, ocultarla o acercarla. Usa el despiece para ver estructuras profundas.</p>'
  return drawBody($('#body3'),{preserve,pose,excluded:hiddenMeshes,slots:splitView?pool:null,skinHit:splitView?null:surfaceInfo,female:u.female,layers,ids:alone!=null?[alone]:visible,onlyPart:sidePart,split:splitView,highlight:piece,hit:pickMesh}).then(()=>{
   if(!$('#body3')?.dataset.meshes)return
@@ -218,9 +227,9 @@ function chooseMesh(id){
 async function landmark(id,j,side){
  if(!premium())return plans()
  const [name,x,y,z,info]=boneGuide[id][j]
- if(!layers.includes('esq')||zone!=null)atlas('esq')
+ if(!layers.includes('esq')||zone!=null||organ!=null)atlas('esq')
  const mesh=parts.find(m=>m.c===id&&m.sd===side)
- piece=alone=id;sidePart=mesh.id;hiddenStructures=[];splitView=false
+ hiddenMeshes=[];piece=alone=id;sidePart=mesh.id;hiddenStructures=[];splitView=false
  await drawAtlas()
  if(piece!==id||!$('#body3')?.dataset.meshes)return
  tint(null);focusLandmark(id,side,[x,y,z])
@@ -257,7 +266,7 @@ function speak(i,la=false){
  t.voice=voice;speechSynthesis.cancel();speechSynthesis.speak(t)
 }
 
-function sexView(female){u.female=female;save();atlas(layers.includes('rep')||organ===12?'rep':'teg')}
+function sexView(female){u.female=female;save();atlas(organ===12?'rep':zone!=null||organ!=null?undefined:null)}
 function moveView(b){
  const on=b.classList.toggle('selected')
  b.textContent=on?'Girar':'Mover';window.panMode?.(on)

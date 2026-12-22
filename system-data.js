@@ -127,12 +127,13 @@ zoneSets.push({name:'Reparos óseos',s:'esq',ids:[194,129,515,387,66,531,130]})
 // Approximate lateral, superior and anterior fractions of each bone's own bounds.
 const boneGuide={
  194:[
-  ['Cabeza del húmero',.82,.94,.4,'Se articula con la cavidad glenoidea.'],
-  ['Tubérculo mayor',.98,.91,.6,'Inserción del supraespinoso, infraespinoso y redondo menor.'],
-  ['Cuello quirúrgico',.77,.82,.8,'Distal a los tubérculos. El nervio axilar rodea su cara posterior.'],
+  ['Cabeza del húmero',.11,.94,.37,'Se articula con la cavidad glenoidea.'],
+  ['Tubérculo mayor',.46,.94,.57,'Inserción del supraespinoso, infraespinoso y redondo menor.'],
+  ['Cuello quirúrgico',.34,.837,.78,'Distal a los tubérculos. El nervio axilar rodea su cara posterior.'],
   ['Surco del nervio radial',.52,.53,.1,'Trayecto oblicuo posterior del nervio radial con la arteria profunda del brazo.'],
-  ['Epicóndilo medial',.03,.08,.4,'Origen común de músculos flexores. El nervio cubital pasa por detrás.'],
-  ['Fosa del olécranon',.33,.1,.02,'Recibe el olécranon en la extensión.']],
+  ['Epicóndilo medial',.37,.066,.36,'Origen común de músculos flexores. El nervio cubital pasa por detrás.'],
+  ['Epicóndilo lateral',.99,.079,.21,'Origen común de músculos extensores del antebrazo.'],
+  ['Fosa del olécranon',.65,.1,.02,'Recibe el olécranon en la extensión.']],
  129:[
   ['Cabeza del fémur',.18,.95,.65,'Se articula con el acetábulo.'],
   ['Cuello del fémur',.45,.91,.65,'Conecta la cabeza con la región trocantérica.'],
