@@ -9,7 +9,7 @@ const ctx=vm.createContext({})
 ctx.window=ctx
 for(const file of ['questions','atlas-data','extended','organs','pelvis','dissection','regions','system-data','hra','details','branches','anatomy','myology','regional','head14','head-zones','routes15','planes15','content','course','lessons','applied','workshops','terminology','micro-exploration'])vm.runInContext(read(file+'.js').toString(),ctx)
 const {modules,bank,concepts,parts,systems,moduleBank,cases}=vm.runInContext('({modules,bank,concepts,parts,systems,moduleBank,cases})',ctx)
-assert.equal(bank.length,report.total+8+modules.flatMap(m=>m[4].flat()).length+40+31+50+15+128+14)
+assert.equal(bank.length,report.total+8+modules.flatMap(m=>m[4].flat()).length+40+31+50+15+128+14+40)
 assert.equal(moduleBank.flat().length,bank.length)
 for(const q of bank){
  assert(q[3].length>=3&&q[3].length<=4)
@@ -133,3 +133,23 @@ for(const [id,type,start,n,m] of Object.values(vm.runInContext('bpSurfaces',ctx)
  for(let i=0;i<m;i++)assert(raw.readUInt16LE(start+18*n+i*2)<n,id)
 }
 console.log('8 rutas, '+(reachable.size-8)+' escenas interiores')
+const study=vm.runInContext('({course,studyScene,studyPeers,skeletonIds,illustrated})',ctx)
+assert.equal(study.course.length,40)
+assert.equal(study.illustrated[15][3][0],'Proximal y distal')
+assert.equal(study.illustrated[19][3][0],'Distal y proximal')
+for(const [unit,c] of study.course.entries()){
+ const group=modules[Math.floor(unit/5)][4][unit%5]
+ for(const i of [...c.quiz,c.clinical]){
+  const q=bank[i],id=q.target
+  assert.equal(q[3][0],concepts[id].n)
+  assert.equal(q[3].length,4)
+  const scene=study.studyScene(id,group,unit)
+  assert(scene.includes(id)&&scene.every(x=>ids.has(x)))
+  assert.equal(scene.length,new Set(scene).size)
+  for(const answer of q[3])assert(scene.some(x=>concepts[x].n===answer),answer)
+  if(concepts[id].s==='esq')assert.equal(scene.length,study.skeletonIds.length)
+  if(id===61)assert(scene.includes(356)&&scene.includes(295)&&scene.every(x=>concepts[x].s==='ner'))
+ }
+ assert.equal(bank[c.reason].context,group)
+}
+console.log('40 unidades con opciones presentes en la escena y claves compatibles')

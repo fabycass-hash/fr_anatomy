@@ -1,6 +1,6 @@
 # FR-HumanBody3D · ficha de privacidad para revisión
 
-**Borrador de la compilación local de prueba.** No presentado en las consolas. No usar estas respuestas para la web, una integración futura de nube ni un binario iOS sin auditar. Responsable indicado en la aplicación, Fabian R. Castro. Falta confirmar el correo público, identificar al responsable legal de distribución, revisar la jurisdicción aplicable y alojar los textos definitivos en direcciones HTTPS accesibles sin sesión.
+**Borrador de la compilación local de prueba.** No presentado en las consolas. No usar estas respuestas para la web, una integración futura de nube ni un binario iOS sin auditar. Responsable indicado en la aplicación, Fabian R. Castro. El contacto público es fabianrcastroc@gmail.com. Falta identificar al responsable legal de distribución, revisar la jurisdicción aplicable y alojar los textos definitivos en direcciones HTTPS accesibles sin sesión.
 
 ## Google Play · Seguridad de los datos
 
