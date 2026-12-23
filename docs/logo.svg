@@ -1,9 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
-<defs><linearGradient id="r" x2=".9" y2="1"><stop stop-color="#cf4246"/><stop offset="1" stop-color="#80182c"/></linearGradient></defs>
-<rect width="128" height="128" rx="30" fill="url(#r)"/>
-<g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M64 13 109 38V90L64 115 19 90V38Z" opacity=".48"/>
-<circle cx="64" cy="34" r="8" fill="white" stroke="none"/>
-<path d="M32 42 Q64 58 96 42M64 50V73L46 97M64 73 82 97" stroke-width="7"/>
-<path d="M41 56Q64 69 87 56M46 66Q64 78 82 66" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128" role="img" aria-label="FR-HumanBody3D · corazón y vasos coronarios">
+<defs><linearGradient id="blood" x2="0.25" y2="1"><stop stop-color="#c23646"/><stop offset="1" stop-color="#821831"/></linearGradient></defs>
+<rect width="128" height="128" rx="29" fill="url(#blood)"/>
+<g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+<path d="M46 49C43 17 84 18 84 42M54 31L51 22M66 28V17M77 31L81 22" stroke-width="6"/>
+<path d="M35 49L32 33M59 54Q70 36 95 39" stroke-width="8"/>
+<path fill="#fff" stroke="none" d="M65 51C77 40 94 48 97 66Q103 91 91 106C85 112 49 98 33 82Q18 68 30 52C37 42 56 41 65 51Z"/>
+</g>
+<g fill="none" stroke="#a22539" stroke-width="4.6" stroke-linecap="round">
+<path d="M65 48Q52 59 68 74T83 98M60 59Q47 68 30 62M70 76Q77 65 90 64"/>
+<path d="M47 64L40 75M74 71L75 60M80 87L68 88" stroke-width="3"/>
 </g></svg>

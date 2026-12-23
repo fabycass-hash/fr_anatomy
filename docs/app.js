@@ -16,7 +16,7 @@ let alias=sessionStorage.frAlias||'visitante',tab=0,timer,toastTimer,screen=0,ga
 function empty(){return {days:{},reviews:{},done:[],master:{},xp:0,correct:0,total:0,minutes:10,seconds:0,roles:{},seen:[],layers:['esq'],pinned:[],club:'',history:[]}}
 let u=read('p:'+alias,empty())
 const save=()=>write('p:'+alias,u)
-const premium=()=>(alias==='fr.castro'&&sessionStorage.frPro==='yes'||sessionStorage.frPro==='lifetime'&&alias!=='fr.castro')||!!window.paid
+const premium=()=>(alias==='fr.castro'&&sessionStorage.frPro==='yes'||sessionStorage.frPro==='lifetime'&&alias!=='fr.castro')
 const today=()=>u.days[day()]||{xp:0,time:0,count:0}
 function streak(){let i=u.days[day()]?0:1,n=0;while(u.days[day(-i++)])n++;return n}
 function week(p=u){let x=0;for(let i=0;i<=(new Date().getDay()+6)%7;i++)x+=p.days[day(-i)]?.xp||0;return x}

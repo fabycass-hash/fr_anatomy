@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     p.on('pageerror',lambda error: errors.append(str(error)))
     p.goto('http://127.0.0.1:%s/'%server.server_port)
     ev = p.evaluate
-    ev('window.paid=true')
+    ev('alias=`qa`;sessionStorage.frPro=`lifetime`')
     def run(cmd):
         ev(cmd)
         p.wait_for_selector('#body3[data-meshes]',timeout=30000)
@@ -46,6 +46,11 @@ with sync_playwright() as pw:
             p.get_by_text('Ocultar guías',exact=True).click()
             run('selectPart(981)')
             assert ev("parts.find(m=>m.id===selectedMesh).sd")==side
+            for j in ev("zoneSets.map((z,j)=>z.paths&&z.s==='lin'&&z.side==='"+side+"'?j:-1).filter(j=>j>=0)"):
+                run('openZone('+str(j)+')')
+                assert ev("Number($('#body3').dataset.meshes)===zoneSets[zone].ids.length")
+                run('selectPart(zoneSets[zone].ids[0])')
+                assert ev("parts.find(m=>m.id===selectedMesh).sd")==side
     assert not errors,errors
     print('OK · pelvis, planos mamarios, recorridos por lado y guías de continuidad')
     browser.close()

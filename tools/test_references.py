@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     p.on('pageerror',lambda error: errors.append(str(error)))
     p.goto('http://127.0.0.1:%s/'%server.server_port)
     ev = p.evaluate
-    ev("window.paid=true;atlas('esq')")
+    ev("alias=`qa`;sessionStorage.frPro=`lifetime`;atlas('esq')")
     p.wait_for_selector('#body3[data-meshes]')
     print(ev("[zoneSets.length,Object.values(boneRows).flat().length,Object.values(boneRows).flat().filter(r=>r.manual).length]"))
     for id,key,expected in [(44,'Anterior arch',1),(45,'Dens axis',1),(324,'Foramen magnum',1),(345,'coronal',2),(338,'palatina media',2),(249,'Hilum',1),(265,'Bare area',1),(341,'Head of pancreas',1),(286,'Ángulo',1)]:
@@ -37,6 +37,9 @@ with sync_playwright() as pw:
     ev("visitMicro('dna')")
     p.locator('#bonds').tap()
     assert p.locator('#bonds').inner_text()=='Ver volumen'
+    assert p.locator('#microControls select option').count()==13
+    p.select_option('#microControls select','1')
+    assert 'C1 · G24' in p.inner_text('#residue')
     ev("visitMicro('actin')")
     p.get_by_text('Enlaces',exact=True).tap()
     assert ev("document.documentElement.scrollWidth<=390")

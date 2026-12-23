@@ -634,8 +634,8 @@ Fallopian_Tube_R.glb	Fallopian_Tube_R:VH_F_isthmus_of_fallopian_tube_R	Fallopian
 Fallopian_Tube_R.glb	Fallopian_Tube_R:VH_F_fibria_of_uterine_tube_R	Fallopian_Tube_R	Fimbrias derechas		1785	7.02	4.39	5.79
 Fallopian_Tube_R.glb	Fallopian_Tube_R:VH_F_uterine_tube_infundibulum_R	Fallopian_Tube_R	Infundíbulo derecho		1140	7.58	10.99	7.11
 FemaleUrinary.glb	FMA15900	uri	Vejiga urinaria		20797	51.98	44.22	61.70
-FemaleUrinary.glb	FMA15572	uri	Uréter	I	9149	62.48	238.04	47.54
-FemaleUrinary.glb	FMA15571	uri	Uréter	D	8057	38.45	241.20	45.37
+FemaleUrinary.glb	FMA15572	uri	Uréter	I	9149	52.43	276.34	44.63
+FemaleUrinary.glb	FMA15571	uri	Uréter	D	8057	41.43	254.68	43.03
 FemaleUrinary.glb	FMA7205	uri	Riñón	I	5427	73.11	124.86	77.58
 FemaleUrinary.glb	FMA7204	uri	Riñón	D	5323	73.39	97.85	69.54
 FemaleUrinary.glb	FMA19667	uri	Uretra		546	6.58	39.43	9.97
@@ -774,7 +774,7 @@ Liver.glb	Liver:VH_F_triangular_ligament_of_liver	Liver	Ligamento triangular		15
 Liver.glb	Liver:VH_F_ligamentum_venosum	Liver	Ligamento venoso		364	41.38	85.04	34.84
 Liver.glb	Liver:VH_F_round_ligament_of_liver	Liver	Ligamento redondo		294	24.94	38.09	45.97
 Liver.glb	Liver:VH_F_hepataduodenal_ligament	Liver	Ligamento hepatoduodenal		568	60.78	30.03	38.63
-LongHair.glb	FMA70751	teg	Cabello		18382	219.57	474.39	196.03
+LongHair.glb	FMA70751	teg	Cabello		15214	213.56	473.04	272.93
 Lung.glb	Lung:VH_F_hilum_L	Lung	Hilio izquierdo		764	28.74	43.34	46.08
 Lung.glb	Lung:VH_F_hilum_upper_L	Lung	Hilio superior izquierdo		425	28.25	34.76	43.04
 Lung.glb	Lung:VH_F_lingula_superior_bronchopulmonary_segment	Lung	Segmento lingular superior		738	107.30	72.68	89.12

@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     p.on('pageerror',lambda error: errors.append(str(error)))
     p.goto('http://127.0.0.1:%s/'%server.server_port)
     ev = p.evaluate
-    ev('window.paid=true')
+    ev('alias=`qa`;sessionStorage.frPro=`lifetime`')
     def run(cmd):
         ev(cmd)
         p.wait_for_selector('#body3[data-meshes]',timeout=30000)

@@ -17,6 +17,10 @@ public class Main extends Activity {
   w.getSettings().setJavaScriptEnabled(true);
   w.getSettings().setDomStorageEnabled(true);
   w.getSettings().setAllowFileAccess(false);
+  w.getSettings().setAllowContentAccess(false);
+  w.getSettings().setBlockNetworkLoads(true);
+  w.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+  WebView.setWebContentsDebuggingEnabled(false);
   w.setWebViewClient(new WebViewClient(){
    public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest request){
     android.net.Uri uri=request.getUrl();
@@ -27,7 +31,9 @@ public class Main extends Activity {
     try{return new WebResourceResponse(mime,mime.startsWith("text/")||mime.contains("javascript")?"UTF-8":null,getAssets().open(name));}
     catch(java.io.IOException e){return new WebResourceResponse("text/plain","UTF-8",null);}
    }
-   public boolean shouldOverrideUrlLoading(WebView view,String url){return true;}
+   public boolean shouldOverrideUrlLoading(WebView view,String url){
+    return !url.matches("https://appassets[.]androidplatform[.]net/(privacy|terms|index)[.]html");
+   }
   });
   w.setWebChromeClient(new WebChromeClient(){
    public boolean onShowFileChooser(WebView view, ValueCallback<android.net.Uri[]> cb, FileChooserParams params){

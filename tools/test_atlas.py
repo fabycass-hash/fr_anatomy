@@ -22,7 +22,7 @@ with sync_playwright() as pw:
  assert ev("layers.join()==='esq'&&!$('#spec')&&!$('#search')")
  ev("sections()")
  assert ev("!$('#views')&&!scan.data")
- ev("window.paid=true")
+ ev("alias=`qa`;sessionStorage.frPro=`lifetime`")
  def model(expr):
   ev(expr)
   p.wait_for_selector('#body3[data-meshes]')
@@ -107,7 +107,7 @@ with sync_playwright() as pw:
  p.wait_for_function("document.querySelector('output').textContent.includes('Guardado')",timeout=75000)
  p.context.set_offline(True)
  p.reload()
- ev("window.paid=true;sections()")
+ ev("alias=`qa`;sessionStorage.frPro=`lifetime`;sections()")
  p.wait_for_selector('#slice0')
  p.wait_for_function("document.querySelector('#ctStatus').innerText.includes('520 × 552')")
  assert ev("masks.length===260*276*469")

@@ -57,7 +57,7 @@ async function sections(){
    const pos=[...scan.p]
    pos[a]=bound(Math.round((x-base.x)/base.dx-.5),a)
    pos[b]=bound(Math.round((y-base.y)/base.dy-.5),b)
-   if(scan.labels&&tissueAt(pos))tracked=tissueAt(pos)
+   if((scan.labels||multiCT)&&tissueAt(pos)&&!selectCT(tissueAt(pos)))return
    jumpSection(pos)
   }
   const fingers=new Map()
@@ -112,7 +112,7 @@ function stepSlice(i,d){
  }
  const p=[...scan.p];p[i]=bound(p[i]+d,i);jumpSection(p)}
 function jumpSection(p,index=-1){scan.offsets=[[0,0],[0,0],[0,0]];scan.p=p;scan.index=index;$('#ctMarks').value=index;renderSections()}
-function resetSections(){comparison.clear();tracked=0;Object.assign(scan,{scale:1,center:108,width:70,lines:true,plane:-1,labels:true,color:false,leaders:false});$('#ctZoom').value=1;$('#ctWindow').value='108,70';jumpSection([130,138,380])}
+function resetSections(){multiCT=false;comparison.clear();tracked=0;Object.assign(scan,{scale:1,center:108,width:70,lines:true,plane:-1,labels:true,color:false,leaders:false});$('#ctZoom').value=1;$('#ctWindow').value='108,70';jumpSection([130,138,380])}
 function markSection(i){
  tracked=0
  if(i<0)return jumpSection(scan.p)

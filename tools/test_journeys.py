@@ -18,7 +18,7 @@ with sync_playwright() as pw:
  p.set_default_timeout(60000)
  p.goto('http://127.0.0.1:%s/edicion15.html'%server.server_port,wait_until='commit')
  p.wait_for_url('**/?v=15')
- ev("window.paid=true;atlas('esq')")
+ ev("alias=`qa`;sessionStorage.frPro=`lifetime`;atlas('esq')")
  def tap(x,y):
   p.wait_for_timeout(500)
   canvas=p.locator('#body3 canvas:not(.microDissolve)')
