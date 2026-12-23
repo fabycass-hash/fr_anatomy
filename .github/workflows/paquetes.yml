@@ -1,0 +1,25 @@
+name: Publicar descargas de evaluación
+on:
+  push:
+    branches: [descargas-v17]
+    paths: ['.github/workflows/paquetes.yml']
+permissions:
+  contents: write
+jobs:
+  distribuir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Unir y comprobar instaladores
+        run: |
+          cat android.part* > FR-Atlas-Test.apk
+          cat windows.part* > FR-Atlas-Windows.zip
+          sha256sum -c verify.txt
+          unzip -tq FR-Atlas-Windows.zip
+          unzip -tq FR-Atlas-Test.apk
+      - name: Adjuntar a la versión de prueba
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v17.0-test FR-Atlas-Test.apk FR-Atlas-Windows.zip verify.txt --repo fabycass-hash/fr_anatomy
