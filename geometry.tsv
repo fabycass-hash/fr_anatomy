@@ -286,6 +286,14 @@ Cardio.glb	ZA25_0	car	Vena oftálmica superior	I	248	12.05	14.76	59.57
 Cardio.glb	ZA25_1	car	Vena oftálmica superior	D	248	12.05	14.76	59.57
 Cardio.glb	ZA44_0	car	Vena mesentérica inferior		425	29.43	168.32	22.80
 Cardio.glb	ZA249_0	car	Vena esplénica		2032	103.47	23.99	47.21
+ChestF.glb	FMA13375	mus	Músculo pectoral menor	D	1830	57.00	134.51	92.28
+ChestF.glb	FMA13376	mus	Músculo pectoral menor	I	1815	57.00	134.30	92.18
+ChestF.glb	FMA34690	mus	Músculo pectoral mayor — porción clavicular	D	992	168.28	102.44	63.53
+ChestF.glb	FMA34691	mus	Músculo pectoral mayor — porción clavicular	I	964	167.98	102.14	63.43
+ChestF.glb	FMA45874	mus	Músculo pectoral mayor — porción abdominal	D	891	128.98	171.30	116.62
+ChestF.glb	FMA45875	mus	Músculo pectoral mayor — porción abdominal	I	887	129.18	170.90	117.00
+ChestF.glb	FMA79979	mus	Músculo pectoral mayor — porción esternocostal	D	1665	184.17	176.02	133.36
+ChestF.glb	FMA79980	mus	Músculo pectoral mayor — porción esternocostal	I	1660	183.96	176.02	132.56
 Ducts_of_Pancreas.glb	Ducts_of_Pancreas:VH_F_hepatopancreatic_ampulla	Ducts_of_Pancreas	Ampolla hepatopancreática		364	8.07	7.21	4.03
 Ducts_of_Pancreas.glb	Ducts_of_Pancreas:VH_F_dorsal_pancreatic_duct	Ducts_of_Pancreas	Conducto pancreático dorsal		472	18.90	13.77	11.34
 Ducts_of_Pancreas.glb	Ducts_of_Pancreas:VH_F_common_bile_duct	Ducts_of_Pancreas	Colédoco		764	21.29	68.80	5.81
@@ -625,6 +633,12 @@ Fallopian_Tube_R.glb	Fallopian_Tube_R:VH_F_ampulla_of_uterine_tube_R	Fallopian_T
 Fallopian_Tube_R.glb	Fallopian_Tube_R:VH_F_isthmus_of_fallopian_tube_R	Fallopian_Tube_R	Istmo derecho		840	8.53	4.54	3.75
 Fallopian_Tube_R.glb	Fallopian_Tube_R:VH_F_fibria_of_uterine_tube_R	Fallopian_Tube_R	Fimbrias derechas		1785	7.02	4.39	5.79
 Fallopian_Tube_R.glb	Fallopian_Tube_R:VH_F_uterine_tube_infundibulum_R	Fallopian_Tube_R	Infundíbulo derecho		1140	7.58	10.99	7.11
+FemaleUrinary.glb	FMA15900	uri	Vejiga urinaria		20797	51.98	44.22	61.70
+FemaleUrinary.glb	FMA15572	uri	Uréter	I	9149	62.48	238.04	47.54
+FemaleUrinary.glb	FMA15571	uri	Uréter	D	8057	38.45	241.20	45.37
+FemaleUrinary.glb	FMA7205	uri	Riñón	I	5427	73.11	124.86	77.58
+FemaleUrinary.glb	FMA7204	uri	Riñón	D	5323	73.39	97.85	69.54
+FemaleUrinary.glb	FMA19667	uri	Uretra		546	6.58	39.43	9.97
 Gallbladder.glb	Gallbladder:VH_F_gallbladder	Gallbladder	Vesícula biliar		1200	40.91	37.93	52.01
 HeadNervous.glb	HD12_0	hearing	Cuerda del tímpano	D	900	10.65	23.04	22.78
 HeadNervous.glb	HD12_1	hearing	Cuerda del tímpano	I	900	10.65	23.04	22.78
@@ -760,6 +774,7 @@ Liver.glb	Liver:VH_F_triangular_ligament_of_liver	Liver	Ligamento triangular		15
 Liver.glb	Liver:VH_F_ligamentum_venosum	Liver	Ligamento venoso		364	41.38	85.04	34.84
 Liver.glb	Liver:VH_F_round_ligament_of_liver	Liver	Ligamento redondo		294	24.94	38.09	45.97
 Liver.glb	Liver:VH_F_hepataduodenal_ligament	Liver	Ligamento hepatoduodenal		568	60.78	30.03	38.63
+LongHair.glb	FMA70751	teg	Cabello		18382	219.57	474.39	196.03
 Lung.glb	Lung:VH_F_hilum_L	Lung	Hilio izquierdo		764	28.74	43.34	46.08
 Lung.glb	Lung:VH_F_hilum_upper_L	Lung	Hilio superior izquierdo		425	28.25	34.76	43.04
 Lung.glb	Lung:VH_F_lingula_superior_bronchopulmonary_segment	Lung	Segmento lingular superior		738	107.30	72.68	89.12
@@ -885,12 +900,20 @@ Lymph_Node.glb	Lymph_Node:Yao_paracortex	Lymph_Node	Paracorteza		5451	17.55	6.50
 Lymph_Node.glb	Lymph_Node:Yao_blood_vasculature	Lymph_Node	Vasos sanguíneos ganglionares		63986	18.40	7.67	11.84
 Mammary.glb	AreolaD	teg	Areola mamaria	D	384	38.00	38.00	7.52
 Mammary.glb	PapillaD	teg	Papila mamaria (pezón)	D	384	8.00	8.00	4.34
-Mammary.glb	DuctsD	teg	Conductos lactíferos	D	660	70.99	81.25	47.92
-Mammary.glb	LobulesD	teg	Lobulillos de la glándula mamaria	D	11352	85.68	89.10	40.49
+Mammary.glb	FatD	teg	Tejido adiposo mamario	D	2688	100.73	114.89	54.91
+Mammary.glb	LooseD	teg	Tejido conjuntivo retromamario	D	2688	100.73	114.89	36.60
+Mammary.glb	PectoralFasciaD	teg	Fascia pectoral profunda	D	2688	100.73	114.89	35.43
+Mammary.glb	SuperficialD	teg	Fascia superficial de la mama	D	2688	100.73	114.89	52.12
+Mammary.glb	DuctsD	teg	Conductos lactíferos	D	1040	66.86	60.39	31.71
+Mammary.glb	LobulesD	teg	Lobulillos de la glándula mamaria	D	26832	81.39	75.27	24.12
 Mammary.glb	AreolaI	teg	Areola mamaria	I	384	38.00	38.00	7.41
 Mammary.glb	PapillaI	teg	Papila mamaria (pezón)	I	384	8.00	8.00	4.38
-Mammary.glb	DuctsI	teg	Conductos lactíferos	I	660	73.91	81.50	44.53
-Mammary.glb	LobulesI	teg	Lobulillos de la glándula mamaria	I	11352	88.70	92.97	35.56
+Mammary.glb	FatI	teg	Tejido adiposo mamario	I	2688	100.73	114.89	54.70
+Mammary.glb	LooseI	teg	Tejido conjuntivo retromamario	I	2688	100.73	114.89	36.27
+Mammary.glb	PectoralFasciaI	teg	Fascia pectoral profunda	I	2688	100.73	114.89	35.11
+Mammary.glb	SuperficialI	teg	Fascia superficial de la mama	I	2688	100.73	114.89	51.91
+Mammary.glb	DuctsI	teg	Conductos lactíferos	I	1040	66.97	68.52	33.04
+Mammary.glb	LobulesI	teg	Lobulillos de la glándula mamaria	I	26832	81.35	80.78	25.05
 Mammary.glb	PubisF	teg	Vello púbico femenino		759	84.00	59.00	31.03
 Muscles_Eye_L.glb	Muscles_Eye_L:VH_F_superior_oblique_extraocular_muscle_L	Muscles_Eye_L	Oblicuo superior		836	24.70	14.04	50.41
 Muscles_Eye_L.glb	Muscles_Eye_L:VH_F_lateral_rectus_extraocular_muscle_L	Muscles_Eye_L	Recto lateral		642	28.84	14.63	39.50
@@ -1790,6 +1813,18 @@ Pelvis.glb	Pelvis:VH_F_ischium_compact_bone_R	Pelvis	Isquion compacto derecho		2
 Pelvis.glb	Pelvis:VH_F_ischium_compact_bone_L	Pelvis	Isquion compacto izquierdo		2696	82.81	94.75	64.74
 Pelvis.glb	Pelvis:VH_F_ischium_spongy_bone_R	Pelvis	Isquion esponjoso derecho		1196	78.76	93.14	65.66
 Pelvis.glb	Pelvis:VH_F_ischium_spongy_bone_L	Pelvis	Isquion esponjoso izquierdo		1198	80.82	93.01	62.64
+Plexus.glb	Posterior0D	ner	División posterior del tronco superior	D	156	14.14	19.40	2.97
+Plexus.glb	Anterior0D	ner	División anterior del tronco superior	D	156	23.83	19.70	15.00
+Plexus.glb	Posterior0I	ner	División posterior del tronco superior	I	156	14.14	19.40	2.97
+Plexus.glb	Anterior0I	ner	División anterior del tronco superior	I	156	23.83	19.70	15.00
+Plexus.glb	Anterior1D	ner	División anterior del tronco medio	D	156	27.28	21.11	11.12
+Plexus.glb	Posterior1D	ner	División posterior del tronco medio	D	156	17.71	20.88	5.84
+Plexus.glb	Anterior1I	ner	División anterior del tronco medio	I	156	27.28	21.11	11.12
+Plexus.glb	Posterior1I	ner	División posterior del tronco medio	I	156	17.71	20.88	5.84
+Plexus.glb	Anterior2D	ner	División anterior del tronco inferior	D	300	18.92	18.69	8.35
+Plexus.glb	Posterior2D	ner	División posterior del tronco inferior	D	156	27.35	17.68	4.24
+Plexus.glb	Anterior2I	ner	División anterior del tronco inferior	I	300	18.92	18.69	8.35
+Plexus.glb	Posterior2I	ner	División posterior del tronco inferior	I	156	27.35	17.68	4.24
 Regions.glb	ZA167_0	skin	Región frontal	D	278	67.83	111.16	69.62
 Regions.glb	ZA167_1	skin	Región frontal	I	278	67.83	111.16	69.62
 Regions.glb	ZA169_0	skin	Región occipital	D	174	68.62	87.29	71.28
@@ -1910,7 +1945,7 @@ Regions.glb	ZA215_1	skin	Región mamaria	I	162	76.48	78.15	58.03
 Regions.glb	ZA175_1	skin	Región pectoral	I	258	132.60	166.37	110.23
 Regions.glb	ZA176_0	skin	Región preesternal	D	144	27.41	171.87	70.01
 Regions.glb	ZA176_1	skin	Región preesternal	I	144	27.41	171.87	70.01
-SkinPreview.glb	VH_F_skin	teg	Superficie corporal femenina		140359	967.44	1665.24	329.29
+SkinPreview.glb	VH_F_skin	teg	Superficie corporal femenina		91835	967.44	1666.36	329.29
 Small_Intestine.glb	Small_Intestine:VH_F_duodenum_superior	Small_Intestine	Duodeno superior		648	38.45	51.05	68.97
 Small_Intestine.glb	Small_Intestine:VH_F_duodenal_ampulla	Small_Intestine	Ampolla duodenal		576	28.76	29.15	29.94
 Small_Intestine.glb	Small_Intestine:VH_F_duodenum_descending	Small_Intestine	Duodeno descendente		504	35.19	60.05	26.70
@@ -1974,6 +2009,46 @@ Uterus.glb	Uterus:VH_F_internal_cervical_os	Uterus	Orificio cervical interno		13
 Uterus.glb	Uterus:VH_F_external_cervical_os	Uterus	Orificio cervical externo		162	7.37	7.06	5.81
 Vagina.glb	Vagina:VH_F_vagina	Vagina	Vagina		4461	44.53	58.54	23.72
 Vagina.glb	Vagina:VH_F_cervicovaginal_junction	Vagina	Unión cervicovaginal		1952	38.26	23.28	25.33
+VascularRoutes.glb	FMA3941	car	Arteria carótida común	D	189	23.92	73.52	24.57
+VascularRoutes.glb	FMA3953	car	Arteria subclavia	D	189	67.61	14.73	23.88
+VascularRoutes.glb	FMA4058	car	Arteria carótida común	I	248	22.27	87.52	13.72
+VascularRoutes.glb	FMA4694	car	Arteria subclavia	I	248	59.98	36.74	12.79
+VascularRoutes.glb	FMA3932nsn	car	Tronco braquiocefálico		130	35.10	32.13	15.14
+VascularRoutes.glb	FMA3768	car	Arco (cayado) de la aorta		130	38.79	39.84	83.03
+VascularRoutes.glb	FMA3784	car	Aorta descendente		614	33.94	322.70	87.63
+VascularRoutes.glb	FMA14749	car	Arteria mesentérica superior		2624	136.89	139.51	48.46
+VascularRoutes.glb	FMA14773	car	Arteria esplénica		1855	92.32	23.49	52.15
+VascularRoutes.glb	FMA14768	car	Arteria gástrica izquierda		316	17.59	23.32	26.32
+VascularRoutes.glb	FMA14771	car	Arteria hepática común		129	31.53	15.57	31.02
+VascularRoutes.glb	FMA50737	car	Tronco celíaco		130	10.70	23.27	20.97
+VascularRoutes.glb	FMA14752	car	Arteria renal	D	189	40.77	18.98	18.63
+VascularRoutes.glb	FMA14753	car	Arteria renal	I	71	26.79	9.58	20.26
+VascularRoutes.glb	FMA14750	car	Arteria mesentérica inferior		366	13.97	83.74	22.09
+VascularRoutes.glb	FMA3736	car	Aorta ascendente		130	40.52	53.21	38.87
+VascularRoutes.glb	FMA18809	car	Arteria ilíaca interna	D	130	13.47	45.88	28.33
+VascularRoutes.glb	FMA18806	car	Arteria ilíaca externa	D	189	34.10	91.47	36.48
+VascularRoutes.glb	FMA14765	car	Arteria ilíaca común	D	130	46.96	51.49	33.93
+VascularRoutes.glb	FMA18810	car	Arteria ilíaca interna	I	130	13.47	45.88	28.33
+VascularRoutes.glb	FMA18807	car	Arteria ilíaca externa	I	189	34.10	91.47	36.48
+VascularRoutes.glb	FMA14766	car	Arteria ilíaca común	I	71	36.51	51.45	33.90
+VascularRoutes.glb	FMA4751	car	Vena braquiocefálica	D	130	24.65	40.56	20.87
+VascularRoutes.glb	FMA4761	car	Vena braquiocefálica	I	189	53.85	42.19	21.76
+VascularRoutes.glb	FMA4720	car	Vena cava superior		71	24.31	36.09	26.39
+VascularRoutes.glb	FMA4754	car	Vena yugular interna	D	720	19.38	155.83	42.39
+VascularRoutes.glb	FMA4762	car	Vena yugular interna	I	720	19.38	155.83	42.39
+VascularRoutes.glb	FMA4763	car	Vena subclavia	I	248	69.68	19.49	24.72
+VascularRoutes.glb	FMA4755	car	Vena subclavia	D	189	73.31	18.65	23.84
+VascularRoutes.glb	FMA14335	car	Vena renal	D	189	20.81	12.45	26.68
+VascularRoutes.glb	FMA14336	car	Vena renal	I	307	39.45	12.83	36.19
+VascularRoutes.glb	FMA18888	car	Vena ilíaca interna	I	130	17.77	41.98	32.98
+VascularRoutes.glb	FMA18886	car	Vena ilíaca externa	I	130	36.59	98.34	45.24
+VascularRoutes.glb	FMA21388	car	Vena ilíaca común	I	130	40.13	52.30	26.55
+VascularRoutes.glb	FMA18887	car	Vena ilíaca interna	D	130	17.77	41.98	32.98
+VascularRoutes.glb	FMA18885	car	Vena ilíaca externa	D	130	36.59	98.34	45.24
+VascularRoutes.glb	FMA21387	car	Vena ilíaca común	D	71	23.28	52.33	26.42
+VascularRoutes.glb	FMA10951	car	Vena cava inferior		319	25.62	222.81	33.78
+VascularRoutes.glb	FMA14332	car	Vena mesentérica superior		1192	63.11	156.00	40.04
+VascularRoutes.glb	FMA14331	car	Vena esplénica		2032	103.47	23.99	47.21
 Visceral.glb	ZA165_0	rep	Uretra masculina		1452	3.51	82.23	103.10
 Visceral.glb	ZA277_0	res	Bronquio BI+BII · apicoposterior izquierdo		3852	60.34	78.68	59.39
 Visceral.glb	ZA278_0	res	Bronquio BIII · anterior izquierdo		1788	61.96	46.96	72.89
@@ -2395,7 +2470,7 @@ esq.glb	FMA9922	esq	Vértebra T5		1482	69.48	52.43	64.96
 esq.glb	FMA9945	esq	Vértebra T6		1121	69.78	61.35	64.76
 esq.glb	FMA9968	esq	Vértebra T7		1535	71.78	60.45	64.56
 esq.glb	FMA9991	esq	Vértebra T8		1149	67.17	59.45	71.48
-fem.glb	VH_F_skin	teg	Superficie corporal femenina		765280	967.44	1666.35	329.29
+fem.glb	VH_F_skin	teg	Superficie corporal femenina		191322	967.44	1666.35	329.29
 gyn.glb	FR114	rep	Útero		313	52.49	3.65	2.23
 gyn.glb	FR115	rep	Útero		2823	43.12	30.07	27.65
 gyn.glb	FR116	rep	Útero		1640	41.41	21.11	22.06

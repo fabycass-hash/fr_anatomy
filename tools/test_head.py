@@ -24,17 +24,21 @@ with sync_playwright() as pw:
         run("u.female="+female+";atlas()")
         assert ev("Number($('#body3').dataset.appendages)>0")
         print(female,ev("$('#body3').dataset.eyeHeight"))
-        assert .89<float(ev("$('#body3').dataset.eyeHeight"))<.95
+        assert ev("$('#body3').dataset.skinOpaque==='true'")
+        if female=='false':assert .89<float(ev("$('#body3').dataset.eyeHeight"))<.95
+        else:assert ev("!$('#body3').dataset.eyeHeight")
         run('mask([%s])'%skin)
         assert ev("$('#body3').dataset.appendages==='0' && $('#body3').dataset.skin==='none'")
         run('historyMove()')
         assert ev("Number($('#body3').dataset.appendages)>0")
         print(female,ev("$('#body3').dataset.eyeHeight"))
-        assert .89<float(ev("$('#body3').dataset.eyeHeight"))<.95
+        assert ev("$('#body3').dataset.skinOpaque==='true'")
+        if female=='false':assert .89<float(ev("$('#body3').dataset.eyeHeight"))<.95
+        else:assert ev("!$('#body3').dataset.eyeHeight")
         run("toggleLayer('teg')")
         assert ev("$('#body3').dataset.appendages==='0'")
     run('openZone(mammaryZone)')
-    assert ev("Number($('#body3').dataset.meshes)===16")
+    assert ev("Number($('#body3').dataset.meshes)===24")
     run('isolate(mammaryIds[2])')
     assert 'Lobulillos' in p.inner_text('#picked')
     for side in ['I','D']:

@@ -6,7 +6,7 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const materials=new WeakMap()
 const parts=new Map(ANAT_DATA.parts.map(p=>[p.id,p])),cache={}
-let removeWheel,liveSignature,frameRequest,pins,controlsEnabled=true,renderer,controls,cam,scene,root,host,observer,run=0,paint
+let linkOverlay,removeWheel,liveSignature,frameRequest,pins,controlsEnabled=true,renderer,controls,cam,scene,root,host,observer,run=0,paint
 function model(key){
  if(!cache[key])cache[key]=loader.loadAsync('models/'+key+'.glb').then(g=>{
   const result=[]
@@ -26,18 +26,9 @@ function model(key){
    if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals()
    const m=new T.Mesh(o.geometry,new T.MeshStandardMaterial({roughness:.81,side:T.DoubleSide}))
    if(part.c===614){
-    // A short hair underlayer follows the occipital surface beneath the fitted mesh.
-    const position=o.geometry.attributes.position
-    const colors=new Float32Array(position.count*3).fill(1)
-    for(let i=0;i<position.count;i++){
-     const z=position.getZ(i),y=position.getY(i)
-     const edge=.79+Math.max(-.11,Math.min(.03,z+.044))
-     if(z<-.04&&y>edge)colors.set([.054,.037,.029],3*i)
-    }
-    o.geometry.setAttribute('color',new T.BufferAttribute(colors,3))
-    m.material.vertexColors=true
-   }
-   surface(m,ANAT_DATA.concepts[part.c].s)
+    // Welded skin has smooth normals and is always opaque in the atlas.
+    m.material.roughness=.76
+   }else surface(m,ANAT_DATA.concepts[part.c].s)
    materials.set(m,{detail:m.material})
    m.userData=part
    m.applyMatrix4(o.matrixWorld)
@@ -50,6 +41,10 @@ function model(key){
  return cache[key]
 }
 function clear(){
+ if(linkOverlay){
+  for(const line of linkOverlay.children){line.geometry.dispose();line.material.dispose()}
+  linkOverlay=null
+ }
  removeWheel?.();removeWheel=null
  liveSignature=null;cancelAnimationFrame(frameRequest);frameRequest=0
  stopMicro?.();stopMicro=null
@@ -61,16 +56,16 @@ function clear(){
  root?.clear()
 }
 window.clearScene=clear
-window.drawBody=async(el,{inferior=false,layers=['esq'],ids,highlight,hit,angle=0,focus,close=false,hero=false,female=false,split=false,hidden=[],excluded=[],pose=null,onlyPart=null,skinHit=null,preserve=false,slots=null,solved=false}={})=>{
+window.drawBody=async(el,{links=[],linkSide=null,inferior=false,layers=['esq'],ids,highlight,hit,angle=0,focus,close=false,hero=false,female=false,split=false,hidden=[],excluded=[],pose=null,onlyPart=null,skinHit=null,preserve=false,slots=null,solved=false}={})=>{
  // Only the outer surface and eyes can be seen through an intact skin.
  const covered=el.id==='body3'&&!split&&!onlyPart&&layers.length>1&&ids?.includes(female?614:455)&&layers.includes('teg')
- let effective=covered?layers.filter(k=>k==='teg'||k==='vision'):layers
+ let effective=covered&&female?['teg']:covered?layers.filter(k=>k==='teg'||k==='vision'):layers
  if(ids&&!ids.some(i=>ANAT_DATA.concepts[i].s==='teg'))effective=effective.filter(k=>k!=='teg')
  if(onlyPart&&layers.length>1){
   const system=ANAT_DATA.concepts[parts.get(onlyPart)?.c]?.s
   if(layers.includes(system)&&ANAT_DATA.systems.some(s=>s.k===system))effective=[system]
  }
- if(covered)ids=ids.filter(i=>effective.includes(ANAT_DATA.concepts[i].s))
+ if(covered)ids=ids.filter(i=>effective.includes(ANAT_DATA.concepts[i].s)&&(!female||i===614||skinAppendages.includes(i)))
  const signature=covered?JSON.stringify([female,effective,ids,excluded,highlight]):null
  if(signature&&signature===liveSignature&&host===el&&el.dataset.meshes&&(preserve||pose)){
   if(pose)window.restoreCamera(pose)
@@ -90,16 +85,14 @@ window.drawBody=async(el,{inferior=false,layers=['esq'],ids,highlight,hit,angle=
    if(female&&k==='teg')return false
    if(k==='fem'&&ids&&!ids.includes(614))return false
    if(k==='Orbit'&&covered)return false
-   if(k==='Mammary'&&ids&&!ids.some(i=>mammaryIds.includes(i)))return false
+   if(k==='Mammary'&&ids&&!ids.some(i=>mammaryIds.includes(i)||breastPlanes.includes(i)))return false
+   if(k==='LongHair'&&ids&&!ids.includes(432))return false
    return true
   }).map(k=>overview&&k==='fem'?'SkinPreview':k)
   const groups=await Promise.all(keys.map(model))
-  if(female&&effective.includes('teg')&&(!ids||ids.includes(432))){
-   // Fit the separate BodyParts3D hair mesh to the HRA scalp in world space.
-   const hair=(await model('teg')).find(m=>m.userData.c===432).clone()
-   hair.applyMatrix4(new T.Matrix4().makeScale(1.06,1.003,1.12))
-   hair.position.add(new T.Vector3(0,-.002,-.012))
-   groups.push([hair])
+  for(let i=0;i<keys.length;i++){
+   if(keys[i]==='car'&&keys.includes('VascularRoutes'))groups[i]=groups[i].filter(m=>!routeSources[m.userData.id])
+   if(keys[i]==='mus'&&keys.includes('ChestF'))groups[i]=groups[i].filter(m=>![68,467,18,348].includes(m.userData.c))
   }
   if(token!==run||!el.isConnected)return
   renderer??=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'})
@@ -149,6 +142,18 @@ window.drawBody=async(el,{inferior=false,layers=['esq'],ids,highlight,hit,angle=
   for(const m of objects){
    root.add(m)
    if(focus==null||focus===m.userData.c)box.expandByObject(m)
+  }
+  if(links.length){
+   linkOverlay=new T.Group()
+   for(const [a,b,start,end] of links){
+    if(![a,b].every(c=>objects.some(m=>m.userData.c===c&&m.userData.sd===linkSide)))continue
+    const xyz=[start,end].map(([x,y,z])=>new T.Vector3(linkSide==='D'?-x:x,y,z).multiplyScalar(.001))
+    const len=xyz[0].distanceTo(xyz[1])
+    const line=new T.Line(new T.BufferGeometry().setFromPoints(xyz),new T.LineDashedMaterial({color:0x10afab,dashSize:len/12,gapSize:len/18}))
+    line.computeLineDistances()
+    linkOverlay.add(line)
+   }
+   root.add(linkOverlay)
   }
   if(box.isEmpty())throw Error('Selección vacía')
   const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3())
@@ -343,7 +348,7 @@ window.drawBody=async(el,{inferior=false,layers=['esq'],ids,highlight,hit,angle=
     const active=(ids?.length!==1||solved||!preserve&&el.id!=="body3")&&m.userData.c===id&&(!mesh||mesh===m.userData.id)
     m.material.color.set(active?solved?"#13b55a":(document.body.classList.contains('contrast')?'#ffb812':'#00aada'):m.userData.col)
     m.material.emissive.set(active?'#174442':'#000000')
-    m.material.transparent=focus!=null&&m.userData.c!==focus
+    m.material.transparent=focus!=null&&m.userData.c!==focus&&!(el.id==='body3'&&m.userData.c===614)
     m.material.opacity=m.material.transparent?.12:1
     m.material.depthWrite=!m.material.transparent
    }
@@ -487,6 +492,7 @@ window.drawBody=async(el,{inferior=false,layers=['esq'],ids,highlight,hit,angle=
    const center=new T.Box3().setFromObject(visual).getCenter(new T.Vector3())
    el.dataset.eyeHeight=((center.y-skinBox.min.y)/(skinBox.max.y-skinBox.min.y)).toFixed(4)
   }else delete el.dataset.eyeHeight
+  el.dataset.skinOpaque=String(!!surface&&!surface.material.transparent&&surface.material.opacity===1)
   el.dataset.skin=overview?'overview':surface?'full':'none'
   el.dataset.appendages=objects.filter(o=>skinAppendages.includes(o.userData.c)).length
   window.reframe=frame

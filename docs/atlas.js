@@ -1,4 +1,4 @@
-let atlasEpoch=0,activeReparo=null,zone=null,selectedMesh=null
+let showStudyLinks=false,atlasEpoch=0,activeReparo=null,zone=null,selectedMesh=null
 let layers=['esq'],piece=null,hiddenStructures=[],splitView=false,alone=null,organ=null,sidePart=null
 const modelTools=()=>'<div class="tools">'+btn('− Alejar','zoom3(1.33)')+btn('Centrar','cameraAction(()=>reframe())')+btn('+ Acercar','zoom3(.75)')+'</div>'
 function canLayer(k){return premium()||k==='esq'}
@@ -45,7 +45,7 @@ function atlas(layer,detail=null,region=null,mountOnly=false){
  <div class="spread"><h3>${organ==null?'Sistemas':organGroups[organ].title}</h3>${organ==null?btn('Ver órganos','organs()','soft'):btn('Volver','atlas()','soft')}</div>
  <div class="frag" id="layerButtons"></div>
  ${btn(icon('download')+' Guardar sin conexión','downloadLayers(filesFor(layers,u.female))','soft wide')}
- <small>${organ!=null?'Espécimen de referencia independiente · HRA.':u.female?'Superficie y reproducción femeninas. Cabello adaptado. Los demás sistemas utilizan una referencia común.':'BodyParts3D · Z-Anatomy · HRA'} Las referencias de superficie son aproximadas.</small>
+ <small>${organ!=null?'Espécimen de referencia independiente · HRA.':u.female?'Superficie, vías urinarias y reproducción femeninas. Mama y pared pectoral adaptadas. Los demás sistemas utilizan una referencia común.':'BodyParts3D · Z-Anatomy · HRA'} Las referencias de superficie son aproximadas.</small>
  </aside></div>`,1)
  $('#search').oninput=searchAtlas
  if(mountOnly)return
@@ -138,7 +138,20 @@ function restoreView(){
 }
 function selectPart(i){
  selectedMesh=null
- if(!splitView&&layers.length>1&&layers.includes("teg")&&!["teg","vision"].includes(ANAT_DATA.concepts[i].s))layers=layers.filter(k=>k!=="teg")
+ if(!splitView&&layers.includes('teg')){
+  const depth=[breastPlanes[0],breastPlanes[1],mammaryIds[2],mammaryIds[3],breastPlanes[2],breastPlanes[3]]
+  const index=depth.indexOf(i)
+  if(u.female&&index>=0){
+   const hide=new Set(hiddenStructures)
+   if(zone==null)hide.add(614)
+   for(const id of depth.slice(0,index))hide.add(id)
+   hiddenStructures=[...hide]
+  }else if(zone===mammaryZone&&[68,467,18,348].includes(i)){
+   hiddenStructures=[...new Set([...hiddenStructures,...depth,...mammaryIds.slice(0,2)])]
+  }else if(zone==null&&layers.length>1&&concepts[i].s!=='teg'){
+   layers=layers.filter(k=>k!=='teg')
+  }
+ }
  piece=i;hiddenStructures=hiddenStructures.filter(k=>k!==i);alone=null;sidePart=null;drawAtlas().then(()=>{if(piece===i)centerPiece(i)});describe(i);$('#viewer').scrollIntoView({block:'nearest'})
 }
 function drawAtlas(preserve=false){
@@ -159,6 +172,19 @@ function drawAtlas(preserve=false){
  const toggle=(list,title)=>btn((list.every(i=>hiddenStructures.includes(i))?'Mostrar ':'Ocultar ')+title,'mask(['+list+'])','soft')
  $('#cuts').innerHTML='<div class="frag">'+(visible.length>1?btn(splitView?'Reunir':'Separar','alone=null;sidePart=null;splitView=!splitView;drawAtlas()'):'')+(organ===0?toggle(pool.slice(23,30),'músculos')+toggle(pool.slice(0,3),'conjuntiva'):'')+'</div><small>'+ (alone==null?visible.length:1)+' de '+pool.length+' estructuras visibles'+(splitView?' · Tamaños normalizados, sin escala':'')+'</small>'
  const shortcuts=[]
+ const links=alone==null&&!splitView?routeLinks(zone,visible):[]
+ if(links.length){
+  const notes=links.map(([a,b])=>esc(nameOf(a))+' → '+esc(nameOf(b))).join(' · ')
+  $('#cuts').insertAdjacentHTML('beforeend','<p>Discontinuidades del modelo en '+notes+'. Las líneas turquesas discontinuas orientan el seguimiento. No indican la trayectoria medida del nervio.</p>'+btn(showStudyLinks?'Ocultar guías':'Mostrar guías de continuidad','showStudyLinks=!showStudyLinks;drawAtlas(true)','soft'))
+ }
+ if(zone===mammaryZone){
+  const cover=breastPlanes.slice(0,2)
+  $('#cuts').insertAdjacentHTML('beforeend','<div class="frag">'+btn(hiddenStructures.includes(cover[0])&&hiddenStructures.includes(cover[1])?'Cubrir glándula':'Exponer glándula','mask(['+cover+'])','primary')+'</div>')
+ }
+ if(zoneSets[zone]?.route){
+  const buttons=pool.map(i=>btn(esc(nameOf(i)),'selectPart('+i+')','soft')).join('')
+  $('#cuts').insertAdjacentHTML('beforeend','<details open><summary>Seguir el trayecto</summary><small>Elige un tramo para enfocarlo sin aislarlo. Las ramas forman una red. La lista incluye bifurcaciones y puede haber segmentos sin modelar.</small><div class="frag">'+buttons+'</div></details>')
+ }
  if(zone===mammaryZone)$('#cuts').insertAdjacentHTML('beforeend','<p>Representación didáctica bilateral sobre el plano pectoral de referencia. La forma, el número y el trayecto de los lobulillos y conductos son esquemáticos.</p>')
  if(zoneSets[zone]?.ids===auricularRelief)$('#cuts').insertAdjacentHTML('beforeend','<small>Relieves de superficie del pabellón. Las áreas entre los parches no están segmentadas.</small>')
  if(zoneSets[zone]?.ids===auditoryChain)$('#cuts').insertAdjacentHTML('beforeend','<small>El tímpano transmite vibraciones al martillo, el yunque y el estribo. La cóclea participa en la audición y el vestíbulo en el equilibrio. El utrículo y el sáculo no tienen mallas independientes.</small>')
@@ -212,7 +238,7 @@ function drawAtlas(preserve=false){
  const detailIds=adjacent?[alone,adjacent]:[alone]
  const omit=adjacent?parts.filter(p=>detailIds.includes(p.c)&&p.sd&&!detail.mid&&p.sd!==(activeReparo.sd||'D')).map(p=>p.id):hiddenMeshes
  const excluded=zoneSets[zone]?.side?[...omit,...parts.filter(p=>pool.includes(p.c)&&!zoneAllows(p)).map(p=>p.id)]:omit
- return drawBody($('#body3'),{inferior:zoneSets[zone]?.inferior&&!splitView,preserve,pose,excluded,slots:splitView?pool:null,skinHit:splitView?null:surfaceInfo,female:u.female,layers:detail?[organrefs[alone]?'OrganRefs':'Osteology']:layers,ids:alone!=null?detailIds:visible,onlyPart:adjacent?null:sidePart,split:splitView,highlight:piece,hit:pickMesh}).then(()=>{
+ return drawBody($('#body3'),{links:showStudyLinks?links:[],linkSide:zoneSets[zone]?.side,inferior:zoneSets[zone]?.inferior&&!splitView,preserve,pose,excluded,slots:splitView?pool:null,skinHit:splitView?null:surfaceInfo,female:u.female,layers:detail?[organrefs[alone]?'OrganRefs':'Osteology']:layers,ids:alone!=null?detailIds:visible,onlyPart:adjacent?null:sidePart,split:splitView,highlight:piece,hit:pickMesh}).then(()=>{
   if(ticket!==atlasEpoch||!$('#body3')?.dataset.meshes)return
   if(pose&&piece===null)selectedMesh=null
   if(piece!=null){
@@ -252,8 +278,13 @@ function pickMesh(p,others=[],highlight=true){
  (options?'<select aria-label="Seleccionar otra estructura" onchange="chooseMesh(this.value)"><option value="">Otro lado o estructura en profundidad…</option>'+options+'</select>':'')+
  (boneGuide[piece]?'<select aria-label="Reparos" onchange="landmark(piece,Number(this.value),'+(p.sd==='I'?'&quot;I&quot;':'&quot;D&quot;')+')"><option disabled selected>Reparos y porciones…</option>'+boneGuide[piece].map(([name],j)=>'<option value="'+j+'">'+name+'</option>').join('')+'</select>':'')
 }
+function atlasCard(i){
+ if(u.female&&i===544)return {...concepts[i],n:'Uretra femenina',d:'Trayecto corto desde el cuello vesical hacia el vestíbulo vaginal, anterior a la vagina.',f:[['Modelo','Trayecto orientativo de 39 mm desde el cuello vesical HRA. No es una segmentación del conducto.']]}
+ if(u.female&&[68,467,18,348].includes(i))return {...concepts[i],f:[...concepts[i].f,['Adaptación','Referencia muscular ajustada al tórax femenino. No procede de una disección del mismo espécimen.']]}
+ return concepts[i]
+}
 function fullscreenInfo(i){
- const c=concepts[i]
+ const c=atlasCard(i)
  $('#fullNote').innerHTML='<h3>'+esc(c.n)+'</h3><p>'+esc(c.d)+'</p>'+c.f.map(([k,v])=>'<p><b>'+esc(k)+'</b> · '+esc(v)+'</p>').join('')
  $('#fullNote').scrollTop=0
 }
@@ -301,7 +332,7 @@ function describe(i,side,mesh){
  fullscreenInfo(i)
  const detailed=[/colon|ciego$|apéndice vermiforme|recto$|intestino grueso/,/ganglio|nodo linfático/,/médula espinal/,/hueso coxal|^sacro$|^cóccix$/].findIndex(re=>re.test(nameOf(i).toLowerCase()))
  const reference=detailed>=0?13+detailed:[/ojo|ocular|retina|óptico/,/corazón|ventrículo (izquierdo|derecho)|mitral|tricúspide/,/riñón/,/páncreas/,/hígado/,/vesícula biliar|colédoco/,/duodeno|yeyuno|íleon/,/bazo/,/vejiga urinaria/,/^timo$/, /rótula|tibia$|fémur$/, /pulmón|bronquios|tráquea/].findIndex(re=>re.test(nameOf(i).toLowerCase()))
- const c=concepts[i]
+ const c=atlasCard(i)
  const target=[[/paladar|úvula|maxilar$|hueso palatino/,'Paladar duro y blando'],[/colon|intestino grueso/,'Colon por segmentos'],[/laringe/,'Laringe y cartílagos'],[/faringe/,'Faringe'],[/bronquio|pulmón/,'Árbol bronquial'],[/cerebral|encéfalo/,'Arterias encefálicas'],[/palmar/,'Arcos de la mano']].find(([re])=>re.test(c.n.toLowerCase()))
  $('#note').innerHTML=`<div class="overline">${esc(c.g)} ${side==='I'?'· Izquierda':side==='D'?'· Derecha':''}</div><h2>${esc(c.n)}</h2><p>${esc(c.d)}</p>${c.f.map(([a,b])=>'<p><b>'+esc(a)+'</b> · '+esc(b)+'</p>').join('')}
  ${i===104||auditoryChain.includes(i)||auricularRelief.includes(i)?'<div class="frag">'+zoneSets.map((z,j)=>z.side&&z.s==='hearing'?btn(z.name,'openZone('+j+')','soft'):'').join('')+'</div>':''}

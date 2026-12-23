@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cl.franatomy.study" android:versionCode="140" android:versionName="14.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cl.franatomy.study" android:versionCode="150" android:versionName="15.0">
 <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
 <application android:label="FR-HumanBody3D" android:theme="@android:style/Theme.Holo.Light.NoActionBar" android:allowBackup="false" android:icon="@drawable/icon">
 <activity android:name=".Main" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">

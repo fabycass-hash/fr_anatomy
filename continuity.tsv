@@ -1,0 +1,70 @@
+Lado	Desde	Hasta	Distancia_muestreada_mm
+D	Vena yugular interna	Vena braquiocefálica	0.005
+D	Vena subclavia	Vena braquiocefálica	0.119
+D	Vena braquiocefálica	Vena cava superior	0.003
+D	Vena subclavia	Vena axilar	0.090
+D	Vena axilar	Venas braquiales	0.049
+D	Arteria subclavia	Arteria axilar	0.040
+D	Arteria axilar	Arteria braquial	0.006
+D	Arteria braquial	Arteria radial	0.003
+D	Arteria braquial	Arteria cubital	0.009
+D	Aorta descendente	Arteria ilíaca común	0.091
+D	Arteria ilíaca común	Arteria ilíaca externa	0.059
+D	Arteria ilíaca externa	Arteria femoral	0.004
+D	Arteria femoral	Arteria poplítea	0.091
+D	Arteria poplítea	Arteria tibial anterior	0.066
+D	Nervio ciático	Nervio tibial	0.062
+D	Nervio ciático	Nervio fibular común	1.396
+D	Fascículo posterior	Nervio radial	0.000
+D	Fascículo posterior	Nervio axilar	7.068
+D	Uréter	Vejiga urinaria	0.005
+D	Uréter	Riñón	1.934
+D	Lobulillos de la glándula mamaria	Conductos lactíferos	0.000
+D	Fascia pectoral profunda	Músculo pectoral mayor — porción esternocostal	0.001
+D	Raíces del plexo braquial	Tronco superior del plexo braquial	0.003
+D	Tronco superior del plexo braquial	División anterior del tronco superior	0.049
+D	Tronco superior del plexo braquial	División posterior del tronco superior	0.438
+D	División posterior del tronco superior	Fascículo posterior	0.009
+D	Raíces del plexo braquial	Tronco medio del plexo braquial	0.030
+D	Tronco medio del plexo braquial	División anterior del tronco medio	0.007
+D	Tronco medio del plexo braquial	División posterior del tronco medio	0.040
+D	División posterior del tronco medio	Fascículo posterior	0.029
+D	Raíces del plexo braquial	Tronco inferior del plexo braquial	0.010
+D	Tronco inferior del plexo braquial	División anterior del tronco inferior	0.001
+D	Tronco inferior del plexo braquial	División posterior del tronco inferior	0.022
+D	División posterior del tronco inferior	Fascículo posterior	10.655
+—	Vejiga urinaria	Uretra	0.001
+I	Vena yugular interna	Vena braquiocefálica	0.064
+I	Vena subclavia	Vena braquiocefálica	0.183
+I	Vena braquiocefálica	Vena cava superior	0.047
+I	Vena subclavia	Vena axilar	0.096
+I	Vena axilar	Venas braquiales	0.049
+I	Arteria subclavia	Arteria axilar	0.057
+I	Arteria axilar	Arteria braquial	0.006
+I	Arteria braquial	Arteria radial	0.003
+I	Arteria braquial	Arteria cubital	0.009
+I	Aorta descendente	Arteria ilíaca común	0.091
+I	Arteria ilíaca común	Arteria ilíaca externa	0.117
+I	Arteria ilíaca externa	Arteria femoral	0.004
+I	Arteria femoral	Arteria poplítea	0.090
+I	Arteria poplítea	Arteria tibial anterior	0.066
+I	Nervio ciático	Nervio tibial	0.062
+I	Nervio ciático	Nervio fibular común	1.396
+I	Fascículo posterior	Nervio radial	0.000
+I	Fascículo posterior	Nervio axilar	7.068
+I	Uréter	Vejiga urinaria	0.000
+I	Uréter	Riñón	0.662
+I	Lobulillos de la glándula mamaria	Conductos lactíferos	0.000
+I	Fascia pectoral profunda	Músculo pectoral mayor — porción esternocostal	0.001
+I	Raíces del plexo braquial	Tronco superior del plexo braquial	0.003
+I	Tronco superior del plexo braquial	División anterior del tronco superior	0.049
+I	Tronco superior del plexo braquial	División posterior del tronco superior	0.438
+I	División posterior del tronco superior	Fascículo posterior	0.009
+I	Raíces del plexo braquial	Tronco medio del plexo braquial	0.030
+I	Tronco medio del plexo braquial	División anterior del tronco medio	0.007
+I	Tronco medio del plexo braquial	División posterior del tronco medio	0.040
+I	División posterior del tronco medio	Fascículo posterior	0.029
+I	Raíces del plexo braquial	Tronco inferior del plexo braquial	0.010
+I	Tronco inferior del plexo braquial	División anterior del tronco inferior	0.002
+I	Tronco inferior del plexo braquial	División posterior del tronco inferior	0.023
+I	División posterior del tronco inferior	Fascículo posterior	10.655
