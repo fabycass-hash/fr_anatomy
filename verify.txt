@@ -1,0 +1,2 @@
+581a2bb8c5e27d068eab92346caa1245e6e89001d6b07e66a41d20a3bbda980f  FR-Atlas-Test.apk
+594dd182b835ff09f684102c87298ec8f1cab8fb576752ad513dfed7645f66cf  FR-Atlas-Windows.zip
