@@ -33,7 +33,7 @@ function atlas(layer,detail=null,region=null,mountOnly=false){
  show(`<div class="atlasTitle"><h1>Cuerpo Humano 3D</h1>${btn('Imagen médica','sections()','soft')}</div>
  <div class="atlasSearch"><input id="search" type="search" placeholder="Buscar estructura, porción o reparo…" aria-label="Buscar en el atlas"><div id="results" class="list"></div></div>
  <div class="atlasLayout"><div class="atlasStage">
- <div id="viewer"><div class="historyBar"><button id="undo3" onclick="historyMove()">↶ Deshacer</button><button id="redo3" onclick="historyMove(true)">↷ Rehacer</button><button onclick="restoreView()">Restaurar</button></div><div id="microTrail" aria-label="Ruta anatómica"></div><div class="viewport11"><div id="systemDock" role="group" aria-label="Sistemas visibles"></div><div class="model" id="body3"></div></div><div class="tools">${btn('Mover','moveView(this)')+btn('Pantalla completa','fullView(this)')+btn('−','cameraAction(()=>zoom3(1.35))')+btn('+','cameraAction(()=>zoom3(.74))')+btn('Centrar','cameraAction(()=>reframe())')}</div>
+ <div id="viewer"><div class="historyBar"><button id="undo3" onclick="historyMove()">↶ Deshacer</button><button id="redo3" onclick="historyMove(true)">↷ Rehacer</button><button onclick="restoreView()">Restaurar</button><button class="wideTools" aria-pressed="false" onclick="toggleCinema(this)">Ampliar vista</button></div><div id="microTrail" aria-label="Ruta anatómica"></div><div class="viewport11"><div id="systemDock" role="group" aria-label="Sistemas visibles"></div><div class="model" id="body3"></div></div><div class="tools">${btn('Mover','moveView(this)')+btn('Pantalla completa','fullView(this)')+btn('−','cameraAction(()=>zoom3(1.35))')+btn('+','cameraAction(()=>zoom3(.74))')+btn('Centrar','cameraAction(()=>reframe())')}</div>
  <div class="angles">${['Anterior','Derecha','Posterior','Izquierda'].map((n,j)=>btn(n,'cameraAction(()=>turnBody('+(-j*Math.PI/2)+'))','quiet')).join('')}</div>
  <div id="picked" aria-live="polite"></div><article id="fullNote"></article></div>
  <div id="cuts"></div></div>
@@ -72,6 +72,7 @@ function toggleLayer(k){
  if(layers.includes(k)&&layers.length===1)return toast('Mantén un sistema visible.')
  if(zone!=null||organ!=null)return atlas(k)
  layers=layers.includes(k)?layers.filter(a=>a!==k):[...layers,k]
+ if(layers.length===1&&k!=='teg'&&layers[0]==='teg')hiddenStructures=hiddenStructures.filter(i=>i!==(u.female?614:455))
  if(!visibleIds().some(i=>!hiddenStructures.includes(i)))hiddenStructures=hiddenStructures.filter(i=>!visibleIds().includes(i))
  if(!visibleIds().includes(piece))piece=selectedMesh=null
  const keep=alone==null&&!splitView
@@ -83,6 +84,7 @@ function openZone(i){
  if(i<0)return atlas()
  const z=zoneSets[i]
  if((z.files||[z.s]).some(k=>!canLayer(k)))return plans()
+ if(z.female){u.female=true;save()}
  if(z.s==='rep'){u.female=false;save()}
  atlas(null,null,i)
 }
@@ -94,30 +96,35 @@ function isolate(i,mesh=null){
  if(!canLayer(c.s))return plans()
  if(i===128)return openOrgan(0)
  if(c.s==='car'&&primaryVessels.get(c.n)!==i&&zone==null)i=primaryVessels.get(c.n)
- if(c.s==='Myology'&&!visibleIds().includes(i))atlas(null,null,territoryIndex(c.g),true)
+ if(auricularRelief.includes(i)&&!visibleIds().includes(i))atlas(null,null,zoneSets.findIndex(z=>z.ids===auricularRelief&&z.side===(parts.find(p=>p.id===mesh)?.sd||'D')),true)
+ else if(c.s==='Myology'&&!visibleIds().includes(i))atlas(null,null,territoryIndex(c.g),true)
  else if(!visibleIds().includes(i)&&c.organ!=null)atlas(null,c.organ,null,true)
  else if(!visibleIds().includes(i)){
   if(['teg','rep'].includes(c.s)&&i!==432)u.female=c.g.startsWith('Visible Human Female')
   save();atlas(c.s,null,null,true)
  }
  $('#results').innerHTML='';$('#search').value=''
- sidePart=parts.find(p=>p.c===i&&p.id===(mesh||selectedMesh))?.id||parts.find(p=>p.c===i)?.id||null
+ sidePart=parts.find(p=>p.c===i&&zoneAllows(p)&&p.id===(mesh||selectedMesh))?.id||parts.find(p=>p.c===i&&zoneAllows(p))?.id||null
  hiddenMeshes=hiddenMeshes.filter(id=>id!==sidePart)
  selectedMesh=sidePart;piece=i;alone=i;hiddenStructures=hiddenStructures.filter(k=>k!==i);splitView=false;drawAtlas();describe(i);$('#viewer').scrollIntoView({block:'nearest'})
 }
 function visibleIds(){
  if(zone!=null)return zoneSets[zone].ids
  if(organ!=null)return organGroups[organ].ids
- return concepts.flatMap((c,i)=>layers.includes(c.s)&&(c.s!=='car'||primaryVessels.get(c.n)===i)&&![70,350,353,128].includes(i)&&(!['teg','rep'].includes(c.s)||i===432||c.g.startsWith('Visible Human Female')===!!u.female)?[i]:[])
+ return concepts.flatMap((c,i)=>layers.includes(c.s)&&!auricularRelief.includes(i)&&(c.s!=='car'||primaryVessels.get(c.n)===i)&&![70,350,353,128].includes(i)&&(!['teg','rep'].includes(c.s)||i===432||c.g.startsWith('Visible Human Female')===!!u.female)?[i]:[])
+}
+function zoneAllows(p){
+ const side=zoneSets[zone]?.side
+ return !side||!p.sd||side===p.sd
 }
 function mask(ids){
  const set=new Set(hiddenStructures),restore=ids.every(i=>set.has(i))
  ids.forEach(i=>restore?set.delete(i):set.add(i))
- if(visibleIds().every(i=>set.has(i)))return toast('Mantén al menos una pieza visible.')
+ if(visibleIds().every(i=>set.has(i)||(skinAppendages.includes(i)&&set.has(u.female?614:455))))return toast('Mantén al menos una pieza visible.')
  const keep=alone==null
  hiddenMeshes=hiddenMeshes.filter(id=>!parts.some(p=>p.id===id&&ids.includes(p.c)))
  hiddenStructures=[...set];alone=null;sidePart=null
- if(hiddenStructures.includes(piece))piece=null
+ if(hiddenStructures.includes(piece)||(skinAppendages.includes(piece)&&set.has(u.female?614:455)))piece=selectedMesh=null
  return drawAtlas(keep)
 }
 function filterVessels(venous){
@@ -145,17 +152,28 @@ function drawAtlas(preserve=false){
 
  const move=$('#viewer .tools button')
  if(!preserve){move.classList.remove('selected');move.textContent='Mover'}
- const pool=visibleIds(),hiddenSet=new Set(hiddenStructures),visible=pool.filter(i=>!hiddenSet.has(i))
+ const hiddenSet=new Set(hiddenStructures)
+ const noSkin=hiddenSet.has(u.female?614:455)
+ const pool=visibleIds().filter(i=>!(noSkin&&skinAppendages.includes(i)))
+ const visible=pool.filter(i=>!hiddenSet.has(i))
  const toggle=(list,title)=>btn((list.every(i=>hiddenStructures.includes(i))?'Mostrar ':'Ocultar ')+title,'mask(['+list+'])','soft')
  $('#cuts').innerHTML='<div class="frag">'+(visible.length>1?btn(splitView?'Reunir':'Separar','alone=null;sidePart=null;splitView=!splitView;drawAtlas()'):'')+(organ===0?toggle(pool.slice(23,30),'músculos')+toggle(pool.slice(0,3),'conjuntiva'):'')+'</div><small>'+ (alone==null?visible.length:1)+' de '+pool.length+' estructuras visibles'+(splitView?' · Tamaños normalizados, sin escala':'')+'</small>'
  const shortcuts=[]
+ if(zone===mammaryZone)$('#cuts').insertAdjacentHTML('beforeend','<p>Representación didáctica bilateral sobre el plano pectoral de referencia. La forma, el número y el trayecto de los lobulillos y conductos son esquemáticos.</p>')
+ if(zoneSets[zone]?.ids===auricularRelief)$('#cuts').insertAdjacentHTML('beforeend','<small>Relieves de superficie del pabellón. Las áreas entre los parches no están segmentadas.</small>')
+ if(zoneSets[zone]?.ids===auditoryChain)$('#cuts').insertAdjacentHTML('beforeend','<small>El tímpano transmite vibraciones al martillo, el yunque y el estribo. La cóclea participa en la audición y el vestíbulo en el equilibrio. El utrículo y el sáculo no tienen mallas independientes.</small>')
+ if(zoneSets[zone]?.inferior)$('#cuts').insertAdjacentHTML('beforeend','<p>Vista inferior inicial. El paladar duro está formado por las apófisis palatinas de los maxilares y las láminas horizontales de los huesos palatinos. El paladar blando se continúa por detrás.</p>')
+ if(zone==null&&organ==null&&layers.length===1&&['hearing','dig','vision','teg'].includes(layers[0])){
+  const links=zoneSets.map((z,i)=>z.s===layers[0]&&(z.side||z.female&&u.female||z.inferior||z.name==='Oído interno'||z.name==='Oído medio')?btn(z.name,'openZone('+i+')','soft'):'')
+  $('#cuts').insertAdjacentHTML('afterbegin','<div class="frag">'+links.join('')+'</div>')
+ }
  if(layers.includes('lin'))shortcuts.push(btn('Interior del ganglio','openOrgan(14)','soft'),btn('Mostrar u ocultar marcadores','toggleMarkers()','soft')+'<small>Los puntos representan grupos ganglionares y no su tamaño.</small>')
  if(zone==null&&organ==null){
   if(layers.includes('teg'))shortcuts.push(btn('Mostrar u ocultar puntos','toggleMarkers()','soft'),btn('Mapa cutáneo de referencia','openZone('+zoneSets.findIndex(z=>z.s==='skin')+')','soft'))
   if(layers.includes('rep')&&u.female)shortcuts.push(btn('Ovarios, trompas y ligamentos','openOrgan(12)','primary'))
   for(let j=0;j<zoneSets.length;j++){
    const z=zoneSets[j]
-   if(layers.includes(z.s)&&z.s!=='skin'&&z.name!=='Arterias encefálicas'&&!(u.female&&z.s==='rep'))shortcuts.push(btn(z.name,'openZone('+j+')','soft'))
+   if((!z.female||u.female)&&layers.includes(z.s)&&z.s!=='skin'&&z.name!=='Arterias encefálicas'&&!(u.female&&z.s==='rep'))shortcuts.push(btn(z.name,'openZone('+j+')','soft'))
   }
  }
  if(layers.includes('vision'))shortcuts.push(btn('Ojo y músculos motores','openOrgan(0)','soft'),btn('Vasos orbitarios','openOrgan(18)','soft'))
@@ -193,11 +211,12 @@ function drawAtlas(preserve=false){
  const adjacent=detail?.other
  const detailIds=adjacent?[alone,adjacent]:[alone]
  const omit=adjacent?parts.filter(p=>detailIds.includes(p.c)&&p.sd&&!detail.mid&&p.sd!==(activeReparo.sd||'D')).map(p=>p.id):hiddenMeshes
- return drawBody($('#body3'),{preserve,pose,excluded:omit,slots:splitView?pool:null,skinHit:splitView?null:surfaceInfo,female:u.female,layers:detail?[organrefs[alone]?'OrganRefs':'Osteology']:layers,ids:alone!=null?detailIds:visible,onlyPart:adjacent?null:sidePart,split:splitView,highlight:piece,hit:pickMesh}).then(()=>{
+ const excluded=zoneSets[zone]?.side?[...omit,...parts.filter(p=>pool.includes(p.c)&&!zoneAllows(p)).map(p=>p.id)]:omit
+ return drawBody($('#body3'),{inferior:zoneSets[zone]?.inferior&&!splitView,preserve,pose,excluded,slots:splitView?pool:null,skinHit:splitView?null:surfaceInfo,female:u.female,layers:detail?[organrefs[alone]?'OrganRefs':'Osteology']:layers,ids:alone!=null?detailIds:visible,onlyPart:adjacent?null:sidePart,split:splitView,highlight:piece,hit:pickMesh}).then(()=>{
   if(ticket!==atlasEpoch||!$('#body3')?.dataset.meshes)return
   if(pose&&piece===null)selectedMesh=null
   if(piece!=null){
-   const available=parts.filter(p=>p.c===piece&&!hiddenMeshes.includes(p.id)&&(!sidePart||p.id===sidePart))
+   const available=parts.filter(p=>p.c===piece&&zoneAllows(p)&&!hiddenMeshes.includes(p.id)&&(!sidePart||p.id===sidePart))
    const m=available.find(p=>p.id===selectedMesh)||available[0]
    if(m){pickMesh(m,[],false);if(!detail)tint(piece,m.id)}
    if(pose&&piece!=null)describe(piece,m?.sd,m?.id)
@@ -223,7 +242,7 @@ function pickMesh(p,others=[],highlight=true){
  if(highlight){activeReparo=null;tint(piece,p.id);$('#body3 .boneTarget')?.remove()}
  describe(piece,p.sd,p.id)
  const side=p.sd==='I'?' · Izquierda':p.sd==='D'?' · Derecha':''
- const sides=parts.filter(m=>m.c===piece&&!hiddenMeshes.includes(m.id)&&m.sd&&(!sidePart||sidePart===m.id))
+ const sides=parts.filter(m=>m.c===piece&&zoneAllows(m)&&!hiddenMeshes.includes(m.id)&&m.sd&&(!sidePart||sidePart===m.id))
  const choices=unique([...sides,...others].map(m=>m.id)).filter(id=>id!==p.id)
  const options=choices.map(id=>{
   const m=parts.find(o=>o.id===id)
@@ -283,8 +302,9 @@ function describe(i,side,mesh){
  const detailed=[/colon|ciego$|apéndice vermiforme|recto$|intestino grueso/,/ganglio|nodo linfático/,/médula espinal/,/hueso coxal|^sacro$|^cóccix$/].findIndex(re=>re.test(nameOf(i).toLowerCase()))
  const reference=detailed>=0?13+detailed:[/ojo|ocular|retina|óptico/,/corazón|ventrículo (izquierdo|derecho)|mitral|tricúspide/,/riñón/,/páncreas/,/hígado/,/vesícula biliar|colédoco/,/duodeno|yeyuno|íleon/,/bazo/,/vejiga urinaria/,/^timo$/, /rótula|tibia$|fémur$/, /pulmón|bronquios|tráquea/].findIndex(re=>re.test(nameOf(i).toLowerCase()))
  const c=concepts[i]
- const target=[[/colon|intestino grueso/,'Colon por segmentos'],[/laringe/,'Laringe y cartílagos'],[/faringe/,'Faringe'],[/bronquio|pulmón/,'Árbol bronquial'],[/cerebral|encéfalo/,'Arterias encefálicas'],[/palmar/,'Arcos de la mano']].find(([re])=>re.test(c.n.toLowerCase()))
+ const target=[[/paladar|úvula|maxilar$|hueso palatino/,'Paladar duro y blando'],[/colon|intestino grueso/,'Colon por segmentos'],[/laringe/,'Laringe y cartílagos'],[/faringe/,'Faringe'],[/bronquio|pulmón/,'Árbol bronquial'],[/cerebral|encéfalo/,'Arterias encefálicas'],[/palmar/,'Arcos de la mano']].find(([re])=>re.test(c.n.toLowerCase()))
  $('#note').innerHTML=`<div class="overline">${esc(c.g)} ${side==='I'?'· Izquierda':side==='D'?'· Derecha':''}</div><h2>${esc(c.n)}</h2><p>${esc(c.d)}</p>${c.f.map(([a,b])=>'<p><b>'+esc(a)+'</b> · '+esc(b)+'</p>').join('')}
+ ${i===104||auditoryChain.includes(i)||auricularRelief.includes(i)?'<div class="frag">'+zoneSets.map((z,j)=>z.side&&z.s==='hearing'?btn(z.name,'openZone('+j+')','soft'):'').join('')+'</div>':''}
  ${target?btn(target[1],'openZone('+territoryIndex(target[1])+')','soft wide'):''}
  ${reference>=0&&organ==null?btn('Disección · '+organGroups[reference].title,'openOrgan('+reference+')','primary wide'):''}
  <div class="frag">${btn('Enfocar','cameraAction(()=>centerPiece('+i+'))')+btn('Aislar','isolate('+i+')','soft')+microButton(i)+btn('Ocultar','askHide('+i+')')+btn('Contexto','selectPart('+i+')')+(mesh&&side?btn('Solo este lado','sidePart='+JSON.stringify(mesh)+';alone='+i+';drawAtlas()'):'')+btn(icon('volume-2')+' ES','speak('+i+')')+(latin[i]?btn('Latín','speak('+i+',true)'):'')}</div>`
@@ -303,6 +323,11 @@ function sexView(female){u.female=female;save();atlas(organ===12?'rep':zone!=nul
 function moveView(b){
  const on=b.classList.toggle('selected')
  b.textContent=on?'Girar':'Mover';window.panMode?.(on)
+}
+function toggleCinema(b){
+ const active=$('#viewer').classList.toggle('cinema')
+ b.setAttribute('aria-pressed',String(active))
+ b.textContent=active?'Ver controles':'Ampliar vista'
 }
 async function fullView(b){
  const v=$('#viewer')

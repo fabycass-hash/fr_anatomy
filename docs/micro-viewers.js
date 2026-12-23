@@ -59,6 +59,21 @@ function CellViewer(g,{nucleus=true,mitochondriaCount=12,color=red,cardiac=false
   oval(null,amber,(cardiac?.78:.35)*Math.cos(a),.186*Math.sin(a),.22,.054,.024,.023).rotation.z=a
  }
 }
+const residueNames={ALA:'Alanina',ARG:'Arginina',ASN:'Asparagina',ASP:'Aspartato',CYS:'Cisteína',GLN:'Glutamina',GLU:'Glutamato',GLY:'Glicina',HIS:'Histidina',ILE:'Isoleucina',LEU:'Leucina',LYS:'Lisina',MET:'Metionina',PHE:'Fenilalanina',PRO:'Prolina',SER:'Serina',THR:'Treonina',TRP:'Triptófano',TYR:'Tirosina',VAL:'Valina'}
+function molecularNote(id,chain,res,num,atom=''){
+ if(id==='dna'){
+  const base={DA:'Adenina · se aparea con timina',DT:'Timina · se aparea con adenina',DC:'Citosina · se aparea con guanina',DG:'Guanina · se aparea con citosina'}[res]
+  if(atom.includes("'"))return 'Desoxirribosa · azúcar de cinco carbonos. Sus posiciones 3′ y 5′ definen la polaridad de la hebra.'
+  if(/^(P|OP|O[12]P)/.test(atom))return 'Fosfato · forma parte del esqueleto de carga negativa que conecta los azúcares.'
+  return base+'. La secuencia de las bases codifica información genética.'
+ }
+ const n=parseInt(num)
+ const domain=id==='myosin'?(chain==='A'?'Cadena pesada · fragmento S1. Incluye el motor que une actina e hidroliza ATP y la región de palanca.':'Cadena ligera · se asocia al cuello de la miosina y estabiliza el brazo de palanca.'):
+ (n<=32||n>=70&&n<=144||n>=338)?'Subdominio 1 · contribuye a la interfaz de unión a miosina.':
+ n<=69?'Subdominio 2 · su bucle D participa en los contactos entre subunidades del filamento.':
+ n>=181&&n<=269?'Subdominio 4 · forma una pared de la hendidura del nucleótido.':'Subdominio 3 · participa en el dominio mayor y en contactos del filamento.'
+ return (residueNames[res.toUpperCase()]||res)+' · '+domain
+}
 function atomCloud(T,root,key){
  const {rows,scale}=atomicModels[key]
  const radii={C:1.7,O:1.52,N:1.55,P:1.8,S:1.8},covalent={C:.76,N:.71,O:.66,P:1.07,S:1.05}
@@ -94,13 +109,13 @@ function atomCloud(T,root,key){
  })
  bonds.raycast=()=>{}
  root.add(cloud,bonds)
- let prior
+ let prior,selected=-1
  function mode(on,sticks){
   cloud.visible=on;bonds.visible=on&&sticks
   chemical.forEach(({el,point,color},i)=>{
    const r=scale*radii[el]*(sticks?.32:1)
    cloud.setMatrixAt(i,matrix.makeScale(r,r,r).setPosition(point))
-   cloud.setColorAt(i,color)
+   cloud.setColorAt(i,i===selected?new T.Color(0x08ffbb):color)
   })
   cloud.instanceMatrix.needsUpdate=cloud.instanceColor.needsUpdate=true
   cloud.computeBoundingSphere()
@@ -108,9 +123,13 @@ function atomCloud(T,root,key){
  mode(true,false)
  return {cloud,mode,select(hit){
   const [chain,res,num,name,x,y,z]=rows[hit.instanceId]
+  if(selected>=0)cloud.setColorAt(selected,chemical[selected].color)
+  selected=hit.instanceId
+  cloud.setColorAt(selected,new T.Color(0x08ffbb))
+  cloud.instanceColor.needsUpdate=true
   const point=new T.Vector3(x,y,z)
   const distance=prior?' · '+(prior.distanceTo(point)/scale).toFixed(2)+' Å al anterior':''
-  $('#residue').textContent='Cadena '+chain+' · '+res+' '+num+' · átomo '+name+distance
+  $('#residue').textContent='Cadena '+chain+' · '+res+' '+num+' · átomo '+name+distance+' · '+molecularNote(key,chain,res,num,name)
   prior=point
   window.focusAtom(point,scale*12)
  }}
@@ -130,7 +149,7 @@ function ProteinViewer({T,root},id,render){
  const {verts,faces,atoms,nearest,scale}=proteins[id]
  const decode=(s,Type=Uint16Array)=>new Type(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer)
  const geo=new T.BufferGeometry()
- const xyz=Float32Array.from(decode(verts,Int16Array),n=>n/30000)
+ const xyz=Float32Array.from(decode(verts,Int16Array),n=>n/(id==='actin'?26000:30000))
  geo.setAttribute('position',new T.BufferAttribute(xyz,3))
  geo.setIndex(new T.BufferAttribute(decode(faces),1))
  geo.computeVertexNormals()
@@ -169,7 +188,7 @@ function ProteinViewer({T,root},id,render){
  const atom=id==='actin'?atomCloud(T,root,id):null
  if(atom)modes.push('Átomos','Enlaces')
  const title=id==='actin'?'Actina G · 1ATN · cadena A':'Miosina S1 · 1MYS · cadenas A, B y C'
- $('#microControls').innerHTML='<div class="proteinMode"></div><p><strong>'+title+'</strong> · '+atoms.length+' carbonos alfa</p><div id="residue">Toca la proteína para localizar un residuo.</div><small>Coordenadas experimentales de referencia. La superficie es una envolvente aproximada de la traza Cα.</small>'+ (atom?'<small>Enlaces estimados por distancia. Toca dos átomos para medir en Å.</small>':'')+''
+ $('#microControls').innerHTML='<div class="proteinMode"></div><p><strong>'+title+'</strong> · '+atoms.length+' carbonos alfa</p><div id="residue">Toca la proteína para localizar un residuo.</div><small>Coordenadas experimentales de referencia. '+(atom?'Superficie de van der Waals aproximada a partir de átomos pesados.':'Envolvente aproximada de la traza Cα. El depósito 1MYS no resuelve las cadenas laterales.')+'</small>'+ (atom?'<small>Enlaces estimados por distancia. Toca dos átomos para medir en Å.</small>':'')+''
  function mode(i){
   if(atom)atom.mode(i>=3,i===4)
   marker.visible=false;trace.visible=i===1||i===2;shell.visible=i===0||i===2
@@ -182,7 +201,21 @@ function ProteinViewer({T,root},id,render){
   b.textContent=name;b.onclick=()=>{mode(i);render()}
   $('.proteinMode').append(b)
  })
- mode(atom?3:0)
+ const select=document.createElement('select')
+ select.setAttribute('aria-label','Localizar residuo')
+ select.add(new Option('Localizar un residuo…',''))
+ atoms.forEach(([c,r,n],i)=>select.add(new Option(c+' · '+(residueNames[r.toUpperCase()]||r)+' '+n,i)))
+ $('#microControls').append(select)
+ select.onchange=()=>{
+  if(select.value==='')return
+  mode(1)
+  const i=Number(select.value),[chain,name,index]=atoms[i]
+  marker.position.copy(points[i]);marker.visible=true
+  $('#residue').textContent='Cadena '+chain+' · '+name+' '+index+' · '+molecularNote(id,chain,name,index)
+  window.focusAtom(points[i],scale*14)
+  render()
+ }
+ mode(0)
  return {pick(keys,origin,hits){
   const hit=hits.find(h=>h.object!==marker&&h.object.visible&&h.object.parent.visible)
   if(!hit)return
@@ -192,8 +225,9 @@ function ProteinViewer({T,root},id,render){
   points.forEach((v,i)=>{if(v.distanceToSquared(p)<points[nearest].distanceToSquared(p))nearest=i})
   window.focusAtom(points[nearest],scale*14)
   marker.position.copy(points[nearest]);marker.visible=true
+  select.value=String(nearest)
   const [chain,name,index]=atoms[nearest]
-  $('#residue').textContent='Cadena '+chain+' · '+name+' '+index+' · Cα más cercano'
+  $('#residue').textContent='Cadena '+chain+' · '+name+' '+index+' · Cα más cercano · '+molecularNote(id,chain,name,index)
   render()
  }}
 }
@@ -292,9 +326,63 @@ function SarcomereViewer(g,render){
   dispose(){cancelAnimationFrame(frame)}
  }
 }
+function SmallMolecule({T,root,oval,rod},render,gas){
+ const control=$('#microControls')
+ const molecules=gas?[
+  {atoms:[['O',-.604,.82,0],['O',.604,.82,0]],links:[[0,1,2]]},
+  {atoms:[['O',-1.16,-.82,0],['C',0,-.82,0],['O',1.16,-.82,0]],links:[[0,1,2],[1,2,2]]}
+ ]:[acetylcholine]
+ control.innerHTML='<strong>'+(gas?'O₂ y CO₂ · geometría de referencia':'Acetilcolina · conformación calculada')+'</strong><p id="residue" aria-live="polite">Toca un átomo para identificarlo.</p><button id="volumeMode">Ver volumen</button>'
+ if(gas){
+  const back=document.createElement('button')
+  back.textContent='Volver al intercambio gaseoso'
+  back.onclick=()=>MicroExplorer(MICRO_TREE.gas)
+  control.append(back)
+ }
+ const balls=[],bonds=[],scale=gas?.74:.28
+ for(const mol of molecules){
+  const points=mol.atoms.map(([,x,y,z])=>new T.Vector3(x,y,z).multiplyScalar(scale))
+  const links=mol.links
+  mol.atoms.forEach(([el],i)=>{
+   const size=scale*({H:1.2,C:1.7,N:1.55,O:1.52})[el]
+   const color=({H:0xfafafa,C:0x484e64,O:0xe84540,N:0x3769d8})[el]
+   const ball=oval('atom',color,...points[i].toArray(),size*.27,size*.27,size*.27)
+   const parent=el==='H'?links.find(([a,b])=>b===i||a===i).slice(0,2).find(n=>n!==i):i
+   const note=gas?(points.length===2?'Oxígeno molecular · O–O ≈ 1,21 Å. Difunde del alvéolo a la sangre.':'Dióxido de carbono · molécula lineal, C–O ≈ 1,16 Å. Difunde hacia el alvéolo.'):
+    parent<4?'Grupo éster · la acetilcolinesterasa hidroliza este enlace para producir colina y acetato.':parent<6?'Puente de dos carbonos entre el oxígeno del éster y el nitrógeno.':'Amonio cuaternario · aporta la carga positiva de la acetilcolina.'
+   ball.userData.note=({H:'Hidrógeno',O:'Oxígeno',N:'Nitrógeno',C:'Carbono'})[el]+' · '+note
+   balls.push({ball,size})
+  })
+  for(const [a,b,order] of links){
+   const axis=points[b].clone().sub(points[a])
+   for(let j=0;j<order;j++){
+    const mid=points[a].clone().lerp(points[b],.5)
+    const offset=new T.Vector3(-axis.y,axis.x,0).normalize().multiplyScalar(scale*.16*(j-(order-1)/2))
+    const link=rod(null,0xb7b7c0,...mid.add(offset).toArray(),.055*scale,axis.length(),.055*scale)
+    link.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),axis.clone().normalize())
+    bonds.push(link)
+   }
+  }
+ }
+ let space=false
+ $('#volumeMode').onclick=e=>{
+  space=!space
+  for(const {ball,size} of balls)ball.scale.setScalar(size*(space?1:.27))
+  bonds.forEach(b=>b.visible=!space)
+  e.target.textContent=space?'Ver enlaces':'Ver volumen'
+  render()
+ }
+ return {pick(keys,point,hits){
+  const hit=hits.find(h=>h.object.userData.note)
+  if(!hit)return
+  $('#residue').textContent=hit.object.userData.note
+  window.focusAtom(hit.object.position,1.75)
+ }}
+}
 function MicroExplorer(node){
  window.microStage((T,root,render)=>{
   const g=shapes(T,root)
+  if(node.id==='transmitter')return SmallMolecule(g,render,false)
   if(node.id==='dna')return DNAViewer(g,render)
   const detail=landscape(g,node,render)
   if(detail)return detail
@@ -306,5 +394,5 @@ function MicroExplorer(node){
   return {pick(keys,point){const key=keys.find(k=>node.childrenIds.includes(k))||node.childrenIds[0];if(key)visitMicro(key,point)}}
  })
 }
-Object.assign(window,{MicroExplorer,CellViewer,TissueViewer,SarcomereViewer})
+Object.assign(window,{gasShapes:shapes,SmallMolecule,MicroExplorer,CellViewer,TissueViewer,SarcomereViewer})
 })()

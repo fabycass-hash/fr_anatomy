@@ -4,6 +4,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+const materials=new WeakMap()
 const parts=new Map(ANAT_DATA.parts.map(p=>[p.id,p])),cache={}
 let removeWheel,liveSignature,frameRequest,pins,controlsEnabled=true,renderer,controls,cam,scene,root,host,observer,run=0,paint
 function model(key){
@@ -37,8 +38,11 @@ function model(key){
     m.material.vertexColors=true
    }
    surface(m,ANAT_DATA.concepts[part.c].s)
+   materials.set(m,{detail:m.material})
    m.userData=part
    m.applyMatrix4(o.matrixWorld)
+   // The HRA skin is centered at the trunk. Atlas coordinates start at the feet.
+   if(part.c===614)m.position.add(new T.Vector3(.004,.770,.139))
    result.push(m)
   })
   return result
@@ -57,10 +61,11 @@ function clear(){
  root?.clear()
 }
 window.clearScene=clear
-window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=false,hero=false,female=false,split=false,hidden=[],excluded=[],pose=null,onlyPart=null,skinHit=null,preserve=false,slots=null,solved=false}={})=>{
+window.drawBody=async(el,{inferior=false,layers=['esq'],ids,highlight,hit,angle=0,focus,close=false,hero=false,female=false,split=false,hidden=[],excluded=[],pose=null,onlyPart=null,skinHit=null,preserve=false,slots=null,solved=false}={})=>{
  // Only the outer surface and eyes can be seen through an intact skin.
  const covered=el.id==='body3'&&!split&&!onlyPart&&layers.length>1&&ids?.includes(female?614:455)&&layers.includes('teg')
  let effective=covered?layers.filter(k=>k==='teg'||k==='vision'):layers
+ if(ids&&!ids.some(i=>ANAT_DATA.concepts[i].s==='teg'))effective=effective.filter(k=>k!=='teg')
  if(onlyPart&&layers.length>1){
   const system=ANAT_DATA.concepts[parts.get(onlyPart)?.c]?.s
   if(layers.includes(system)&&ANAT_DATA.systems.some(s=>s.k===system))effective=[system]
@@ -80,17 +85,24 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
  host=el
  delete el.dataset.meshes;el.innerHTML='<span class="loading">Preparando modelo 3D…</span>'
  try{
-  const keys=filesFor(effective,female).filter(k=>!female||k!=='teg')
+  const overview=covered&&female
+  const keys=filesFor(effective,female).filter(k=>{
+   if(female&&k==='teg')return false
+   if(k==='fem'&&ids&&!ids.includes(614))return false
+   if(k==='Orbit'&&covered)return false
+   if(k==='Mammary'&&ids&&!ids.some(i=>mammaryIds.includes(i)))return false
+   return true
+  }).map(k=>overview&&k==='fem'?'SkinPreview':k)
   const groups=await Promise.all(keys.map(model))
-  if(keys.includes('fem')){
+  if(female&&effective.includes('teg')&&(!ids||ids.includes(432))){
    // Fit the separate BodyParts3D hair mesh to the HRA scalp in world space.
    const hair=(await model('teg')).find(m=>m.userData.c===432).clone()
    hair.applyMatrix4(new T.Matrix4().makeScale(1.06,1.003,1.12))
-   hair.position.add(new T.Vector3(-.004,-.772,-.151))
+   hair.position.add(new T.Vector3(0,-.002,-.012))
    groups.push([hair])
   }
   if(token!==run||!el.isConnected)return
-  renderer??=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})
+  renderer??=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'})
   renderer.setPixelRatio(Math.min(devicePixelRatio,2))
   scene=new T.Scene()
   root=new T.Group()
@@ -105,6 +117,7 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   const allowed=ids&&new Set(ids)
   const objects=groups.flat().filter(m=>(allowed?allowed.has(m.userData.c):layers.includes(ANAT_DATA.concepts[m.userData.c].s))&&!excluded.includes(m.userData.id)&&!hidden.includes(m.userData.c)&&(!onlyPart||m.userData.id===onlyPart)).map(o=>{
    // Only the separated layout mutates the source transform.
+   o.material=materials.get(o)?.detail||o.material
    const mesh=split?o.clone():o
    mesh.visible=true
    return mesh
@@ -228,7 +241,21 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
    if(token!==run||frameRequest)return
    frameRequest=requestAnimationFrame(()=>{frameRequest=0;drawFrame()})
   }
+  // Keep original geometry and raycasting. Skip procedural grain below its visible scale.
+  let simplified=false
   const drawFrame=()=>{
+   const overviewLight=objects.length>150&&!split&&el.id==='body3'&&cam.position.distanceTo(controls.target)>1.45
+   if(simplified!==overviewLight){
+    simplified=overviewLight
+    for(const m of objects){
+     const entry=materials.get(m)
+     if(!entry)continue
+     const next=overviewLight?(entry.fast??=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:entry.detail.vertexColors})):entry.detail
+     next.color.copy(m.material.color)
+     next.emissive.copy(m.material.emissive)
+     m.material=next
+    }
+   }
    cam.near=Math.max(.00001,cam.position.distanceTo(controls.target)*.012)
    cam.updateProjectionMatrix()
    renderer.render(scene,cam)
@@ -279,6 +306,22 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   controls.panSpeed=1.3
   controls.maxDistance=100
   controls.addEventListener('change',render)
+  // Reduce fragment work only during navigation. Restore crisp edges after the gesture.
+  if(objects.length>150||overview){
+   const fullRatio=renderer.getPixelRatio()
+   let timer
+   controls.addEventListener('start',()=>{
+    clearTimeout(timer)
+    if(renderer.getPixelRatio()>.86)renderer.setPixelRatio(.85)
+   })
+   controls.addEventListener('end',()=>{
+    timer=setTimeout(()=>{
+     if(token!==run)return
+     renderer.setPixelRatio(fullRatio)
+     render()
+    },140)
+   })
+  }
   function frame(){
    const w=el.clientWidth,h=el.clientHeight
    if(!w||!h)return
@@ -290,6 +333,7 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
    cam.position.set(Math.sin(angle)*distance,0,Math.cos(angle)*distance)
    controls.target.set(0,close?size.y*.17:0,0)
    cam.position.y=controls.target.y
+   if(inferior)cam.position.set(0,-Math.max(size.x/cam.aspect,size.z)*2.25,-.0001)
    cam.updateProjectionMatrix()
    controls.update()
    render()
@@ -407,9 +451,19 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
     return
    }
    const hits=new Map()
+   // Cull by a world-space sphere once per gesture before testing nearby pixels.
+   const candidates=objects.length<120?objects:objects.filter(o=>{
+    if(!o.visible)return false
+    const g=o.geometry
+    if(!g.boundingSphere)g.computeBoundingSphere()
+    const b=g.boundingSphere.clone().applyMatrix4(o.matrixWorld)
+    b.radius+=32*cam.position.distanceTo(b.center)*Math.tan(cam.fov*Math.PI/360)/r.height
+    ray.setFromCamera({x:(e.clientX-r.left)*2/r.width-1,y:1-(e.clientY-r.top)*2/r.height},cam)
+    return ray.ray.intersectsSphere(b)
+   })
    const sample=(x,y)=>{
     ray.setFromCamera({x:(e.clientX+x-r.left)*2/r.width-1,y:1-(e.clientY+y-r.top)*2/r.height},cam)
-    for(const {object:o} of ray.intersectObjects(objects,false)){
+    for(const {object:o} of ray.intersectObjects(candidates,false)){
      if(!o.visible)continue
      if(!hits.has(o.userData.id))hits.set(o.userData.id,o.userData)
      if(!skinHit)break
@@ -427,6 +481,14 @@ window.drawBody=async(el,{layers=['esq'],ids,highlight,hit,angle=0,focus,close=f
   }
   liveSignature=signature
   el.dataset.meshes=objects.length
+  const visual=objects.find(o=>o.userData.c===extraIds.Sclera)
+  if(surface&&visual){
+   const skinBox=new T.Box3().setFromObject(surface)
+   const center=new T.Box3().setFromObject(visual).getCenter(new T.Vector3())
+   el.dataset.eyeHeight=((center.y-skinBox.min.y)/(skinBox.max.y-skinBox.min.y)).toFixed(4)
+  }else delete el.dataset.eyeHeight
+  el.dataset.skin=overview?'overview':surface?'full':'none'
+  el.dataset.appendages=objects.filter(o=>skinAppendages.includes(o.userData.c)).length
   window.reframe=frame
   window.tint=(...args)=>{liveSignature=null;paint(...args)}
   window.zoom3=f=>{cam.position.sub(controls.target).multiplyScalar(f).add(controls.target);controls.update();render()}
@@ -515,8 +577,8 @@ window.microStage=build=>{
  }
  const started=performance.now()
  function enter(now){
-  const t=Math.max(0,1-(now-started)/480)
-  cam.position.z=distance()*Math.pow(1.8,t*t*t*(10-15*t+6*t*t))
+  const t=Math.max(0,1-(now-started)/720)
+  cam.position.z=distance()*Math.pow(2.3,t*t*(2-t))
   controls.update();render()
   if(t)frame=requestAnimationFrame(enter)
  }
@@ -526,7 +588,7 @@ window.microStage=build=>{
   if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return
   const rect=canvas.getBoundingClientRect(),ray=new T.Raycaster()
   ray.setFromCamera({x:2*(e.clientX-rect.left)/rect.width-1,y:1-2*(e.clientY-rect.top)/rect.height},cam)
-  let hits=ray.intersectObject(root)
+  let hits=ray.intersectObject(root).filter(h=>h.object.visible&&h.object.parent.visible)
   if(window.currentMicroNodeId==='synapse'&&!hits.some(h=>h.object.userData.key)){
    for(const [x,y] of [[7,0],[-7,0],[0,7],[0,-7],[9,9],[-9,-9],[9,-9],[-9,9]]){
     ray.setFromCamera({x:2*(e.clientX+x-rect.left)/rect.width-1,y:1-2*(e.clientY+y-rect.top)/rect.height},cam)
@@ -558,13 +620,20 @@ window.approachSurface=async point=>{
  const destination=ray.intersectObject(root,true).find(h=>h.object.isMesh&&h.object.visible&&h.object.parent.visible)?.point||orbit.target.clone()
  const target=orbit.target.clone()
  while(camera===cam&&orbit===controls){
-  const t=Math.min(1,(performance.now()-start)/490)
-  const progress=t*t*t*(10+t*(-15+6*t))
+  const t=Math.min(1,(performance.now()-start)/650)
+  const progress=t*t*(2-t)
   camera.position.lerpVectors(from,destination,1-Math.pow(.08,progress))
   orbit.target.lerpVectors(target,destination,progress)
   camera.lookAt(orbit.target)
   renderer.render(scene,camera)
-  if(t>=1)break
+  if(t>=1){
+   // Preserve the final approach frame for a short dissolve over the new scene.
+   const still=document.createElement('canvas')
+   const source=renderer.domElement
+   still.width=source.width;still.height=source.height
+   still.getContext('2d')?.drawImage(source,0,0)
+   return still
+  }
   await new Promise(requestAnimationFrame)
  }
 }

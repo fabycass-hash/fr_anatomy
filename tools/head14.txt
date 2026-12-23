@@ -1,0 +1,17 @@
+#Regions|Relieves del pabellón auricular
+Helix|Hélix|Borde curvo externo del pabellón auricular.
+Antihelix|Antihélix|Relieve interno que se bifurca en dos ramas.
+Crura of antihelix|Ramas del antihélix|Delimitan la fosa triangular.
+Triangular fossa|Fosa triangular|Depresión entre las ramas del antihélix.
+Scapha|Escafa|Surco entre el hélix y el antihélix.
+Tragus|Trago|Prominencia anterior al orificio del conducto auditivo externo.
+Antitragus|Antitrago|Relieve opuesto al trago, superior al lóbulo.
+Concha of auricle|Concha auricular|Depresión que conduce al meato acústico externo.
+Lobule of auricle|Lóbulo auricular|Porción inferior rica en tejido adiposo y sin soporte cartilaginoso.
+#Nervous|Inervación del oído
+Vestibular nerve|Nervio vestibular|Conduce señales de las máculas y las crestas ampulares hacia el tronco encefálico y el cerebelo.
+Cochlear nerve|Nervio coclear|Transporta la señal auditiva desde el ganglio espiral a los núcleos cocleares.
+Vestibulocochlear nerve (VIII)|Nervio vestibulococlear (VIII)|Sus divisiones coclear y vestibular atraviesan el meato acústico interno.
+Chorda tympani|Cuerda del tímpano|Ramo del facial que atraviesa el oído medio y lleva gusto de los dos tercios anteriores de la lengua y fibras secretomotoras.
+#Visceral|Paladar y cavidad oral
+Soft palate|Paladar blando|Porción móvil posterior del techo oral. Se eleva durante la deglución y contribuye al cierre de la nasofaringe.

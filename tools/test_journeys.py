@@ -16,12 +16,12 @@ with sync_playwright() as pw:
  p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
  ev=p.evaluate
  p.set_default_timeout(60000)
- p.goto('http://127.0.0.1:%s/edicion13.html'%server.server_port,wait_until='commit')
- p.wait_for_url('**/?v=13')
+ p.goto('http://127.0.0.1:%s/edicion14.html'%server.server_port,wait_until='commit')
+ p.wait_for_url('**/?v=14')
  ev("window.paid=true;atlas('esq')")
  def tap(x,y):
   p.wait_for_timeout(500)
-  canvas=p.locator('#body3 canvas')
+  canvas=p.locator('#body3 canvas:not(.microDissolve)')
   box=canvas.bounding_box()
   canvas.tap(position=dict(x=x*box['width'],y=y*box['height']))
   p.wait_for_timeout(480)

@@ -237,7 +237,7 @@ body.night{--correct:#8df2b0;--correct-bg:#123c2e}
 #exercise button.bad,#exercise button.bad b,.feedback.retry h3{color:var(--bad);background:var(--paper);border-color:var(--bad);opacity:1}
 .feedback>b{display:inline-block;padding:8px;border-radius:8px}
 #body3{transition:opacity .3s}
-#body3.changing{opacity:0;pointer-events:none}
+#body3.changing{pointer-events:none}
 #microTrail{font-size:.9rem;padding:5px 0;overflow-wrap:anywhere}
 #microTrail button{padding:5px;min-height:36px;font-size:inherit}
 #viewer.inside .angles,#viewer.inside .tools button:first-child{display:none}
@@ -261,7 +261,9 @@ body.night{--correct:#8df2b0;--correct-bg:#123c2e}
 #viewer:is(.inside,.specimen) #body3{background:radial-gradient(ellipse at 47% 44%,#472835,#161422 68%,#090b14);height:clamp(360px,58dvh,750px)}
 #viewer:is(.inside,.specimen):is(.maximized,:fullscreen) #body3{height:auto;flex:1;min-height:210px}
 #body3 canvas{transition:transform .32s ease-in;transform-origin:inherit}
-#body3.changing{transition:opacity 110ms 380ms}
+#body3 canvas.microDissolve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#microControls select{width:100%;max-width:100%;margin-top:8px}
+#residue{line-height:1.45;overflow-wrap:anywhere}
 .nextScale{pointer-events:none;position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;font-size:.81rem;text-align:center;color:white;background:#100e19d9;padding:8px 12px;border-radius:20px;border:1px solid #ffffff4a}
 #microTrail{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 #microTrail button{color:var(--sea);min-height:36px}
@@ -376,3 +378,22 @@ h1,h2{letter-spacing:-.035em}
 .measureResult{right:8px;bottom:45px;pointer-events:none;max-width:86%}
 .distancePin{pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);background:#992041}
 .proteinMode{flex-wrap:wrap;min-width:0}.proteinMode button{flex:1 1 auto}#microControls{min-width:0;overflow-wrap:anywhere}
+
+/* Keep the selected structure, camera and exit control available in fullscreen. */
+#viewer .wideTools{display:none}
+#viewer:is(:fullscreen,.maximized) .wideTools{display:inline-flex;align-items:center;white-space:nowrap}
+#viewer:is(:fullscreen,.maximized) .historyBar{overflow-x:auto;flex-shrink:0;flex-wrap:nowrap}
+#viewer:is(:fullscreen,.maximized) .historyBar button{white-space:nowrap;flex-shrink:0}
+#viewer:is(:fullscreen,.maximized) .tools{display:flex;flex-wrap:nowrap;overflow-x:auto;flex-shrink:0}
+#viewer:is(:fullscreen,.maximized) .tools button{flex:1 0 auto;min-height:40px}
+#viewer:is(:fullscreen,.maximized) #fullNote{overscroll-behavior:contain;scrollbar-gutter:stable}
+#viewer:is(:fullscreen,.maximized).cinema :is(#systemDock,.angles){display:none}
+#viewer:is(:fullscreen,.maximized).cinema .viewport11 #body3{margin-left:0}
+#viewer:is(:fullscreen,.maximized).cinema #fullNote:not(:empty){min-height:62px;max-height:15dvh}
+#viewer:is(:fullscreen,.maximized).cinema:not(.inside) #picked{max-height:64px}
+@media(min-width:850px) and (orientation:landscape){
+ #viewer:is(:fullscreen,.maximized):not(.inside){display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,27vw);grid-template-rows:auto auto auto auto minmax(0,1fr) minmax(0,1fr);gap:8px}
+ #viewer:is(:fullscreen,.maximized):not(.inside) .viewport11{grid-column:1;grid-row:1/7;min-height:0}
+ #viewer:is(:fullscreen,.maximized):not(.inside) :is(.historyBar,#microTrail,.tools,.angles,#picked,#fullNote){grid-column:2;min-width:0}
+ #viewer:is(:fullscreen,.maximized):not(.inside) #fullNote:not(:empty){max-height:100%;min-height:0}
+}

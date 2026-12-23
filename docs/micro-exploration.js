@@ -93,7 +93,7 @@ async function visitMicro(id,point,replay=false){
  host.style.transformOrigin=point||'center'
  $('#systemDock').hidden=true
  host.classList.add('changing')
- await window.approachSurface(point)
+ const still=await window.approachSurface(point)
  if(token!==microEpoch||!host.isConnected)return
  if(id==='body')return restoreView()
  if(n.level===1)return isolate(Number(id),microMesh)
@@ -109,6 +109,12 @@ async function visitMicro(id,point,replay=false){
  window.MicroExplorer(n)
  microHint(n)
  host.classList.remove('changing')
+ if(still&&still.animate){
+  still.className='microDissolve'
+  host.append(still)
+  const fade=still.animate([{opacity:1},{opacity:0}],{duration:420,easing:'ease-in-out'})
+  fade.onfinish=fade.oncancel=()=>still.remove()
+ }
  $('#viewer').scrollIntoView({block:'nearest'})
 }
 registerMicroLessons()

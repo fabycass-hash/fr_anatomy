@@ -626,6 +626,33 @@ Fallopian_Tube_R.glb	Fallopian_Tube_R:VH_F_isthmus_of_fallopian_tube_R	Fallopian
 Fallopian_Tube_R.glb	Fallopian_Tube_R:VH_F_fibria_of_uterine_tube_R	Fallopian_Tube_R	Fimbrias derechas		1785	7.02	4.39	5.79
 Fallopian_Tube_R.glb	Fallopian_Tube_R:VH_F_uterine_tube_infundibulum_R	Fallopian_Tube_R	Infundíbulo derecho		1140	7.58	10.99	7.11
 Gallbladder.glb	Gallbladder:VH_F_gallbladder	Gallbladder	Vesícula biliar		1200	40.91	37.93	52.01
+HeadNervous.glb	HD12_0	hearing	Cuerda del tímpano	D	900	10.65	23.04	22.78
+HeadNervous.glb	HD12_1	hearing	Cuerda del tímpano	I	900	10.65	23.04	22.78
+HeadNervous.glb	HD9_0	hearing	Nervio vestibular	I	2448	20.70	4.55	3.20
+HeadNervous.glb	HD10_0	hearing	Nervio coclear	I	468	19.23	3.25	7.15
+HeadNervous.glb	HD11_0	hearing	Nervio vestibulococlear (VIII)	I	936	14.04	5.14	10.98
+HeadNervous.glb	HD10_1	hearing	Nervio coclear	D	881	21.18	4.84	8.69
+HeadNervous.glb	HD9_1	hearing	Nervio vestibular	D	2448	20.70	4.55	3.20
+HeadNervous.glb	HD11_1	hearing	Nervio vestibulococlear (VIII)	D	936	14.04	5.14	10.98
+HeadRegions.glb	HD7_0	hearing	Concha auricular	I	51	11.86	15.26	10.17
+HeadRegions.glb	HD7_1	hearing	Concha auricular	D	51	11.86	15.26	10.17
+HeadRegions.glb	HD1_0	hearing	Antihélix	D	64	7.74	33.35	8.32
+HeadRegions.glb	HD6_0	hearing	Antitrago	D	29	10.52	10.68	13.58
+HeadRegions.glb	HD2_0	hearing	Ramas del antihélix	D	69	13.92	16.51	12.32
+HeadRegions.glb	HD0_0	hearing	Hélix	D	289	21.14	46.29	26.14
+HeadRegions.glb	HD8_0	hearing	Lóbulo auricular	D	128	22.88	15.39	20.59
+HeadRegions.glb	HD4_0	hearing	Escafa	D	47	5.75	27.71	9.19
+HeadRegions.glb	HD5_0	hearing	Trago	D	50	6.08	19.84	10.90
+HeadRegions.glb	HD3_0	hearing	Fosa triangular	D	41	6.54	8.35	8.07
+HeadRegions.glb	HD1_1	hearing	Antihélix	I	64	7.74	33.35	8.32
+HeadRegions.glb	HD6_1	hearing	Antitrago	I	29	10.52	10.68	13.58
+HeadRegions.glb	HD2_1	hearing	Ramas del antihélix	I	69	13.92	16.51	12.32
+HeadRegions.glb	HD0_1	hearing	Hélix	I	289	21.14	46.29	26.14
+HeadRegions.glb	HD8_1	hearing	Lóbulo auricular	I	128	22.88	15.39	20.59
+HeadRegions.glb	HD4_1	hearing	Escafa	I	47	5.75	27.71	9.19
+HeadRegions.glb	HD5_1	hearing	Trago	I	50	6.08	19.84	10.90
+HeadRegions.glb	HD3_1	hearing	Fosa triangular	I	41	6.54	8.35	8.07
+HeadVisceral.glb	HD13_0	dig	Paladar blando		1884	34.41	9.78	39.59
 Heart.glb	Heart:VH_F_interventricular_septum	Heart	Tabique interventricular		7783	68.20	66.08	59.85
 Heart.glb	Heart:VH_F_left_cardiac_atrium	Heart	Aurícula izquierda		4729	74.09	65.35	55.30
 Heart.glb	Heart:VH_F_left_ventricle	Heart	Ventrículo izquierdo		4913	97.26	82.93	87.99
@@ -856,6 +883,15 @@ Lymph_Node.glb	Lymph_Node:Yao_efferent_lymph_node	Lymph_Node	Vaso linfático efe
 Lymph_Node.glb	Lymph_Node:Yao_medulla_of_lymph_node	Lymph_Node	Médula del ganglio		43881	18.53	7.68	10.81
 Lymph_Node.glb	Lymph_Node:Yao_paracortex	Lymph_Node	Paracorteza		5451	17.55	6.50	10.04
 Lymph_Node.glb	Lymph_Node:Yao_blood_vasculature	Lymph_Node	Vasos sanguíneos ganglionares		63986	18.40	7.67	11.84
+Mammary.glb	AreolaD	teg	Areola mamaria	D	384	38.00	38.00	7.52
+Mammary.glb	PapillaD	teg	Papila mamaria (pezón)	D	384	8.00	8.00	4.34
+Mammary.glb	DuctsD	teg	Conductos lactíferos	D	660	70.99	81.25	47.92
+Mammary.glb	LobulesD	teg	Lobulillos de la glándula mamaria	D	11352	85.68	89.10	40.49
+Mammary.glb	AreolaI	teg	Areola mamaria	I	384	38.00	38.00	7.41
+Mammary.glb	PapillaI	teg	Papila mamaria (pezón)	I	384	8.00	8.00	4.38
+Mammary.glb	DuctsI	teg	Conductos lactíferos	I	660	73.91	81.50	44.53
+Mammary.glb	LobulesI	teg	Lobulillos de la glándula mamaria	I	11352	88.70	92.97	35.56
+Mammary.glb	PubisF	teg	Vello púbico femenino		759	84.00	59.00	31.03
 Muscles_Eye_L.glb	Muscles_Eye_L:VH_F_superior_oblique_extraocular_muscle_L	Muscles_Eye_L	Oblicuo superior		836	24.70	14.04	50.41
 Muscles_Eye_L.glb	Muscles_Eye_L:VH_F_lateral_rectus_extraocular_muscle_L	Muscles_Eye_L	Recto lateral		642	28.84	14.63	39.50
 Muscles_Eye_L.glb	Muscles_Eye_L:VH_F_inferior_oblique_extraocular_muscle_L	Muscles_Eye_L	Oblicuo inferior		684	23.67	16.59	20.67
@@ -1640,6 +1676,22 @@ Nerv.glb	ZA137_0	ner	Ganglio espinal	D	882	10.66	445.95	59.52
 Nerv.glb	ZA137_1	ner	Ganglio espinal	I	882	10.66	445.95	59.52
 Nerves_of_Eye_L.glb	Nerves_of_Eye_L:VH_F_left_optic_nerve	Nerves_of_Eye_L	Nervio óptico		2388	35.74	8.67	41.04
 Nerves_of_Eye_L.glb	Nerves_of_Eye_L:VH_F_dura_mater_left	Nerves_of_Eye_L	Duramadre		4794	35.78	8.85	41.17
+Orbit.glb	Orbit132I	vision	Músculo recto lateral	I	802	25.78	15.76	38.78
+Orbit.glb	Orbit132D	vision	Músculo recto lateral	D	802	25.78	15.76	38.78
+Orbit.glb	Orbit289I	vision	Músculo oblicuo superior del bulbo ocular	I	877	27.23	11.39	42.20
+Orbit.glb	Orbit289D	vision	Músculo oblicuo superior del bulbo ocular	D	877	27.23	11.39	42.20
+Orbit.glb	Orbit108D	vision	Músculo oblicuo inferior del bulbo ocular	D	576	28.65	15.48	25.39
+Orbit.glb	Orbit110D	vision	Músculo recto inferior	D	870	21.66	20.87	40.40
+Orbit.glb	Orbit138D	vision	Elevador del párpado superior	D	1078	29.39	15.18	44.89
+Orbit.glb	Orbit161D	vision	Músculo recto medial	D	628	9.76	15.86	39.39
+Orbit.glb	Orbit291D	vision	Músculo recto superior	D	644	22.32	6.18	39.59
+Orbit.glb	Orbit329D	vision	Tróclea del músculo oblicuo superior	D	98	4.12	3.46	2.87
+Orbit.glb	Orbit108I	vision	Músculo oblicuo inferior del bulbo ocular	I	576	28.65	15.48	25.39
+Orbit.glb	Orbit110I	vision	Músculo recto inferior	I	870	21.66	20.87	40.40
+Orbit.glb	Orbit138I	vision	Elevador del párpado superior	I	1078	29.39	15.18	44.89
+Orbit.glb	Orbit161I	vision	Músculo recto medial	I	628	9.76	15.86	39.39
+Orbit.glb	Orbit291I	vision	Músculo recto superior	I	644	22.32	6.18	39.59
+Orbit.glb	Orbit329I	vision	Tróclea del músculo oblicuo superior	I	98	4.12	3.46	2.87
 OrganRefs.glb	FMA7205	uri	Riñón	I	1493	57.54	105.95	40.59
 OrganRefs.glb	FMA7204	uri	Riñón	D	1163	57.15	104.43	47.15
 OrganRefs.glb	FMA15900	uri	Vejiga urinaria		1520	74.45	51.33	83.25
@@ -1858,6 +1910,7 @@ Regions.glb	ZA215_1	skin	Región mamaria	I	162	76.48	78.15	58.03
 Regions.glb	ZA175_1	skin	Región pectoral	I	258	132.60	166.37	110.23
 Regions.glb	ZA176_0	skin	Región preesternal	D	144	27.41	171.87	70.01
 Regions.glb	ZA176_1	skin	Región preesternal	I	144	27.41	171.87	70.01
+SkinPreview.glb	VH_F_skin	teg	Superficie corporal femenina		140359	967.44	1665.24	329.29
 Small_Intestine.glb	Small_Intestine:VH_F_duodenum_superior	Small_Intestine	Duodeno superior		648	38.45	51.05	68.97
 Small_Intestine.glb	Small_Intestine:VH_F_duodenal_ampulla	Small_Intestine	Ampolla duodenal		576	28.76	29.15	29.94
 Small_Intestine.glb	Small_Intestine:VH_F_duodenum_descending	Small_Intestine	Duodeno descendente		504	35.19	60.05	26.70

@@ -40,7 +40,7 @@ with sync_playwright() as pw:
     for node in ['myocardium','cardiomyocyte','dna']:
         ev('id=>visitMicro(id)',node)
         assert ev('currentMicroNodeId')==node
-    p.locator('#body3 canvas').tap()
+    p.locator('#body3 canvas:not(.microDissolve)').tap()
     assert 'átomo' in p.inner_text('#residue')
     ev('sections()')
     p.wait_for_selector('#slice0')

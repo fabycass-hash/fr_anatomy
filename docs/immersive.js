@@ -160,6 +160,10 @@ if(id==='lumen'){
    }),.018,k?wine:0x665190)
   }
  }else if(id==='barrier'||id==='gas'||id==='filter'){
+  if(id==='gas'){
+   $('#microControls').innerHTML='<p>Azul · O₂ hacia la sangre. Dorado · CO₂ hacia el alvéolo.</p><button id="gasDetail">Ver moléculas de O₂ y CO₂</button>'
+   $('#gasDetail').onclick=()=>microStage((T,root,render)=>window.SmallMolecule(window.gasShapes(T,root),render,true))
+  }
   const renal=id==='filter'
   block(next,0xab3747,0,-.65,-.1,3,.82,.4,.58)
   for(let i=-3;i<=3;i++)erythrocyte(i*.42,-.61+rand()*.22,.23,.19)
@@ -188,7 +192,7 @@ if(id==='lumen'){
    tube([[.35,0,0],[.64,j*.19,0],[1,j*.36,0]],.034,gold)
    oval(next,rose,1,j*.36,0,.11,.095,.096)
   }
- }else if(id==='synapse'||id==='vesicle'||id==='transmitter'){
+ }else if(id==='synapse'||id==='vesicle'){
   const single=id==='vesicle'
   if(single)oval(next,0xe8966b,0,0,0,.85,.85,.85,.36)
   else{

@@ -7,7 +7,7 @@ const report=JSON.parse(fs.readFileSync('migration.json'))
 assert.equal(createHash('sha256').update(read('questions.js')).digest('hex'),report.sha256)
 const ctx=vm.createContext({})
 ctx.window=ctx
-for(const file of ['questions','atlas-data','extended','organs','pelvis','dissection','regions','system-data','hra','details','branches','anatomy','myology','regional','content','course','lessons','applied','workshops','terminology','micro-exploration'])vm.runInContext(read(file+'.js').toString(),ctx)
+for(const file of ['questions','atlas-data','extended','organs','pelvis','dissection','regions','system-data','hra','details','branches','anatomy','myology','regional','head14','head-zones','content','course','lessons','applied','workshops','terminology','micro-exploration'])vm.runInContext(read(file+'.js').toString(),ctx)
 const {modules,bank,concepts,parts,systems,moduleBank,cases}=vm.runInContext('({modules,bank,concepts,parts,systems,moduleBank,cases})',ctx)
 assert.equal(bank.length,report.total+8+modules.flatMap(m=>m[4].flat()).length+40+31+50+15+128+14)
 assert.equal(moduleBank.flat().length,bank.length)
@@ -16,7 +16,7 @@ for(const q of bank){
  assert.equal(new Set(q[3].map(s=>s.trim().toLowerCase())).size,q[3].length,q[2])
 }
 const names=new Set()
-for(const {k} of [...systems.filter(s=>!['vision','hearing'].includes(s.k)),...['Myology','ExtraNerv','ExtraSkeletal','ExtraCardio','pns','vas','gyn','fem','Visceral','Cardio','Lymph','Nerv','Regions',...vm.runInContext('organFiles',ctx)].map(k=>({k}))]){
+for(const {k} of [...systems.filter(s=>!['vision','hearing'].includes(s.k)),...['Mammary','Orbit','HeadRegions','HeadNervous','HeadVisceral','Myology','ExtraNerv','ExtraSkeletal','ExtraCardio','pns','vas','gyn','fem','Visceral','Cardio','Lymph','Nerv','Regions',...vm.runInContext('organFiles',ctx)].map(k=>({k}))]){
  const glb=read('models/'+k+'.glb')
  const meta=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)))
  for(const node of meta.nodes){names.add(node.name);names.add(k+":"+node.name)}
