@@ -182,7 +182,10 @@ function drawAtlas(preserve=false){
   $('#cuts').insertAdjacentHTML('beforeend','<div class="frag">'+btn(hiddenStructures.includes(cover[0])&&hiddenStructures.includes(cover[1])?'Cubrir glándula':'Exponer glándula','mask(['+cover+'])','primary')+'</div>')
  }
  if(zoneSets[zone]?.route){
-  const buttons=pool.map(i=>btn(esc(nameOf(i)),'selectPart('+i+')','soft')).join('')
+  const {paths,s}=zoneSets[zone]
+  const routes=paths||[['',...pool]]
+  const intro=!paths?'':s==='lin'?'Rutas frecuentes de drenaje. Se representan grupos ganglionares. Los vasos colectores y sus variantes no están segmentados.':'Los troncos y sus divisiones convergen en fascículos. Los nervios finales son ramas paralelas. El mediano recibe dos raíces. Los fascículos lateral y medial aún carecen de malla propia.'
+  const buttons=esc(intro)+routes.map(([title,...ids])=>'<section>'+(title?'<h4>'+esc(title)+'</h4>':'')+ids.map(i=>btn(esc(nameOf(i)),'selectPart('+i+')','soft')).join('')+'</section>').join('')
   $('#cuts').insertAdjacentHTML('beforeend','<details open><summary>Seguir el trayecto</summary><small>Elige un tramo para enfocarlo sin aislarlo. Las ramas forman una red. La lista incluye bifurcaciones y puede haber segmentos sin modelar.</small><div class="frag">'+buttons+'</div></details>')
  }
  if(zone===mammaryZone)$('#cuts').insertAdjacentHTML('beforeend','<p>Representación didáctica bilateral sobre el plano pectoral de referencia. La forma, el número y el trayecto de los lobulillos y conductos son esquemáticos.</p>')
@@ -335,6 +338,7 @@ function describe(i,side,mesh){
  const c=atlasCard(i)
  const target=[[/paladar|úvula|maxilar$|hueso palatino/,'Paladar duro y blando'],[/colon|intestino grueso/,'Colon por segmentos'],[/laringe/,'Laringe y cartílagos'],[/faringe/,'Faringe'],[/bronquio|pulmón/,'Árbol bronquial'],[/cerebral|encéfalo/,'Arterias encefálicas'],[/palmar/,'Arcos de la mano']].find(([re])=>re.test(c.n.toLowerCase()))
  $('#note').innerHTML=`<div class="overline">${esc(c.g)} ${side==='I'?'· Izquierda':side==='D'?'· Derecha':''}</div><h2>${esc(c.n)}</h2><p>${esc(c.d)}</p>${c.f.map(([a,b])=>'<p><b>'+esc(a)+'</b> · '+esc(b)+'</p>').join('')}
+ ${c.s==='lin'?zoneSets.map((z,j)=>z.s==='lin'&&z.paths&&z.ids.includes(i)&&(!side||z.side===side)?btn(esc(z.name),'openZone('+j+')','soft wide'):'').join(''):''}
  ${i===104||auditoryChain.includes(i)||auricularRelief.includes(i)?'<div class="frag">'+zoneSets.map((z,j)=>z.side&&z.s==='hearing'?btn(z.name,'openZone('+j+')','soft'):'').join('')+'</div>':''}
  ${target?btn(target[1],'openZone('+territoryIndex(target[1])+')','soft wide'):''}
  ${reference>=0&&organ==null?btn('Disección · '+organGroups[reference].title,'openOrgan('+reference+')','primary wide'):''}

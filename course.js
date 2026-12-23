@@ -1,24 +1,24 @@
 // Una fila por unidad. Los atributos siguen el orden de las piezas de modules.
-const cues=`Hueso del brazo con el codo extendido|Eje óseo del muslo en bipedestación|Segmento plano y medio de la pared anterior torácica|Componente móvil de la cara inferior
-Superior al cuello y móvil al hablar|Inferior al manubrio y superior al xifoides|Inferior al tórax y lateral al sacro|Inferior al fémur y medial a la fíbula
-En la línea media anterior del tórax|Une el esqueleto axial con el acromion|Lateral a las costillas entre hombro y codo|Medial al radio con las palmas al frente
-Proximal al antebrazo|Distal al capítulo humeral|Proximal a la patela y distal al acetábulo|Distal a los cóndilos femorales y medial a la fíbula
-Fosa craneal posterior|Mediastino medio|Cavidad abdominal bajo el hemidiafragma derecho|Pelvis menor cuando está vacía
-Forma la frente y el techo orbitario|Contiene el conducto dentario inferior|Forma la pared superolateral de la bóveda|Rodea el foramen magno
-Carece de cuerpo y apófisis espinosa típica|Presenta una carilla completa para la primera costilla|Primera vértebra bajo T12|Cinco segmentos fusionados en el adulto típico
+const cues=`Su extremo distal presenta un capítulo lateral y una tróclea medial en posición anatómica|Su línea áspera se orienta posteriormente en el muslo en posición anatómica|Porción esternal situada entre el manubrio y el proceso xifoides|Único hueso móvil del esqueleto facial en la articulación temporomandibular
+Su cuerpo se sitúa inferior al maxilar y superior al hioides|Inferior al manubrio y superior al xifoides|Forma la pared lateral de la pelvis y se articula medialmente con el sacro|En bipedestación se articula superiormente con el fémur y se sitúa medial a la fíbula
+Porción media del esternón donde se articulan los cartílagos costales tercero a sexto|Une el esqueleto axial con el acromion|Hueso del brazo lateral a la parrilla costal en posición anatómica|Hueso del antebrazo situado medial al radio en posición anatómica
+Su extremo proximal se articula con la escápula y el distal con ambos huesos del antebrazo|Su cabeza es proximal y su extremo distal se articula con el escafoides y el semilunar|Su cabeza proximal se aloja en el acetábulo y sus cóndilos distales se articulan con la tibia|Su extremo proximal recibe los cóndilos femorales y su extremo distal forma el maléolo medial
+Ocupa la fosa craneal posterior, dorsal al puente y al cuarto ventrículo|Bombea sangre dentro del saco pericárdico en el mediastino medio|Víscera que produce bilis situada principalmente bajo el hemidiafragma derecho|Reservorio urinario de la pelvis menor que asciende al llenarse
+Forma la frente y el techo orbitario|Contiene el conducto mandibular para el nervio alveolar inferior|Forma la pared superolateral de la bóveda|Rodea el foramen magno
+Carece de cuerpo y apófisis espinosa típica|Presenta una carilla completa para la primera costilla|Primera vértebra inmediatamente caudal a T12|Cinco segmentos fusionados en el adulto típico
 Presenta la incisura yugular|Recibe los cartílagos costales tercero a sexto|Tiene surcos para los vasos subclavios|Costilla flotante más caudal
 Presenta la tróclea distal|Posee tuberosidad para el bíceps|Su extremo proximal forma el olécranon|Su extremo medial articula con el manubrio|Tiene una espina que termina en el acromion
 Presenta línea áspera|Forma el maléolo medial|Forma el maléolo lateral|Sesamoideo del tendón del cuádriceps|Recibe el tendón del tríceps sural
-Fibras masetéricas oblicuas que ayudan a protruir la mandíbula|Eleva la comisura labial al sonreír|Retrae el cuero cabelludo|Plano masetérico de fibras más verticales que ayuda a retraer la mandíbula
-Abduce el brazo mediante las fibras medias|Flexiona el brazo mediante las fibras anteriores del deltoides|Extiende el brazo mediante las fibras posteriores del deltoides|Eleva la escápula desde la región cervical
+Fibras masetéricas oblicuas que ayudan a protruir la mandíbula|Eleva la comisura labial al sonreír|Retrae el cuero cabelludo|Plano del masetero que se inserta en la parte superior de la cara lateral de la rama mandibular
+Sus fibras nacen en el acromion y abducen el brazo|Desde el tercio lateral de la clavícula contribuye a la flexión y rotación medial del brazo|Se origina en la espina escapular y contribuye a la extensión y rotación lateral del brazo|Fibras del trapecio que descienden desde el occipital para elevar la cintura escapular
 Nace en el tubérculo supraglenoideo|Nace en la apófisis coracoides y supina el antebrazo|Nace por encima del surco radial en la cara posterior del húmero|Nace en el tubérculo infraglenoideo
 Porción pectoral capaz de extender el brazo desde flexión|Porción pectoral que nace en la mitad medial de la clavícula|Retrae la escápula mediante fibras horizontales|Flexor de cadera con origen vertebral lumbar
-Cruza el muslo hasta la pata de ganso|Extensor potente de la cadera al levantarse|Flexor plantar profundo al gastrocnemio|Dorsiflexor que también invierte el pie
-Su cavidad glenoidea recibe la cabeza del brazo|Su cabeza convexa participa en la articulación glenohumeral|Su extremo lateral forma la articulación acromioclavicular
-Su capítulo articula con la fóvea radial|Su incisura troclear abraza la tróclea|Su cabeza gira dentro del ligamento anular
+Cruza el muslo hasta la pata de ganso|Extensor de la cadera que se inserta en el tracto iliotibial y la tuberosidad glútea|Componente monoarticular del tríceps sural situado profundo al gastrocnemio|Dorsiflexor que se inserta en el cuneiforme medial y en la base del primer metatarsiano
+Su cavidad glenoidea recibe la cabeza del húmero|Su cabeza esférica se articula con la cavidad glenoidea|Su extremo lateral forma la articulación acromioclavicular
+Su capítulo articula con la fóvea radial|Su incisura troclear abraza la tróclea|Su cabeza discoidea gira dentro del ligamento anular durante la pronosupinación
 Última vértebra lumbar móvil|Disco de la unión lumbosacra|Su promontorio marca el borde posterior del estrecho superior|Vértebra inmediatamente superior al último segmento lumbar|Disco inmediatamente superior al cuerpo de L5
 Forma el acetábulo por unión de tres componentes|Su cabeza presenta una fosita para el ligamento de la cabeza|Transmite carga axial a los coxales mediante articulaciones sacroilíacas
-Su tróclea anterior guía al sesamoideo de la rodilla|Aumenta el brazo de palanca del cuádriceps|Su meseta recibe los meniscos|Su cabeza recibe el ligamento colateral lateral
+Su tróclea anterior guía al sesamoideo de la rodilla|Aumenta el brazo de palanca del cuádriceps|Su meseta recibe los meniscos|Su cabeza recibe la inserción del tendón del bíceps femoral y del ligamento colateral lateral de la rodilla
 Procesa la relevancia emocional de estímulos amenazantes|Participa en la consolidación de memoria episódica|Haz arqueado que conecta el hipocampo con los cuerpos mamilares
 Regula temperatura y hambre|Principal relevo sensitivo hacia la corteza|Núcleos epitalámicos vinculados al procesamiento de eventos aversivos
 Comunica el tercer ventrículo con el cuarto|Cavidad entre tronco encefálico y cerebelo|Tejido secretor de líquido cefalorraquídeo en el ventrículo lateral|Continuación caudal del cuarto ventrículo dentro de la médula
@@ -29,31 +29,31 @@ Da habitualmente tres ramas principales|Primera rama habitual del cayado|En el l
 Se bifurca típicamente en circunfleja e interventricular anterior|Nace del seno aórtico derecho|Desciende por el surco entre los ventrículos en la cara esternocostal|Recorre el surco auriculoventricular izquierdo
 Origina clásicamente tres ramas para el intestino anterior|Da origen a la gastroduodenal en el patrón habitual|Asciende hacia el cardias y recorre la curvatura menor|Rama terminal de la aorta que se divide en interna y externa
 Desemboca superiormente en la aurícula derecha|Atraviesa el centro tendinoso del diafragma|Continuación del seno sigmoideo al salir del cráneo|Unión de yugular interna y subclavia
-Conducto con anillos incompletos y pared membranosa posterior|Dos ramas principales posteriores a la carina|Escudo anterior de la laringe
+Conducto cervical y torácico con anillos incompletos que termina en la carina|Conductos principales que nacen en la bifurcación traqueal a ambos lados de la carina|Escudo anterior de la laringe
 Porción izquierda bajo la fisura oblicua|Porción derecha por debajo de la fisura oblicua|Entre las fisuras horizontal y oblicua|Contiene la língula|Por encima de la fisura horizontal
 Cruza el diafragma por el hiato de T10|Presenta fondo y antro pilórico|Rodea la cabeza pancreática|Presenta tenias y haustras
 Produce bilis|Concentra bilis entre comidas|Produce enzimas digestivas e insulina|Recibe la ampolla hepatopancreática en su segunda porción
 Contiene corteza y pirámides medulares|Cruza el borde pélvico cerca de la bifurcación ilíaca|Su pared contiene músculo detrusor|Conduce la orina desde el cuello vesical al exterior
 Su fractura diafisaria pone en riesgo al nervio radial|Una fractura intracapsular de su cuello puede comprometer la irrigación de la cabeza|Fractura frecuente en la unión del tercio medio con el lateral del puntal del hombro|Su extremo distal se lesiona en la fractura de Colles
-Tendón que recorre el surco intertubercular|Fibras medias afectadas por lesión del nervio axilar|Flexor plantar activo aun con la rodilla flexionada|Su debilidad contribuye al pie caído
-La lesión hemisférica causa dismetría ipsilateral|La lesión bilateral afecta la formación de nuevos recuerdos declarativos|Su sección interrumpe la transferencia interhemisférica directa|Su lesión posterolateral puede causar dolor central contralateral
+Tendón que recorre el surco intertubercular|Fibras medias afectadas por lesión del nervio axilar|Flexor plantar del tríceps sural que no cruza la articulación de la rodilla|Su debilidad compromete tanto la dorsiflexión como la inversión del pie
+La lesión hemisférica causa dismetría ipsilateral|La lesión bilateral afecta la formación de nuevos recuerdos declarativos|Su sección interrumpe la transferencia interhemisférica directa|La lesión de su núcleo ventral posterolateral puede causar dolor central contralateral
 Inflamación asociada a migración del dolor a la fosa ilíaca derecha|Distensión dolorosa por obstrucción del conducto cístico|Víscera cuyo antro puede presentar una úlcera prepilórica|Glándula retroperitoneal cuya inflamación puede irradiar dolor al dorso
-Su llenado se reduce durante el taponamiento pericárdico|Puede desviarse por un neumotórax a tensión|Sus ramas principales reciben cuerpos extraños aspirados|Su dilatación puede comprimir al nervio laríngeo recurrente izquierdo`.split('\n').map(s=>s.split('|'))
+Su llenado se reduce durante el taponamiento pericárdico|Conducto que puede desviarse en el cuello por un neumotórax a tensión|Conductos que se originan en la bifurcación traqueal, con mayor riesgo de aspiración en el derecho|Su aneurisma puede comprimir al nervio laríngeo recurrente izquierdo`.split('\n').map(s=>s.split('|'))
 const clinicalRows=`0 En una radiografía del brazo se aprecia una fractura entre el hombro y el codo. ¿Qué hueso se examina?
 2 Un paciente refiere dolor por debajo del reborde costal y por encima del muslo, sobre la cresta ilíaca. ¿Qué hueso se palpa?
-3 Tras un golpe en el lado medial del codo se identifica dolor en el olécranon. ¿Qué pieza está afectada?
-1 Una caída con la mano extendida causa dolor en el antebrazo distal del lado del pulgar. ¿Qué hueso exploras primero?
+3 Tras un golpe en la cara posterior del codo se identifica dolor en el olécranon. ¿Qué pieza está afectada?
+1 Tras una caída se fractura la metáfisis distal del hueso del antebrazo que se articula directamente con el escafoides. ¿Qué hueso es?
 3 Una ecografía suprapúbica muestra retención de orina. ¿Qué víscera está distendida?
 3 En una TC hay una fractura del borde del foramen magno. ¿Qué hueso está afectado?
-0 Tras compresión axial aparecen fracturas de los arcos anterior y posterior del anillo de C1. ¿Qué pieza se fracturó?
-2 Una fractura bajo la clavícula amenaza los vasos subclavios en sus surcos. ¿Qué costilla examinas?
+0 Tras compresión axial aparecen fracturas de los arcos anterior y posterior de una vértebra sin cuerpo. ¿Qué pieza se fracturó?
+2 Una fractura afecta los surcos para los vasos subclavios a ambos lados del tubérculo del escaleno anterior. ¿Qué hueso está lesionado?
 4 En una luxación anterior se lesiona el reborde glenoideo. ¿A qué hueso pertenece?
 2 Una fractura del cuello de este hueso produce pie caído por lesión del fibular común. ¿Cuál es?
 1 Tras una parálisis facial no se eleva la comisura al sonreír. ¿Qué músculo de la lista participa en ese gesto?
-3 Tras una biopsia cervical se lesiona el accesorio y cuesta encoger el hombro. ¿Qué porción muscular está débil?
+3 Una lesión del nervio accesorio dificulta elevar el hombro. ¿Qué fibras procedentes de la región nucal generan directamente ese movimiento?
 1 Una avulsión de la coracoides compromete una cabeza del bíceps. ¿Cuál?
 2 Un paciente no logra aproximar las escápulas por lesión del accesorio. ¿Qué fibras están comprometidas?
-3 Al caminar el antepié golpea el suelo. ¿Qué dorsiflexor puede estar debilitado?
+3 Al caminar, el antepié golpea el suelo. La dorsiflexión y la inversión están debilitadas, con extensión de los dedos conservada. ¿Qué músculo se explora?
 1 Tras una luxación anterior, una impactación posterolateral de la cabeza articular produce una lesión de Hill-Sachs. ¿En qué hueso?
 2 Tras un tirón de la mano de un niño, el ligamento anular se desplaza sobre una cabeza ósea. ¿Cuál?
 4 Una hernia posterolateral típica comprime la raíz L5 en su trayecto descendente. ¿Qué disco es el origen más probable?
@@ -79,18 +79,80 @@ const clinicalRows=`0 En una radiografía del brazo se aprecia una fractura entr
 0 Una paciente sobrepasa el objetivo en la prueba dedo-nariz y tiene temblor de intención. ¿Qué región integra esta coordinación?
 0 El dolor periumbilical migra al punto de McBurney y se acompaña de fiebre. ¿Qué estructura puede estar inflamada?
 3 Una masa vascular en el mediastino superior causa disfonía por compresión del recurrente izquierdo junto al ligamento arterioso. ¿Qué segmento vascular está dilatado?`.split('\n')
+// Separate the anatomical field of view from the curricular targets.
+// First matching neighbourhood supplies nearby structures for identification.
+const studyFields=[
+ [61,356,295,298,325,485,309,78,501,196],
+ [31,189,159,58,180,382,501,196,186,36,78],
+ [62,168,64,60,258,511,422],
+ [479,85,492,54,555,556,296,326,171],
+ [25,67,458,91,489,210,499,498],
+ [267,449,257,269,47,76],
+ [467,68,348,521,259,91],
+ [376,385,389,383,259],
+ [401,394,27,268,181,182,450],
+ [456,516,517,256,292,117,132,154],
+ [3,4,6,16,17],
+ [551,41,42,486,209,49,77],
+ [48,72,474,578,41,42,90],
+ [14,15,0,1,5,7],
+ [59,73,2,74,124,205,216],
+ [219,475,49,486,209,75],
+ [518,514,53,110,48,72],
+ [249,543,545,544],
+ [265,173,341,103,470,461],
+ [40,70,197,248,388,103],
+ [170,286,345,324,491,457,554],
+ [44,45,502,160,134,451,445,148],
+ [136,162,142,408,504,400,229,234,231,237,245],
+ [287,46,553,66,147,413,509,529,107],
+ [194,387,531,66,406,405,284],
+ [129,515,130,346,188,56,490,83,315]
+]
+const skeletonIds=[...new Set(parts.filter(p=>concepts[p.c].s==='esq').map(p=>p.c))]
+function studyPeers(id,ids,unit){
+ const special=[229,231,234,237,245].includes(id)?[229,231,234,237,245]:
+ [136,142,162,408,504].includes(id)?[136,142,162,408,504]:
+ [129,515,130,346].includes(id)?[129,515,130,346]:
+ [194,387,531,406].includes(id)?[194,387,531,406,66]:
+ [147,529].includes(id)?[147,413,107,529,496]:
+ [25,67,458,91,521].includes(id)?[25,67,458,91,521,43]:
+ [267,449,257,269].includes(id)?[267,449,257,269]:
+ [219,49,475,486,209].includes(id)?[219,49,475,486,209]:
+ [170,345,324,491].includes(id)?[170,345,324,491,457]:
+ id===196||id===501||id===78?[196,501,78,159,189,31,186]:
+ id===66?[66,406,194,287,46]:
+ id===188?[188,400,129,136]:
+ id===110?[110,470,103,248,197]:
+ id===545&&unit===4?[545,388,543,544]:
+ id===41&&unit===26?[41,48,42,90,474]:null
+ const field=special||studyFields.find(group=>group.includes(id))
+ const names=new Set([concepts[id].n])
+ return (field||ids).filter(i=>{
+  const n=concepts[i].n
+  if(names.has(n))return false
+  names.add(n)
+  return true
+ })
+}
+function studyScene(id,ids,unit){
+ if(concepts[id].s==='esq')return skeletonIds
+ return [id,...studyPeers(id,ids,unit)]
+}
 const course=clinicalRows.map((line,index)=>{
  const m=Math.floor(index/5),j=index%5,ids=modules[m][4][j],unit=modules[m][3].split('|')[j]
  const add=(i,stem,clinical=false)=>{
-  const names=ids.map(id=>concepts[id].n)
-  const alternatives=[names[i],...names.filter((_,a)=>a!==i)].slice(0,4)
+  const target=ids[i]
+  const peers=studyPeers(target,ids,index)
+  const offset=(index+i+Number(clinical))%peers.length
+  const alternatives=[target,...peers.slice(offset),...peers.slice(0,offset)].slice(0,4).map(id=>concepts[id].n)
   const q=[clinical?'Caso de unidad':'Relaciones anatómicas',modules[m][0],stem,alternatives,cues[index][i]+'. '+concepts[ids[i]].d,null,clinical?3:2,null,unit,'FR-HumanBody3D · '+concepts[ids[i]].g]
-  q.moduleId=m;q.target=ids[i];q.context=ids
+  q.unit=index;q.moduleId=m;q.target=ids[i];q.context=ids
   bank.push(q);moduleBank[m].push(q)
   return bank.length-1
  }
  if(ids.length!==cues[index].length)throw Error(unit)
- return {quiz:ids.map((_,i)=>add(i,'¿Qué estructura cumple esta descripción? '+cues[index][i])),clinical:add(Number(line[0]),line.slice(2),true)}
+ return {quiz:ids.map((_,i)=>add(i,cues[index][i]+'. '+['¿Qué estructura se describe?','¿A qué estructura corresponde este dato?','¿Qué opción satisface esta relación anatómica?'][(index+i)%3])),clinical:add(Number(line[0]),line.slice(2),true)}
 })
 const labs=[
  [4,'Plexo braquial',[558,559,560,561,562],['Parestesias en los tres primeros dedos por compresión en el túnel carpiano','Debilidad de los interóseos tras lesión en el canal de Guyon','Muñeca caída tras fractura de la diáfisis humeral','Debilidad de la flexión del codo e hipoestesia lateral del antebrazo','Pérdida de sensibilidad sobre el deltoides tras luxación del hombro']],
@@ -150,4 +212,55 @@ function microQuiz(id){
  if(!premium())return plans()
  const tasks=shuffle(microLessons[id]).map(q=>qTask(q))
  start('Histología · '+MICRO_TREE[id].name,tasks,{m:8})
+}
+
+// Appended after legacy cards so saved reviews keep the same indices.
+function registerReasoning(){
+ const rows=`Al pasar de pronación a posición anatómica, ¿cómo quedan radio y ulna en el antebrazo?|Paralelos con el radio lateral|Paralelos con el radio medial|Cruzados con el radio medial|Cruzados con la ulna lateral|La supinación descruza los huesos y orienta la palma anteriormente.
+En decúbito supino, ¿qué relación mantiene la incisura yugular con el proceso xifoides?|Superior|Inferior|Posterior exclusivamente|Lateral|Las direcciones se conservan al cambiar de postura. La incisura está en el borde craneal del manubrio.
+¿Qué trayecto se aproxima al plano mediano en posición anatómica?|Acromion hacia el extremo esternal de la clavícula|Esternón hacia el acromion|Ulna hacia el radio del mismo lado|Tibia hacia la fíbula del mismo lado|La clavícula se dirige medialmente desde el acromion hacia el esternón.
+¿Qué secuencia avanza siempre en sentido distal en un mismo miembro?|Cabeza del radio → estiloides radial → escafoides|Estiloides radial → cabeza del radio → escafoides|Escafoides → estiloides radial → cabeza del radio|Cabeza del radio → escafoides → estiloides radial|La cabeza del radio se ubica en el codo, la estiloides en el extremo distal del radio y el escafoides en el carpo.
+¿Qué combinación sitúa ambas vísceras en el mediastino?|Corazón y esófago torácico|Corazón y pulmón derecho|Pulmón izquierdo y esófago torácico|Ambos pulmones|El mediastino queda entre los sacos pleurales. Contiene el corazón y parte del esófago.
+¿Qué huesos se unen en la sutura coronal?|Frontal y parietales|Parietales y occipital|Temporales y parietales|Ambos parietales|La sutura coronal sigue el borde posterior del frontal.
+¿Qué estructura actúa como pivote de la articulación atlantoaxial media?|Diente del axis|Arco posterior del atlas|Cuerpo de C3|Cóndilo occipital|El diente se articula con la cara posterior del arco anterior de C1.
+¿Qué par de costillas carece habitualmente de unión anterior al esternón incluso por vía indirecta?|11 y 12|9 y 10|8 y 9|6 y 7|Las dos últimas costillas se denominan flotantes.
+¿Qué accidente óseo se palpa en la cara posterior del codo flexionado entre los epicóndilos?|Olécranon|Tuberosidad radial|Proceso coronoides de la ulna|Capítulo humeral|El olécranon forma el extremo posterior prominente de la ulna proximal.
+¿Qué hueso transmite la mayor parte de la carga de la pierna al talus?|Tibia|Fíbula|Navicular|Calcáneo|La superficie inferior de la tibia recibe la tróclea del talus.
+¿Qué nervio aporta la inervación motora al masetero?|División mandibular del trigémino|División maxilar del trigémino|Nervio facial|Nervio hipogloso|El nervio masetérico procede de V3.
+¿Qué porción del deltoides favorece simultáneamente extensión y rotación lateral del brazo?|Espinal|Clavicular|Acromial aislada|Clavicular y acromial anterior|La porción espinal pasa por detrás del eje glenohumeral.
+¿Qué cabeza del tríceps cruza el hombro y el codo?|Larga|Medial|Lateral|Medial y lateral|Solo la cabeza larga se origina en la escápula.
+¿Qué acción escapular predomina al activar bilateralmente las fibras transversas del trapecio?|Retracción|Protracción|Depresión aislada|Elevación aislada|La orientación transversal aproxima las escápulas a la columna.
+Al flexionar la rodilla para evaluar la flexión plantar, ¿qué músculo del tríceps sural conserva su longitud respecto de la rodilla?|Sóleo|Cabeza medial del gastrocnemio|Cabeza lateral del gastrocnemio|Ambas cabezas del gastrocnemio|El sóleo se origina en la pierna y no cruza la rodilla.
+¿Qué estructura profundiza el borde de la cavidad glenoidea?|Labrum glenoideo|Ligamento coracoacromial|Bolsa subacromial|Tendón del supraespinoso|El labrum es un anillo fibrocartilaginoso periférico.
+¿Qué articulación permite que la cabeza radial gire dentro del anillo osteoligamentoso del codo?|Radioulnar proximal|Radioulnar distal|Humeroulnar|Radiocarpiana|La incisura radial de la ulna y el ligamento anular forman el anillo.
+¿Qué raíz sale por el foramen intervertebral L4–L5 en una columna de segmentación habitual?|L4|L3|L5|S1|La raíz saliente L4 se distingue de la raíz descendente L5.
+¿Qué ligamento refuerza anteriormente la cápsula de la cadera y limita la hiperextensión?|Iliofemoral|Isquiofemoral|De la cabeza del fémur|Transverso del acetábulo|El iliofemoral se tensa en extensión y contribuye a la estabilidad en bipedestación.
+¿Qué ligamento restringe principalmente la traslación anterior de la tibia respecto al fémur?|Cruzado anterior|Cruzado posterior|Colateral tibial|Colateral fibular|El cruzado anterior se opone al desplazamiento anterior de la tibia.
+¿Qué vía transporta eferencias del hipocampo a los cuerpos mamilares?|Fórnix poscomisural|Cápsula externa|Estría terminal|Lemnisco medial|Las fibras poscomisurales descienden hacia los cuerpos mamilares.
+¿Qué núcleo hipotalámico sincroniza el ciclo circadiano con la luz ambiental?|Supraquiasmático|Supraóptico|Ventromedial|Arqueado|La vía retinohipotalámica alcanza el núcleo supraquiasmático.
+¿Qué abertura comunica cada ventrículo lateral con el tercero?|Foramen interventricular|Acueducto mesencefálico|Apertura mediana del cuarto ventrículo|Apertura lateral del cuarto ventrículo|Cada foramen de Monro conduce al tercer ventrículo.
+¿Qué estructuras forman el núcleo lenticular?|Putamen y globo pálido|Caudado y putamen|Caudado y globo pálido|Tálamo y putamen|El putamen es lateral a los segmentos del globo pálido.
+¿Qué pedúnculo conduce la mayor parte de las fibras pontocerebelosas?|Cerebeloso medio|Cerebeloso superior|Cerebeloso inferior|Pedúnculo cerebral|Las fibras pontinas cruzan y entran en el cerebelo por el pedúnculo medio.
+¿Qué vaso lleva sangre desde el ventrículo derecho hacia la bifurcación pulmonar?|Tronco pulmonar|Aorta ascendente|Vena cava superior|Vena pulmonar superior derecha|La válvula pulmonar separa el ventrículo derecho del tronco pulmonar.
+¿Qué rama nace entre el tronco braquiocefálico y la subclavia izquierda en el patrón clásico?|Carótida común izquierda|Carótida común derecha|Subclavia derecha|Vertebral izquierda|La carótida común izquierda es la segunda rama habitual del arco.
+¿Qué vena acompaña a la rama interventricular anterior en el surco homónimo?|Cardíaca magna|Cardíaca media|Cardíaca menor|Oblicua de la aurícula izquierda|La vena cardíaca magna asciende con la rama interventricular anterior.
+¿Qué arteria suele originarse en el tronco celíaco y recorrer el borde superior del páncreas hacia la izquierda?|Esplénica|Gastroduodenal|Gástrica derecha|Mesentérica superior|La arteria esplénica sigue un trayecto tortuoso hacia el hilio esplénico.
+¿Qué unión origina la vena braquiocefálica derecha?|Yugular interna y subclavia derechas|Yugular externa y axilar derechas|Yugular interna y axilar derechas|Ácigos y subclavia derechas|El ángulo venoso se sitúa detrás de la articulación esternoclavicular.
+¿Qué cartílago forma un anillo completo inmediatamente inferior al tiroides?|Cricoides|Epiglotis|Aritenoides|Corniculado|El cricoides tiene un arco anterior y una lámina posterior.
+¿A qué lóbulo corresponde la língula?|Superior izquierdo|Inferior izquierdo|Medio derecho|Superior derecho|La língula pertenece al lóbulo superior del pulmón izquierdo.
+¿Qué segmento sigue directamente al píloro?|Porción superior del duodeno|Porción descendente del duodeno|Yeyuno proximal|Porción horizontal del duodeno|El bulbo corresponde al comienzo de la porción superior duodenal.
+¿Qué conductos forman el colédoco en el patrón habitual?|Hepático común y cístico|Hepáticos derecho e izquierdo|Pancreático principal y cístico|Hepático derecho y pancreático accesorio|La unión de ambos hepáticos forma antes el hepático común.
+¿Qué secuencia sigue la orina desde la papila renal?|Cáliz menor → cáliz mayor → pelvis renal|Cáliz mayor → cáliz menor → pelvis renal|Pelvis renal → cáliz menor → cáliz mayor|Cáliz menor → pelvis renal → cáliz mayor|Las papilas drenan en los cálices menores, que confluyen en mayores.
+Tras una fractura del cuello quirúrgico del húmero, ¿qué nervio debe evaluarse por pérdida sensitiva sobre el deltoides?|Axilar|Radial|Musculocutáneo|Mediano|El nervio axilar rodea el cuello quirúrgico junto con la arteria circunfleja humeral posterior.
+Tras romperse el tendón distal del bíceps, ¿qué movimiento contra resistencia se debilita especialmente con el codo a 90°?|Supinación|Pronación|Extensión del codo|Flexión de la muñeca|El bíceps transmite su fuerza a la tuberosidad del radio.
+Tras una lesión aislada del hemisferio cerebeloso derecho, ¿dónde se espera dismetría durante la prueba dedo-nariz?|Miembro superior derecho|Miembro superior izquierdo|Ambos miembros superiores por igual|Solo el miembro inferior izquierdo|Los signos hemisféricos cerebelosos suelen manifestarse en el mismo lado.
+Una inflamación de la vesícula biliar irrita el diafragma derecho. ¿Qué nervio conduce el componente referido al hombro?|Frénico derecho|Vago derecho|Esplácnico menor derecho|Subcostal derecho|Las aferencias frénicas comparten segmentos cervicales con la región del hombro.
+¿Qué espacio acumula líquido a presión en el taponamiento cardíaco?|Cavidad pericárdica|Espacio pleural izquierdo|Espacio pleural derecho|Mediastino posterior|La presión intrapericárdica limita el llenado diastólico.`
+ rows.split('\n').forEach((row,index)=>{
+  const [stem,key,a,b,c,why]=row.split('|'),m=Math.floor(index/5),j=index%5
+  const q=['Integración',modules[m][0],stem,[key,a,b,c],why,null,3,null,modules[m][3].split('|')[j],'FR-HumanBody3D · Integración anatómica']
+  q.moduleId=m;q.context=modules[m][4][j]
+  course[index].reason=bank.length
+  bank.push(q);moduleBank[m].push(q)
+ })
 }

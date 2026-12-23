@@ -118,6 +118,7 @@ async function visitMicro(id,point,replay=false){
  $('#viewer').scrollIntoView({block:'nearest'})
 }
 registerMicroLessons()
+registerReasoning()
 const journeys=[[551,'Corazón'],[129,'Hueso'],[267,'Músculo'],[16,'Pulmón'],[61,'Neurona'],[249,'Nefrona'],[248,'Intestino'],[455,'Piel']]
 async function beginJourney(id){
  if(!premium())return plans()

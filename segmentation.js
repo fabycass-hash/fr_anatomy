@@ -36,7 +36,7 @@ const tissueAt=([x,y,z])=>masks[x+y*260+z*260*276]
 function chooseTissue(id,i){
  const canvas=$('#slice'+i),point=canvas.references.get(id)
  if(!point)return
- tracked=id
+ if(!selectCT(id))return
  jumpSection(point)
 }
 function labelPlane(canvas,i,a,b,c){
@@ -95,7 +95,7 @@ function trackFor(id){
 const isMuscleCT=id=>(id>=80&&id<=89)||id>=126
 function followCT(id){
  scan.labels=true
- tracked=id
+ if(!selectCT(id))return
  if(!id)return renderSections()
  const axis=planes[Math.max(0,scan.plane)][3]
  const points=trackFor(id)[axis]
@@ -168,12 +168,23 @@ function overlayNames(canvas,ctx,a,b){
 }
 
 // Pins survive a change of tracking target, plane or slice.
+let multiCT=false
+function selectCT(id){
+ if(multiCT&&id&&!comparison.has(id)){
+  const color=pinColors.find(rgb=>![...comparison.values()].includes(rgb))
+  if(!color){toast('Quita una de las seis marcas para añadir otra.');return false}
+  comparison.set(id,color)
+ }
+ tracked=id
+ return true
+}
 const comparison=new Map()
 const pinColors=[[40,222,211],[245,110,172],[146,162,255],[137,226,85],[255,136,70],[210,130,255]]
 function pinTissue(id){
  if(!id)return
- if(comparison.has(id))comparison.delete(id)
- else {
+ if(comparison.delete(id)){
+  if(tracked===id)tracked=0
+ }else{
   const color=pinColors.find(rgb=>![...comparison.values()].includes(rgb))
   if(!color)return toast('Quita una de las seis marcas para añadir otra.')
   comparison.set(id,color)
@@ -182,6 +193,8 @@ function pinTissue(id){
 }
 function compareControls(){
  const panel=$('#ctCompare')
- panel.innerHTML=(tracked&&!comparison.has(tracked)?btn('+ Fijar '+esc(tissueNames[tracked]),'pinTissue(tracked)','soft'):'')+
+ panel.innerHTML='<button aria-pressed="'+multiCT+'" class="'+(multiCT?'primary':'soft')+'" onclick="multiCT=!multiCT;if(multiCT)selectCT(tracked);renderSections()">Selección múltiple · '+(multiCT?'activa':'inactiva')+'</button>'+
+ (comparison.size?btn('Limpiar marcas ('+comparison.size+'/6)','comparison.clear();tracked=0;renderSections()','soft'):'')+
+ (tracked&&!comparison.has(tracked)?btn('+ Fijar '+esc(tissueNames[tracked]),'pinTissue(tracked)','soft'):'')+
  [...comparison].map(([id,rgb])=>'<span>'+btn('<b style="background:rgb('+rgb+')"></b> '+esc(tissueNames[id]),'followCT('+id+')','soft')+'<button aria-label="Quitar '+esc(tissueNames[id])+'" onclick="pinTissue('+id+')">×</button></span>').join('')
 }

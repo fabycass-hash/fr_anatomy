@@ -48,3 +48,22 @@ function routeLinks(zoneIndex,ids){
  const z=zoneSets[zoneIndex]
  return z?.route&&z.s==='ner'?studyLinks.filter(([a,b])=>ids.includes(a)&&ids.includes(b)):[]
 }
+
+// Directed teaching relationships. No synthetic vessels between nodal groups.
+for(const side of ['D','I']){
+ const group=code=>ANAT_DATA.parts.find(p=>p.id.startsWith('ZA'+code+'_')&&p.sd===side).c
+ for(const [region,chains] of [
+  ['axilar', [['Desde el miembro superior',82,79,80,81],['Desde la pared anterior y la mama',77,80,81],['Desde la región escapular',78,80,81]]],
+  ['inguinal', [['Desde la región poplítea',97,96,95],['Desde el territorio superficial medial',94,95]]]
+ ]){
+  const paths=chains.map(([title,...codes])=>[title,...codes.map(group)])
+  zoneSets.push({s:'lin',name:'Drenaje '+region+' · lado '+(side==='D'?'derecho':'izquierdo'),side,route:true,paths,ids:[...new Set(paths.flatMap(path=>path.slice(1)))]})
+ }
+}
+for(const z of zoneSets.filter(z=>z.route&&z.ids.includes(981))){
+ z.paths=[
+  ['Fascículo lateral · C5–C7',977,978,979,divisions[0],divisions[2],561,558],
+  ['Fascículo medial · C8–T1',977,980,divisions[4],559,558],
+  ['Fascículo posterior · C5–T1',977,978,979,980,divisions[1],divisions[3],divisions[5],981,562,560]
+ ]
+}

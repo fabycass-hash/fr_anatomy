@@ -137,9 +137,49 @@ function atomCloud(T,root,key){
 function DNAViewer({T,root},render){
  const dna=atomCloud(T,root,'dna')
  $('#microControls').innerHTML='<strong>ADN B · 1BNA</strong> <button id="bonds">Ver enlaces</button><p>12 pares de bases · Toca dos átomos para medir la distancia entre sus centros.</p><div id="residue">Carbono en dos tonos por cadena · N azul · O rojo · P naranja</div><small>Enlaces covalentes estimados por distancia. Se omiten hidrógenos y órdenes de enlace.</small>'
+ // Residue numbering is specific to the antiparallel 1BNA dodecamer.
+ const {rows,scale}=atomicModels.dna
+ const bases=new Map()
+ for(const [,res,n,name,x,y,z] of rows){
+  if(!bases.has(+n))bases.set(+n,{res:res[1]})
+  bases.get(+n)[name]=new T.Vector3(x,y,z)
+ }
+ const pairs=document.createElement('select')
+ pairs.setAttribute('aria-label','Enfocar par de bases')
+ pairs.add(new Option('Enfocar par de bases…',''))
+ const contacts=[],centres=[]
+ for(let i=1;i<=12;i++){
+  const a=bases.get(i),b=bases.get(25-i)
+  const [pur,pyr]=['A','G'].includes(a.res)?[a,b]:[b,a]
+  const sites=pur.res==='G'?[['O6','N4'],['N1','N3'],['N2','O2']]:[['N6','O4'],['N1','N3']]
+  const distances=[]
+  for(const [left,right] of sites){
+   const start=pur[left],end=pyr[right]
+   const d=start.distanceTo(end)/scale
+   distances.push(d.toFixed(2))
+   if(d>=2.4&&d<=3.6)contacts.push(start,end)
+  }
+  centres[i]=pur.N1.clone().lerp(pyr.N3,.5)
+  pairs.add(new Option(a.res+i+' · '+b.res+(25-i),i))
+  pairs.lastChild.dataset.lengths=distances.join(' / ')
+ }
+ const guides=new T.LineSegments(new T.BufferGeometry().setFromPoints(contacts),new T.LineDashedMaterial({color:0x5bfff1,dashSize:scale*.28,gapSize:scale*.17}))
+ guides.computeLineDistances()
+ guides.raycast=()=>{}
+ guides.visible=false
+ root.add(guides)
+ $('#microControls').append(pairs)
+ pairs.onchange=()=>{
+  if(!pairs.value)return
+  if(!sticks)$('#bonds').click()
+  const opt=pairs.selectedOptions[0]
+  $('#residue').textContent=opt.text+' · Distancias entre donantes y aceptores en Å · '+opt.dataset.lengths
+  window.focusAtom(centres[pairs.value],scale*19)
+ }
+ $('#microControls small').textContent+=' Las líneas turquesa indican posibles puentes de hidrógeno entre bases complementarias (2,4 a 3,6 Å).'
  let sticks=false
  $('#bonds').onclick=e=>{
-  sticks=!sticks;dna.mode(true,sticks)
+  sticks=!sticks;guides.visible=sticks;dna.mode(true,sticks)
   e.target.textContent=sticks?'Ver volumen':'Ver enlaces'
   render()
  }

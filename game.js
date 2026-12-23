@@ -23,22 +23,24 @@ function lesson(m,k){
  if(!allowed(m,m+'-'+k))return toast('Completa la etapa anterior.')
  if(m===8)return pathLesson(m,m+'-'+k)
  const l=Math.floor(k/5),j=k%5,unit=m*5+j,mod=modules[m],ids=mod[4][j],title=mod[3].split('|')[j]
- const {quiz,clinical}=course[unit]
+ const {quiz,clinical,reason}=course[unit]
  const model=(type,id)=>({type,id,ids,m,unit})
  const deck=[]
  if(l<2){
   // Complementary targets across adjacent visual levels, including shared bones.
-  const targets=ids.filter((_,i)=>(i+j)%2===l)
+  const order=u.lessonOrders??={}
+  const cycle=order[unit]??=shuffle(ids)
+  const targets=cycle.filter((_,i)=>i%2===l)
   deck.push(...shuffle(targets).map(id=>model(l?'name':'touch',id)))
-  const other=ids.find(id=>!targets.includes(id))
-  if(deck.length<3)deck.push(model('flash',other))
+  const other=cycle.filter(id=>!targets.includes(id)).at(-1)
+  if(deck.length<2)deck.push(model('flash',other))
  }
  if(l===2){
-  const pairIds=shuffle(ids)
-  deck.push({...model('pairs',pairIds[0]),ids:pairIds},qTask(bank[quiz[0]]),model('name',ids.find(i=>i!==bank[quiz[0]].target&&i!==pairIds[0])))
+  const pairIds=shuffle(ids.filter(i=>i!==bank[quiz[0]].target))
+  deck.push({...model('pairs',pairIds[0]),ids:pairIds},qTask(bank[quiz[0]]),model('name',pairIds.at(-1)))
  }
  if(l===3){
-  deck.push(qTask(bank[clinical]))
+  deck.push(qTask(bank[clinical]),qTask(bank[reason]))
   const related=shuffle(ids.filter(i=>i!==bank[clinical].target))
   deck.push(model('flash',related[0]),model('touch',related[1]))
  }
@@ -69,7 +71,12 @@ function practice(i){
   return {type:'pairs',ids,id:ids[0],unit}
  }))
  const groups=systems.map(s=>concepts.flatMap((c,j)=>c.s===s.k&&!['teg','rep'].includes(c.s)?[j]:[])).filter(a=>a.length>=4)
- const tasks=freshGroup('touch',groups.flat(),6).map(id=>({type:'touch',id,ids:[id,...shuffle(groups.find(a=>a.includes(id)).filter(v=>v!==id)).slice(0,3)]}))
+ const tasks=freshGroup('touch',groups.flat(),6).map(id=>{
+  const group=groups.find(a=>a.includes(id))
+  const near=group.filter(i=>i!==id&&concepts[i].g===concepts[id].g)
+  const ids=[id,...shuffle(near.length>=3?near:group.filter(i=>i!==id)).slice(0,8)]
+  return {type:'touch',id,ids}
+ })
  start('Toca la estructura',tasks)
 }
 function sprint(){start('Contrarreloj',pick(bank,10).map(q=>qTask(q)),{seconds:60})}
@@ -118,7 +125,8 @@ function taskView(){
   e.innerHTML='<h2>'+esc(t.loc?'Localiza · '+g.key:q[2])+'</h2>'+(t.loc?labFigure(q,g.options):visual(q))+buttons(t.loc?'ABCD'.split(''):g.options)
   if(q.target!=null){
    g.mark=q.target
-   g.view={female:q.target>=615&&q.target<=618,layers:unique(q.context.map(i=>concepts[i].s)),ids:q.context,angle:g.master?Math.random()*6:.12}
+   const context=q.unit!=null?studyScene(q.target,q.context,q.unit):q.context
+   g.view={female:q.target>=615&&q.target<=618,layers:unique(context.map(i=>concepts[i].s)),ids:context,angle:g.master?Math.random()*6:.12}
    e.querySelector('h2').insertAdjacentHTML('afterend','<div class="model stage" id="stage"></div>'+modelTools())
    drawBody($('#stage'),g.view)
   }
@@ -130,9 +138,9 @@ function taskView(){
   g.key=clinical?c[2]:item.n
   g.why=clinical?c[5]:item.d
   g.ref=clinical?'Caso didáctico · imagen anatómica de referencia':'BodyParts3D · '+item.g
-  const cue=t.unit!=null?cues[t.unit][t.ids.indexOf(id)]:''
-  const prompt=clinical?c[1]:t.type==='touch'?'Toca · '+item.n+(cue?' — '+cue:''):t.type==='flash'?'Recuerda su función y sus relaciones':'¿Qué estructura está resaltada?'+(cue?' · '+modules[t.m][3].split('|')[t.unit%5]:'')
-  const opts=clinical?c.slice(2,5):[id,...shuffle(ids.filter(x=>x!==id)).slice(0,ids.length>3?3:2)].map(nameOf)
+  const cue=t.unit!=null?modules[t.m][3].split('|')[t.unit%5]:''
+  const prompt=clinical?c[1]:t.type==='touch'?'Localiza en el modelo · '+item.n:t.type==='flash'?'Recuerda su función y sus relaciones':'¿Qué estructura está resaltada?'+(cue?' · '+modules[t.m][3].split('|')[t.unit%5]:'')
+  const opts=clinical?c.slice(2,5):[id,...shuffle(studyPeers(id,ids,t.unit)).slice(0,3)].map(nameOf)
   g.options=shuffle(opts)
   e.innerHTML='<h2>'+esc(prompt)+'</h2><div class="model stage" id="stage"></div>'+modelTools()+'<div id="below"></div>'
   const below=$('#below')
@@ -140,8 +148,8 @@ function taskView(){
    below.innerHTML='<h3>'+esc(item.n)+'</h3>'+btn('Girar tarjeta','flip()','primary wide')
    window.flip=()=>{below.innerHTML='<p>'+esc(item.d)+'</p>'+item.f.map(([a,b])=>'<p><b>'+esc(a)+'</b> · '+esc(b)+'</p>').join('')+'<div class="actions">'+btn('Repasar','grade(false)')+btn('Lo sabía','grade(true)','primary')+'</div>'}
   }else if(t.type!=='touch')below.innerHTML=buttons(g.options)
-  else below.innerHTML='<p>Gira y acerca el conjunto para tocar la pieza.</p>'+btn('Separar piezas','separate(this)','soft wide')
-  const context=clinical?unique([id,...modules[t.m][4][0].filter(a=>concepts[a].s===item.s)]):ids
+  else below.innerHTML='<p>Gira el modelo y amplía la región antes de seleccionar. En estructuras pares puedes tocar cualquiera de los dos lados.</p>'+(item.s==='esq'?'':btn('Separar piezas','separate(this)','soft wide'))
+  const context=clinical?studyScene(id,modules[t.m][4][0]):t.type==='flash'?ids:studyScene(id,ids,t.unit)
   g.view={layers:unique(context.map(i=>concepts[i].s)),ids:context,angle:g.master?1.2+Math.random()*4:.12,highlight:t.type==='touch'?null:id,hit:p=>{if(t.type==='touch')grade(p.c===id)}}
   g.mark=id
   drawBody($('#stage'),g.view)

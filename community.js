@@ -12,14 +12,18 @@ function login(){
   const keep=$('#remember').checked
   const list=accounts(),grant=lifetimeAccounts[hex(await crypto.subtle.digest('SHA-256',encode(n)))]
   const item=grant||list.find(x=>x.n===n)
-  if(n==='visitante'||create&&(item||n==='fr.castro'))return err('Alias reservado.')
+  if(['__proto__','constructor','prototype'].includes(n)&&create||n==='visitante'||create&&(item||n==='fr.castro'))return err('Alias reservado.')
   if(n==='fr.castro'){
    if(hex(await crypto.subtle.digest('SHA-256',encode(n+':'+password)))!==ownerHash)return err('Clave incorrecta.')
   }else{
    const salt=item?.salt||hex(crypto.getRandomValues(new Uint8Array(16)))
    const key=await crypto.subtle.importKey('raw',encode(password),'PBKDF2',false,['deriveBits'])
    const hash=hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:encode(salt),iterations:grant?310000:180000,hash:'SHA-256'},key,256))
-   if(create)write('accounts',[...list,{n,salt,hash}])
+   if(create){
+    const current=accounts()
+    if(current.some(a=>a.n===n))return err('Alias reservado.')
+    write('accounts',[...current,{n,salt,hash}])
+   }
    else if(!item||hash!==item.hash)return err('Verifica tu usuario y clave.')
   }
   if(keep&&window.PasswordCredential&&navigator.credentials?.store){
@@ -52,13 +56,15 @@ function profile(){
  ${row('Cambiar plan de estudio','onboarding()')+row('Cuenta y acceso','login()')+row('Planes','plans()')+row('Descargar para uso sin conexión','downloadLayers(systems.map(s=>s.k))','download')}
  ${cloud.url?row(connection?"Desvincular":"Sincronizar progreso","connectCloud()"):""}${admin()?row('Administración','manage()'):''}</div>
  <h3>Privacidad y fuentes</h3><p>Tu alias, verificador de clave, preferencias, informes y progreso quedan en este navegador. Los perfiles locales comparten clasificaciones, clases y retos. Quien controle el dispositivo puede consultar o modificar estos datos. Evita información personal. Borrar los datos del sitio elimina los registros. El alojamiento recibe las solicitudes de archivos. No hay rastreo publicitario.</p>
+ <p><a href="privacy.html">Política de privacidad y eliminación</a> · <a href="terms.html">Términos de uso</a></p>
+ ${alias==='visitante'?'':btn('Eliminar cuenta local','confirmRemoval()','soft wide')}
  <small>Fabian R. Castro · BodyParts3D © DBCLS y niuxito/human-body · <a href="CREDITS.txt">Fuentes y licencias</a>. Material de estudio sujeto a revisión, sin validez diagnóstica.</small>`,'home()',4)
 }
 const members=()=>['fr.castro',...accounts().map(a=>a.n)]
 const shared=k=>read(k,[])
 function report(){
  const note=prompt('Describe el problema sin incluir datos personales.')
- if(note){write('reports',[...shared('reports'),{key:keyOf(game.task),note:note.slice(0,400),answer:game.key}]);toast('Guardado para revisión local.')}
+ if(note){write('reports',[...shared('reports'),{owner:alias,key:keyOf(game.task),note:note.slice(0,400),answer:game.key}]);toast('Guardado para revisión local.')}
 }
 function manage(){
  if(!admin())return
@@ -95,10 +101,23 @@ function challenge(i){
  write('duels',ds);playDuel(ds.length-1)
 }
 function playDuel(i){
- const d=shared('duels')[i]
- if(d.players.includes(alias)&&!Object.hasOwn(d.scores,alias))start('Duelo',d.tasks,{seconds:60,duel:i+1})
+ const list=shared('duels'),d=list[i]
+ if(d?.players.includes(alias)&&!Object.hasOwn(d.scores,alias))start('Duelo',d.tasks,{seconds:60,duel:i+1,recordKey:recordId('duels',list,i)})
 }
-function recordDuel(g){const ds=shared('duels');ds[g.duel-1].scores[alias]=g.hits;write('duels',ds)}
+function recordDuel(g){recordSharedScore('duels',g.duel,g,g.hits)}
+function recordSharedScore(key,index,g,value){
+ const records=shared(key),item=records[index-1]
+ if(!item?.players.includes(alias)||item.key!==g.recordKey)return
+ item.scores[alias]=value
+ write(key,records)
+}
+function recordId(key,items,i){
+ if(!items[i].key){
+  items[i].key=hex(crypto.getRandomValues(new Uint8Array(16)))
+  write(key,items)
+ }
+ return items[i].key
+}
 function assign(){
  if(!teacher())return
  popup('Nueva clase',`<input placeholder="Nombre de clase" id="course"><select id="subject">${modules.map(m=>'<option>'+m[0]+'</option>').join('')}</select><p>Selecciona estudiantes</p>${members().filter(n=>n!==alias).map(n=>'<label><input style="width:auto" type="checkbox" value="'+esc(n)+'"> '+esc(n)+'</label>').join('<br>')}${btn('Asignar 10 preguntas','createTask()','primary wide')}`)
@@ -109,5 +128,46 @@ function createTask(){
  if(!teacher()||!players.length||!title)return
  write('tasks',[...shared('tasks'),{players,title:title+' · '+modules[i][0],owner:alias,scores:{},tasks:pick(moduleBank[i],10).map(q=>qTask(q))}]);social()
 }
-function playAssignment(i){const d=shared('tasks')[i];if(d.players.includes(alias))start(d.title,d.tasks,{assignment:i+1})}
-function submitTask(g){const ds=shared('tasks');ds[g.assignment-1].scores[alias]=g.hits+'/'+g.tasks.length;write('tasks',ds)}
+function playAssignment(i){const list=shared('tasks'),d=list[i];if(d?.players.includes(alias))start(d.title,d.tasks,{assignment:i+1,recordKey:recordId('tasks',list,i)})}
+function submitTask(g){recordSharedScore('tasks',g.assignment,g,g.hits+'/'+g.tasks.length)}
+
+function confirmRemoval(){
+ if(alias==='visitante')return
+ const name=alias
+ popup('Eliminar cuenta local',`<p>Se borrarán tu perfil, progreso, clases creadas, duelos y reportes asociados en este dispositivo. Esta acción es irreversible. Las licencias permanentes y las claves del gestor de contraseñas se conservan.</p>
+ <label>Escribe <strong>${esc(name)}</strong> para confirmar<input id="deleteAlias" autocomplete="off" autocapitalize="none"></label>
+ <button id="deleteNow" class="primary wide" disabled>Eliminar definitivamente</button>`)
+ const input=$('#deleteAlias'),button=$('#deleteNow')
+ input.oninput=()=>button.disabled=input.value!==name
+ button.onclick=()=>{
+  if(input.value!==name||alias!==name)return
+  const others=list=>list.filter(n=>n!==name)
+  const tasks=shared('tasks').filter(t=>t.owner!==name)
+  for(const t of tasks){t.players=others(t.players);delete t.scores[name]}
+  write('tasks',tasks)
+  write('duels',shared('duels').filter(d=>!d.players.includes(name)))
+  write('reports',shared('reports').filter(r=>r.owner!==name))
+  write('teachers',others(shared('teachers')))
+  for(const key of Object.keys(localStorage)){
+   if(!key.startsWith('fra:p:')||key==='fra:p:'+name)continue
+   const p=read(key.slice(4))
+   if(p.friends?.includes(name)){p.friends=others(p.friends);write(key.slice(4),p)}
+  }
+  write('accounts',accounts().filter(a=>a.n!==name))
+  if(read('rememberUser','')===name)localStorage.removeItem('fra:rememberUser')
+  if(read('rememberSession',null)?.n===name)localStorage.removeItem('fra:rememberSession')
+  localStorage.removeItem('fra:p:'+name)
+  write('removed',{name,at:Date.now()})
+  localStorage.removeItem('fra:removed')
+  leaveDeletedAccount()
+ }
+}
+function leaveDeletedAccount(){
+ sessionStorage.removeItem('frAlias')
+ sessionStorage.removeItem('frPro')
+ navigator.credentials?.preventSilentAccess?.().catch(()=>{})
+ location.reload()
+}
+window.addEventListener('storage',e=>{
+ if(e.key==='fra:removed'&&e.newValue&&JSON.parse(e.newValue).name===alias)leaveDeletedAccount()
+})
