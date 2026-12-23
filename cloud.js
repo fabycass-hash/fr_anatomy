@@ -4,6 +4,7 @@ async function downloadLayers(keys,volume=false){
  if(!premium()&&(all||volume))return plans()
  if(all){keys=unique([...filesFor(keys),...organFiles,'gyn','fem','Regions']);volume=true}
  else keys=unique([...filesFor(keys),...keys])
+ if(keys.includes('fem'))keys.push('SkinPreview','Mammary','Orbit')
 
  if(keys.includes('esq'))keys=unique([...keys,'Osteology'])
  if(keys.includes('mus'))keys=unique([...keys,'Myology'])

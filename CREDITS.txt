@@ -106,3 +106,13 @@ https://github.com/LluisV/Z-Anatomy/tree/main/Resources
 SkeletalSystem100.fbx, VisceralSystem100.fbx, MuscularSystem100.fbx y Translations0.txt. Adaptación de etiquetas, selección de mallas y conversión a glTF por FR-HumanBody3D. Material adaptado bajo CC BY-SA 4.0.
 https://creativecommons.org/licenses/by-sa/4.0/
 Los puntos de origen corresponden a extremos de líneas de rotulación. Las regiones manuales y los contactos estimados están identificados en la interfaz. La escala y las mediciones en milímetros describen las mallas en su sistema de coordenadas. Los modelos proceden de individuos, estudios y alineaciones diferentes y no tienen calibración clínica conjunta.
+
+Edición 14
+Z-Anatomy, fuentes Regions of human body, Visceral System y Nervous System. Relieves auriculares, nervios y paladar blando, transformados al marco de referencia del atlas. Véanse el crédito y la licencia de Z-Anatomy anteriores. Los relieves auriculares son parches de superficie.
+Vista general de piel femenina simplificada del modelo VH_F_skin de HRA. El sistema tegumentario por separado y el aislamiento conservan la malla original.
+Actina 1ATN. Envolvente de van der Waals aproximada sobre la unión de esferas de átomos pesados, malla de 0,91 Å. La traza y los átomos usan el mismo sistema de coordenadas. Subdominios según la partición convencional de actina, Kabsch et al., Nature 347, 37–44 (1990), doi:10.1038/347037a0.
+Miosina 1MYS. El archivo usado contiene solo carbonos alfa. La representación externa es una aproximación gaussiana.
+Acetilcolina, PubChem CID 187. Conformación calculada con RDKit ETKDG y MMFF94. No representa la unión a un receptor.
+O₂ y CO₂. Geometría idealizada de moléculas aisladas, longitudes aproximadas según NIST CCCBDB. Las dimensiones moleculares y celulares se normalizan de forma independiente.
+Órbitas · músculos extraoculares y trócleas a partir de Z-Anatomy, reubicados en el marco del cuerpo común. La alineación entre la piel HRA y el conjunto BodyParts3D es aproximada.
+Mama · regiones cutáneas orientativas derivadas de VH_F_skin, papila y árbol glandular esquemáticos. El vello se indica como región de distribución variable. No son límites histológicos ni trayectos medidos.

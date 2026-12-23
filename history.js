@@ -88,7 +88,7 @@ function applyView(){
 function sideParts(i){return parts.filter(p=>p.c===i&&(p.sd==='I'||p.sd==='D'))}
 function askHide(i){
  if(hiddenStructures.includes(i))return mask([i])
- const pair=sideParts(i)
+ const pair=sideParts(i).filter(zoneAllows)
  if(!pair.some(p=>p.sd==='D')||!pair.some(p=>p.sd==='I'))return mask([i])
  const chosen=pair.find(p=>p.id===selectedMesh)?.sd
  const options=['D','I'].sort(a=>a===chosen?-1:1).map(sd=>{
