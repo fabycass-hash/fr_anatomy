@@ -70,9 +70,19 @@ function tissueFeedback(){
 
 // For each occupied plane pick an actual voxel closest to the class centroid.
 // Disconnected segments stay disconnected: never interpolate an unlabelled slice.
-let currentTrack
+const pathsCT=new Map()
+let sharedSlices=false
+function commonSlices(path,axis){
+ if(!sharedSlices||comparison.size<2)return path
+ for(const id of comparison.keys()){
+  if(id===tracked)continue
+  const slices=new Set(trackFor(id)[axis].map(p=>p[axis]))
+  path=path.filter(p=>slices.has(p[axis]))
+ }
+ return path
+}
 function trackFor(id){
- if(currentTrack?.id===id)return currentTrack.paths
+ if(pathsCT.has(id))return pathsCT.get(id)
  const paths=extent.map(n=>Array.from({length:n},()=>({n:0,sum:[0,0,0],distance:Infinity})))
  for(let pass=0;pass<2;pass++){
   for(let j=masks.indexOf(id);j>=0;j=masks.indexOf(id,j+1)){
@@ -89,7 +99,9 @@ function trackFor(id){
    }
   }
  }
- currentTrack={id,paths:paths.map(rows=>rows.filter(r=>r.n).map(r=>r.point))}
+ const currentTrack={paths:paths.map(rows=>rows.filter(r=>r.n).map(r=>r.point))}
+ if(pathsCT.size>=12)pathsCT.delete(pathsCT.keys().next().value)
+ pathsCT.set(id,currentTrack.paths)
  return currentTrack.paths
 }
 const isMuscleCT=id=>(id>=80&&id<=89)||id>=126
@@ -98,13 +110,14 @@ function followCT(id){
  if(!selectCT(id))return
  if(!id)return renderSections()
  const axis=planes[Math.max(0,scan.plane)][3]
- const points=trackFor(id)[axis]
+ const points=commonSlices(trackFor(id)[axis],axis)
+ if(!points.length)return renderSections()
  jumpSection(points[Math.floor(points.length/2)].slice())
 }
 function trackControls(){
  const host=$('#follow')
  host.hidden=false
- const axis=planes[Math.max(0,scan.plane)][3],path=tracked?trackFor(tracked)[axis]:[]
+ const axis=planes[Math.max(0,scan.plane)][3],path=tracked?commonSlices(trackFor(tracked)[axis],axis):[]
  const near=path.reduce((best,p,i)=>Math.abs(p[axis]-scan.p[axis])<Math.abs(path[best][axis]-scan.p[axis])?i:best,0)
  const goto=i=>jumpSection(path[i].slice())
  if(!host.childElementCount){
@@ -115,7 +128,7 @@ function trackControls(){
  menu.value=tracked
  menu.onchange=()=>followCT(Number(menu.value))
  bar.hidden=!path.length
- caption.textContent=''
+ caption.textContent=tracked&&sharedSlices&&comparison.size>1&&!path.length?'Sin cortes comunes en este plano. Cambia de plano o desactiva el filtro.':''
  if(!path.length)return
  const [prev,slider,next]=bar.children
  slider.max=path.length-1;slider.value=near
@@ -130,14 +143,16 @@ function overlayNames(canvas,ctx,a,b){
  canvas.tags=[]
  if(!scan.labels)return
  const {x,y,dx,dy}=canvas.base
+ const pins=new Set(comparison.keys())
+ if(tracked)pins.add(tracked)
  const choices=[...canvas.references].map(([id,p])=>{
   const q=id===tracked&&tissueAt(scan.p)===tracked?scan.p:p
   return {id,u:x+(q[a]+.5)*dx,v:y+(q[b]+.5)*dy}
- }).filter(t=>t.u>0&&t.u<600&&t.v>0&&t.v<680)
+ }).filter(t=>(!pins.size||pins.has(t.id))&&t.u>0&&t.u<600&&t.v>0&&t.v<680)
  .sort((s,t)=>Number(t.id===tracked)-Number(s.id===tracked)||
   Number(isMuscleCT(t.id))-Number(isMuscleCT(s.id))||Math.abs(s.v-340)-Math.abs(t.v-340))
  // Keep text in two margins and order by anchor to limit line crossings.
- const tags=choices.slice(0,tracked?1:scan.leaders?6:4).sort((s,t)=>s.v-t.v)
+ const tags=choices.slice(0,pins.size|| (scan.leaders?6:4)).sort((s,t)=>s.v-t.v)
  const mid=Math.ceil(tags.length/2)
  const slots=[[0,34],[302,34],[0,79],[302,79],[0,603],[302,603],[0,558],[302,558]]
  for(const [row,group] of [tags.slice(0,mid),tags.slice(mid).reverse()].entries()){
@@ -153,14 +168,14 @@ function overlayNames(canvas,ctx,a,b){
  if(scan.leaders)for(const {id,u,v,l,top} of tags){
   ctx.beginPath();ctx.moveTo(l+149,top+20);ctx.lineTo(u,v)
   ctx.lineWidth=5;ctx.strokeStyle='#09111ed0';ctx.stroke()
-  ctx.lineWidth=2.2;ctx.strokeStyle=id===tracked?'#ffdf70':isMuscleCT(id)?'#ffaba2':'#dcf4ff';ctx.stroke()
+  ctx.lineWidth=2.2;ctx.strokeStyle=comparison.has(id)?'rgb('+comparison.get(id)+')':id===tracked?'#ffdf70':isMuscleCT(id)?'#ffaba2':'#dcf4ff';ctx.stroke()
   ctx.beginPath();ctx.arc(u,v,5,0,Math.PI*2);ctx.fillStyle=ctx.strokeStyle;ctx.fill()
  }
  ctx.font='bold 24px sans-serif';ctx.textAlign='center'
  for(const tag of tags){
   const {id,l,top,w}=tag
-  ctx.fillStyle=id===tracked?'#ffdf70':'#101b29f5';ctx.fillRect(l,top,w,40)
-  ctx.fillStyle=id===tracked?'#171717':isMuscleCT(id)?'#ffaba2':'#dcf4ff'
+  ctx.fillStyle=comparison.has(id)?'rgb('+comparison.get(id)+')':id===tracked?'#ffdf70':'#101b29f5';ctx.fillRect(l,top,w,40)
+  ctx.fillStyle=(comparison.has(id)||id===tracked)?'#171717':isMuscleCT(id)?'#ffaba2':'#dcf4ff'
   ctx.fillText(tissueNames[id],l+w/2,top+28,w-12)
   canvas.tags.push(tag)
  }
@@ -193,8 +208,14 @@ function pinTissue(id){
 }
 function compareControls(){
  const panel=$('#ctCompare')
- panel.innerHTML='<button aria-pressed="'+multiCT+'" class="'+(multiCT?'primary':'soft')+'" onclick="multiCT=!multiCT;if(multiCT)selectCT(tracked);renderSections()">Selección múltiple · '+(multiCT?'activa':'inactiva')+'</button>'+
+ panel.innerHTML=(comparison.size>=2?btn(sharedSlices?'Mostrar todos los cortes':'Solo cortes comunes','toggleCommonCT()',sharedSlices?'primary':'soft'):'')+'<button aria-pressed="'+multiCT+'" class="'+(multiCT?'primary':'soft')+'" onclick="multiCT=!multiCT;if(multiCT)selectCT(tracked);renderSections()">Selección múltiple · '+(multiCT?'activa':'inactiva')+'</button>'+
  (comparison.size?btn('Limpiar marcas ('+comparison.size+'/6)','comparison.clear();tracked=0;renderSections()','soft'):'')+
  (tracked&&!comparison.has(tracked)?btn('+ Fijar '+esc(tissueNames[tracked]),'pinTissue(tracked)','soft'):'')+
  [...comparison].map(([id,rgb])=>'<span>'+btn('<b style="background:rgb('+rgb+')"></b> '+esc(tissueNames[id]),'followCT('+id+')','soft')+'<button aria-label="Quitar '+esc(tissueNames[id])+'" onclick="pinTissue('+id+')">×</button></span>').join('')
+}
+
+function toggleCommonCT(){
+ sharedSlices=!sharedSlices
+ const id=comparison.has(tracked)?tracked:comparison.keys().next().value
+ followCT(id)
 }

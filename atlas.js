@@ -13,6 +13,10 @@ function basicAtlas(){
  drawBody($('#body3'),{layers,ids,hit:p=>previewBone(p.c)})
 }
 function previewBone(i){tint(i);$('#previewName').textContent=nameOf(i)}
+function enterAtlas(){
+ u.female=false
+ return atlas()
+}
 function atlas(layer,detail=null,region=null,mountOnly=false){
  if(!premium())return basicAtlas()
  if(!$('#viewer')){undoAtlas=[];redoAtlas=[];lastView=null;restoringView=null;wheelGroup=0}
@@ -21,7 +25,7 @@ function atlas(layer,detail=null,region=null,mountOnly=false){
  zone=region
  if(zone!=null)layers=zoneSets[zone].files||[zoneSets[zone].s]
  organ=detail
- hiddenStructures=organ===12?organGroups[12].ids.slice(26):[];splitView=false;alone=null;sidePart=null
+ hiddenStructures=zone===thyroidZone?[thyroidIds[2]]:organ===12?organGroups[12].ids.slice(26):[];splitView=false;alone=null;sidePart=null
  if(detail!=null){layers=organGroups[detail].layers;if(detail===12){u.female=true;save()}}
  else if(zone==null&&layers.some(k=>organFiles.includes(k)||['Visceral','skin'].includes(k)))layers=['esq']
  if(layer)layers=[layer]
@@ -94,6 +98,7 @@ function isolate(i,mesh=null){
  activeReparo=null
  const c=concepts[i]
  if(!canLayer(c.s))return plans()
+ if(i===1045)return openZone(thyroidZone)
  if(i===128)return openOrgan(0)
  if(c.s==='car'&&primaryVessels.get(c.n)!==i&&zone==null)i=primaryVessels.get(c.n)
  if(auricularRelief.includes(i)&&!visibleIds().includes(i))atlas(null,null,zoneSets.findIndex(z=>z.ids===auricularRelief&&z.side===(parts.find(p=>p.id===mesh)?.sd||'D')),true)
@@ -111,7 +116,7 @@ function isolate(i,mesh=null){
 function visibleIds(){
  if(zone!=null)return zoneSets[zone].ids
  if(organ!=null)return organGroups[organ].ids
- return concepts.flatMap((c,i)=>layers.includes(c.s)&&!auricularRelief.includes(i)&&(c.s!=='car'||primaryVessels.get(c.n)===i)&&![70,350,353,128].includes(i)&&(!['teg','rep'].includes(c.s)||i===432||c.g.startsWith('Visible Human Female')===!!u.female)?[i]:[])
+ return concepts.flatMap((c,i)=>layers.includes(c.s)&&!auricularRelief.includes(i)&&(c.s!=='car'||primaryVessels.get(c.n)===i)&&![70,350,353,128,1045,thyroidIds[2]].includes(i)&&!(i===1044&&layers.includes("uri"))&&(!['teg','rep'].includes(c.s)||i===432||c.g.startsWith('Visible Human Female')===!!u.female)?[i]:[])
 }
 function zoneAllows(p){
  const side=zoneSets[zone]?.side
@@ -177,6 +182,9 @@ function drawAtlas(preserve=false){
   const notes=links.map(([a,b])=>esc(nameOf(a))+' → '+esc(nameOf(b))).join(' · ')
   $('#cuts').insertAdjacentHTML('beforeend','<p>Discontinuidades del modelo en '+notes+'. Las líneas turquesas discontinuas orientan el seguimiento. No indican la trayectoria medida del nervio.</p>'+btn(showStudyLinks?'Ocultar guías':'Mostrar guías de continuidad','showStudyLinks=!showStudyLinks;drawAtlas(true)','soft'))
  }
+ if(zone===thyroidZone)$('#cuts').insertAdjacentHTML('beforeend',btn((hiddenStructures.includes(thyroidIds[2])?'Mostrar':'Ocultar')+' lóbulo piramidal · variante','mask(['+thyroidIds[2]+'])','soft'))
+ const capsules=zoneSets[zone]?.capsules
+ if(capsules?.length)$('#cuts').insertAdjacentHTML('beforeend',btn(capsules.every(i=>hiddenStructures.includes(i))?'Mostrar cápsula':'Retirar cápsula','mask(['+capsules+'])','soft'))
  if(zone===mammaryZone){
   const cover=breastPlanes.slice(0,2)
   $('#cuts').insertAdjacentHTML('beforeend','<div class="frag">'+btn(hiddenStructures.includes(cover[0])&&hiddenStructures.includes(cover[1])?'Cubrir glándula':'Exponer glándula','mask(['+cover+'])','primary')+'</div>')
@@ -282,7 +290,15 @@ function pickMesh(p,others=[],highlight=true){
  (boneGuide[piece]?'<select aria-label="Reparos" onchange="landmark(piece,Number(this.value),'+(p.sd==='I'?'&quot;I&quot;':'&quot;D&quot;')+')"><option disabled selected>Reparos y porciones…</option>'+boneGuide[piece].map(([name],j)=>'<option value="'+j+'">'+name+'</option>').join('')+'</select>':'')
 }
 function atlasCard(i){
- if(u.female&&i===544)return {...concepts[i],n:'Uretra femenina',d:'Trayecto corto desde el cuello vesical hacia el vestíbulo vaginal, anterior a la vagina.',f:[['Modelo','Trayecto orientativo de 39 mm desde el cuello vesical HRA. No es una segmentación del conducto.']]}
+ const card=baseAtlasCard(i)
+ const size=piece===i&&selectedMesh&&window.atlasBounds?.(selectedMesh)
+ if(!size)return card
+ const values=size.map(v=>v.toLocaleString('es-CL',{maximumFractionDigits:1})).join(' × ')
+ return {...card,f:[...card.f,['Dimensiones de la pieza',values+' mm · ancho × alto × profundidad en su posición original. La longitud de un trayecto curvo se mide por separado.']]}
+}
+function baseAtlasCard(i){
+ if(!u.female&&(i===544||i===1044))return {...concepts[1044],f:[['Longitud del eje','159,9 mm desde el cuello vesical hasta el meato del glande. Medida sobre la curva de este modelo adaptado de Z-Anatomy.']]}
+ if(u.female&&i===544)return {...concepts[i],n:'Uretra femenina',d:'Trayecto corto desde el cuello vesical hacia el vestíbulo vaginal, anterior a la vagina.',f:[['Modelo','Eje de 35,3 mm desde el cuello vesical. Reconstrucción didáctica. El meato no procede de una segmentación del vestíbulo.']]}
  if(u.female&&[68,467,18,348].includes(i))return {...concepts[i],f:[...concepts[i].f,['Adaptación','Referencia muscular ajustada al tórax femenino. No procede de una disección del mismo espécimen.']]}
  return concepts[i]
 }
