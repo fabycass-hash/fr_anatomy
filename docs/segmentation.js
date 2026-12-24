@@ -130,14 +130,16 @@ function overlayNames(canvas,ctx,a,b){
  canvas.tags=[]
  if(!scan.labels)return
  const {x,y,dx,dy}=canvas.base
+ const pins=new Set(comparison.keys())
+ if(tracked)pins.add(tracked)
  const choices=[...canvas.references].map(([id,p])=>{
   const q=id===tracked&&tissueAt(scan.p)===tracked?scan.p:p
   return {id,u:x+(q[a]+.5)*dx,v:y+(q[b]+.5)*dy}
- }).filter(t=>t.u>0&&t.u<600&&t.v>0&&t.v<680)
+ }).filter(t=>(!pins.size||pins.has(t.id))&&t.u>0&&t.u<600&&t.v>0&&t.v<680)
  .sort((s,t)=>Number(t.id===tracked)-Number(s.id===tracked)||
   Number(isMuscleCT(t.id))-Number(isMuscleCT(s.id))||Math.abs(s.v-340)-Math.abs(t.v-340))
  // Keep text in two margins and order by anchor to limit line crossings.
- const tags=choices.slice(0,tracked?1:scan.leaders?6:4).sort((s,t)=>s.v-t.v)
+ const tags=choices.slice(0,pins.size|| (scan.leaders?6:4)).sort((s,t)=>s.v-t.v)
  const mid=Math.ceil(tags.length/2)
  const slots=[[0,34],[302,34],[0,79],[302,79],[0,603],[302,603],[0,558],[302,558]]
  for(const [row,group] of [tags.slice(0,mid),tags.slice(mid).reverse()].entries()){
@@ -153,14 +155,14 @@ function overlayNames(canvas,ctx,a,b){
  if(scan.leaders)for(const {id,u,v,l,top} of tags){
   ctx.beginPath();ctx.moveTo(l+149,top+20);ctx.lineTo(u,v)
   ctx.lineWidth=5;ctx.strokeStyle='#09111ed0';ctx.stroke()
-  ctx.lineWidth=2.2;ctx.strokeStyle=id===tracked?'#ffdf70':isMuscleCT(id)?'#ffaba2':'#dcf4ff';ctx.stroke()
+  ctx.lineWidth=2.2;ctx.strokeStyle=comparison.has(id)?'rgb('+comparison.get(id)+')':id===tracked?'#ffdf70':isMuscleCT(id)?'#ffaba2':'#dcf4ff';ctx.stroke()
   ctx.beginPath();ctx.arc(u,v,5,0,Math.PI*2);ctx.fillStyle=ctx.strokeStyle;ctx.fill()
  }
  ctx.font='bold 24px sans-serif';ctx.textAlign='center'
  for(const tag of tags){
   const {id,l,top,w}=tag
-  ctx.fillStyle=id===tracked?'#ffdf70':'#101b29f5';ctx.fillRect(l,top,w,40)
-  ctx.fillStyle=id===tracked?'#171717':isMuscleCT(id)?'#ffaba2':'#dcf4ff'
+  ctx.fillStyle=comparison.has(id)?'rgb('+comparison.get(id)+')':id===tracked?'#ffdf70':'#101b29f5';ctx.fillRect(l,top,w,40)
+  ctx.fillStyle=(comparison.has(id)||id===tracked)?'#171717':isMuscleCT(id)?'#ffaba2':'#dcf4ff'
   ctx.fillText(tissueNames[id],l+w/2,top+28,w-12)
   canvas.tags.push(tag)
  }

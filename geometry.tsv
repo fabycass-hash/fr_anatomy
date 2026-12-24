@@ -294,6 +294,7 @@ ChestF.glb	FMA45874	mus	Músculo pectoral mayor — porción abdominal	D	891	128
 ChestF.glb	FMA45875	mus	Músculo pectoral mayor — porción abdominal	I	887	129.18	170.90	117.00
 ChestF.glb	FMA79979	mus	Músculo pectoral mayor — porción esternocostal	D	1665	184.17	176.02	133.36
 ChestF.glb	FMA79980	mus	Músculo pectoral mayor — porción esternocostal	I	1660	183.96	176.02	132.56
+Cricoid.glb	CRICOID	res	Cartílago cricoides		941	23.72	16.78	18.38
 Ducts_of_Pancreas.glb	Ducts_of_Pancreas:VH_F_hepatopancreatic_ampulla	Ducts_of_Pancreas	Ampolla hepatopancreática		364	8.07	7.21	4.03
 Ducts_of_Pancreas.glb	Ducts_of_Pancreas:VH_F_dorsal_pancreatic_duct	Ducts_of_Pancreas	Conducto pancreático dorsal		472	18.90	13.77	11.34
 Ducts_of_Pancreas.glb	Ducts_of_Pancreas:VH_F_common_bile_duct	Ducts_of_Pancreas	Colédoco		764	21.29	68.80	5.81
@@ -691,6 +692,39 @@ Intestine_Large.glb	Intestine_Large:VH_F_caecum	Intestine_Large	Ciego		463	53.78
 Intestine_Large.glb	Intestine_Large:VH_F_rectum	Intestine_Large	Recto		965	52.93	105.84	63.37
 Intestine_Large.glb	Intestine_Large:VH_F_sigmoid_colon	Intestine_Large	Colon sigmoide		1477	88.03	63.23	92.82
 Intestine_Large.glb	Intestine_Large:VH_F_splenic_flexure_of_colon	Intestine_Large	Flexura esplénica		828	64.86	74.49	72.11
+JointBones.glb	FMA52738	esq	Hueso temporal	D	7051	61.20	71.29	93.94
+JointBones.glb	FMA52739	esq	Hueso temporal	I	7051	61.20	71.29	93.94
+JointBones.glb	FMA52748	esq	Mandíbula		9388	100.74	78.89	79.86
+JointBones.glb	FMA13322	esq	Clavícula	D	777	139.54	34.59	100.20
+JointBones.glb	FMA13395	esq	Escápula (omóplato)	D	12665	110.14	156.70	111.22
+JointBones.glb	FMA13323	esq	Clavícula	I	777	139.54	34.59	100.20
+JointBones.glb	FMA13396	esq	Escápula (omóplato)	I	12665	110.14	156.70	111.22
+JointBones.glb	FMA23130	esq	Húmero	D	2143	101.62	304.24	51.06
+JointBones.glb	FMA24437	esq	Semilunar	D	1046	16.67	12.20	16.19
+JointBones.glb	FMA24435	esq	Escafoides	D	197	23.95	15.53	15.49
+JointBones.glb	FMA24439	esq	Piramidal	D	90	10.82	13.68	15.53
+JointBones.glb	FMA23464	esq	Radio	D	394	60.25	227.05	66.95
+JointBones.glb	FMA23467	esq	Cúbito (ulna)	D	454	51.08	244.71	81.16
+JointBones.glb	FMA23131	esq	Húmero	I	2143	101.62	304.24	51.06
+JointBones.glb	FMA24438	esq	Semilunar	I	1046	16.67	12.20	16.19
+JointBones.glb	FMA24436	esq	Escafoides	I	197	23.95	15.53	15.49
+JointBones.glb	FMA24440	esq	Piramidal	I	90	10.82	13.68	15.53
+JointBones.glb	FMA23465	esq	Radio	I	394	60.25	227.05	66.95
+JointBones.glb	FMA23468	esq	Cúbito (ulna)	I	454	51.08	244.71	81.16
+JointBones.glb	FMA16586	esq	Hueso coxal	D	1894	128.66	205.59	139.28
+JointBones.glb	FMA16587	esq	Hueso coxal	I	1894	128.66	205.59	139.28
+JointBones.glb	FMA24486	esq	Patela	D	140	42.11	39.20	22.18
+JointBones.glb	FMA24474	esq	Fémur	D	1899	113.68	435.35	76.16
+JointBones.glb	FMA24477	esq	Tibia	D	837	76.49	342.93	66.32
+JointBones.glb	FMA24480	esq	Peroné (fíbula)	D	634	35.32	347.27	32.10
+JointBones.glb	FMA24487	esq	Patela	I	140	42.11	39.20	22.18
+JointBones.glb	FMA24475	esq	Fémur	I	1899	113.68	435.35	76.16
+JointBones.glb	FMA24478	esq	Tibia	I	837	76.49	342.93	66.32
+JointBones.glb	FMA24481	esq	Peroné (fíbula)	I	634	35.32	347.27	32.10
+JointBones.glb	FMA24482	esq	Astrágalo (talus)	D	677	41.06	34.12	57.59
+JointBones.glb	FMA24497	esq	Calcáneo	D	726	46.35	48.96	73.80
+JointBones.glb	FMA24483	esq	Astrágalo (talus)	I	677	41.06	34.12	57.59
+JointBones.glb	FMA24498	esq	Calcáneo	I	726	46.35	48.96	73.80
 Kidney_L.glb	Kidney_L:VH_F_kidney_capsule_L	Kidney_L	Cápsula renal		5427	73.11	124.86	77.58
 Kidney_L.glb	Kidney_L:VH_F_hilum_of_kidney_L	Kidney_L	Hilio renal		3081	38.54	72.97	40.28
 Kidney_L.glb	Kidney_L:VH_F_renal_pyramid_L_a	Kidney_L	Pirámide renal A		1400	22.17	48.96	34.72
@@ -901,19 +935,19 @@ Lymph_Node.glb	Lymph_Node:Yao_blood_vasculature	Lymph_Node	Vasos sanguíneos gan
 Mammary.glb	AreolaD	teg	Areola mamaria	D	384	38.00	38.00	7.52
 Mammary.glb	PapillaD	teg	Papila mamaria (pezón)	D	384	8.00	8.00	4.34
 Mammary.glb	FatD	teg	Tejido adiposo mamario	D	2688	100.73	114.89	54.91
-Mammary.glb	LooseD	teg	Tejido conjuntivo retromamario	D	2688	100.73	114.89	36.60
-Mammary.glb	PectoralFasciaD	teg	Fascia pectoral profunda	D	2688	100.73	114.89	35.43
-Mammary.glb	SuperficialD	teg	Fascia superficial de la mama	D	2688	100.73	114.89	52.12
-Mammary.glb	DuctsD	teg	Conductos lactíferos	D	1040	66.86	60.39	31.71
-Mammary.glb	LobulesD	teg	Lobulillos de la glándula mamaria	D	26832	81.39	75.27	24.12
+Mammary.glb	LooseD	teg	Tejido conjuntivo retromamario	D	2688	100.73	114.89	36.72
+Mammary.glb	PectoralFasciaD	teg	Fascia pectoral profunda	D	2688	100.73	114.89	35.60
+Mammary.glb	SuperficialD	teg	Fascia superficial de la mama	D	2688	100.73	114.89	52.09
+Mammary.glb	DuctsD	teg	Conductos lactíferos	D	1040	66.86	60.38	31.71
+Mammary.glb	LobulesD	teg	Lobulillos de la glándula mamaria	D	26832	81.39	75.27	24.35
 Mammary.glb	AreolaI	teg	Areola mamaria	I	384	38.00	38.00	7.41
 Mammary.glb	PapillaI	teg	Papila mamaria (pezón)	I	384	8.00	8.00	4.38
 Mammary.glb	FatI	teg	Tejido adiposo mamario	I	2688	100.73	114.89	54.70
-Mammary.glb	LooseI	teg	Tejido conjuntivo retromamario	I	2688	100.73	114.89	36.27
-Mammary.glb	PectoralFasciaI	teg	Fascia pectoral profunda	I	2688	100.73	114.89	35.11
-Mammary.glb	SuperficialI	teg	Fascia superficial de la mama	I	2688	100.73	114.89	51.91
-Mammary.glb	DuctsI	teg	Conductos lactíferos	I	1040	66.97	68.52	33.04
-Mammary.glb	LobulesI	teg	Lobulillos de la glándula mamaria	I	26832	81.35	80.78	25.05
+Mammary.glb	LooseI	teg	Tejido conjuntivo retromamario	I	2688	100.73	114.89	36.70
+Mammary.glb	PectoralFasciaI	teg	Fascia pectoral profunda	I	2688	100.73	114.89	35.82
+Mammary.glb	SuperficialI	teg	Fascia superficial de la mama	I	2688	100.73	114.89	51.87
+Mammary.glb	DuctsI	teg	Conductos lactíferos	I	1040	66.98	68.52	33.05
+Mammary.glb	LobulesI	teg	Lobulillos de la glándula mamaria	I	26832	81.35	80.78	25.26
 Mammary.glb	PubisF	teg	Vello púbico femenino		759	84.00	59.00	31.03
 Muscles_Eye_L.glb	Muscles_Eye_L:VH_F_superior_oblique_extraocular_muscle_L	Muscles_Eye_L	Oblicuo superior		836	24.70	14.04	50.41
 Muscles_Eye_L.glb	Muscles_Eye_L:VH_F_lateral_rectus_extraocular_muscle_L	Muscles_Eye_L	Recto lateral		642	28.84	14.63	39.50
@@ -1697,6 +1731,56 @@ Nerv.glb	ZA136_0	ner	Tronco simpático	D	12684	19.69	355.45	66.18
 Nerv.glb	ZA136_1	ner	Tronco simpático	I	12684	19.69	355.45	66.18
 Nerv.glb	ZA137_0	ner	Ganglio espinal	D	882	10.66	445.95	59.52
 Nerv.glb	ZA137_1	ner	Ganglio espinal	I	882	10.66	445.95	59.52
+Nerve18.glb	Branch18_0D	ner	Nervio milohioideo	D	1800	24.49	41.41	34.49
+Nerve18.glb	Branch18_3D	ner	División posterior del nervio mandibular	D	468	13.66	30.28	5.32
+Nerve18.glb	Branch18_1D	ner	Nervio bucal de V3	D	1368	4.16	33.99	39.99
+Nerve18.glb	Branch18_2D	ner	División anterior del nervio mandibular	D	324	7.40	12.77	7.47
+Nerve18.glb	Branch18_0I	ner	Nervio milohioideo	I	1800	24.49	41.41	34.49
+Nerve18.glb	Branch18_3I	ner	División posterior del nervio mandibular	I	468	13.66	30.28	5.32
+Nerve18.glb	Branch18_1I	ner	Nervio bucal de V3	I	1368	4.16	33.99	39.99
+Nerve18.glb	Branch18_2I	ner	División anterior del nervio mandibular	I	324	7.40	12.77	7.47
+Nerve18.glb	Branch18_5D	ner	Nervio interóseo anterior	D	732	37.93	200.85	34.28
+Nerve18.glb	Branch18_6D	ner	Ramos musculares del mediano	D	624	19.76	54.55	22.30
+Nerve18.glb	Branch18_5I	ner	Nervio interóseo anterior	I	732	37.93	200.85	34.28
+Nerve18.glb	Branch18_6I	ner	Ramos musculares del mediano	I	624	19.76	54.55	22.30
+Nerve18.glb	Branch18_7D	ner	Nervio cutáneo lateral superior del brazo	D	1020	64.89	53.73	53.07
+Nerve18.glb	Branch18_8D	ner	Ramos musculares del axilar	D	588	32.63	20.61	20.99
+Nerve18.glb	Branch18_7I	ner	Nervio cutáneo lateral superior del brazo	I	1020	64.89	53.73	53.07
+Nerve18.glb	Branch18_8I	ner	Ramos musculares del axilar	I	588	32.63	20.61	20.99
+Nerve18.glb	Branch18_9D	ner	Nervio interóseo posterior	D	876	13.95	160.27	37.18
+Nerve18.glb	Branch18_10D	ner	Nervio cutáneo posterior del antebrazo	D	1308	15.45	221.16	48.22
+Nerve18.glb	Branch18_11D	ner	Nervio cutáneo lateral inferior del brazo	D	300	29.30	45.54	21.48
+Nerve18.glb	Branch18_12D	ner	Ramos musculares del radial	D	1356	60.43	64.28	38.99
+Nerve18.glb	Branch18_9I	ner	Nervio interóseo posterior	I	876	13.95	160.27	37.18
+Nerve18.glb	Branch18_10I	ner	Nervio cutáneo posterior del antebrazo	I	1308	15.45	221.16	48.22
+Nerve18.glb	Branch18_11I	ner	Nervio cutáneo lateral inferior del brazo	I	300	29.30	45.54	21.48
+Nerve18.glb	Branch18_12I	ner	Ramos musculares del radial	I	1356	60.43	64.28	38.99
+Nerve18.glb	Branch18_13D	ner	Ramo palmar del nervio ulnar	D	588	48.91	121.41	47.76
+Nerve18.glb	Branch18_14D	ner	Ramos musculares del nervio ulnar	D	312	30.64	51.63	24.87
+Nerve18.glb	Branch18_13I	ner	Ramo palmar del nervio ulnar	I	588	48.91	121.41	47.76
+Nerve18.glb	Branch18_14I	ner	Ramos musculares del nervio ulnar	I	312	30.64	51.63	24.87
+Nerve18.glb	Branch18_15D	ner	Nervio cutáneo medial del brazo	D	876	69.69	194.75	49.00
+Nerve18.glb	Branch18_15I	ner	Nervio cutáneo medial del brazo	I	876	69.69	194.75	49.00
+Nerve18.glb	Branch18_16D	ner	Nervio subclavio	D	444	12.67	54.99	41.08
+Nerve18.glb	Branch18_16I	ner	Nervio subclavio	I	444	12.67	54.99	41.08
+Nerve18.glb	Branch18_4D	ner	Nervios intercostales	D	25908	122.10	434.70	190.67
+Nerve18.glb	Branch18_4I	ner	Nervios intercostales	I	25908	122.10	434.70	190.67
+Nerve18.glb	Branch18_17D	ner	Ramos cutáneos anteriores del nervio femoral	D	732	13.66	345.84	17.62
+Nerve18.glb	Branch18_17I	ner	Ramos cutáneos anteriores del nervio femoral	I	732	13.66	345.84	17.62
+Nerve18.glb	Branch18_18D	ner	Ramo posterior del obturador	D	588	16.24	152.28	11.83
+Nerve18.glb	Branch18_19D	ner	Ramo anterior del obturador	D	876	26.70	291.72	51.90
+Nerve18.glb	Branch18_18I	ner	Ramo posterior del obturador	I	588	16.24	152.28	11.83
+Nerve18.glb	Branch18_19I	ner	Ramo anterior del obturador	I	876	26.70	291.72	51.90
+Nerve18.glb	Branch18_20D	ner	Ramo femoral del genitofemoral	D	1320	20.66	208.07	34.39
+Nerve18.glb	Branch18_20I	ner	Ramo femoral del genitofemoral	I	1320	20.66	208.07	34.39
+Nerve18.glb	Branch18_21D	ner	Ramo comunicante sural del fibular común	D	588	35.34	42.41	46.15
+Nerve18.glb	Branch18_22D	ner	Ramos musculares del fibular profundo	D	444	21.52	28.32	3.86
+Nerve18.glb	Branch18_21I	ner	Ramo comunicante sural del fibular común	I	588	35.34	42.41	46.15
+Nerve18.glb	Branch18_22I	ner	Ramos musculares del fibular profundo	I	444	21.52	28.32	3.86
+Nerve18.glb	Branch18_23D	ner	Nervio del piriforme	D	744	51.28	41.97	22.93
+Nerve18.glb	Branch18_23I	ner	Nervio del piriforme	I	744	51.28	41.97	22.93
+Nerve18.glb	Branch18_24D	ner	Nervio del cuadrado femoral	D	2208	68.45	188.23	36.90
+Nerve18.glb	Branch18_24I	ner	Nervio del cuadrado femoral	I	2208	68.45	188.23	36.90
 Nerves_of_Eye_L.glb	Nerves_of_Eye_L:VH_F_left_optic_nerve	Nerves_of_Eye_L	Nervio óptico		2388	35.74	8.67	41.04
 Nerves_of_Eye_L.glb	Nerves_of_Eye_L:VH_F_dura_mater_left	Nerves_of_Eye_L	Duramadre		4794	35.78	8.85	41.17
 Orbit.glb	Orbit132I	vision	Músculo recto lateral	I	802	25.78	15.76	38.78
@@ -1825,6 +1909,10 @@ Plexus.glb	Anterior2D	ner	División anterior del tronco inferior	D	300	18.92	18.
 Plexus.glb	Posterior2D	ner	División posterior del tronco inferior	D	156	27.35	17.68	4.24
 Plexus.glb	Anterior2I	ner	División anterior del tronco inferior	I	300	18.92	18.69	8.35
 Plexus.glb	Posterior2I	ner	División posterior del tronco inferior	I	156	27.35	17.68	4.24
+Plexus18.glb	Posterior2D	ner	División posterior del tronco inferior	D	156	18.27	17.97	11.58
+Plexus18.glb	FR9	ner	Nervio axilar	D	588	41.46	28.38	14.97
+Plexus18.glb	Posterior2I	ner	División posterior del tronco inferior	I	156	18.27	17.97	11.58
+Plexus18.glb	FR10	ner	Nervio axilar	I	588	41.46	28.38	14.97
 Regions.glb	ZA167_0	skin	Región frontal	D	278	67.83	111.16	69.62
 Regions.glb	ZA167_1	skin	Región frontal	I	278	67.83	111.16	69.62
 Regions.glb	ZA169_0	skin	Región occipital	D	174	68.62	87.29	71.28
@@ -1989,8 +2077,26 @@ Spleen.glb	Spleen:VH_F_diaphragmatic_surface_of_spleen	Spleen	Superficie diafrag
 Spleen.glb	Spleen:VH_F_colic_surface_of_spleen	Spleen	Superficie cólica		83	16.55	17.88	9.39
 Spleen.glb	Spleen:VH_F_hilum_of_spleen	Spleen	Hilio esplénico		816	52.46	62.43	37.85
 Spleen.glb	Spleen:VH_F_renal_surface_of_spleen	Spleen	Superficie renal		453	70.78	53.59	44.81
+ThighM.glb	ZA122_0	ner	Cutáneo femoral lateral	D	2340	105.77	503.04	117.90
+ThighM.glb	ZA122_1	ner	Cutáneo femoral lateral	I	2340	105.57	503.04	112.42
+Thorax18.glb	XB53_0	car	Arteria torácica interna	D	543	28.10	165.41	90.21
+Thorax18.glb	XB53_1	car	Arteria torácica interna	I	543	28.10	165.41	91.00
+Thorax18.glb	XB54_0	car	Arteria musculofrénica	D	720	97.21	171.11	97.89
+Thorax18.glb	XB54_1	car	Arteria musculofrénica	I	720	97.21	171.11	97.86
+Thorax18.glb	XB55_0	car	Arteria epigástrica superior	D	614	16.51	155.25	12.29
+Thorax18.glb	XB55_1	car	Arteria epigástrica superior	I	614	16.51	155.25	11.44
+Thorax18.glb	XB56_0	car	Venas torácicas internas	D	720	15.95	137.48	63.96
+Thorax18.glb	XB56_1	car	Venas torácicas internas	I	720	15.95	137.61	63.42
+Thorax18.glb	Branch18_25D	car	Venas epigástricas superiores	D	366	9.08	150.12	16.82
+Thorax18.glb	Branch18_25I	car	Venas epigástricas superiores	I	366	9.08	150.12	15.71
+Thorax18.glb	Branch18_26D	car	Venas musculofrénicas	D	543	92.80	155.30	44.80
+Thorax18.glb	Branch18_26I	car	Venas musculofrénicas	I	543	92.80	155.30	44.65
 Thymus.glb	Thymus:VH_F_thymus_lobe_L	Thymus	Lóbulo izquierdo		1074	73.48	123.57	53.76
 Thymus.glb	Thymus:VH_F_thymus_lobe_R	Thymus	Lóbulo derecho		862	37.09	118.73	49.62
+Thyroid18.glb	ThyD	end	Lóbulo tiroideo	D	563	17.71	29.48	29.37
+Thyroid18.glb	ThyI	end	Lóbulo tiroideo	I	563	17.71	29.48	29.37
+Thyroid18.glb	ThyBridge	end	Istmo de la tiroides		220	12.00	12.40	12.69
+Thyroid18.glb	ThyVariant	end	Lóbulo piramidal de la tiroides · variante		168	7.96	20.25	10.70
 Urinary_Bladder.glb	Urinary_Bladder:VH_F_fundus_of_urinary_bladder_dome	Urinary_Bladder	Cúpula vesical		6138	51.98	18.43	61.18
 Urinary_Bladder.glb	Urinary_Bladder:VH_F_urinary_bladder_neck_smooth_muscle	Urinary_Bladder	Músculo liso del cuello		935	6.88	4.24	5.69
 Urinary_Bladder.glb	Urinary_Bladder:VH_F_fundus_of_urinary_bladder_base	Urinary_Bladder	Base vesical		13071	51.98	35.37	61.70
@@ -2049,6 +2155,40 @@ VascularRoutes.glb	FMA21387	car	Vena ilíaca común	D	71	23.28	52.33	26.42
 VascularRoutes.glb	FMA10951	car	Vena cava inferior		319	25.62	222.81	33.78
 VascularRoutes.glb	FMA14332	car	Vena mesentérica superior		1192	63.11	156.00	40.04
 VascularRoutes.glb	FMA14331	car	Vena esplénica		2032	103.47	23.99	47.21
+Vessels18.glb	Branch18_33D	car	Arteria transversa de la cara	D	838	43.29	18.86	71.30
+Vessels18.glb	Branch18_34D	car	Rama milohioidea de la arteria alveolar inferior	D	684	6.61	18.62	2.77
+Vessels18.glb	Branch18_35D	car	Rama mentoniana de la arteria alveolar inferior	D	260	6.90	4.42	3.91
+Vessels18.glb	Branch18_36D	car	Arteria alveolar superior posterior	D	543	9.46	13.06	16.63
+Vessels18.glb	Branch18_37D	car	Arteria palatina descendente	D	720	16.36	19.32	13.03
+Vessels18.glb	Branch18_27D	car	Arteria cervical transversa	D	685	20.06	46.71	22.59
+Vessels18.glb	Branch18_28D	car	Arteria cervical profunda	D	660	16.50	76.87	36.85
+Vessels18.glb	Branch18_29D	car	Arteria intercostal suprema	D	130	5.90	2.54	8.68
+Vessels18.glb	Branch18_30D	car	Tronco costocervical	D	71	4.38	3.41	9.83
+Vessels18.glb	Branch18_32D	car	Ramas pectorales de la arteria toracoacromial	D	366	33.20	116.64	47.53
+Vessels18.glb	Branch18_31D	car	Arteria toracoacromial	D	71	4.63	9.94	11.51
+Vessels18.glb	Branch18_33I	car	Arteria transversa de la cara	I	838	43.29	18.86	71.30
+Vessels18.glb	Branch18_35I	car	Rama mentoniana de la arteria alveolar inferior	I	260	6.90	4.42	3.91
+Vessels18.glb	Branch18_34I	car	Rama milohioidea de la arteria alveolar inferior	I	684	6.61	18.62	2.77
+Vessels18.glb	Branch18_36I	car	Arteria alveolar superior posterior	I	543	9.46	13.06	16.63
+Vessels18.glb	Branch18_37I	car	Arteria palatina descendente	I	720	16.36	19.32	13.03
+Vessels18.glb	Branch18_27I	car	Arteria cervical transversa	I	685	20.06	46.71	22.59
+Vessels18.glb	Branch18_28I	car	Arteria cervical profunda	I	660	16.50	76.87	36.85
+Vessels18.glb	Branch18_29I	car	Arteria intercostal suprema	I	130	5.90	2.54	8.68
+Vessels18.glb	Branch18_30I	car	Tronco costocervical	I	71	4.38	3.41	9.83
+Vessels18.glb	Branch18_32I	car	Ramas pectorales de la arteria toracoacromial	I	366	33.20	116.64	47.53
+Vessels18.glb	Branch18_31I	car	Arteria toracoacromial	I	71	4.63	9.94	11.51
+Vessels18.glb	Branch18_40D	car	Ramas calcáneas de la arteria tibial posterior	D	187	9.00	11.21	21.59
+Vessels18.glb	Branch18_40I	car	Ramas calcáneas de la arteria tibial posterior	I	187	9.00	11.21	21.59
+Vessels18.glb	Branch18_38D	car	Rama ilíaca de la arteria iliolumbar	D	659	86.29	45.64	89.21
+Vessels18.glb	Branch18_39D	car	Rama lumbar de la arteria iliolumbar	D	559	26.92	18.62	42.89
+Vessels18.glb	Branch18_38I	car	Rama ilíaca de la arteria iliolumbar	I	659	86.29	45.64	89.21
+Vessels18.glb	Branch18_39I	car	Rama lumbar de la arteria iliolumbar	I	559	26.92	18.62	42.89
+Vessels18.glb	Branch18_25D	car	Venas epigástricas superiores	D	366	9.08	150.12	13.97
+Vessels18.glb	Branch18_26D	car	Venas musculofrénicas	D	543	92.80	155.30	46.98
+Vessels18.glb	Branch18_26I	car	Venas musculofrénicas	I	543	92.80	155.30	46.98
+Vessels18.glb	Branch18_25I	car	Venas epigástricas superiores	I	366	9.08	150.12	13.97
+Vessels18.glb	Branch18_41D	car	Venas intercapitulares del pie	D	1690	41.26	29.24	68.80
+Vessels18.glb	Branch18_41I	car	Venas intercapitulares del pie	I	1690	41.26	29.24	68.80
 Visceral.glb	ZA165_0	rep	Uretra masculina		1452	3.51	82.23	103.10
 Visceral.glb	ZA277_0	res	Bronquio BI+BII · apicoposterior izquierdo		3852	60.34	78.68	59.39
 Visceral.glb	ZA278_0	res	Bronquio BIII · anterior izquierdo		1788	61.96	46.96	72.89
@@ -2113,6 +2253,124 @@ Visceral.glb	ZA139_0	dig	Colon transverso		8308	181.77	65.49	73.42
 Visceral.glb	ZA142_0	dig	Mesocolon		7886	128.19	45.05	85.60
 Visceral.glb	ZA143_0	dig	Omento mayor		38986	206.53	271.39	67.71
 Visceral.glb	ZA144_0	dig	Omento menor		2382	58.49	55.63	62.37
+art.glb	J1_0D	art	Cápsula temporomandibular	D	900	22.28	12.36	14.32
+art.glb	J1_2I	art	Ligamento temporomandibular lateral	I	40	13.60	20.77	12.58
+art.glb	J1_1D	art	Disco articular temporomandibular	D	146	18.83	12.91	13.59
+art.glb	J1_0I	art	Cápsula temporomandibular	I	900	22.28	12.36	14.32
+art.glb	J1_2D	art	Ligamento temporomandibular lateral	D	40	13.60	20.77	12.58
+art.glb	J1_1I	art	Disco articular temporomandibular	I	146	18.83	12.91	13.59
+art.glb	J2_3D	art	Ligamento coracoacromial	D	8	31.36	15.15	23.82
+art.glb	J2_3I	art	Ligamento coracoacromial	I	8	31.36	15.15	23.82
+art.glb	J2_0D	art	Cápsula acromioclavicular	D	576	26.35	15.44	28.43
+art.glb	J2_2D	art	Ligamento acromioclavicular	D	162	23.04	9.08	15.93
+art.glb	J2_0I	art	Cápsula acromioclavicular	I	576	26.35	15.44	28.43
+art.glb	J2_2I	art	Ligamento acromioclavicular	I	162	23.04	9.08	15.93
+art.glb	J2_1D	art	Cápsula esternoclavicular	D	504	23.03	29.92	29.99
+art.glb	J2_5D	art	Ligamento esternoclavicular anterior	D	162	15.70	20.98	10.96
+art.glb	J2_4D	art	Ligamento costoclavicular	D	8	12.13	10.87	8.91
+art.glb	J2_6D	art	Ligamento esternoclavicular posterior	D	70	18.38	19.27	12.45
+art.glb	J2_1I	art	Cápsula esternoclavicular	I	504	23.03	29.92	29.99
+art.glb	J2_5I	art	Ligamento esternoclavicular anterior	I	162	15.70	20.98	10.96
+art.glb	J2_4I	art	Ligamento costoclavicular	I	8	12.34	9.02	13.50
+art.glb	J2_6I	art	Ligamento esternoclavicular posterior	I	70	7.94	20.13	21.71
+art.glb	J4_0D	art	Cápsula del codo	D	864	59.61	50.97	41.22
+art.glb	J4_1D	art	Ligamento colateral radial del codo	D	50	4.42	27.05	18.27
+art.glb	J4_2D	art	Ligamento colateral ulnar del codo	D	78	45.33	22.58	17.03
+art.glb	J4_3D	art	Ligamento anular del radio	D	190	24.34	16.66	21.50
+art.glb	J4_0I	art	Cápsula del codo	I	864	59.61	50.97	41.22
+art.glb	J4_1I	art	Ligamento colateral radial del codo	I	50	4.42	27.05	18.27
+art.glb	J4_2I	art	Ligamento colateral ulnar del codo	I	78	45.33	22.58	17.03
+art.glb	J4_3I	art	Ligamento anular del radio	I	190	24.00	16.82	21.48
+art.glb	J3_2D	art	Ligamento glenohumeral superior	D	102	28.58	15.76	27.55
+art.glb	J3_3D	art	Ligamento glenohumeral medio	D	142	26.26	14.56	22.35
+art.glb	J3_4D	art	Ligamento glenohumeral inferior	D	162	23.27	18.44	15.74
+art.glb	J3_2I	art	Ligamento glenohumeral superior	I	102	28.58	15.76	27.55
+art.glb	J3_3I	art	Ligamento glenohumeral medio	I	142	26.26	14.56	22.35
+art.glb	J3_4I	art	Ligamento glenohumeral inferior	I	162	23.27	18.44	15.74
+art.glb	J3_0D	art	Cápsula glenohumeral	D	1616	46.05	55.90	45.49
+art.glb	J3_1D	art	Labrum glenoideo	D	424	18.56	34.29	24.59
+art.glb	J3_5D	art	Ligamento coracohumeral	D	102	45.41	16.93	20.22
+art.glb	J3_6D	art	Ligamento transverso del húmero	D	234	12.03	16.76	7.57
+art.glb	J3_0I	art	Cápsula glenohumeral	I	1616	46.05	55.90	45.49
+art.glb	J3_1I	art	Labrum glenoideo	I	424	18.56	34.29	24.59
+art.glb	J3_5I	art	Ligamento coracohumeral	I	102	45.41	16.93	20.22
+art.glb	J3_6I	art	Ligamento transverso del húmero	I	70	12.42	17.12	7.56
+art.glb	J5_0D	art	Cápsula radiocarpiana	D	759	53.56	58.56	29.53
+art.glb	J5_3D	art	Ligamento radiocarpiano dorsal	D	126	32.90	13.91	6.73
+art.glb	J5_0I	art	Cápsula radiocarpiana	I	759	53.56	58.56	29.53
+art.glb	J5_3I	art	Ligamento radiocarpiano dorsal	I	126	32.90	13.91	6.73
+art.glb	J5_1I	art	Ligamento colateral ulnar del carpo	I	66	5.37	15.18	18.39
+art.glb	J5_2I	art	Ligamento colateral radial del carpo	I	70	5.56	9.56	7.70
+art.glb	J5_1D	art	Ligamento colateral ulnar del carpo	D	66	5.37	15.18	18.39
+art.glb	J5_2D	art	Ligamento colateral radial del carpo	D	70	5.56	9.56	7.70
+art.glb	J6_0D	art	Cápsulas metacarpofalángicas	D	880	90.10	58.85	27.90
+art.glb	J6_1D	art	Ligamentos colaterales metacarpofalángicos	D	540	91.08	58.97	23.23
+art.glb	J6_0I	art	Cápsulas metacarpofalángicas	I	880	90.10	58.85	27.90
+art.glb	J6_1I	art	Ligamentos colaterales metacarpofalángicos	I	540	91.08	58.97	23.23
+art.glb	J6_2D	art	Cápsulas interfalángicas proximales de la mano	D	778	86.47	32.37	21.03
+art.glb	J6_3D	art	Cápsulas interfalángicas distales de la mano	D	846	102.68	87.99	32.24
+art.glb	J6_4D	art	Ligamentos colaterales interfalángicos de la mano	D	1020	102.21	87.95	37.15
+art.glb	J6_2I	art	Cápsulas interfalángicas proximales de la mano	I	778	86.47	32.37	21.03
+art.glb	J6_3I	art	Cápsulas interfalángicas distales de la mano	I	846	102.68	87.99	32.24
+art.glb	J6_4I	art	Ligamentos colaterales interfalángicos de la mano	I	1020	102.21	87.95	37.15
+art.glb	J9_0D	art	Ligamento tibiofibular anterior	D	126	9.87	25.46	15.86
+art.glb	J9_1D	art	Ligamento tibiofibular posterior	D	126	15.97	19.54	7.36
+art.glb	J9_2D	art	Ligamento tibiofibular transverso	D	54	38.26	5.92	10.10
+art.glb	J9_0I	art	Ligamento tibiofibular anterior	I	126	9.87	25.46	15.86
+art.glb	J9_1I	art	Ligamento tibiofibular posterior	I	126	15.97	19.54	7.36
+art.glb	J9_2I	art	Ligamento tibiofibular transverso	I	54	38.26	5.92	10.10
+art.glb	J7_3D	art	Ligamento iliofemoral · porción transversal	D	234	24.54	49.30	12.74
+art.glb	J7_4D	art	Ligamento iliofemoral · porción descendente	D	306	8.53	71.94	24.00
+art.glb	J7_3I	art	Ligamento iliofemoral · porción transversal	I	234	24.54	49.30	12.74
+art.glb	J7_4I	art	Ligamento iliofemoral · porción descendente	I	306	8.53	71.94	24.00
+art.glb	J7_2D	art	Ligamento transverso del acetábulo	D	286	17.59	13.02	41.34
+art.glb	J7_1D	art	Labrum acetabular	D	704	34.43	45.81	55.87
+art.glb	J7_5D	art	Ligamento pubofemoral	D	198	33.39	42.77	32.58
+art.glb	J7_6D	art	Ligamento isquiofemoral	D	338	43.80	15.92	30.10
+art.glb	J7_0D	art	Cápsula coxofemoral	D	630	52.74	75.35	55.87
+art.glb	J7_2I	art	Ligamento transverso del acetábulo	I	286	17.59	13.02	41.34
+art.glb	J7_1I	art	Labrum acetabular	I	704	34.43	45.81	55.87
+art.glb	J7_5I	art	Ligamento pubofemoral	I	198	33.39	42.77	32.58
+art.glb	J7_6I	art	Ligamento isquiofemoral	I	338	43.80	15.92	30.10
+art.glb	J7_0I	art	Cápsula coxofemoral	I	630	52.74	75.35	55.87
+art.glb	J8_11D	art	Ligamento meniscotibial anterior del menisco medial	D	66	9.80	4.36	7.15
+art.glb	J8_12D	art	Ligamento meniscotibial posterior del menisco medial	D	154	13.18	8.76	19.53
+art.glb	J8_11I	art	Ligamento meniscotibial anterior del menisco medial	I	66	9.80	4.36	7.15
+art.glb	J8_12I	art	Ligamento meniscotibial posterior del menisco medial	I	154	13.18	8.76	19.53
+art.glb	J8_1D	art	Menisco medial	D	144	25.17	14.32	43.58
+art.glb	J8_13D	art	Ligamento meniscotibial anterior del menisco lateral	D	126	6.04	2.93	11.03
+art.glb	J8_14D	art	Ligamento meniscotibial posterior del menisco lateral	D	98	10.57	3.71	7.85
+art.glb	J8_1I	art	Menisco medial	I	144	25.17	14.32	43.58
+art.glb	J8_13I	art	Ligamento meniscotibial anterior del menisco lateral	I	126	6.04	2.93	11.03
+art.glb	J8_14I	art	Ligamento meniscotibial posterior del menisco lateral	I	98	10.57	3.71	7.85
+art.glb	J8_5D	art	Ligamento colateral tibial · porción superficial	D	250	32.09	59.33	22.04
+art.glb	J8_6D	art	Ligamento colateral tibial · porción profunda	D	132	33.13	60.14	25.19
+art.glb	J8_5I	art	Ligamento colateral tibial · porción superficial	I	78	32.00	59.16	21.92
+art.glb	J8_6I	art	Ligamento colateral tibial · porción profunda	I	132	33.13	60.14	25.19
+art.glb	J8_2D	art	Menisco lateral	D	236	32.98	14.67	37.76
+art.glb	J8_0D	art	Cápsula de la rodilla	D	1671	76.76	82.29	74.19
+art.glb	J8_8D	art	Ligamento transverso de la rodilla	D	216	27.78	5.86	11.97
+art.glb	J8_4D	art	Ligamento cruzado posterior	D	396	22.74	36.35	18.16
+art.glb	J8_3D	art	Ligamento cruzado anterior	D	840	20.65	28.46	23.99
+art.glb	J8_7D	art	Ligamento colateral fibular	D	42	8.58	50.32	7.99
+art.glb	J8_10D	art	Cuerpo adiposo infrapatelar	D	386	11.40	16.08	23.09
+art.glb	J8_9D	art	Ligamento popliteofibular	D	450	26.72	28.74	14.40
+art.glb	J8_2I	art	Menisco lateral	I	236	32.98	14.67	37.76
+art.glb	J8_0I	art	Cápsula de la rodilla	I	1671	76.76	82.29	74.19
+art.glb	J8_8I	art	Ligamento transverso de la rodilla	I	216	27.78	5.86	11.97
+art.glb	J8_4I	art	Ligamento cruzado posterior	I	396	22.74	36.35	18.16
+art.glb	J8_3I	art	Ligamento cruzado anterior	I	840	20.65	28.46	23.99
+art.glb	J8_7I	art	Ligamento colateral fibular	I	42	8.58	50.32	7.99
+art.glb	J8_10I	art	Cuerpo adiposo infrapatelar	I	386	13.12	14.17	23.93
+art.glb	J8_9I	art	Ligamento popliteofibular	I	450	26.72	28.74	14.40
+art.glb	J9_6D	art	Ligamento tibiotalar posterior	D	30	3.76	13.33	13.20
+art.glb	J9_6I	art	Ligamento tibiotalar posterior	I	30	3.76	13.33	13.20
+art.glb	J9_4D	art	Ligamento talofibular posterior	D	18	17.28	8.70	5.94
+art.glb	J9_3D	art	Ligamento talofibular anterior	D	18	10.62	10.68	7.62
+art.glb	J9_5D	art	Ligamento calcaneofibular	D	18	17.55	12.32	5.98
+art.glb	J9_4I	art	Ligamento talofibular posterior	I	18	17.28	8.70	5.94
+art.glb	J9_5I	art	Ligamento calcaneofibular	I	18	17.55	12.31	5.97
+art.glb	J9_3I	art	Ligamento talofibular anterior	I	18	10.62	10.68	7.62
 car.glb	FMA10951	car	Vena cava inferior		2331	23.73	239.92	29.99
 car.glb	FMA14331	car	Vena esplénica		678	107.94	32.06	47.07
 car.glb	FMA14332	car	Vena mesentérica superior		103	9.68	23.07	25.07
@@ -2481,8 +2739,8 @@ gyn.glb	FR120	rep	Útero		5584	42.86	24.55	35.97
 gyn.glb	FR121	rep	Útero		1825	27.30	28.93	24.28
 gyn.glb	FR122	rep	Útero		135	3.45	3.78	4.25
 gyn.glb	FR123	rep	Útero		162	7.37	7.06	5.81
-gyn.glb	FR124	rep	Vagina		4461	44.53	58.54	23.72
-gyn.glb	FR125	rep	Vagina		1952	38.26	23.28	25.33
+gyn.glb	FR124	rep	Vagina · conducto vaginal		4461	44.53	58.54	23.72
+gyn.glb	FR125	rep	Unión cervicovaginal		1952	38.26	23.28	25.33
 gyn.glb	FR126	rep	Ovario		214	12.28	23.95	10.53
 gyn.glb	FR127	rep	Ovario		207	12.31	23.99	10.63
 gyn.glb	FR128	rep	Trompa uterina	I	5752	28.92	42.52	15.14

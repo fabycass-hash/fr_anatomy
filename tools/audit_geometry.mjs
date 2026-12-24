@@ -7,7 +7,7 @@ import fs from 'node:fs'
 import vm from 'node:vm'
 const ctx=vm.createContext({})
 ctx.window=ctx
-for(const file of ['questions','atlas-data','extended','organs','pelvis','dissection','regions','system-data','hra','details','branches','anatomy','myology','regional','head14','head-zones','routes15','planes15','content','osteology','organrefs'])vm.runInContext(fs.readFileSync('docs/'+file+'.js','utf8'),ctx)
+for(const file of ['questions','atlas-data','extended','organs','pelvis','dissection','regions','system-data','hra','details','branches','anatomy','myology','regional','head14','head-zones','routes15','planes15','joints18','branches18','registration18','content','osteology','organrefs'])vm.runInContext(fs.readFileSync('docs/'+file+'.js','utf8'),ctx)
 const {parts,concepts,osteology,organrefs}=vm.runInContext('({parts,concepts,osteology,organrefs})',ctx)
 const rows=[],ids=new Set(),loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const byName=new Map(parts.map(p=>[p.id,p]))
@@ -70,7 +70,7 @@ for(const [id,landmarks] of Object.entries(boneRows)){
 for(const [name,id] of regionalGuide)refs.push([concepts[id].n,name,'Guía sin marcador','','—'])
 fs.writeFileSync('references.tsv','Estructura\tReferencia\tTipo\tLados\tLatín\n'+refs.map(r=>r.join('\t')).join('\n')+'\n')
 // Validate that the viewer can fetch each indexed mesh from the selected regional files.
-const filesByPart=new Map(rows.filter(([file])=>!['ChestF.glb','LongHair.glb','FemaleUrinary.glb','VascularRoutes.glb','SkinPreview.glb','Osteology.glb','OrganRefs.glb'].includes(file)).map(([file,id])=>[id,file.slice(0,-4)]))
+const filesByPart=new Map(rows.filter(([file])=>!['JointBones.glb','Plexus18.glb','ThighM.glb','ChestF.glb','LongHair.glb','FemaleUrinary.glb','VascularRoutes.glb','SkinPreview.glb','Osteology.glb','OrganRefs.glb'].includes(file)).map(([file,id])=>[id,file.slice(0,-4)]))
 const {zoneSets,filesFor}=vm.runInContext('({zoneSets,filesFor})',ctx)
 for(const z of zoneSets){
  const keys=filesFor(z.files||[z.s],!!z.female)

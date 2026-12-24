@@ -38,7 +38,7 @@ with sync_playwright() as pw:
     assert pose()==closer
     step("historyMove()")
     step("historyMove()")
-    assert ev("layers.length===13 && !undoAtlas.length")
+    assert ev("layers.length===systems.length && !undoAtlas.length")
     step("atlas('mus')")
     step("pickMesh(sideParts(267)[0])")
     step("hideSide(267,'D')")

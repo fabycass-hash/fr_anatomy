@@ -6,6 +6,10 @@ models=Path('docs/models').resolve()
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(models/'fem.glb'))
 skin=next(o for o in bpy.context.scene.objects if o.type=='MESH')
+# Sample anterior surface only, in assembled Blender coordinates.
+bpy.ops.import_scene.gltf(filepath=str(models/'ChestF.glb'))
+muscles=[o for o in bpy.context.scene.objects if o.type=='MESH' and o!=skin]
+for o in muscles:o.hide_select=True
 shift=Vector((.004,-.139,.77))
 def patch(name,verts,faces):
  mesh=bpy.data.meshes.new(name)
@@ -73,6 +77,16 @@ for sign,sd in [(-1,'D'),(1,'I')]:
   r=min(1,math.hypot(dx/.055,dy/.058))
   inner=outer.copy()
   inner.y+=.005+.037*(1-r*r)**1.5
+  # Blend to the schematic envelope near a free edge. Avoid chasing
+  # the posterior wall through gaps between pectoral portions.
+  hits=[]
+  for o in muscles:
+   ok,pt,_,_=o.ray_cast(Vector((outer.x,-.5,outer.z)),Vector((0,1,0)))
+   if ok:hits.append(pt.y)
+  if hits:
+   gap=min(hits)-inner.y
+   weight=max(0,min(1,(.012-abs(gap))/.009))
+   inner.y+=gap*weight**2*(3-2*weight)
   return outer,inner
  def between(dx,dy,f):
   outer,inner=envelope(dx,dy)
@@ -123,5 +137,6 @@ for i in range(23):
   a=len(verts)-1
   if i and j:faces.append((a-34,a-33,a,a-1))
 patch('PubisF',verts,faces)
+for o in muscles:bpy.data.objects.remove(o,do_unlink=True)
 bpy.data.objects.remove(skin,do_unlink=True)
 bpy.ops.export_scene.gltf(filepath=str(models/'Mammary.glb'),export_materials='NONE',export_normals=False,export_texcoords=False,export_animations=False)

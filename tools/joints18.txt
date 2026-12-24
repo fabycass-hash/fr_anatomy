@@ -1,0 +1,68 @@
+@Temporomandibular|286,491
+Articular capsule of temporomandibular joint|Cápsula temporomandibular
+Articular disc of temporomandibular joint|Disco articular temporomandibular
+Lateral temporomandibular ligament|Ligamento temporomandibular lateral
+@Cintura escapular|66,406,287
+Articular capsule of acromioclavicular joint|Cápsula acromioclavicular
+Articular capsule of sternoclavicular joint|Cápsula esternoclavicular
+Acromioclavicular ligament|Ligamento acromioclavicular
+Coraco-acromial ligament|Ligamento coracoacromial
+Costoclavicular ligament|Ligamento costoclavicular
+Anterior sternoclavicular ligament|Ligamento esternoclavicular anterior
+Posterior sternoclavicular ligament|Ligamento esternoclavicular posterior
+@Hombro|406,194
+Articular capsule of glenohumeral joint|Cápsula glenohumeral
+Glenoid labrum|Labrum glenoideo
+Superior glenohumeral ligament|Ligamento glenohumeral superior
+Middle glenohumeral ligament|Ligamento glenohumeral medio
+Inferior glenohumeral ligament|Ligamento glenohumeral inferior
+Coracohumeral ligament|Ligamento coracohumeral
+Transverse humeral ligament|Ligamento transverso del húmero
+@Codo|194,531,387
+Articular capsule of elbow joint|Cápsula del codo
+Radial collateral ligament|Ligamento colateral radial del codo
+Ulnar collateral ligament|Ligamento colateral ulnar del codo
+Annular ligament of radius|Ligamento anular del radio
+@Muñeca|387,531,405,284,527
+Articular capsule of radiocarpal joint|Cápsula radiocarpiana
+Ulnar collateral ligament of wrist joint|Ligamento colateral ulnar del carpo
+Radial collateral ligament of wrist joint|Ligamento colateral radial del carpo
+Dorsal radiocarpal ligament|Ligamento radiocarpiano dorsal
+@Mano|
+Articular capsules of metacarpophalangeal joints|Cápsulas metacarpofalángicas
+Collateral metacarpophalangeal ligaments|Ligamentos colaterales metacarpofalángicos
+Articular capsules of proximal interphalangeal joints|Cápsulas interfalángicas proximales de la mano
+Articular capsules of distal interphalangeal joints|Cápsulas interfalángicas distales de la mano
+Collateral interphalangeal ligaments of hand|Ligamentos colaterales interfalángicos de la mano
+@Cadera|188,129
+Articular capsule of hip joint|Cápsula coxofemoral
+Acetabular labrum|Labrum acetabular
+Transverse acetabular ligament|Ligamento transverso del acetábulo
+Transverse part of iliofemoral ligament|Ligamento iliofemoral · porción transversal
+Descending part of iliofemoral ligament|Ligamento iliofemoral · porción descendente
+Pubofemoral ligament|Ligamento pubofemoral
+Ischiofemoral ligament|Ligamento isquiofemoral
+@Rodilla|129,346,515,130
+Articular capsule of knee joint|Cápsula de la rodilla
+Medial meniscus|Menisco medial
+Lateral meniscus|Menisco lateral
+Anterior cruciate ligament|Ligamento cruzado anterior
+Posterior cruciate ligament|Ligamento cruzado posterior
+Superficial part of tibial collateral ligament|Ligamento colateral tibial · porción superficial
+Deep part of tibial collateral ligament|Ligamento colateral tibial · porción profunda
+Fibular collateral ligament|Ligamento colateral fibular
+Transverse ligament of knee|Ligamento transverso de la rodilla
+Popliteofibular ligament|Ligamento popliteofibular
+Infrapatellar fat pad|Cuerpo adiposo infrapatelar
+Anterior meniscotibial ligament (Medial meniscus)|Ligamento meniscotibial anterior del menisco medial
+Posterior meniscotibial ligament (Medial meniscus)|Ligamento meniscotibial posterior del menisco medial
+Anterior meniscotibial ligament (Lateral meniscus)|Ligamento meniscotibial anterior del menisco lateral
+Posterior meniscotibial ligament (Lateral meniscus)|Ligamento meniscotibial posterior del menisco lateral
+@Tobillo|515,130,490,56
+Anterior tibiofibular ligament|Ligamento tibiofibular anterior
+Posterior tibiofibular ligament|Ligamento tibiofibular posterior
+Transverse tibiofibular ligament|Ligamento tibiofibular transverso
+Anterior talofibular ligament|Ligamento talofibular anterior
+Posterior talofibular ligament|Ligamento talofibular posterior
+Calcaneofibular ligament|Ligamento calcaneofibular
+Posterior tibiotalar ligament|Ligamento tibiotalar posterior

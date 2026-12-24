@@ -121,3 +121,8 @@ Edición 15
 HuBMAP HRA, VH_Female v1.2, VH_F_Skin, VH_F_Urinary_Bladder, VH_F_Kidney_L y R, VH_F_Ureter_L y R, https://github.com/hubmapconsortium/ccf-3d-reference-object-library/tree/main/VH_Female/v1.2. Se aplicaron soldadura de vértices, registro espacial y simplificación. La uretra femenina es un trazado docente aproximado, no una segmentación del espécimen.
 El cabello largo es una elección de presentación. Los planos mamarios, el tejido adiposo y el ajuste local pectoral son reconstrucciones didácticas sobre la superficie de referencia. El plano pectoral parte de geometría BodyParts3D y conserva su licencia.
 Z-Anatomy, CardioVascular41 y NervousSystem, CC BY-SA 4.0, https://www.z-anatomy.com/ . VascularRoutes y Plexus se exportaron y registraron en el marco del cuerpo. Las líneas discontinuas son guías opcionales de estudio y no son parte de las mallas originales.
+
+Revisión 18 · Articulaciones, esqueleto regional, cricoides y ramas neurovasculares
+Z-Anatomy, LluisV y colaboradores, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://github.com/LluisV/Z-Anatomy/tree/6c7f9016bd5899ac8edafd31b9900c151df42ed6
+Joints, Skeletal, NervousSystem y CardioVascular41. Selección, conversión, registro espacial y traducción. Derivados de Z-Anatomy bajo CC BY-SA 4.0. Se mantienen los créditos y condiciones de las fuentes originales de BodyParts3D indicados arriba.

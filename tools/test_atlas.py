@@ -18,14 +18,14 @@ with sync_playwright() as pw:
  p.set_default_timeout(100000)
  p.goto('http://127.0.0.1:%s/'%server.server_port)
  ev("u.layers=systems.map(s=>s.k);atlas('car')")
- p.wait_for_selector('#body3[data-meshes]')
+ p.wait_for_selector('#body3[data-meshes]',timeout=30000)
  assert ev("layers.join()==='esq'&&!$('#spec')&&!$('#search')")
  ev("sections()")
  assert ev("!$('#views')&&!scan.data")
  ev("alias=`qa`;sessionStorage.frPro=`lifetime`")
  def model(expr):
   ev(expr)
-  p.wait_for_selector('#body3[data-meshes]')
+  p.wait_for_selector('#body3[data-meshes]',timeout=30000)
   assert ev("document.documentElement.scrollWidth<=390"),expr
   assert ev("Number($('#body3').dataset.meshes)>0"),expr
  model("atlas('ner')")
@@ -43,7 +43,7 @@ with sync_playwright() as pw:
   p.locator('.atlasPins button:visible').first.tap()
   assert 'frontal' in p.locator('#picked').inner_text().lower()
   model("atlas('rep')")
-  assert ev('visibleIds().length')==(4 if state=='true' else 10)
+  assert ev('visibleIds().length')==(5 if state=='true' else 10)
  for key in ev('systems.map(s=>s.k)'):model("atlas('%s')"%key)
  for i in range(ev('organGroups.length')):model('openOrgan(%s)'%i)
  for i in range(ev('zoneSets.length')):model('openZone(%s)'%i)
@@ -152,6 +152,6 @@ with sync_playwright() as pw:
   assert p.locator('.ans.bad').count()==int(correct=='false')
   ev("next()")
  assert not errors,errors
- print(f'OK · 13 sistemas, 19 despieces, {len(ev("zoneSets"))} territorios, puntos cutáneos, TC sin conexión y 32 talleres')
+ print(f'OK · 14 sistemas, 19 despieces, {len(ev("zoneSets"))} territorios, puntos cutáneos, TC sin conexión y 32 talleres')
  browser.close()
 server.shutdown()
