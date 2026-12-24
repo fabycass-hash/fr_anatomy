@@ -17,7 +17,7 @@ for(const female of [false,true]){
  rows.forEach(({file,key},i)=>{
   const name=file.slice(0,-4)
   if(!ids.has(key)||!files.includes(name)||name==='car'&&source[key])return
-  const priority=['ChestF','ThighM','Plexus18','JointBones','Regions20','Thorax18','VascularRoutes'].includes(name)
+  const priority=['ChestF','ThighM','Plexus18','JointBones','IleumF','Regions21','Regions20','Thorax18','VascularRoutes'].includes(name)
   if(!map.has(key)||priority)map.set(key,i)
  })
  result[female?'F':'M']=[...map.values()]

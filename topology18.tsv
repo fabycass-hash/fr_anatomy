@@ -682,6 +682,7 @@ Heart.glb	Heart:VH_F_aortic_valve	Heart	Válvula aórtica		1	2	0	0
 Heart.glb	Heart:VH_F_pulmonary_valve	Heart	Válvula pulmonar		1	2	0	0
 Heart.glb	Heart:VH_F_mitral_valve	Heart	Válvula mitral		1	2	0	0
 Heart.glb	Heart:VH_F_tricuspid_valve	Heart	Válvula tricúspide		2	4	0	0
+IleumF.glb	FMA7208	dig	Íleon		1	0	1	0
 Intestine_Large.glb	Intestine_Large:VH_F_hepatic_flexure_of_colon	Intestine_Large	Flexura hepática		2	4	0	0
 Intestine_Large.glb	Intestine_Large:VH_F_transverse_colon	Intestine_Large	Colon transverso		2	4	0	0
 Intestine_Large.glb	Intestine_Large:VH_F_ascending_colon	Intestine_Large	Colon ascendente		2	4	0	0
@@ -2058,6 +2059,23 @@ Regions20.glb	ZA161_0	end	Paratiroides superior	D	1	0	0	0
 Regions20.glb	ZA161_1	end	Paratiroides superior	I	1	0	0	0
 Regions20.glb	ZA162_0	end	Paratiroides inferior	D	1	0	0	0
 Regions20.glb	ZA162_1	end	Paratiroides inferior	I	1	0	0	0
+Regions21.glb	ZA152_0	dig	Orofaringe		1	2	0	0
+Regions21.glb	Buccal21	dig	Revestimiento lateral de la cavidad oral		2	2	0	0
+Regions21.glb	HD13_0	dig	Paladar blando		1	0	0	0
+Regions21.glb	ZA151_0	dig	Úvula palatina		1	0	0	0
+Regions21.glb	MajorD	rep	Labio mayor de la vulva	D	1	0	0	0
+Regions21.glb	MinorD	rep	Labio menor de la vulva	D	1	0	0	0
+Regions21.glb	CrusD	rep	Pilar del clítoris	D	1	0	0	0
+Regions21.glb	BulbD	rep	Bulbo del vestíbulo	D	1	0	0	0
+Regions21.glb	MajorI	rep	Labio mayor de la vulva	I	1	0	0	0
+Regions21.glb	MinorI	rep	Labio menor de la vulva	I	1	0	0	0
+Regions21.glb	CrusI	rep	Pilar del clítoris	I	1	0	0	0
+Regions21.glb	BulbI	rep	Bulbo del vestíbulo	I	1	0	0	0
+Regions21.glb	BodyCl	rep	Cuerpo del clítoris		1	0	0	0
+Regions21.glb	GlansCl	rep	Glande del clítoris		1	0	0	0
+Regions21.glb	Introitus	rep	Orificio vaginal		1	0	0	0
+Regions21.glb	Meatus	rep	Orificio uretral externo femenino		1	0	0	0
+Regions21.glb	Vestibule	rep	Vestíbulo de la vagina		1	3	0	0
 SkinPreview.glb	VH_F_skin	teg	Superficie corporal femenina		1	0	0	0
 Small_Intestine.glb	Small_Intestine:VH_F_duodenum_superior	Small_Intestine	Duodeno superior		2	4	0	0
 Small_Intestine.glb	Small_Intestine:VH_F_duodenal_ampulla	Small_Intestine	Ampolla duodenal		1	2	0	0
@@ -2495,7 +2513,7 @@ dig.glb	FMA57142	dig	Incisivo central inferior	D	1	0	0	0
 dig.glb	FMA57143	dig	Incisivo central inferior	I	1	0	0	0
 dig.glb	FMA59763	dig	Encía superior		4	0	0	0
 dig.glb	FMA59764	dig	Encía inferior		1	0	0	0
-dig.glb	FMA59815nsn	dig	Labios		18	0	8	12
+dig.glb	FMA59815nsn	dig	Labios de la boca		18	0	8	12
 dig.glb	FMA7131	dig	Esófago		1	0	0	0
 dig.glb	FMA7148	dig	Estómago		1	0	0	0
 dig.glb	FMA7197	dig	Hígado		1	0	0	0
@@ -2754,28 +2772,28 @@ esq.glb	FMA9945	esq	Vértebra T6		1	0	0	0
 esq.glb	FMA9968	esq	Vértebra T7		1	0	0	0
 esq.glb	FMA9991	esq	Vértebra T8		1	0	0	0
 fem.glb	VH_F_skin	teg	Superficie corporal femenina		1	0	0	0
-gyn.glb	FR114	rep	Útero		2	4	0	0
-gyn.glb	FR115	rep	Útero		2	4	0	0
-gyn.glb	FR116	rep	Útero		2	2	0	0
-gyn.glb	FR117	rep	Útero		2	4	0	0
-gyn.glb	FR118	rep	Útero		2	4	0	0
-gyn.glb	FR119	rep	Útero		1	0	0	0
-gyn.glb	FR120	rep	Útero		1	1	0	0
-gyn.glb	FR121	rep	Útero		2	4	0	0
-gyn.glb	FR122	rep	Útero		1	2	0	0
-gyn.glb	FR123	rep	Útero		1	2	0	0
+gyn.glb	FR114	rep	Orificio uterino de la tuba		2	4	0	0
+gyn.glb	FR115	rep	Cuerpo del útero		2	4	0	0
+gyn.glb	FR116	rep	Fondo uterino		2	2	0	0
+gyn.glb	FR117	rep	Cuernos uterinos		2	4	0	0
+gyn.glb	FR118	rep	Segmento uterino inferior		2	4	0	0
+gyn.glb	FR119	rep	Pared posterior del útero		1	0	0	0
+gyn.glb	FR120	rep	Pared anterior del útero		1	1	0	0
+gyn.glb	FR121	rep	Cuello uterino		2	4	0	0
+gyn.glb	FR122	rep	Orificio interno del cuello uterino		1	2	0	0
+gyn.glb	FR123	rep	Orificio externo del cuello uterino		1	2	0	0
 gyn.glb	FR124	rep	Vagina · conducto vaginal		2	2	0	0
 gyn.glb	FR125	rep	Unión cervicovaginal		1	2	0	0
-gyn.glb	FR126	rep	Ovario		1	0	0	0
-gyn.glb	FR127	rep	Ovario		1	0	0	0
-gyn.glb	FR128	rep	Trompa uterina	I	2	4	0	0
-gyn.glb	FR129	rep	Trompa uterina	I	2	4	0	0
-gyn.glb	FR130	rep	Trompa uterina	I	1	2	0	0
-gyn.glb	FR131	rep	Trompa uterina	I	2	4	0	0
-gyn.glb	FR132	rep	Trompa uterina	D	2	4	0	0
-gyn.glb	FR133	rep	Trompa uterina	D	2	4	0	0
-gyn.glb	FR134	rep	Trompa uterina	D	1	2	0	0
-gyn.glb	FR135	rep	Trompa uterina	D	2	4	0	0
+gyn.glb	FR126	rep	Ovario	I	1	0	0	0
+gyn.glb	FR127	rep	Ovario	D	1	0	0	0
+gyn.glb	FR128	rep	Ampolla de la tuba uterina	I	2	4	0	0
+gyn.glb	FR129	rep	Istmo de la tuba uterina	I	2	4	0	0
+gyn.glb	FR130	rep	Fimbrias de la tuba uterina	I	1	2	0	0
+gyn.glb	FR131	rep	Infundíbulo de la tuba uterina	I	2	4	0	0
+gyn.glb	FR132	rep	Ampolla de la tuba uterina	D	2	4	0	0
+gyn.glb	FR133	rep	Istmo de la tuba uterina	D	2	4	0	0
+gyn.glb	FR134	rep	Fimbrias de la tuba uterina	D	1	2	0	0
+gyn.glb	FR135	rep	Infundíbulo de la tuba uterina	D	2	4	0	0
 lin.glb	FMA71194	lin	Lóbulo del timo	D	1	0	0	0
 lin.glb	FMA71195	lin	Lóbulo del timo	I	1	0	0	0
 lin.glb	FMA7196	lin	Bazo		1	0	0	0

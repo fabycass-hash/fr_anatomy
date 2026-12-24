@@ -43,7 +43,7 @@ with sync_playwright() as pw:
   p.locator('.atlasPins button:visible').first.tap()
   assert 'frontal' in p.locator('#picked').inner_text().lower()
   model("atlas('rep')")
-  assert ev('visibleIds().length')==(5 if state=='true' else 10)
+  assert ev('visibleIds().length')==(26 if state=='true' else 10)
  for key in ev('systems.map(s=>s.k)'):model("atlas('%s')"%key)
  for i in range(ev('organGroups.length')):model('openOrgan(%s)'%i)
  for i in range(ev('zoneSets.length')):model('openZone(%s)'%i)

@@ -682,6 +682,7 @@ Heart.glb	Heart:VH_F_aortic_valve	Heart	Válvula aórtica		2110	24.91	30.29	24.9
 Heart.glb	Heart:VH_F_pulmonary_valve	Heart	Válvula pulmonar		913	24.87	23.40	18.30
 Heart.glb	Heart:VH_F_mitral_valve	Heart	Válvula mitral		1030	27.31	31.82	29.90
 Heart.glb	Heart:VH_F_tricuspid_valve	Heart	Válvula tricúspide		5990	30.86	46.91	37.27
+IleumF.glb	FMA7208	dig	Íleon		4558	201.76	126.55	52.38
 Intestine_Large.glb	Intestine_Large:VH_F_hepatic_flexure_of_colon	Intestine_Large	Flexura hepática		792	68.41	70.73	78.96
 Intestine_Large.glb	Intestine_Large:VH_F_transverse_colon	Intestine_Large	Colon transverso		2557	201.29	105.55	116.76
 Intestine_Large.glb	Intestine_Large:VH_F_ascending_colon	Intestine_Large	Colon ascendente		879	51.47	125.37	56.72
@@ -2058,6 +2059,23 @@ Regions20.glb	ZA161_0	end	Paratiroides superior	D	66	3.79	2.95	2.46
 Regions20.glb	ZA161_1	end	Paratiroides superior	I	66	3.79	2.95	2.46
 Regions20.glb	ZA162_0	end	Paratiroides inferior	D	66	2.16	2.85	6.28
 Regions20.glb	ZA162_1	end	Paratiroides inferior	I	66	2.16	2.85	6.28
+Regions21.glb	ZA152_0	dig	Orofaringe		926	40.74	42.35	24.63
+Regions21.glb	Buccal21	dig	Revestimiento lateral de la cavidad oral		616	60.45	26.10	40.61
+Regions21.glb	HD13_0	dig	Paladar blando		1884	25.29	9.69	23.63
+Regions21.glb	ZA151_0	dig	Úvula palatina		753	4.87	8.90	4.40
+Regions21.glb	MajorD	rep	Labio mayor de la vulva	D	1632	20.31	29.16	64.29
+Regions21.glb	MinorD	rep	Labio menor de la vulva	D	1632	8.16	18.26	44.11
+Regions21.glb	CrusD	rep	Pilar del clítoris	D	128	21.46	9.92	39.17
+Regions21.glb	BulbD	rep	Bulbo del vestíbulo	D	128	11.91	11.98	31.69
+Regions21.glb	MajorI	rep	Labio mayor de la vulva	I	1632	20.31	29.16	64.29
+Regions21.glb	MinorI	rep	Labio menor de la vulva	I	1632	8.16	18.26	44.11
+Regions21.glb	CrusI	rep	Pilar del clítoris	I	128	21.46	9.92	39.17
+Regions21.glb	BulbI	rep	Bulbo del vestíbulo	I	128	11.91	11.98	31.69
+Regions21.glb	BodyCl	rep	Cuerpo del clítoris		128	8.00	17.59	11.55
+Regions21.glb	GlansCl	rep	Glande del clítoris		96	6.00	5.98	5.98
+Regions21.glb	Introitus	rep	Orificio vaginal		576	15.40	1.40	10.00
+Regions21.glb	Meatus	rep	Orificio uretral externo femenino		576	6.80	1.40	6.60
+Regions21.glb	Vestibule	rep	Vestíbulo de la vagina		176	18.60	11.44	36.00
 SkinPreview.glb	VH_F_skin	teg	Superficie corporal femenina		91835	967.44	1666.36	329.29
 Small_Intestine.glb	Small_Intestine:VH_F_duodenum_superior	Small_Intestine	Duodeno superior		648	38.45	51.05	68.97
 Small_Intestine.glb	Small_Intestine:VH_F_duodenal_ampulla	Small_Intestine	Ampolla duodenal		576	28.76	29.15	29.94
@@ -2495,7 +2513,7 @@ dig.glb	FMA57142	dig	Incisivo central inferior	D	1898	5.59	24.05	17.23
 dig.glb	FMA57143	dig	Incisivo central inferior	I	1898	5.59	24.05	17.23
 dig.glb	FMA59763	dig	Encía superior		2509	65.69	17.50	50.98
 dig.glb	FMA59764	dig	Encía inferior		2547	71.15	34.02	50.57
-dig.glb	FMA59815nsn	dig	Labios		2173	46.29	17.05	20.57
+dig.glb	FMA59815nsn	dig	Labios de la boca		2173	46.29	17.05	20.57
 dig.glb	FMA7131	dig	Esófago		1323	25.94	249.40	44.94
 dig.glb	FMA7148	dig	Estómago		2524	141.71	120.23	115.23
 dig.glb	FMA7197	dig	Hígado		3375	199.05	173.97	150.01
@@ -2754,28 +2772,28 @@ esq.glb	FMA9945	esq	Vértebra T6		1121	69.78	61.35	64.76
 esq.glb	FMA9968	esq	Vértebra T7		1535	71.78	60.45	64.56
 esq.glb	FMA9991	esq	Vértebra T8		1149	67.17	59.45	71.48
 fem.glb	VH_F_skin	teg	Superficie corporal femenina		191322	967.44	1666.35	329.29
-gyn.glb	FR114	rep	Útero		313	52.49	3.65	2.23
-gyn.glb	FR115	rep	Útero		2823	43.12	30.07	27.65
-gyn.glb	FR116	rep	Útero		1640	41.41	21.11	22.06
-gyn.glb	FR117	rep	Útero		369	52.47	9.32	9.66
-gyn.glb	FR118	rep	Útero		792	18.03	20.35	14.57
-gyn.glb	FR119	rep	Útero		6508	42.86	25.93	33.68
-gyn.glb	FR120	rep	Útero		5584	42.86	24.55	35.97
-gyn.glb	FR121	rep	Útero		1825	27.30	28.93	24.28
-gyn.glb	FR122	rep	Útero		135	3.45	3.78	4.25
-gyn.glb	FR123	rep	Útero		162	7.37	7.06	5.81
+gyn.glb	FR114	rep	Orificio uterino de la tuba		313	52.49	3.65	2.23
+gyn.glb	FR115	rep	Cuerpo del útero		2823	43.12	30.07	27.65
+gyn.glb	FR116	rep	Fondo uterino		1640	41.41	21.11	22.06
+gyn.glb	FR117	rep	Cuernos uterinos		369	52.47	9.32	9.66
+gyn.glb	FR118	rep	Segmento uterino inferior		792	18.03	20.35	14.57
+gyn.glb	FR119	rep	Pared posterior del útero		6508	42.86	25.93	33.68
+gyn.glb	FR120	rep	Pared anterior del útero		5584	42.86	24.55	35.97
+gyn.glb	FR121	rep	Cuello uterino		1825	27.30	28.93	24.28
+gyn.glb	FR122	rep	Orificio interno del cuello uterino		135	3.45	3.78	4.25
+gyn.glb	FR123	rep	Orificio externo del cuello uterino		162	7.37	7.06	5.81
 gyn.glb	FR124	rep	Vagina · conducto vaginal		4461	44.53	58.54	23.72
 gyn.glb	FR125	rep	Unión cervicovaginal		1952	38.26	23.28	25.33
-gyn.glb	FR126	rep	Ovario		214	12.28	23.95	10.53
-gyn.glb	FR127	rep	Ovario		207	12.31	23.99	10.63
-gyn.glb	FR128	rep	Trompa uterina	I	5752	28.92	42.52	15.14
-gyn.glb	FR129	rep	Trompa uterina	I	976	10.11	4.28	3.93
-gyn.glb	FR130	rep	Trompa uterina	I	1456	7.39	5.20	8.25
-gyn.glb	FR131	rep	Trompa uterina	I	1098	8.46	11.04	7.60
-gyn.glb	FR132	rep	Trompa uterina	D	5260	26.51	41.75	14.86
-gyn.glb	FR133	rep	Trompa uterina	D	840	8.53	4.54	3.75
-gyn.glb	FR134	rep	Trompa uterina	D	1785	7.02	4.39	5.79
-gyn.glb	FR135	rep	Trompa uterina	D	1140	7.58	10.99	7.11
+gyn.glb	FR126	rep	Ovario	I	214	12.28	23.95	10.53
+gyn.glb	FR127	rep	Ovario	D	207	12.31	23.99	10.63
+gyn.glb	FR128	rep	Ampolla de la tuba uterina	I	5752	28.92	42.52	15.14
+gyn.glb	FR129	rep	Istmo de la tuba uterina	I	976	10.11	4.28	3.93
+gyn.glb	FR130	rep	Fimbrias de la tuba uterina	I	1456	7.39	5.20	8.25
+gyn.glb	FR131	rep	Infundíbulo de la tuba uterina	I	1098	8.46	11.04	7.60
+gyn.glb	FR132	rep	Ampolla de la tuba uterina	D	5260	26.51	41.75	14.86
+gyn.glb	FR133	rep	Istmo de la tuba uterina	D	840	8.53	4.54	3.75
+gyn.glb	FR134	rep	Fimbrias de la tuba uterina	D	1785	7.02	4.39	5.79
+gyn.glb	FR135	rep	Infundíbulo de la tuba uterina	D	1140	7.58	10.99	7.11
 lin.glb	FMA71194	lin	Lóbulo del timo	D	4136	45.68	99.61	47.05
 lin.glb	FMA71195	lin	Lóbulo del timo	I	4764	73.32	107.20	56.62
 lin.glb	FMA7196	lin	Bazo		2484	73.92	83.67	99.27

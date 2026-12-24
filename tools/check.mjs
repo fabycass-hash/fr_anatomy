@@ -16,7 +16,7 @@ for(const q of bank){
  assert.equal(new Set(q[3].map(s=>s.trim().toLowerCase())).size,q[3].length,q[2])
 }
 const names=new Set()
-for(const {k} of [...systems.filter(s=>!['vision','hearing'].includes(s.k)),...['Regions20','ThighM','Thorax18','Thyroid18','Cricoid','Nerve18','Vessels18','ChestF','LongHair','FemaleUrinary','Plexus','VascularRoutes','Mammary','Orbit','HeadRegions','HeadNervous','HeadVisceral','Myology','ExtraNerv','ExtraSkeletal','ExtraCardio','pns','vas','gyn','fem','Visceral','Cardio','Lymph','Nerv','Regions',...vm.runInContext('organFiles',ctx)].map(k=>({k}))]){
+for(const {k} of [...systems.filter(s=>!['vision','hearing'].includes(s.k)),...['IleumF','Regions21','Regions20','ThighM','Thorax18','Thyroid18','Cricoid','Nerve18','Vessels18','ChestF','LongHair','FemaleUrinary','Plexus','VascularRoutes','Mammary','Orbit','HeadRegions','HeadNervous','HeadVisceral','Myology','ExtraNerv','ExtraSkeletal','ExtraCardio','pns','vas','gyn','fem','Visceral','Cardio','Lymph','Nerv','Regions',...vm.runInContext('organFiles',ctx)].map(k=>({k}))]){
  const glb=read('models/'+k+'.glb')
  const meta=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)))
  for(const node of meta.nodes){names.add(node.name);names.add(k+":"+node.name)}

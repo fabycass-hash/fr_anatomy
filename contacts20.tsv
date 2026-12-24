@@ -695,8 +695,10 @@ MF	HD9_1	Nervio vestibular	D	hearing	HD10_1	Nervio coclear	D	hearing	50
 MF	HD11_1	Nervio vestibulococlear (VIII)	D	hearing	ZA234_0	Arteria cerebelosa anteroinferior	D	car	47
 MF	HD11_1	Nervio vestibulococlear (VIII)	D	hearing	HD10_1	Nervio coclear	D	hearing	68
 MF	HD11_1	Nervio vestibulococlear (VIII)	D	hearing	HD9_1	Nervio vestibular	D	hearing	33
-MF	HD13_0	Paladar blando		dig	ZA19_0	Arteria faríngea ascendente	D	car	194
-MF	HD13_0	Paladar blando		dig	ZA19_1	Arteria faríngea ascendente	I	car	194
+F	FMA7208	Íleon		dig	XB175_0	Arteria epigástrica inferior	D	car	52
+F	FMA7208	Íleon		dig	XB175_1	Arteria epigástrica inferior	I	car	90
+F	FMA7208	Íleon		dig	XB176_0	Vena epigástrica inferior	I	car	68
+F	FMA7208	Íleon		dig	XB176_1	Vena epigástrica inferior	D	car	135
 MF	FMA52738	Hueso temporal	D	esq	ZA13_0	Arteria occipital	D	car	165
 MF	FMA52738	Hueso temporal	D	esq	ZA12_0	Arteria temporal superficial	D	car	31
 MF	FMA52738	Hueso temporal	D	esq	ZA231_0	Ramas temporales de la cerebral media	D	car	47
@@ -1246,12 +1248,14 @@ MF	Branch18_19I	Ramo anterior del obturador	I	ner	FMA16587	Hueso coxal	I	esq	52
 MF	Branch18_19I	Ramo anterior del obturador	I	ner	Branch18_18I	Ramo posterior del obturador	I	ner	31
 MF	Branch18_20D	Ramo femoral del genitofemoral	D	ner	XB178_0	Vena epigástrica superficial	D	car	50
 MF	Branch18_20D	Ramo femoral del genitofemoral	D	ner	XB181_0	Venas circunflejas femorales laterales	D	car	32
+F	Branch18_20D	Ramo femoral del genitofemoral	D	ner	FMA7208	Íleon		dig	137
 MF	Branch18_20D	Ramo femoral del genitofemoral	D	ner	ZA95_1	Inguinal profundo proximal	D	lin	52
 MF	Branch18_20D	Ramo femoral del genitofemoral	D	ner	ZA120_0	Ilioinguinal	D	ner	62
 MF	Branch18_20I	Ramo femoral del genitofemoral	I	ner	ZA50_0	Arterias sigmoideas		car	72
 MF	Branch18_20I	Ramo femoral del genitofemoral	I	ner	XB178_1	Vena epigástrica superficial	I	car	50
 MF	Branch18_20I	Ramo femoral del genitofemoral	I	ner	XB181_1	Venas circunflejas femorales laterales	I	car	32
 MF	Branch18_20I	Ramo femoral del genitofemoral	I	ner	XB162_0	Venas sigmoideas		car	26
+F	Branch18_20I	Ramo femoral del genitofemoral	I	ner	FMA7208	Íleon		dig	33
 MF	Branch18_20I	Ramo femoral del genitofemoral	I	ner	ZA95_0	Inguinal profundo proximal	I	lin	52
 MF	Branch18_20I	Ramo femoral del genitofemoral	I	ner	ZA120_1	Ilioinguinal	I	ner	62
 MF	Branch18_24D	Nervio del cuadrado femoral	D	ner	XB169_0	Arteria iliolumbar	D	car	94
@@ -1378,25 +1382,31 @@ MF	FR10	Nervio axilar	I	ner	ZA102_1	Fascículo posterior	I	ner	12
 MF	FR10	Nervio axilar	I	ner	ZA106_1	Nervio toracodorsal	I	ner	26
 MF	FR10	Nervio axilar	I	ner	Branch18_7I	Nervio cutáneo lateral superior del brazo	I	ner	3
 MF	FR10	Nervio axilar	I	ner	Branch18_8I	Ramos musculares del axilar	I	ner	20
+F	ZA138_0	Colon ascendente		dig	FMA7208	Íleon		dig	277
 MF	ZA139_0	Colon transverso		dig	ZA138_0	Colon ascendente		dig	9
+F	ZA140_0	Colon descendente		dig	FMA7208	Íleon		dig	186
 MF	ZA140_0	Colon descendente		dig	ZA139_0	Colon transverso		dig	2
+F	ZA141_0	Colon sigmoide		dig	FMA7208	Íleon		dig	389
 MF	ZA141_0	Colon sigmoide		dig	ZA140_0	Colon descendente		dig	8
 MF	FMA14544	Recto		dig	Canal20	Conducto anal		dig	6
 MF	FMA14544	Recto		dig	ZA141_0	Colon sigmoide		dig	14
 MF	FMA7394	Tráquea		res	ZA85_0	Traqueobronquiales superiores		lin	28
 MF	FMA7394	Tráquea		res	ZA86_0	Paratraqueales torácicos		lin	87
 MF	FMA7394	Tráquea		res	ZA84_0	Traqueobronquiales inferiores		lin	41
+F	FMA76891	Tenia mesocólica		dig	FMA7208	Íleon		dig	113
 MF	FMA76891	Tenia mesocólica		dig	ZA138_0	Colon ascendente		dig	1073
 MF	FMA76891	Tenia mesocólica		dig	ZA139_0	Colon transverso		dig	1005
 MF	FMA76891	Tenia mesocólica		dig	ZA140_0	Colon descendente		dig	679
 MF	FMA76891	Tenia mesocólica		dig	ZA141_0	Colon sigmoide		dig	415
 MF	FMA76891	Tenia mesocólica		dig	FMA14544	Recto		dig	34
+F	FMA76892	Tenia omental		dig	FMA7208	Íleon		dig	131
 MF	FMA76892	Tenia omental		dig	ZA138_0	Colon ascendente		dig	841
 MF	FMA76892	Tenia omental		dig	ZA139_0	Colon transverso		dig	1175
 MF	FMA76892	Tenia omental		dig	ZA140_0	Colon descendente		dig	786
 MF	FMA76892	Tenia omental		dig	ZA141_0	Colon sigmoide		dig	450
 MF	FMA76892	Tenia omental		dig	FMA14544	Recto		dig	88
 MF	FMA76892	Tenia omental		dig	FMA76891	Tenia mesocólica		dig	36
+F	FMA76893	Tenia libre del colon		dig	FMA7208	Íleon		dig	295
 MF	FMA76893	Tenia libre del colon		dig	ZA138_0	Colon ascendente		dig	800
 MF	FMA76893	Tenia libre del colon		dig	ZA139_0	Colon transverso		dig	1059
 MF	FMA76893	Tenia libre del colon		dig	ZA140_0	Colon descendente		dig	732
@@ -1417,6 +1427,27 @@ MF	ZA161_0	Paratiroides superior	D	end	ThyD	Lóbulo tiroideo	D	end	24
 MF	ZA161_1	Paratiroides superior	I	end	ThyI	Lóbulo tiroideo	I	end	24
 MF	ZA162_0	Paratiroides inferior	D	end	ThyD	Lóbulo tiroideo	D	end	18
 MF	ZA162_1	Paratiroides inferior	I	end	ThyI	Lóbulo tiroideo	I	end	20
+MF	ZA152_0	Orofaringe		dig	ZA153_0	Laringofaringe		dig	119
+MF	Buccal21	Revestimiento lateral de la cavidad oral		dig	ZA16_0	Arteria labial superior	D	car	56
+MF	Buccal21	Revestimiento lateral de la cavidad oral		dig	ZA11_0	Arteria maxilar	D	car	61
+MF	Buccal21	Revestimiento lateral de la cavidad oral		dig	ZA16_1	Arteria labial superior	I	car	56
+MF	Buccal21	Revestimiento lateral de la cavidad oral		dig	ZA11_1	Arteria maxilar	I	car	63
+MF	Buccal21	Revestimiento lateral de la cavidad oral		dig	ZA253_0	Vena lingual	D	car	50
+MF	Buccal21	Revestimiento lateral de la cavidad oral		dig	ZA255_0	Vena labial superior	D	car	65
+MF	Buccal21	Revestimiento lateral de la cavidad oral		dig	ZA253_1	Vena lingual	I	car	50
+MF	Buccal21	Revestimiento lateral de la cavidad oral		dig	ZA255_1	Vena labial superior	I	car	65
+MF	Buccal21	Revestimiento lateral de la cavidad oral		dig	FMA52748	Mandíbula		esq	60
+MF	Buccal21	Revestimiento lateral de la cavidad oral		dig	ZA152_0	Orofaringe		dig	8
+MF	ZA151_0	Úvula palatina		dig	HD13_0	Paladar blando		dig	163
+F	BodyCl	Cuerpo del clítoris		rep	CrusD	Pilar del clítoris	D	rep	72
+F	BodyCl	Cuerpo del clítoris		rep	CrusI	Pilar del clítoris	I	rep	102
+F	GlansCl	Glande del clítoris		rep	BodyCl	Cuerpo del clítoris		rep	59
+F	Meatus	Orificio uretral externo femenino		rep	FMA19667	Uretra		uri	268
+F	Vestibule	Vestíbulo de la vagina		rep	FMA19667	Uretra		uri	70
+F	Vestibule	Vestíbulo de la vagina		rep	BulbD	Bulbo del vestíbulo	D	rep	69
+F	Vestibule	Vestíbulo de la vagina		rep	BulbI	Bulbo del vestíbulo	I	rep	61
+F	Vestibule	Vestíbulo de la vagina		rep	Introitus	Orificio vaginal		rep	211
+F	Vestibule	Vestíbulo de la vagina		rep	Meatus	Orificio uretral externo femenino		rep	192
 M	ZA122_1	Cutáneo femoral lateral	I	ner	XB157_0	Arterias intrarrenales izquierdas		car	58
 M	ZA122_1	Cutáneo femoral lateral	I	ner	XB155_0	Venas intrarrenales izquierdas		car	14
 MF	XB53_0	Arteria torácica interna	D	car	ZA2_0	Arteria vertebral	D	car	1
@@ -1780,36 +1811,18 @@ MF	ZA269_0	Bronquio principal derecho		res	ZA271_0	Bronquio lobar superior derec
 MF	ZA269_0	Bronquio principal derecho		res	ZA272_0	Bronquio intermedio	D	res	10
 MF	ZA158_0	Mucosa de la cavidad nasal		res	XB11_0	Conducto nasolagrimal	D	vision	140
 MF	ZA158_0	Mucosa de la cavidad nasal		res	XB11_1	Conducto nasolagrimal	I	vision	140
-MF	ZA158_0	Mucosa de la cavidad nasal		res	HD13_0	Paladar blando		dig	201
 MF	ZA157_0	Epiglotis		res	ZA153_0	Laringofaringe		dig	324
 M	ZA164_1	Conducto eyaculador	D	rep	ZA164_0	Conducto eyaculador	I	rep	30
 MF	ZA160_0	Neurohipófisis		end	ZA159_0	Adenohipófisis		end	5
-MF	ZA152_0	Orofaringe		dig	ZA16_0	Arteria labial superior	D	car	56
-MF	ZA152_0	Orofaringe		dig	ZA16_1	Arteria labial superior	I	car	56
-MF	ZA152_0	Orofaringe		dig	ZA253_0	Vena lingual	D	car	61
-MF	ZA152_0	Orofaringe		dig	ZA255_0	Vena labial superior	D	car	65
-MF	ZA152_0	Orofaringe		dig	ZA253_1	Vena lingual	I	car	61
-MF	ZA152_0	Orofaringe		dig	ZA255_1	Vena labial superior	I	car	65
-MF	ZA152_0	Orofaringe		dig	XB29_0	Arteria bucal	D	car	29
-MF	ZA152_0	Orofaringe		dig	XB29_1	Arteria bucal	I	car	29
-MF	ZA152_0	Orofaringe		dig	HD13_0	Paladar blando		dig	241
-MF	ZA152_0	Orofaringe		dig	FMA52748	Mandíbula		esq	132
-MF	ZA152_0	Orofaringe		dig	ZA73_0	Ganglios retrofaríngeos	D	lin	82
-MF	ZA152_0	Orofaringe		dig	ZA73_1	Ganglios retrofaríngeos	I	lin	82
-MF	ZA152_0	Orofaringe		dig	ZA134_0	Alveolar inferior	D	ner	24
-MF	ZA152_0	Orofaringe		dig	ZA134_1	Alveolar inferior	I	ner	24
-MF	ZA152_0	Orofaringe		dig	Branch18_1D	Nervio bucal de V3	D	ner	342
-MF	ZA152_0	Orofaringe		dig	Branch18_1I	Nervio bucal de V3	I	ner	342
-MF	ZA152_0	Orofaringe		dig	ZA153_0	Laringofaringe		dig	155
-MF	ZA156_0	Nasofaringe		res	HD13_0	Paladar blando		dig	163
+MF	ZA156_0	Nasofaringe		res	ZA152_0	Orofaringe		dig	31
 MF	ZA156_0	Nasofaringe		res	ZA158_0	Mucosa de la cavidad nasal		res	318
-MF	ZA156_0	Nasofaringe		res	ZA152_0	Orofaringe		dig	175
-MF	ZA151_0	Úvula palatina		dig	HD13_0	Paladar blando		dig	286
 MF	ZA150_0	Lengua		dig	ZA72_0	Ganglios submandibulares	D	lin	31
 MF	ZA150_0	Lengua		dig	ZA72_1	Ganglios submandibulares	I	lin	31
 MF	ZA150_0	Lengua		dig	ZA133_0	Lingual	D	ner	26
 MF	ZA150_0	Lengua		dig	ZA133_1	Lingual	I	ner	26
 MF	ZA150_0	Lengua		dig	ZA153_0	Laringofaringe		dig	104
+MF	ZA150_0	Lengua		dig	ZA152_0	Orofaringe		dig	120
+MF	ZA150_0	Lengua		dig	Buccal21	Revestimiento lateral de la cavidad oral		dig	11
 MF	ZA145_0	Parótida	D	dig	ZA19_0	Arteria faríngea ascendente	D	car	56
 MF	ZA145_0	Parótida	D	dig	ZA13_0	Arteria occipital	D	car	4
 MF	ZA145_0	Parótida	D	dig	ZA0_0	Arteria carótida externa	D	car	81
@@ -1856,6 +1869,7 @@ MF	ZA143_0	Omento mayor		dig	XB175_1	Arteria epigástrica inferior	I	car	69
 MF	ZA143_0	Omento mayor		dig	XB176_0	Vena epigástrica inferior	I	car	68
 MF	ZA143_0	Omento mayor		dig	XB176_1	Vena epigástrica inferior	D	car	66
 MF	ZA143_0	Omento mayor		dig	XB160_0	Vena gastro-omental derecha		car	300
+F	ZA143_0	Omento mayor		dig	FMA7208	Íleon		dig	3866
 F	ZA143_0	Omento mayor		dig	ZA122_1	Cutáneo femoral lateral	I	ner	66
 MF	ZA143_0	Omento mayor		dig	ZA138_0	Colon ascendente		dig	418
 MF	ZA143_0	Omento mayor		dig	ZA139_0	Colon transverso		dig	2376
@@ -2528,6 +2542,7 @@ MF	FMA10419	Conducto pancreático (de Wirsung)		dig	XB158_0	Vena cólica media		
 MF	FMA10419	Conducto pancreático (de Wirsung)		dig	XB160_0	Vena gastro-omental derecha		car	44
 MF	FMA10419	Conducto pancreático (de Wirsung)		dig	ZA155_0	Conducto pancreático accesorio		dig	36
 MF	FMA10419	Conducto pancreático (de Wirsung)		dig	ZA142_0	Mesocolon		dig	313
+F	FMA14542	Apéndice vermiforme		dig	FMA7208	Íleon		dig	66
 MF	FMA14542	Apéndice vermiforme		dig	Branch18_20D	Ramo femoral del genitofemoral	D	ner	56
 MF	FMA14542	Apéndice vermiforme		dig	ZA138_0	Colon ascendente		dig	73
 MF	FMA14542	Apéndice vermiforme		dig	FMA76891	Tenia mesocólica		dig	44
@@ -2578,28 +2593,31 @@ MF	FMA55695	Segundo premolar inferior	D	dig	FMA52748	Mandíbula		esq	224
 MF	FMA55695	Segundo premolar inferior	D	dig	ZA134_0	Alveolar inferior	D	ner	107
 MF	FMA55695	Segundo premolar inferior	D	dig	FMA55694	Primer premolar inferior	D	dig	77
 MF	FMA55697	Segundo molar superior	D	dig	ZA11_0	Arteria maxilar	D	car	361
+MF	FMA55697	Segundo molar superior	D	dig	Buccal21	Revestimiento lateral de la cavidad oral		dig	215
 MF	FMA55698	Primer molar superior	D	dig	ZA11_0	Arteria maxilar	D	car	31
+MF	FMA55698	Primer molar superior	D	dig	Buccal21	Revestimiento lateral de la cavidad oral		dig	87
 MF	FMA55698	Primer molar superior	D	dig	FMA55688	Segundo premolar superior	D	dig	39
 MF	FMA55698	Primer molar superior	D	dig	FMA55697	Segundo molar superior	D	dig	63
 MF	FMA55699	Primer molar superior	I	dig	ZA11_1	Arteria maxilar	I	car	29
 MF	FMA55699	Primer molar superior	I	dig	FMA55691	Segundo premolar superior	I	dig	38
 MF	FMA55700	Segundo molar superior	I	dig	ZA11_1	Arteria maxilar	I	car	166
+MF	FMA55700	Segundo molar superior	I	dig	Buccal21	Revestimiento lateral de la cavidad oral		dig	86
 MF	FMA55700	Segundo molar superior	I	dig	FMA55699	Primer molar superior	I	dig	63
 MF	FMA55703	Segundo molar inferior	I	dig	FMA52748	Mandíbula		esq	168
 MF	FMA55703	Segundo molar inferior	I	dig	ZA134_1	Alveolar inferior	I	ner	126
-MF	FMA55703	Segundo molar inferior	I	dig	ZA152_0	Orofaringe		dig	172
+MF	FMA55703	Segundo molar inferior	I	dig	Buccal21	Revestimiento lateral de la cavidad oral		dig	296
 MF	FMA55704	Primer molar inferior	I	dig	FMA52748	Mandíbula		esq	318
 MF	FMA55704	Primer molar inferior	I	dig	ZA134_1	Alveolar inferior	I	ner	133
-MF	FMA55704	Primer molar inferior	I	dig	ZA152_0	Orofaringe		dig	80
+MF	FMA55704	Primer molar inferior	I	dig	Buccal21	Revestimiento lateral de la cavidad oral		dig	121
 MF	FMA55704	Primer molar inferior	I	dig	FMA55692	Segundo premolar inferior	I	dig	103
 MF	FMA55704	Primer molar inferior	I	dig	FMA55703	Segundo molar inferior	I	dig	86
 MF	FMA55705	Primer molar inferior	D	dig	FMA52748	Mandíbula		esq	425
 MF	FMA55705	Primer molar inferior	D	dig	ZA134_0	Alveolar inferior	D	ner	132
-MF	FMA55705	Primer molar inferior	D	dig	ZA152_0	Orofaringe		dig	119
+MF	FMA55705	Primer molar inferior	D	dig	Buccal21	Revestimiento lateral de la cavidad oral		dig	168
 MF	FMA55705	Primer molar inferior	D	dig	FMA55695	Segundo premolar inferior	D	dig	109
 MF	FMA55706	Segundo molar inferior	D	dig	FMA52748	Mandíbula		esq	266
 MF	FMA55706	Segundo molar inferior	D	dig	ZA134_0	Alveolar inferior	D	ner	123
-MF	FMA55706	Segundo molar inferior	D	dig	ZA152_0	Orofaringe		dig	186
+MF	FMA55706	Segundo molar inferior	D	dig	Buccal21	Revestimiento lateral de la cavidad oral		dig	300
 MF	FMA55706	Segundo molar inferior	D	dig	FMA55705	Primer molar inferior	D	dig	99
 MF	FMA55798	Canino superior	D	dig	ZA16_0	Arteria labial superior	D	car	71
 MF	FMA55798	Canino superior	D	dig	ZA255_0	Vena labial superior	D	car	75
@@ -2645,8 +2663,8 @@ MF	FMA59763	Encía superior		dig	XB11_0	Conducto nasolagrimal	D	vision	32
 MF	FMA59763	Encía superior		dig	XB11_1	Conducto nasolagrimal	I	vision	32
 MF	FMA59763	Encía superior		dig	ZA132_0	Maxilar, V2	D	ner	26
 MF	FMA59763	Encía superior		dig	ZA132_1	Maxilar, V2	I	ner	63
+MF	FMA59763	Encía superior		dig	Buccal21	Revestimiento lateral de la cavidad oral		dig	177
 MF	FMA59763	Encía superior		dig	ZA158_0	Mucosa de la cavidad nasal		res	473
-MF	FMA59763	Encía superior		dig	ZA152_0	Orofaringe		dig	38
 MF	FMA59763	Encía superior		dig	FMA55680	Incisivo lateral superior	D	dig	239
 MF	FMA59763	Encía superior		dig	FMA55681	Incisivo central superior	D	dig	251
 MF	FMA59763	Encía superior		dig	FMA55682	Incisivo central superior	I	dig	235
@@ -2673,9 +2691,9 @@ MF	FMA59764	Encía inferior		dig	ZA135_1	Mentoniano	I	ner	26
 MF	FMA59764	Encía inferior		dig	ZA134_1	Alveolar inferior	I	ner	230
 MF	FMA59764	Encía inferior		dig	Branch18_1D	Nervio bucal de V3	D	ner	56
 MF	FMA59764	Encía inferior		dig	Branch18_1I	Nervio bucal de V3	I	ner	68
+MF	FMA59764	Encía inferior		dig	Buccal21	Revestimiento lateral de la cavidad oral		dig	344
 MF	FMA59764	Encía inferior		dig	Branch18_35D	Rama mentoniana de la arteria alveolar inferior	D	car	24
 MF	FMA59764	Encía inferior		dig	Branch18_35I	Rama mentoniana de la arteria alveolar inferior	I	car	26
-MF	FMA59764	Encía inferior		dig	ZA152_0	Orofaringe		dig	433
 MF	FMA59764	Encía inferior		dig	ZA150_0	Lengua		dig	83
 MF	FMA59764	Encía inferior		dig	ZA149_0	Glándula sublingual	I	dig	73
 MF	FMA59764	Encía inferior		dig	ZA149_1	Glándula sublingual	D	dig	26
@@ -2694,8 +2712,8 @@ MF	FMA59764	Encía inferior		dig	FMA57140	Incisivo lateral inferior	D	dig	227
 MF	FMA59764	Encía inferior		dig	FMA57141	Incisivo lateral inferior	I	dig	226
 MF	FMA59764	Encía inferior		dig	FMA57142	Incisivo central inferior	D	dig	242
 MF	FMA59764	Encía inferior		dig	FMA57143	Incisivo central inferior	I	dig	245
-MF	FMA59815nsn	Labios		dig	FMA55680	Incisivo lateral superior	D	dig	60
-MF	FMA59815nsn	Labios		dig	FMA55683	Incisivo lateral superior	I	dig	79
+MF	FMA59815nsn	Labios de la boca		dig	FMA55680	Incisivo lateral superior	D	dig	60
+MF	FMA59815nsn	Labios de la boca		dig	FMA55683	Incisivo lateral superior	I	dig	79
 MF	FMA7148	Estómago		dig	ZA248_0	Arteria hepática común		car	37
 MF	FMA7148	Estómago		dig	ZA249_0	Vena esplénica		car	108
 MF	FMA7148	Estómago		dig	XB57_0	Arterias intercostales posteriores	I	car	30
@@ -2773,6 +2791,7 @@ MF	FMA7206	Duodeno		dig	FMA7202	Vesícula biliar		dig	143
 MF	FMA7207	Yeyuno		dig	XB175_1	Arteria epigástrica inferior	I	car	259
 MF	FMA7207	Yeyuno		dig	XB176_0	Vena epigástrica inferior	I	car	258
 MF	FMA7207	Yeyuno		dig	XB176_1	Vena epigástrica inferior	D	car	77
+F	FMA7207	Yeyuno		dig	FMA7208	Íleon		dig	657
 MF	FMA7207	Yeyuno		dig	Branch18_4D	Nervios intercostales	D	ner	94
 MF	FMA7207	Yeyuno		dig	Branch18_4I	Nervios intercostales	I	ner	298
 MF	FMA7207	Yeyuno		dig	ZA138_0	Colon ascendente		dig	273
@@ -2787,22 +2806,22 @@ MF	FMA7207	Yeyuno		dig	FMA14332	Vena mesentérica superior		car	21
 MF	FMA7207	Yeyuno		dig	ZA143_0	Omento mayor		dig	9215
 MF	FMA7207	Yeyuno		dig	FMA7198nsn	Páncreas		dig	92
 MF	FMA7207	Yeyuno		dig	FMA7206	Duodeno		dig	661
-MF	FMA7208	Íleon		dig	XB175_0	Arteria epigástrica inferior	D	car	141
-MF	FMA7208	Íleon		dig	XB175_1	Arteria epigástrica inferior	I	car	140
-MF	FMA7208	Íleon		dig	XB176_0	Vena epigástrica inferior	I	car	117
-MF	FMA7208	Íleon		dig	XB176_1	Vena epigástrica inferior	D	car	324
-MF	FMA7208	Íleon		dig	Branch18_20D	Ramo femoral del genitofemoral	D	ner	212
-MF	FMA7208	Íleon		dig	Branch18_20I	Ramo femoral del genitofemoral	I	ner	47
-MF	FMA7208	Íleon		dig	ZA138_0	Colon ascendente		dig	323
-MF	FMA7208	Íleon		dig	ZA140_0	Colon descendente		dig	310
-MF	FMA7208	Íleon		dig	ZA141_0	Colon sigmoide		dig	293
-MF	FMA7208	Íleon		dig	FMA76891	Tenia mesocólica		dig	133
-MF	FMA7208	Íleon		dig	FMA76892	Tenia omental		dig	118
-MF	FMA7208	Íleon		dig	FMA76893	Tenia libre del colon		dig	250
+M	FMA7208	Íleon		dig	XB175_0	Arteria epigástrica inferior	D	car	141
+M	FMA7208	Íleon		dig	XB175_1	Arteria epigástrica inferior	I	car	140
+M	FMA7208	Íleon		dig	XB176_0	Vena epigástrica inferior	I	car	117
+M	FMA7208	Íleon		dig	XB176_1	Vena epigástrica inferior	D	car	324
+M	FMA7208	Íleon		dig	Branch18_20D	Ramo femoral del genitofemoral	D	ner	212
+M	FMA7208	Íleon		dig	Branch18_20I	Ramo femoral del genitofemoral	I	ner	47
+M	FMA7208	Íleon		dig	ZA138_0	Colon ascendente		dig	323
+M	FMA7208	Íleon		dig	ZA140_0	Colon descendente		dig	310
+M	FMA7208	Íleon		dig	ZA141_0	Colon sigmoide		dig	293
+M	FMA7208	Íleon		dig	FMA76891	Tenia mesocólica		dig	133
+M	FMA7208	Íleon		dig	FMA76892	Tenia omental		dig	118
+M	FMA7208	Íleon		dig	FMA76893	Tenia libre del colon		dig	250
 M	FMA7208	Íleon		dig	ZA122_1	Cutáneo femoral lateral	I	ner	30
-MF	FMA7208	Íleon		dig	ZA143_0	Omento mayor		dig	7291
-MF	FMA7208	Íleon		dig	FMA14542	Apéndice vermiforme		dig	75
-MF	FMA7208	Íleon		dig	FMA7207	Yeyuno		dig	792
+M	FMA7208	Íleon		dig	ZA143_0	Omento mayor		dig	7291
+M	FMA7208	Íleon		dig	FMA14542	Apéndice vermiforme		dig	75
+M	FMA7208	Íleon		dig	FMA7207	Yeyuno		dig	792
 F	FMA15629	Glándula suprarrenal	D	end	FMA7204	Riñón	D	uri	537
 MF	FMA15629	Glándula suprarrenal	D	end	FMA7197	Hígado		dig	186
 MF	FMA15630	Glándula suprarrenal	I	end	XB152_0	Arteria subcostal	I	car	94
@@ -3671,10 +3690,10 @@ MF	FMA53649	Maxilar	D	esq	XB11_0	Conducto nasolagrimal	D	vision	39
 MF	FMA53649	Maxilar	D	esq	ZA132_0	Maxilar, V2	D	ner	138
 MF	FMA53649	Maxilar	D	esq	Orbit108D	Músculo oblicuo inferior del bulbo ocular	D	vision	105
 MF	FMA53649	Maxilar	D	esq	Orbit110D	Músculo recto inferior	D	vision	140
+MF	FMA53649	Maxilar	D	esq	Buccal21	Revestimiento lateral de la cavidad oral		dig	50
 MF	FMA53649	Maxilar	D	esq	Branch18_33D	Arteria transversa de la cara	D	car	93
 MF	FMA53649	Maxilar	D	esq	Branch18_36D	Arteria alveolar superior posterior	D	car	25
 MF	FMA53649	Maxilar	D	esq	ZA158_0	Mucosa de la cavidad nasal		res	452
-MF	FMA53649	Maxilar	D	esq	ZA152_0	Orofaringe		dig	10
 MF	FMA53649	Maxilar	D	esq	FMA55680	Incisivo lateral superior	D	dig	599
 MF	FMA53649	Maxilar	D	esq	FMA55681	Incisivo central superior	D	dig	680
 MF	FMA53649	Maxilar	D	esq	FMA55688	Segundo premolar superior	D	dig	631
@@ -3701,6 +3720,7 @@ MF	FMA53650	Maxilar	I	esq	XB11_1	Conducto nasolagrimal	I	vision	40
 MF	FMA53650	Maxilar	I	esq	ZA132_1	Maxilar, V2	I	ner	368
 MF	FMA53650	Maxilar	I	esq	Orbit108I	Músculo oblicuo inferior del bulbo ocular	I	vision	138
 MF	FMA53650	Maxilar	I	esq	Orbit110I	Músculo recto inferior	I	vision	149
+MF	FMA53650	Maxilar	I	esq	Buccal21	Revestimiento lateral de la cavidad oral		dig	26
 MF	FMA53650	Maxilar	I	esq	Branch18_33I	Arteria transversa de la cara	I	car	115
 MF	FMA53650	Maxilar	I	esq	Branch18_36I	Arteria alveolar superior posterior	I	car	24
 MF	FMA53650	Maxilar	I	esq	Branch18_37I	Arteria palatina descendente	I	car	70
@@ -3722,7 +3742,6 @@ MF	FMA53650	Maxilar	I	esq	FMA53648	Hueso nasal	I	esq	321
 MF	FMA53650	Maxilar	I	esq	FMA53649	Maxilar	D	esq	501
 MF	FMA53655	Hueso palatino	D	esq	XB28_0	Arteria palatina mayor	D	car	24
 MF	FMA53655	Hueso palatino	D	esq	XB11_0	Conducto nasolagrimal	D	vision	30
-MF	FMA53655	Hueso palatino	D	esq	HD13_0	Paladar blando		dig	54
 MF	FMA53655	Hueso palatino	D	esq	Branch18_37D	Arteria palatina descendente	D	car	116
 MF	FMA53655	Hueso palatino	D	esq	ZA158_0	Mucosa de la cavidad nasal		res	291
 MF	FMA53655	Hueso palatino	D	esq	ZA156_0	Nasofaringe		res	117
@@ -3733,7 +3752,6 @@ MF	FMA53655	Hueso palatino	D	esq	FMA52740	Hueso etmoides		esq	104
 MF	FMA53655	Hueso palatino	D	esq	FMA53649	Maxilar	D	esq	1267
 MF	FMA53656	Hueso palatino	I	esq	XB28_1	Arteria palatina mayor	I	car	95
 MF	FMA53656	Hueso palatino	I	esq	XB11_1	Conducto nasolagrimal	I	vision	34
-MF	FMA53656	Hueso palatino	I	esq	HD13_0	Paladar blando		dig	234
 MF	FMA53656	Hueso palatino	I	esq	Branch18_37I	Arteria palatina descendente	I	car	38
 MF	FMA53656	Hueso palatino	I	esq	ZA158_0	Mucosa de la cavidad nasal		res	568
 MF	FMA53656	Hueso palatino	I	esq	ZA156_0	Nasofaringe		res	344
@@ -4273,6 +4291,10 @@ F	VH_F_skin	Superficie corporal femenina		teg	Branch18_19I	Ramo anterior del obt
 F	VH_F_skin	Superficie corporal femenina		teg	Branch18_21D	Ramo comunicante sural del fibular común	D	ner	28
 F	VH_F_skin	Superficie corporal femenina		teg	Branch18_21I	Ramo comunicante sural del fibular común	I	ner	26
 F	VH_F_skin	Superficie corporal femenina		teg	Orbit138I	Elevador del párpado superior	I	vision	55
+F	VH_F_skin	Superficie corporal femenina		teg	MajorD	Labio mayor de la vulva	D	rep	237
+F	VH_F_skin	Superficie corporal femenina		teg	MinorD	Labio menor de la vulva	D	rep	194
+F	VH_F_skin	Superficie corporal femenina		teg	MajorI	Labio mayor de la vulva	I	rep	221
+F	VH_F_skin	Superficie corporal femenina		teg	MinorI	Labio menor de la vulva	I	rep	199
 F	VH_F_skin	Superficie corporal femenina		teg	FMA4761	Vena braquiocefálica	I	car	84
 F	VH_F_skin	Superficie corporal femenina		teg	FMA4762	Vena yugular interna	I	car	149
 F	VH_F_skin	Superficie corporal femenina		teg	Branch18_27I	Arteria cervical transversa	I	car	11
@@ -4305,7 +4327,7 @@ F	VH_F_skin	Superficie corporal femenina		teg	J8_0I	Cápsula de la rodilla	I	art
 F	VH_F_skin	Superficie corporal femenina		teg	J9_4I	Ligamento talofibular posterior	I	art	22
 F	VH_F_skin	Superficie corporal femenina		teg	J9_5I	Ligamento calcaneofibular	I	art	26
 F	VH_F_skin	Superficie corporal femenina		teg	FMA66326	Arterias pulmonares (tronco pulmonar)		car	49
-F	VH_F_skin	Superficie corporal femenina		teg	FMA59815nsn	Labios		dig	373
+F	VH_F_skin	Superficie corporal femenina		teg	FMA59815nsn	Labios de la boca		dig	373
 F	VH_F_skin	Superficie corporal femenina		teg	BP24	Cartílagos costales (8.º–10.º)	I	esq	310
 F	VH_F_skin	Superficie corporal femenina		teg	BP28	Cartílagos costales (8.º–10.º)	D	esq	300
 F	VH_F_skin	Superficie corporal femenina		teg	FMA24512	Tercer metatarsiano	I	esq	108
@@ -4346,44 +4368,42 @@ F	VH_F_skin	Superficie corporal femenina		teg	FMA8256	Séptima costilla	I	esq	12
 F	VH_F_skin	Superficie corporal femenina		teg	FMA8275	Séptimo cartílago costal	I	esq	296
 F	VH_F_skin	Superficie corporal femenina		teg	FMA8283	Octava costilla	D	esq	32
 F	VH_F_skin	Superficie corporal femenina		teg	FMA8310	Octava costilla	I	esq	45
-F	FR115	Útero		rep	FR114	Útero		rep	6
-F	FR116	Útero		rep	FMA7208	Íleon		dig	203
-F	FR116	Útero		rep	FR114	Útero		rep	5
-F	FR116	Útero		rep	FR115	Útero		rep	47
-F	FR117	Útero		rep	FR115	Útero		rep	4
-F	FR117	Útero		rep	FR116	Útero		rep	2
-F	FR118	Útero		rep	FR115	Útero		rep	19
-F	FR119	Útero		rep	FMA7208	Íleon		dig	232
-F	FR119	Útero		rep	FR115	Útero		rep	1367
-F	FR119	Útero		rep	FR116	Útero		rep	892
-F	FR119	Útero		rep	FR118	Útero		rep	184
-F	FR120	Útero		rep	FMA7208	Íleon		dig	122
-F	FR120	Útero		rep	FR114	Útero		rep	6
-F	FR120	Útero		rep	FR115	Útero		rep	890
-F	FR120	Útero		rep	FR116	Útero		rep	275
-F	FR120	Útero		rep	FR118	Útero		rep	108
-F	FR120	Útero		rep	FR119	Útero		rep	272
-F	FR121	Útero		rep	FR118	Útero		rep	17
-F	FR122	Útero		rep	FR118	Útero		rep	3
-F	FR122	Útero		rep	FR121	Útero		rep	6
-F	FR123	Útero		rep	FR121	Útero		rep	13
+F	FR115	Cuerpo del útero		rep	FR114	Orificio uterino de la tuba		rep	6
+F	FR116	Fondo uterino		rep	FR114	Orificio uterino de la tuba		rep	5
+F	FR116	Fondo uterino		rep	FR115	Cuerpo del útero		rep	47
+F	FR117	Cuernos uterinos		rep	FR115	Cuerpo del útero		rep	4
+F	FR117	Cuernos uterinos		rep	FR116	Fondo uterino		rep	2
+F	FR118	Segmento uterino inferior		rep	FR115	Cuerpo del útero		rep	19
+F	FR119	Pared posterior del útero		rep	FR115	Cuerpo del útero		rep	1367
+F	FR119	Pared posterior del útero		rep	FR116	Fondo uterino		rep	892
+F	FR119	Pared posterior del útero		rep	FR118	Segmento uterino inferior		rep	184
+F	FR120	Pared anterior del útero		rep	FR114	Orificio uterino de la tuba		rep	6
+F	FR120	Pared anterior del útero		rep	FR115	Cuerpo del útero		rep	890
+F	FR120	Pared anterior del útero		rep	FR116	Fondo uterino		rep	275
+F	FR120	Pared anterior del útero		rep	FR118	Segmento uterino inferior		rep	108
+F	FR120	Pared anterior del útero		rep	FR119	Pared posterior del útero		rep	272
+F	FR121	Cuello uterino		rep	FR118	Segmento uterino inferior		rep	17
+F	FR122	Orificio interno del cuello uterino		rep	FR118	Segmento uterino inferior		rep	3
+F	FR122	Orificio interno del cuello uterino		rep	FR121	Cuello uterino		rep	6
+F	FR123	Orificio externo del cuello uterino		rep	FR121	Cuello uterino		rep	13
 F	FR124	Vagina · conducto vaginal		rep	XB167_1	Vena pudenda interna	D	car	142
 F	FR124	Vagina · conducto vaginal		rep	FMA16586	Hueso coxal	D	esq	210
 F	FR124	Vagina · conducto vaginal		rep	ZA124_0	Pudendo	I	ner	116
 F	FR124	Vagina · conducto vaginal		rep	ZA124_1	Pudendo	D	ner	116
-F	FR125	Unión cervicovaginal		rep	FR121	Útero		rep	482
+F	FR124	Vagina · conducto vaginal		rep	Introitus	Orificio vaginal		rep	131
+F	FR125	Unión cervicovaginal		rep	FR121	Cuello uterino		rep	482
 F	FR125	Unión cervicovaginal		rep	FR124	Vagina · conducto vaginal		rep	23
-F	FR126	Ovario		rep	FMA16587	Hueso coxal	I	esq	42
-F	FR127	Ovario		rep	FMA16586	Hueso coxal	D	esq	56
-F	FR129	Trompa uterina	I	rep	FR117	Útero		rep	7
-F	FR129	Trompa uterina	I	rep	FR128	Trompa uterina	I	rep	13
-F	FR131	Trompa uterina	I	rep	XB175_1	Arteria epigástrica inferior	I	car	203
-F	FR131	Trompa uterina	I	rep	FR128	Trompa uterina	I	rep	10
-F	FR131	Trompa uterina	I	rep	FR130	Trompa uterina	I	rep	9
-F	FR133	Trompa uterina	D	rep	FR117	Útero		rep	23
-F	FR133	Trompa uterina	D	rep	FR132	Trompa uterina	D	rep	9
-F	FR135	Trompa uterina	D	rep	FR132	Trompa uterina	D	rep	13
-F	FR135	Trompa uterina	D	rep	FR134	Trompa uterina	D	rep	9
+F	FR126	Ovario	I	rep	FMA16587	Hueso coxal	I	esq	42
+F	FR127	Ovario	D	rep	FMA16586	Hueso coxal	D	esq	56
+F	FR129	Istmo de la tuba uterina	I	rep	FR117	Cuernos uterinos		rep	7
+F	FR129	Istmo de la tuba uterina	I	rep	FR128	Ampolla de la tuba uterina	I	rep	13
+F	FR131	Infundíbulo de la tuba uterina	I	rep	XB175_1	Arteria epigástrica inferior	I	car	203
+F	FR131	Infundíbulo de la tuba uterina	I	rep	FR128	Ampolla de la tuba uterina	I	rep	10
+F	FR131	Infundíbulo de la tuba uterina	I	rep	FR130	Fimbrias de la tuba uterina	I	rep	9
+F	FR133	Istmo de la tuba uterina	D	rep	FR117	Cuernos uterinos		rep	23
+F	FR133	Istmo de la tuba uterina	D	rep	FR132	Ampolla de la tuba uterina	D	rep	9
+F	FR135	Infundíbulo de la tuba uterina	D	rep	FR132	Ampolla de la tuba uterina	D	rep	13
+F	FR135	Infundíbulo de la tuba uterina	D	rep	FR134	Fimbrias de la tuba uterina	D	rep	9
 MF	FMA71194	Lóbulo del timo	D	lin	XB101_0	Arteria segmentaria anterior del pulmón derecho		car	46
 MF	FMA71194	Lóbulo del timo	D	lin	XB53_1	Arteria torácica interna	I	car	104
 MF	FMA71194	Lóbulo del timo	D	lin	XB56_0	Venas torácicas internas	D	car	198
@@ -5172,21 +5192,23 @@ MF	FMA22322	Músculo ilíaco	D	mus	ZA53_0	Arteria circunfleja femoral medial	D	c
 MF	FMA22322	Músculo ilíaco	D	mus	ZA54_0	Arteria circunfleja femoral lateral	D	car	60
 MF	FMA22322	Músculo ilíaco	D	mus	ZA52_0	Arteria profunda del muslo	D	car	95
 MF	FMA22322	Músculo ilíaco	D	mus	XB181_0	Venas circunflejas femorales laterales	D	car	100
+F	FMA22322	Músculo ilíaco	D	mus	FMA7208	Íleon		dig	20
 MF	FMA22322	Músculo ilíaco	D	mus	FMA16586	Hueso coxal	D	esq	203
 MF	FMA22322	Músculo ilíaco	D	mus	FMA24474	Fémur	D	esq	29
 MF	FMA22322	Músculo ilíaco	D	mus	ZA120_0	Ilioinguinal	D	ner	87
 MF	FMA22322	Músculo ilíaco	D	mus	J7_0D	Cápsula coxofemoral	D	art	61
-MF	FMA22322	Músculo ilíaco	D	mus	FMA7208	Íleon		dig	24
-F	FMA22322	Músculo ilíaco	D	mus	FR127	Ovario		rep	97
+M	FMA22322	Músculo ilíaco	D	mus	FMA7208	Íleon		dig	24
+F	FMA22322	Músculo ilíaco	D	mus	FR127	Ovario	D	rep	97
 MF	FMA22323	Músculo ilíaco	I	mus	ZA53_1	Arteria circunfleja femoral medial	I	car	38
 MF	FMA22323	Músculo ilíaco	I	mus	ZA54_1	Arteria circunfleja femoral lateral	I	car	56
 MF	FMA22323	Músculo ilíaco	I	mus	ZA52_1	Arteria profunda del muslo	I	car	93
 MF	FMA22323	Músculo ilíaco	I	mus	XB181_1	Venas circunflejas femorales laterales	I	car	81
+F	FMA22323	Músculo ilíaco	I	mus	FMA7208	Íleon		dig	14
 MF	FMA22323	Músculo ilíaco	I	mus	FMA16587	Hueso coxal	I	esq	65
 MF	FMA22323	Músculo ilíaco	I	mus	ZA120_1	Ilioinguinal	I	ner	66
 MF	FMA22323	Músculo ilíaco	I	mus	J7_0I	Cápsula coxofemoral	I	art	53
-MF	FMA22323	Músculo ilíaco	I	mus	FMA7208	Íleon		dig	14
-F	FMA22323	Músculo ilíaco	I	mus	FR126	Ovario		rep	8
+M	FMA22323	Músculo ilíaco	I	mus	FMA7208	Íleon		dig	14
+F	FMA22323	Músculo ilíaco	I	mus	FR126	Ovario	I	rep	8
 MF	FMA22324	Músculo obturador interno	D	mus	XB168_0	Arteria obturatriz	D	car	64
 F	FMA22324	Músculo obturador interno	D	mus	FMA15900	Vejiga urinaria		uri	327
 F	FMA22324	Músculo obturador interno	D	mus	FMA15571	Uréter	D	uri	161
@@ -5352,10 +5374,10 @@ MF	FMA22342	Músculo psoas mayor	D	mus	FMA16034	Disco intervertebral L2–L3		es
 MF	FMA22342	Músculo psoas mayor	D	mus	FMA16035	Disco intervertebral L3–L4		esq	185
 MF	FMA22342	Músculo psoas mayor	D	mus	FMA16036	Disco intervertebral L4–L5		esq	85
 MF	FMA22342	Músculo psoas mayor	D	mus	FMA16202	Sacro		esq	25
-F	FMA22342	Músculo psoas mayor	D	mus	FR127	Ovario		rep	107
-F	FMA22342	Músculo psoas mayor	D	mus	FR132	Trompa uterina	D	rep	95
-F	FMA22342	Músculo psoas mayor	D	mus	FR134	Trompa uterina	D	rep	130
-F	FMA22342	Músculo psoas mayor	D	mus	FR135	Trompa uterina	D	rep	55
+F	FMA22342	Músculo psoas mayor	D	mus	FR127	Ovario	D	rep	107
+F	FMA22342	Músculo psoas mayor	D	mus	FR132	Ampolla de la tuba uterina	D	rep	95
+F	FMA22342	Músculo psoas mayor	D	mus	FR134	Fimbrias de la tuba uterina	D	rep	130
+F	FMA22342	Músculo psoas mayor	D	mus	FR135	Infundíbulo de la tuba uterina	D	rep	55
 MF	FMA22342	Músculo psoas mayor	D	mus	FMA13295	Diafragma		mus	334
 MF	FMA22342	Músculo psoas mayor	D	mus	FMA22322	Músculo ilíaco	D	mus	613
 MF	FMA22342	Músculo psoas mayor	D	mus	FMA22338	Músculo cuadrado femoral	D	mus	57
@@ -5394,10 +5416,10 @@ MF	FMA22343	Músculo psoas mayor	I	mus	FMA16034	Disco intervertebral L2–L3		es
 MF	FMA22343	Músculo psoas mayor	I	mus	FMA16035	Disco intervertebral L3–L4		esq	163
 MF	FMA22343	Músculo psoas mayor	I	mus	FMA16036	Disco intervertebral L4–L5		esq	110
 MF	FMA22343	Músculo psoas mayor	I	mus	FMA16202	Sacro		esq	56
-F	FMA22343	Músculo psoas mayor	I	mus	FR126	Ovario		rep	113
-F	FMA22343	Músculo psoas mayor	I	mus	FR128	Trompa uterina	I	rep	111
-F	FMA22343	Músculo psoas mayor	I	mus	FR130	Trompa uterina	I	rep	99
-F	FMA22343	Músculo psoas mayor	I	mus	FR131	Trompa uterina	I	rep	164
+F	FMA22343	Músculo psoas mayor	I	mus	FR126	Ovario	I	rep	113
+F	FMA22343	Músculo psoas mayor	I	mus	FR128	Ampolla de la tuba uterina	I	rep	111
+F	FMA22343	Músculo psoas mayor	I	mus	FR130	Fimbrias de la tuba uterina	I	rep	99
+F	FMA22343	Músculo psoas mayor	I	mus	FR131	Infundíbulo de la tuba uterina	I	rep	164
 MF	FMA22343	Músculo psoas mayor	I	mus	FMA13295	Diafragma		mus	195
 MF	FMA22343	Músculo psoas mayor	I	mus	FMA22323	Músculo ilíaco	I	mus	596
 MF	FMA22343	Músculo psoas mayor	I	mus	FMA22339	Músculo cuadrado femoral	I	mus	63
@@ -5465,6 +5487,7 @@ MF	FMA22345	Músculo transverso del abdomen	I	mus	XB150_0	Venas lumbares	I	car	9
 MF	FMA22345	Músculo transverso del abdomen	I	mus	XB121_0	Vena superior basal del pulmón izquierdo		car	142
 F	FMA22345	Músculo transverso del abdomen	I	mus	FMA15900	Vejiga urinaria		uri	181
 F	FMA22345	Músculo transverso del abdomen	I	mus	FMA7205	Riñón	I	uri	103
+F	FMA22345	Músculo transverso del abdomen	I	mus	FMA7208	Íleon		dig	37
 MF	FMA22345	Músculo transverso del abdomen	I	mus	FMA16587	Hueso coxal	I	esq	295
 F	FMA22345	Músculo transverso del abdomen	I	mus	FatI	Tejido adiposo mamario	I	teg	83
 F	FMA22345	Músculo transverso del abdomen	I	mus	LooseI	Tejido conjuntivo retromamario	I	teg	132
@@ -5486,7 +5509,7 @@ MF	FMA22345	Músculo transverso del abdomen	I	mus	FMA66326	Arterias pulmonares (
 MF	FMA22345	Músculo transverso del abdomen	I	mus	FMA66643	Venas pulmonares		car	112
 MF	FMA22345	Músculo transverso del abdomen	I	mus	FMA7148	Estómago		dig	435
 MF	FMA22345	Músculo transverso del abdomen	I	mus	FMA7207	Yeyuno		dig	1311
-MF	FMA22345	Músculo transverso del abdomen	I	mus	FMA7208	Íleon		dig	35
+M	FMA22345	Músculo transverso del abdomen	I	mus	FMA7208	Íleon		dig	35
 MF	FMA22345	Músculo transverso del abdomen	I	mus	BP24	Cartílagos costales (8.º–10.º)	I	esq	408
 MF	FMA22345	Músculo transverso del abdomen	I	mus	FMA7488	Apófisis xifoides		esq	9
 MF	FMA22345	Músculo transverso del abdomen	I	mus	FMA8256	Séptima costilla	I	esq	279
@@ -5679,6 +5702,9 @@ MF	FMA22459	Músculo aductor mayor	D	mus	XB78_0	Venas de la rodilla	D	car	74
 MF	FMA22459	Músculo aductor mayor	D	mus	FMA24474	Fémur	D	esq	553
 MF	FMA22459	Músculo aductor mayor	D	mus	Branch18_18D	Ramo posterior del obturador	D	ner	60
 MF	FMA22459	Músculo aductor mayor	D	mus	Branch18_19D	Ramo anterior del obturador	D	ner	174
+F	FMA22459	Músculo aductor mayor	D	mus	MajorD	Labio mayor de la vulva	D	rep	198
+F	FMA22459	Músculo aductor mayor	D	mus	CrusD	Pilar del clítoris	D	rep	77
+F	FMA22459	Músculo aductor mayor	D	mus	BulbD	Bulbo del vestíbulo	D	rep	57
 F	FMA22459	Músculo aductor mayor	D	mus	VH_F_skin	Superficie corporal femenina		teg	532
 MF	FMA22459	Músculo aductor mayor	D	mus	FMA22342	Músculo psoas mayor	D	mus	27
 MF	FMA22459	Músculo aductor mayor	D	mus	FMA22448	Músculo semimembranoso	D	mus	554
@@ -5691,6 +5717,8 @@ MF	FMA22460	Músculo aductor mayor	I	mus	XB78_1	Venas de la rodilla	I	car	14
 MF	FMA22460	Músculo aductor mayor	I	mus	FMA24475	Fémur	I	esq	596
 MF	FMA22460	Músculo aductor mayor	I	mus	Branch18_18I	Ramo posterior del obturador	I	ner	78
 MF	FMA22460	Músculo aductor mayor	I	mus	Branch18_19I	Ramo anterior del obturador	I	ner	127
+F	FMA22460	Músculo aductor mayor	I	mus	MajorI	Labio mayor de la vulva	I	rep	144
+F	FMA22460	Músculo aductor mayor	I	mus	CrusI	Pilar del clítoris	I	rep	70
 F	FMA22460	Músculo aductor mayor	I	mus	VH_F_skin	Superficie corporal femenina		teg	186
 MF	FMA22460	Músculo aductor mayor	I	mus	FMA22343	Músculo psoas mayor	I	mus	23
 MF	FMA22460	Músculo aductor mayor	I	mus	FMA22449	Músculo semimembranoso	I	mus	488
@@ -8053,6 +8081,9 @@ MF	FMA42405	Músculos interóseos dorsales de la mano	I	mus	FMA42399	Músculos l
 F	FMA43883	Músculo grácil	D	mus	FMA15900	Vejiga urinaria		uri	102
 MF	FMA43883	Músculo grácil	D	mus	ZA126_0	Ramo infrapatelar del safeno	D	ner	70
 MF	FMA43883	Músculo grácil	D	mus	Branch18_19D	Ramo anterior del obturador	D	ner	115
+F	FMA43883	Músculo grácil	D	mus	MajorD	Labio mayor de la vulva	D	rep	298
+F	FMA43883	Músculo grácil	D	mus	CrusD	Pilar del clítoris	D	rep	189
+F	FMA43883	Músculo grácil	D	mus	BulbD	Bulbo del vestíbulo	D	rep	80
 F	FMA43883	Músculo grácil	D	mus	VH_F_skin	Superficie corporal femenina		teg	339
 MF	FMA43883	Músculo grácil	D	mus	FMA22354	Músculo sartorio	D	mus	388
 MF	FMA43883	Músculo grácil	D	mus	FMA22448	Músculo semimembranoso	D	mus	877
@@ -8060,6 +8091,8 @@ MF	FMA43883	Músculo grácil	D	mus	FMA22456	Músculo aductor largo	D	mus	89
 MF	FMA43883	Músculo grácil	D	mus	FMA22459	Músculo aductor mayor	D	mus	647
 MF	FMA43884	Músculo grácil	I	mus	ZA126_1	Ramo infrapatelar del safeno	I	ner	30
 MF	FMA43884	Músculo grácil	I	mus	Branch18_19I	Ramo anterior del obturador	I	ner	61
+F	FMA43884	Músculo grácil	I	mus	MajorI	Labio mayor de la vulva	I	rep	267
+F	FMA43884	Músculo grácil	I	mus	CrusI	Pilar del clítoris	I	rep	141
 F	FMA43884	Músculo grácil	I	mus	VH_F_skin	Superficie corporal femenina		teg	568
 MF	FMA43884	Músculo grácil	I	mus	FMA22355	Músculo sartorio	I	mus	367
 MF	FMA43884	Músculo grácil	I	mus	FMA22449	Músculo semimembranoso	I	mus	759
@@ -8144,7 +8177,6 @@ MF	FMA45826	Músculo estilohioideo	D	mus	FMA258850	Tendón intermedio del digás
 MF	FMA45827	Músculo estilohioideo	I	mus	ZA19_1	Arteria faríngea ascendente	I	car	142
 MF	FMA45827	Músculo estilohioideo	I	mus	ZA253_1	Vena lingual	I	car	74
 MF	FMA45827	Músculo estilohioideo	I	mus	FMA52739	Hueso temporal	I	esq	61
-MF	FMA45827	Músculo estilohioideo	I	mus	ZA152_0	Orofaringe		dig	29
 MF	FMA45827	Músculo estilohioideo	I	mus	ZA150_0	Lengua		dig	75
 MF	FMA45827	Músculo estilohioideo	I	mus	ZA145_1	Parótida	I	dig	91
 MF	FMA45827	Músculo estilohioideo	I	mus	FMA52749	Hueso hioides		esq	141
@@ -8801,7 +8833,7 @@ MF	FMA46807	Músculo elevador del labio superior	I	mus	FMA46786	Músculo orbicul
 MF	FMA46807	Músculo elevador del labio superior	I	mus	FMA46804	Músculo elevador del labio superior y del ala de la nariz	I	mus	160
 MF	FMA46812	Músculo cigomático mayor	D	mus	ZA255_0	Vena labial superior	D	car	18
 MF	FMA46812	Músculo cigomático mayor	D	mus	ZA22_0	Vena facial	D	car	40
-MF	FMA46812	Músculo cigomático mayor	D	mus	ZA152_0	Orofaringe		dig	10
+MF	FMA46812	Músculo cigomático mayor	D	mus	Buccal21	Revestimiento lateral de la cavidad oral		dig	10
 MF	FMA46812	Músculo cigomático mayor	D	mus	FMA52892	Hueso cigomático	D	esq	251
 MF	FMA46812	Músculo cigomático mayor	D	mus	FMA53649	Maxilar	D	esq	74
 MF	FMA46813	Músculo cigomático mayor	I	mus	ZA16_1	Arteria labial superior	I	car	8
@@ -8809,8 +8841,8 @@ MF	FMA46813	Músculo cigomático mayor	I	mus	ZA14_1	Arteria facial	I	car	61
 MF	FMA46813	Músculo cigomático mayor	I	mus	ZA255_1	Vena labial superior	I	car	68
 MF	FMA46813	Músculo cigomático mayor	I	mus	ZA22_1	Vena facial	I	car	112
 MF	FMA46813	Músculo cigomático mayor	I	mus	XB29_1	Arteria bucal	I	car	14
+MF	FMA46813	Músculo cigomático mayor	I	mus	Buccal21	Revestimiento lateral de la cavidad oral		dig	63
 MF	FMA46813	Músculo cigomático mayor	I	mus	Branch18_33I	Arteria transversa de la cara	I	car	93
-MF	FMA46813	Músculo cigomático mayor	I	mus	ZA152_0	Orofaringe		dig	63
 MF	FMA46813	Músculo cigomático mayor	I	mus	FMA52893	Hueso cigomático	I	esq	221
 MF	FMA46814	Músculo cigomático menor	D	mus	FMA59763	Encía superior		dig	17
 MF	FMA46814	Músculo cigomático menor	D	mus	FMA52892	Hueso cigomático	D	esq	105
@@ -8820,7 +8852,7 @@ MF	FMA46815	Músculo cigomático menor	I	mus	FMA59763	Encía superior		dig	19
 MF	FMA46815	Músculo cigomático menor	I	mus	FMA52893	Hueso cigomático	I	esq	79
 MF	FMA46815	Músculo cigomático menor	I	mus	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	142
 MF	FMA46815	Músculo cigomático menor	I	mus	FMA46807	Músculo elevador del labio superior	I	mus	281
-MF	FMA46817	Músculo depresor del labio inferior	D	mus	ZA152_0	Orofaringe		dig	18
+MF	FMA46817	Músculo depresor del labio inferior	D	mus	Buccal21	Revestimiento lateral de la cavidad oral		dig	18
 MF	FMA46817	Músculo depresor del labio inferior	D	mus	FMA57140	Incisivo lateral inferior	D	dig	24
 MF	FMA46817	Músculo depresor del labio inferior	D	mus	FMA59764	Encía inferior		dig	323
 MF	FMA46817	Músculo depresor del labio inferior	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	103
@@ -8828,7 +8860,7 @@ MF	FMA46817	Músculo depresor del labio inferior	D	mus	FMA46812	Músculo cigomá
 MF	FMA46818	Músculo depresor del labio inferior	I	mus	ZA18_1	Arteria alveolar inferior	I	car	65
 MF	FMA46818	Músculo depresor del labio inferior	I	mus	ZA254_1	Venas labiales inferiores	I	car	190
 MF	FMA46818	Músculo depresor del labio inferior	I	mus	ZA135_1	Mentoniano	I	ner	27
-MF	FMA46818	Músculo depresor del labio inferior	I	mus	ZA152_0	Orofaringe		dig	48
+MF	FMA46818	Músculo depresor del labio inferior	I	mus	Buccal21	Revestimiento lateral de la cavidad oral		dig	48
 MF	FMA46818	Músculo depresor del labio inferior	I	mus	FMA57141	Incisivo lateral inferior	I	dig	31
 MF	FMA46818	Músculo depresor del labio inferior	I	mus	FMA59764	Encía inferior		dig	325
 MF	FMA46818	Músculo depresor del labio inferior	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	99
@@ -8856,7 +8888,7 @@ MF	FMA46827	Músculo mentoniano (borla del mentón)	I	mus	FMA45740	Músculo plat
 MF	FMA46827	Músculo mentoniano (borla del mentón)	I	mus	FMA46818	Músculo depresor del labio inferior	I	mus	92
 MF	FMA46829	Músculo depresor del ángulo de la boca	D	mus	ZA254_0	Venas labiales inferiores	D	car	23
 MF	FMA46829	Músculo depresor del ángulo de la boca	D	mus	FMA52748	Mandíbula		esq	14
-MF	FMA46829	Músculo depresor del ángulo de la boca	D	mus	ZA152_0	Orofaringe		dig	8
+MF	FMA46829	Músculo depresor del ángulo de la boca	D	mus	Buccal21	Revestimiento lateral de la cavidad oral		dig	8
 MF	FMA46829	Músculo depresor del ángulo de la boca	D	mus	FMA59764	Encía inferior		dig	33
 MF	FMA46829	Músculo depresor del ángulo de la boca	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	408
 MF	FMA46829	Músculo depresor del ángulo de la boca	D	mus	FMA46812	Músculo cigomático mayor	D	mus	234
@@ -8865,7 +8897,7 @@ MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	ZA254_1	Venas labiale
 MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	ZA255_1	Vena labial superior	I	car	13
 MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	XB30_1	Arteria submentoniana	I	car	81
 MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	FMA52748	Mandíbula		esq	169
-MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	ZA152_0	Orofaringe		dig	63
+MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	Buccal21	Revestimiento lateral de la cavidad oral		dig	63
 MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	FMA59764	Encía inferior		dig	31
 MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	362
 MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	FMA46813	Músculo cigomático mayor	I	mus	251
@@ -8880,7 +8912,7 @@ MF	FMA46835	Músculo buccinador	D	mus	XB29_0	Arteria bucal	D	car	107
 MF	FMA46835	Músculo buccinador	D	mus	XB133_0	Venas maxilares	D	car	89
 MF	FMA46835	Músculo buccinador	D	mus	FMA52748	Mandíbula		esq	125
 MF	FMA46835	Músculo buccinador	D	mus	Branch18_1D	Nervio bucal de V3	D	ner	64
-MF	FMA46835	Músculo buccinador	D	mus	ZA152_0	Orofaringe		dig	208
+MF	FMA46835	Músculo buccinador	D	mus	Buccal21	Revestimiento lateral de la cavidad oral		dig	82
 MF	FMA46835	Músculo buccinador	D	mus	ZA146_1	Conducto parotídeo	D	dig	40
 MF	FMA46835	Músculo buccinador	D	mus	FMA55695	Segundo premolar inferior	D	dig	121
 MF	FMA46835	Músculo buccinador	D	mus	FMA55705	Primer molar inferior	D	dig	16
@@ -8900,7 +8932,7 @@ MF	FMA46836	Músculo buccinador	I	mus	XB29_1	Arteria bucal	I	car	75
 MF	FMA46836	Músculo buccinador	I	mus	XB133_1	Venas maxilares	I	car	60
 MF	FMA46836	Músculo buccinador	I	mus	FMA52748	Mandíbula		esq	134
 MF	FMA46836	Músculo buccinador	I	mus	Branch18_1I	Nervio bucal de V3	I	ner	74
-MF	FMA46836	Músculo buccinador	I	mus	ZA152_0	Orofaringe		dig	453
+MF	FMA46836	Músculo buccinador	I	mus	Buccal21	Revestimiento lateral de la cavidad oral		dig	302
 MF	FMA46836	Músculo buccinador	I	mus	ZA146_0	Conducto parotídeo	I	dig	37
 MF	FMA46836	Músculo buccinador	I	mus	FMA55692	Segundo premolar inferior	I	dig	102
 MF	FMA46836	Músculo buccinador	I	mus	FMA55704	Primer molar inferior	I	dig	47
@@ -8921,15 +8953,15 @@ MF	FMA46840	Músculo risorio	I	mus	ZA17_1	Arteria labial inferior	I	car	82
 MF	FMA46840	Músculo risorio	I	mus	ZA14_1	Arteria facial	I	car	104
 MF	FMA46840	Músculo risorio	I	mus	ZA254_1	Venas labiales inferiores	I	car	35
 MF	FMA46840	Músculo risorio	I	mus	ZA22_1	Vena facial	I	car	193
-MF	FMA46840	Músculo risorio	I	mus	ZA152_0	Orofaringe		dig	67
+MF	FMA46840	Músculo risorio	I	mus	Buccal21	Revestimiento lateral de la cavidad oral		dig	67
 MF	FMA46840	Músculo risorio	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	80
 MF	FMA46840	Músculo risorio	I	mus	FMA46813	Músculo cigomático mayor	I	mus	321
 MF	FMA46840	Músculo risorio	I	mus	FMA46830	Músculo depresor del ángulo de la boca	I	mus	244
 MF	FMA46840	Músculo risorio	I	mus	FMA46836	Músculo buccinador	I	mus	152
 MF	FMA46841	Músculo orbicular de la boca		mus	ZA16_1	Arteria labial superior	I	car	83
 MF	FMA46841	Músculo orbicular de la boca		mus	ZA255_1	Vena labial superior	I	car	108
+MF	FMA46841	Músculo orbicular de la boca		mus	Buccal21	Revestimiento lateral de la cavidad oral		dig	91
 MF	FMA46841	Músculo orbicular de la boca		mus	ZA158_0	Mucosa de la cavidad nasal		res	401
-MF	FMA46841	Músculo orbicular de la boca		mus	ZA152_0	Orofaringe		dig	91
 MF	FMA46841	Músculo orbicular de la boca		mus	FMA55681	Incisivo central superior	D	dig	125
 MF	FMA46841	Músculo orbicular de la boca		mus	FMA55682	Incisivo central superior	I	dig	136
 MF	FMA46841	Músculo orbicular de la boca		mus	FMA55683	Incisivo lateral superior	I	dig	6
@@ -8939,7 +8971,7 @@ MF	FMA46841	Músculo orbicular de la boca		mus	FMA57140	Incisivo lateral inferio
 MF	FMA46841	Músculo orbicular de la boca		mus	FMA57141	Incisivo lateral inferior	I	dig	66
 MF	FMA46841	Músculo orbicular de la boca		mus	FMA59763	Encía superior		dig	563
 MF	FMA46841	Músculo orbicular de la boca		mus	FMA59764	Encía inferior		dig	515
-MF	FMA46841	Músculo orbicular de la boca		mus	FMA59815nsn	Labios		dig	116
+MF	FMA46841	Músculo orbicular de la boca		mus	FMA59815nsn	Labios de la boca		dig	116
 MF	FMA46841	Músculo orbicular de la boca		mus	FMA53649	Maxilar	D	esq	220
 MF	FMA46841	Músculo orbicular de la boca		mus	FMA53650	Maxilar	I	esq	294
 MF	FMA46841	Músculo orbicular de la boca		mus	FMA46806	Músculo elevador del labio superior	D	mus	59
@@ -11968,7 +12000,6 @@ M	FMA7163	Piel		teg	HD12_1	Cuerda del tímpano	I	hearing	28
 M	FMA7163	Piel		teg	HD11_0	Nervio vestibulococlear (VIII)	I	hearing	32
 M	FMA7163	Piel		teg	HD10_1	Nervio coclear	D	hearing	32
 M	FMA7163	Piel		teg	HD11_1	Nervio vestibulococlear (VIII)	D	hearing	28
-M	FMA7163	Piel		teg	HD13_0	Paladar blando		dig	61
 M	FMA7163	Piel		teg	FMA52738	Hueso temporal	D	esq	1799
 M	FMA7163	Piel		teg	FMA52739	Hueso temporal	I	esq	1540
 M	FMA7163	Piel		teg	FMA52748	Mandíbula		esq	1083
@@ -12203,6 +12234,7 @@ M	FMA7163	Piel		teg	ZA21_1	Vena yugular anterior	D	car	14
 M	FMA7163	Piel		teg	ThyD	Lóbulo tiroideo	D	end	217
 M	FMA7163	Piel		teg	ThyI	Lóbulo tiroideo	I	end	203
 M	FMA7163	Piel		teg	ThyBridge	Istmo de la tiroides		end	92
+M	FMA7163	Piel		teg	Buccal21	Revestimiento lateral de la cavidad oral		dig	477
 M	FMA7163	Piel		teg	ZA122_0	Cutáneo femoral lateral	D	ner	50
 M	FMA7163	Piel		teg	ZA122_1	Cutáneo femoral lateral	I	ner	32
 M	FMA7163	Piel		teg	XB54_0	Arteria musculofrénica	D	car	94
@@ -12268,7 +12300,6 @@ M	FMA7163	Piel		teg	ZA292_0	Bronquio BIX · basal lateral derecho		res	263
 M	FMA7163	Piel		teg	ZA158_0	Mucosa de la cavidad nasal		res	2036
 M	FMA7163	Piel		teg	ZA159_0	Adenohipófisis		end	57
 M	FMA7163	Piel		teg	ZA160_0	Neurohipófisis		end	50
-M	FMA7163	Piel		teg	ZA152_0	Orofaringe		dig	453
 M	FMA7163	Piel		teg	ZA156_0	Nasofaringe		res	369
 M	FMA7163	Piel		teg	ZA150_0	Lengua		dig	237
 M	FMA7163	Piel		teg	ZA145_0	Parótida	D	dig	154
@@ -12427,7 +12458,7 @@ M	FMA7163	Piel		teg	FMA57142	Incisivo central inferior	D	dig	177
 M	FMA7163	Piel		teg	FMA57143	Incisivo central inferior	I	dig	157
 M	FMA7163	Piel		teg	FMA59763	Encía superior		dig	878
 M	FMA7163	Piel		teg	FMA59764	Encía inferior		dig	823
-M	FMA7163	Piel		teg	FMA59815nsn	Labios		dig	806
+M	FMA7163	Piel		teg	FMA59815nsn	Labios de la boca		dig	806
 M	FMA7163	Piel		teg	FMA7148	Estómago		dig	240
 M	FMA7163	Piel		teg	FMA7207	Yeyuno		dig	296
 M	FMA7163	Piel		teg	FMA7208	Íleon		dig	43
@@ -13687,7 +13718,7 @@ MF	FR66	Arteria femoral	I	car	ZA120_1	Ilioinguinal	I	ner	54
 MF	FR66	Arteria femoral	I	car	ZA263_1	Ramos cutáneos mediales de la pierna	I	ner	54
 MF	FR66	Arteria femoral	I	car	Branch18_17I	Ramos cutáneos anteriores del nervio femoral	I	ner	92
 MF	FR66	Arteria femoral	I	car	Branch18_20I	Ramo femoral del genitofemoral	I	ner	68
-F	FR66	Arteria femoral	I	car	FR128	Trompa uterina	I	rep	266
+F	FR66	Arteria femoral	I	car	FR128	Ampolla de la tuba uterina	I	rep	266
 MF	FR66	Arteria femoral	I	car	FMA22343	Músculo psoas mayor	I	mus	56
 MF	FR66	Arteria femoral	I	car	FMA22355	Músculo sartorio	I	mus	227
 MF	FR66	Arteria femoral	I	car	FMA22451	Músculo pectíneo	I	mus	237
@@ -13714,10 +13745,10 @@ MF	FR57	Arteria ilíaca común	D	car	FR61	Arteria ilíaca externa	D	car	11
 MF	FR62	Arteria ilíaca externa	I	car	XB175_1	Arteria epigástrica inferior	I	car	60
 MF	FR62	Arteria ilíaca externa	I	car	FMA18810	Arteria ilíaca interna	I	car	76
 MF	FR62	Arteria ilíaca externa	I	car	FMA18888	Vena ilíaca interna	I	car	8
-F	FR62	Arteria ilíaca externa	I	car	FR126	Ovario		rep	15
-F	FR62	Arteria ilíaca externa	I	car	FR128	Trompa uterina	I	rep	33
-F	FR62	Arteria ilíaca externa	I	car	FR130	Trompa uterina	I	rep	108
-F	FR62	Arteria ilíaca externa	I	car	FR131	Trompa uterina	I	rep	171
+F	FR62	Arteria ilíaca externa	I	car	FR126	Ovario	I	rep	15
+F	FR62	Arteria ilíaca externa	I	car	FR128	Ampolla de la tuba uterina	I	rep	33
+F	FR62	Arteria ilíaca externa	I	car	FR130	Fimbrias de la tuba uterina	I	rep	108
+F	FR62	Arteria ilíaca externa	I	car	FR131	Infundíbulo de la tuba uterina	I	rep	171
 MF	FR62	Arteria ilíaca externa	I	car	FMA22343	Músculo psoas mayor	I	mus	129
 M	FR62	Arteria ilíaca externa	I	car	FMA7163	Piel		teg	98
 MF	FR58	Arteria ilíaca común	I	car	ZA43_0	Arteria mesentérica inferior		car	60
@@ -13885,9 +13916,10 @@ MF	FR44	Vena axilar	D	car	FR48	Venas braquiales	D	car	15
 MF	FR63	Vena ilíaca externa	I	car	XB144_0	Vena lumbar ascendente izquierda		car	7
 MF	FR63	Vena ilíaca externa	I	car	XB176_0	Vena epigástrica inferior	I	car	30
 F	FR63	Vena ilíaca externa	I	car	FMA15572	Uréter	I	uri	139
+F	FR63	Vena ilíaca externa	I	car	FMA7208	Íleon		dig	42
 MF	FR63	Vena ilíaca externa	I	car	FMA18810	Arteria ilíaca interna	I	car	52
 MF	FR63	Vena ilíaca externa	I	car	FMA18888	Vena ilíaca interna	I	car	94
-MF	FR63	Vena ilíaca externa	I	car	FMA7208	Íleon		dig	67
+M	FR63	Vena ilíaca externa	I	car	FMA7208	Íleon		dig	67
 MF	FR63	Vena ilíaca externa	I	car	FMA13076	Vértebra L5		esq	17
 MF	FR63	Vena ilíaca externa	I	car	FMA22343	Músculo psoas mayor	I	mus	40
 M	FR63	Vena ilíaca externa	I	car	FMA7163	Piel		teg	31
@@ -13911,9 +13943,10 @@ MF	FR59	Vena ilíaca común	I	car	FR58	Arteria ilíaca común	I	car	54
 MF	FR59	Vena ilíaca común	I	car	FR63	Vena ilíaca externa	I	car	1
 MF	FR64	Vena ilíaca externa	D	car	ZA46_0	Arteria apendicular		car	104
 MF	FR64	Vena ilíaca externa	D	car	XB176_1	Vena epigástrica inferior	D	car	30
+F	FR64	Vena ilíaca externa	D	car	FMA7208	Íleon		dig	86
 MF	FR64	Vena ilíaca externa	D	car	FMA18809	Arteria ilíaca interna	D	car	52
 MF	FR64	Vena ilíaca externa	D	car	FMA18887	Vena ilíaca interna	D	car	94
-MF	FR64	Vena ilíaca externa	D	car	FMA7208	Íleon		dig	146
+M	FR64	Vena ilíaca externa	D	car	FMA7208	Íleon		dig	146
 MF	FR64	Vena ilíaca externa	D	car	FMA13076	Vértebra L5		esq	18
 MF	FR64	Vena ilíaca externa	D	car	FMA22342	Músculo psoas mayor	D	mus	27
 M	FR64	Vena ilíaca externa	D	car	FMA7163	Piel		teg	19
@@ -13989,7 +14022,7 @@ MF	FR67	Vena femoral	D	car	ZA120_0	Ilioinguinal	D	ner	60
 MF	FR67	Vena femoral	D	car	ZA263_0	Ramos cutáneos mediales de la pierna	D	ner	56
 MF	FR67	Vena femoral	D	car	Branch18_17D	Ramos cutáneos anteriores del nervio femoral	D	ner	125
 MF	FR67	Vena femoral	D	car	Branch18_20D	Ramo femoral del genitofemoral	D	ner	62
-MF	FR67	Vena femoral	D	car	FMA7208	Íleon		dig	31
+M	FR67	Vena femoral	D	car	FMA7208	Íleon		dig	31
 MF	FR67	Vena femoral	D	car	FMA21964	Ligamento inguinal	D	mus	58
 MF	FR67	Vena femoral	D	car	FMA22450	Músculo pectíneo	D	mus	262
 MF	FR67	Vena femoral	D	car	FMA22456	Músculo aductor largo	D	mus	326
@@ -14050,12 +14083,13 @@ MF	FR68	Vena femoral	I	car	XB178_1	Vena epigástrica superficial	I	car	34
 MF	FR68	Vena femoral	I	car	XB179_1	Vena profunda del muslo	I	car	40
 MF	FR68	Vena femoral	I	car	XB181_1	Venas circunflejas femorales laterales	I	car	52
 MF	FR68	Vena femoral	I	car	XB182_1	Venas circunflejas femorales mediales	I	car	31
+F	FR68	Vena femoral	I	car	FMA7208	Íleon		dig	6
 MF	FR68	Vena femoral	I	car	ZA94_1	Inguinales superficiales inferiores	I	lin	19
 MF	FR68	Vena femoral	I	car	ZA120_1	Ilioinguinal	I	ner	60
 MF	FR68	Vena femoral	I	car	ZA263_1	Ramos cutáneos mediales de la pierna	I	ner	56
 MF	FR68	Vena femoral	I	car	Branch18_17I	Ramos cutáneos anteriores del nervio femoral	I	ner	125
 MF	FR68	Vena femoral	I	car	Branch18_20I	Ramo femoral del genitofemoral	I	ner	62
-MF	FR68	Vena femoral	I	car	FMA7208	Íleon		dig	25
+M	FR68	Vena femoral	I	car	FMA7208	Íleon		dig	25
 MF	FR68	Vena femoral	I	car	FMA21965	Ligamento inguinal	I	mus	45
 MF	FR68	Vena femoral	I	car	FMA22451	Músculo pectíneo	I	mus	261
 MF	FR68	Vena femoral	I	car	FMA22457	Músculo aductor largo	I	mus	344

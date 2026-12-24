@@ -62,7 +62,6 @@ const junction=ANAT_DATA.concepts.length
 ANAT_DATA.concepts.push({s:'rep',n:'Unión cervicovaginal',g:'Visible Human Female · HRA',d:'Zona en que el cuello del útero se proyecta en el extremo superior de la vagina. Los recesos que rodean el cuello forman el fórnix vaginal.',f:[['Fuente','HuBMAP · VH Female v1.2']]})
 ANAT_DATA.parts.find(p=>p.id==='FR125').c=junction
 ANAT_DATA.concepts[616].n='Vagina · conducto vaginal'
-ANAT_DATA.concepts[616].d='Conducto fibromuscular posterior a la uretra y la vejiga, anterior al recto. Se extiende del cuello uterino al vestíbulo. El orificio vaginal y los labios vulvares no tienen mallas independientes en este espécimen.'
 for(const z of zoneSets)if(z.female&&z.ids.includes(616))z.ids.push(junction)
 
 // Regional replacements share identifiers with the original geometry.
@@ -98,3 +97,63 @@ ANAT_DATA.concepts[cricoid].f=[
  ['Relaciones','La región poscricoidea de la laringofaringe queda por detrás y se continúa con el esófago. El istmo tiroideo cruza la tráquea más abajo.'],
  ['Modelo','El intervalo entre el cricoides y la tráquea corresponde a una unión ligamentosa que no está segmentada.']
 ]
+
+// v21. Keep numeric identifiers used by the course. Each HRA component
+// retains its source mesh and can be selected independently in the atlas.
+
+const uterine21=[615],tubal21=[618]
+function component21(keys,n,d,group){
+
+ const c=ANAT_DATA.concepts.length
+ ANAT_DATA.concepts.push({s:'rep',n,d,g:'Visible Human Female · '+group,f:[['Fuente','HuBMAP Human Reference Atlas · Visible Human Female. Las superficies de referencia pueden compartir límites.']]})
+ for(const key of keys)ANAT_DATA.parts.find(p=>p.id===key).c=c
+ return c
+}
+for(const [key,n,d] of [
+ [114,'Orificio uterino de la tuba','Comunicación de la tuba con la cavidad uterina, en el ángulo superolateral del útero.'],
+ [116,'Fondo uterino','Porción convexa superior a la línea que une las entradas de las tubas uterinas.'],
+ [117,'Cuernos uterinos','Ángulos superolaterales del cuerpo donde se continúan las tubas uterinas.'],
+ [118,'Segmento uterino inferior','Zona de transición hacia el cuello. Durante la gestación el istmo se expande y contribuye al segmento inferior.'],
+ [119,'Pared posterior del útero','Mira hacia el fondo de saco rectouterino y se relaciona con asas intestinales.'],
+ [120,'Pared anterior del útero','Se relaciona con la vejiga y el fondo de saco vesicouterino.'],
+ [121,'Cuello uterino','Su porción vaginal se proyecta en el extremo superior de la vagina. El canal cervical comunica ambos orificios.'],
+ [122,'Orificio interno del cuello uterino','Límite superior del canal cervical hacia la cavidad uterina.'],
+ [123,'Orificio externo del cuello uterino','Abertura del canal cervical en la vagina.']
+])uterine21.push(component21(['FR'+key],n,d,'Útero'))
+for(const [i,n,d] of [
+ [1,'Istmo de la tuba uterina','Porción estrecha próxima al útero.'],
+ [2,'Fimbrias de la tuba uterina','Prolongaciones del infundíbulo próximas al ovario. No existe una unión luminal directa con el ovario.'],
+ [3,'Infundíbulo de la tuba uterina','Extremo distal en forma de embudo que se abre a la cavidad peritoneal.']
+])tubal21.push(component21(['FR'+(128+i),'FR'+(132+i)],n,d,'Tubas uterinas'))
+Object.assign(ANAT_DATA.concepts[615],{n:'Cuerpo del útero',d:'Porción central entre el fondo y el istmo. El endometrio reviste la cavidad y el miometrio constituye la pared muscular.'})
+Object.assign(ANAT_DATA.concepts[618],{n:'Ampolla de la tuba uterina',d:'Segmento dilatado entre el istmo y el infundíbulo. Es el lugar habitual de fecundación.'})
+for(const p of ANAT_DATA.parts)if(p.id==='FR126'||p.id==='FR127')p.sd=p.id==='FR126'?'I':'D'
+const vulva21=[]
+for(const [key,n,d,paired,external,col] of [
+ ['Major','Labio mayor de la vulva','Pliegue cutáneo lateral con tejido adiposo. Delimita la hendidura vulvar.',true,true,'#b67967'],
+ ['Minor','Labio menor de la vulva','Pliegue medial que delimita el vestíbulo vulvar.',true,true,'#bd7776'],
+ ['GlansCl','Glande del clítoris','Porción distal externa del clítoris, anterior al orificio uretral.',false,true,'#ad6067'],
+ ['BodyCl','Cuerpo del clítoris','Porción profunda formada por la unión de los cuerpos cavernosos.',false,false,'#914953'],
+ ['Crus','Pilar del clítoris','Raíz par que discurre a lo largo de la rama isquiopúbica.',true,false,'#9d535e'],
+ ['Bulb','Bulbo del vestíbulo','Tejido eréctil par lateral al orificio vaginal, profundo al músculo bulboesponjoso.',true,false,'#784660'],
+ ['Vestibule','Vestíbulo de la vagina','Espacio entre los labios menores donde desembocan la uretra y la vagina.',false,false,'#bc7774'],
+ ['Introitus','Orificio vaginal','Abertura de la vagina en el vestíbulo, posterior al orificio uretral externo.',false,false,'#ac635e'],
+ ['Meatus','Orificio uretral externo femenino','Desembocadura de la uretra en el vestíbulo, entre el clítoris y el orificio vaginal.',false,false,'#b67757']
+]){
+ const c=register18('rep',n,'Vulva y periné',d,paired?bilateral18(key,n,col):[[key,'',n,col]])
+ ANAT_DATA.concepts[c].f=[['Reconstrucción didáctica','Esquema tridimensional de relaciones regionales. No es una segmentación individual del espécimen.']]
+ vulva21.push(c)
+ if(external)skinAppendages.push(c)
+}
+const isFemale21=c=>c.g.startsWith('Visible Human Female')||c.g==='Vulva y periné'
+skinAppendages.push(250)
+ANAT_DATA.concepts[250].n='Labios de la boca'
+ANAT_DATA.concepts[616].d='Conducto fibromuscular desde el vestíbulo hasta el cuello uterino. Los labios y el clítoris son estructuras de la vulva.'
+for(const z of zoneSets)if(z.female&&z.ids.includes(615))z.ids=z.ids.flatMap(i=>i===615?uterine21:i===618?tubal21:[i])
+const uterusZone21=zoneSets.length
+zoneSets.push({s:'rep',female:true,name:'Útero y unión cervicovaginal',files:['rep'],ids:[...uterine21,junction,616]})
+zoneSets.push({s:'rep',female:true,name:'Tubas uterinas y ovarios',files:['rep'],ids:[...tubal21,617,615,uterine21[3]]})
+zoneSets.push({s:'rep',female:true,inferior:true,name:'Vulva y periné · esquema',files:['rep','uri'],ids:[...vulva21,544,616]})
+const oral21=register18('dig','Revestimiento lateral de la cavidad oral','Boca','Continuación lateral de la mucosa oral, anterior al istmo de las fauces.',[['Buccal21','','Oral lining','#b97672']])
+ANAT_DATA.concepts[oral21].f=[['Modelo','Separación topográfica aproximada del revestimiento oral y la pared faríngea.']]
+zoneSets.push({s:'dig',name:'Paladar y orofaringe',files:['dig','esq'],ids:[288,338,1879,1030,1031,1029,oral21]})

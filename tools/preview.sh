@@ -8,7 +8,7 @@ target=$(realpath "$target")
 dir=$(mktemp -d)
 cp -r android docs windows.go "$dir/"
 cd "$dir"
-sed -i 's/cl.franatomy.study/cl.franatomy.atlastest/g;s/versionName="15.0"/versionName="20.0-test"/;s/versionCode="150"/versionCode="200"/' android/AndroidManifest.xml android/Main.java
+sed -i 's/cl.franatomy.study/cl.franatomy.atlastest/g;s/versionName="15.0"/versionName="21.0-test"/;s/versionCode="150"/versionCode="210"/' android/AndroidManifest.xml android/Main.java
 sed -i 's@cl/franatomy/study@cl/franatomy/atlastest@' android/build.sh
 sed -i 's/37039/37040/' windows.go
 GOOS=windows GOARCH=amd64 go build -o "$target/FR-Atlas-Test.exe" windows.go
