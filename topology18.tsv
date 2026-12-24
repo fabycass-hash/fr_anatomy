@@ -3366,7 +3366,7 @@ teg.glb	FMA7163	teg	Piel		152	0	476	108
 uri.glb	FMA15571	uri	Uréter	D	1	0	0	0
 uri.glb	FMA15572	uri	Uréter	I	1	0	0	0
 uri.glb	FMA15900	uri	Vejiga urinaria		1	0	0	0
-uri.glb	FMA19667	uri	Uretra		1	0	0	0
+uri.glb	FMA19667	uri	Uretra		1	2	0	0
 uri.glb	FMA7204	uri	Riñón	D	1	0	0	0
 uri.glb	FMA7205	uri	Riñón	I	1	0	0	0
 vas.glb	FR49	car	Arteria radial	D	1	2	0	0

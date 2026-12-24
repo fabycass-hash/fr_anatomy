@@ -1,6 +1,6 @@
-const version="fr-atlas-v18-review"
-const shell='./ privacy.html terms.html index.html edicion9.html edicion10.html edicion11.html edicion12.html edicion13.html edicion14.html edicion15.html edicion17.html manifest.json logo.svg icon.png font.woff2 visual.css ui.css icons.js questions.js atlas-data.js extended.js organs.js pelvis.js dissection.js regions.js system-data.js hra.js details.js branches.js anatomy.js myology.js regional.js head14.js head-zones.js routes15.js planes15.js scene.min.js owner.js visual.js reader.js pathology.js joints18.js branches18.js registration18.js content.js course.js lessons.js applied.js workshops.js terminology.js ct-labels.js segmentation.js sections.js app.js micro-exploration.js bodyparts9.js immersive.js acetylcholine.js atomic.js proteins.js micro-viewers.js history.js organrefs.js osteology.js landmarks.js atlas.js game.js community.js cloud.js start.js models/esq.glb CREDITS.txt'.split(' ')
-self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(shell)).then(()=>self.skipWaiting()))
+const version="fr-atlas-v19-pelvis"
+const shell='./ privacy.html terms.html index.html edicion9.html edicion10.html edicion11.html edicion12.html edicion13.html edicion14.html edicion15.html edicion17.html edicion19.html manifest.json logo.svg icon.png font.woff2 visual.css ui.css icons.js questions.js atlas-data.js extended.js organs.js pelvis.js dissection.js regions.js system-data.js hra.js details.js branches.js anatomy.js myology.js regional.js head14.js head-zones.js routes15.js planes15.js scene.min.js owner.js visual.js reader.js pathology.js joints18.js branches18.js registration18.js content.js course.js lessons.js applied.js workshops.js terminology.js ct-labels.js segmentation.js sections.js app.js micro-exploration.js bodyparts9.js immersive.js acetylcholine.js atomic.js proteins.js micro-viewers.js history.js organrefs.js osteology.js landmarks.js atlas.js game.js community.js cloud.js start.js models/esq.glb CREDITS.txt'.split(' ')
+self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(shell.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith('fr-atlas-')&&k!==version)await caches.delete(k)
  await clients.claim()
@@ -11,7 +11,7 @@ self.onfetch=e=>{
  e.respondWith((async()=>{
   const c=await caches.open(version),saved=await c.match(r,{ignoreSearch:true})
   if(saved)return saved
-  const res=await fetch(r)
+  const res=await fetch(r,{cache:'reload'})
   if(res.ok&&res.status===200)await c.put(r,res.clone()).catch(()=>{})
   return res
  })())

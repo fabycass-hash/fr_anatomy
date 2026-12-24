@@ -290,8 +290,15 @@ function pickMesh(p,others=[],highlight=true){
  (boneGuide[piece]?'<select aria-label="Reparos" onchange="landmark(piece,Number(this.value),'+(p.sd==='I'?'&quot;I&quot;':'&quot;D&quot;')+')"><option disabled selected>Reparos y porciones…</option>'+boneGuide[piece].map(([name],j)=>'<option value="'+j+'">'+name+'</option>').join('')+'</select>':'')
 }
 function atlasCard(i){
- if(!u.female&&i===544)return {...concepts[1044],f:[['Referencia','Z-Anatomy · se usa una sola malla para las vistas urinaria y reproductora.']]}
- if(u.female&&i===544)return {...concepts[i],n:'Uretra femenina',d:'Trayecto corto desde el cuello vesical hacia el vestíbulo vaginal, anterior a la vagina.',f:[['Modelo','Trayecto orientativo de 39 mm desde el cuello vesical HRA. No es una segmentación del conducto.']]}
+ const card=baseAtlasCard(i)
+ const size=piece===i&&selectedMesh&&window.atlasBounds?.(selectedMesh)
+ if(!size)return card
+ const values=size.map(v=>v.toLocaleString('es-CL',{maximumFractionDigits:1})).join(' × ')
+ return {...card,f:[...card.f,['Dimensiones de la pieza',values+' mm · ancho × alto × profundidad en su posición original. La longitud de un trayecto curvo se mide por separado.']]}
+}
+function baseAtlasCard(i){
+ if(!u.female&&(i===544||i===1044))return {...concepts[1044],f:[['Longitud del eje','159,9 mm desde el cuello vesical hasta el meato del glande. Medida sobre la curva de este modelo adaptado de Z-Anatomy.']]}
+ if(u.female&&i===544)return {...concepts[i],n:'Uretra femenina',d:'Trayecto corto desde el cuello vesical hacia el vestíbulo vaginal, anterior a la vagina.',f:[['Modelo','Eje de 35,3 mm desde el cuello vesical. Reconstrucción didáctica. El meato no procede de una segmentación del vestíbulo.']]}
  if(u.female&&[68,467,18,348].includes(i))return {...concepts[i],f:[...concepts[i].f,['Adaptación','Referencia muscular ajustada al tórax femenino. No procede de una disección del mismo espécimen.']]}
  return concepts[i]
 }

@@ -74,7 +74,7 @@ const sectionalOptions=[
 for(const [name,ids,files] of sectionalOptions)zoneSets.push({name,ids,files})
 const systemFiles={ner:['ner','pns','Nerv'],car:['car','vas','Cardio'],lin:['lin','Lymph'],dig:['dig','Visceral'],res:['res','Visceral'],end:['end','Visceral'],rep:['rep','Visceral'],skin:['Regions']}
 function filesFor(keys,female=false){
- return [...new Set(keys.flatMap(k=>k==='art'&&keys.includes('esq')?['art','JointBones']:!female&&k==='ner'?[...systemFiles.ner,'ThighM']:!female&&k==='uri'?['uri','Visceral']:female&&k==='teg'?['fem','LongHair','Mammary']:female&&k==='mus'?['mus','ChestF']:female&&k==='uri'?['FemaleUrinary']:female&&k==='rep'?['gyn']:systemFiles[k]||[k]))]
+ return [...new Set(keys.flatMap(k=>k==='art'&&keys.includes('esq')?['art','JointBones']:!female&&k==='ner'?[...systemFiles.ner,'ThighM']:female&&k==='teg'?['fem','LongHair','Mammary']:female&&k==='mus'?['mus','ChestF']:female&&k==='uri'?['FemaleUrinary']:female&&k==='rep'?['gyn']:systemFiles[k]||[k]))]
 }
 // Positions are fractions of each surface's height. Raycast to the mesh at runtime.
 const skinTargets=[

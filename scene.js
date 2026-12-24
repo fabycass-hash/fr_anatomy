@@ -94,16 +94,6 @@ window.drawBody=async(el,{links=[],linkSide=null,inferior=false,layers=['esq'],i
   const replacementIds=new Set(groups.flatMap((meshes,i)=>['ThighM','Thorax18','Plexus18','JointBones'].includes(keys[i])?meshes.map(m=>m.userData.id):[]))
   for(let i=0;i<keys.length;i++){
    if(['Nerv','pns','Plexus','ExtraCardio','Vessels18','esq'].includes(keys[i]))groups[i]=groups[i].filter(m=>!replacementIds.has(m.userData.id))
-   if(!female&&keys[i]==='uri'){
-    const source=groups[keys.indexOf('Visceral')].find(m=>m.userData.c===1044)
-    groups[i]=groups[i].map(m=>{
-     if(m.userData.c!==544)return m
-     const copy=new T.Mesh(source.geometry,m.material)
-     copy.position.copy(source.position);copy.quaternion.copy(source.quaternion);copy.scale.copy(source.scale)
-     copy.userData=m.userData
-     return copy
-    })
-   }
    if(keys[i]==='car'&&keys.includes('VascularRoutes'))groups[i]=groups[i].filter(m=>!routeSources[m.userData.id])
    if(keys[i]==='mus'&&keys.includes('ChestF'))groups[i]=groups[i].filter(m=>![68,467,18,348].includes(m.userData.c))
   }
@@ -125,6 +115,7 @@ window.drawBody=async(el,{links=[],linkSide=null,inferior=false,layers=['esq'],i
    // Only the separated layout mutates the source transform.
    o.material=materials.get(o)?.detail||o.material
    const mesh=split?o.clone():o
+   if(split)sourceMeshes.set(mesh,o)
    mesh.visible=true
    return mesh
   })
@@ -655,4 +646,16 @@ window.approachSurface=async point=>{
   }
   await new Promise(requestAnimationFrame)
  }
+}
+
+// Measure the selected original mesh, never the exploded display transform.
+const sourceMeshes=new WeakMap()
+window.atlasBounds=id=>{
+ const view=root?.children.find(m=>m.userData.id===id&&m.visible)
+ if(!view)return null
+ const source=sourceMeshes.get(view)||view
+ source.updateMatrix()
+ const p=source.geometry.getAttribute('position'),box=new T.Box3(),v=new T.Vector3()
+ for(let i=0;i<p.count;i++)box.expandByPoint(v.fromBufferAttribute(p,i).applyMatrix4(source.matrix))
+ return box.getSize(v).multiplyScalar(1000).toArray()
 }

@@ -3,8 +3,10 @@ import * as T from 'three'
 // Stable in mesh coordinates, including after disassembly. This is surface relief,
 // not measured fibre orientation or additional anatomical geometry.
 export function surface(mesh,system){
- const muscle=system==='mus',bone=system==='esq'
- mesh.material.roughness=bone?.74:system==='car'?.38:muscle?.49:.58
+ const muscle=system==='mus'||system==='Myology',bone=system==='esq'
+ const fibrous=muscle||system==='art'
+ const wet=['car','uri','rep','dig','res'].includes(system)
+ mesh.material.roughness=bone?.74:wet?.4:muscle?.49:.58
  if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox()
  const box=mesh.geometry.boundingBox,span=box.getSize(new T.Vector3())
  const major=span.x>span.y&&span.x>span.z?'yzx':span.z>span.y?'xyz':'xzy'
@@ -29,12 +31,17 @@ export function surface(mesh,system){
    }
   `+shader.fragmentShader.replace('#include <color_fragment>',`
    #include <color_fragment>
-   vec3 coord=tissuePos*vec3(${muscle?'280.,280.,10.':'160.,160.,160.'});
+   vec3 coord=tissuePos*vec3(${fibrous?'280.,280.,10.':'160.,160.,160.'});
    float relief=grain(coord)*clamp(1.-length(fwidth(coord))*.42,0.,1.);
+   // Low-frequency variation and fine, antialiased surface detail in object space.
+   float mottling=grain(tissuePos*8.);
+   float detailFade=1.-smoothstep(.001,.006,length(fwidth(tissuePos)));
+   float fine=grain(tissuePos*vec3(${fibrous?'520.,520.,18.':'340.,340.,340.'}))*detailFade;
+   diffuseColor.rgb*=vec3(1.)+mottling*vec3(${bone?'.09,.11,.15':'.08,.16,.19'})+fine*.23;
    diffuseColor.rgb*=1.+relief*${muscle?'.62':bone?'.38':'.22'}+grain(tissuePos*22.)*.17;
   `).replace('#include <roughnessmap_fragment>',`
     #include <roughnessmap_fragment>
-    roughnessFactor=clamp(roughnessFactor+relief*.24,.24,.94);
+    roughnessFactor=clamp(roughnessFactor+relief*.19+fine*.16,.24,.94);
   `)
  }
 }

@@ -635,11 +635,11 @@ Fallopian_Tube_R.glb	Fallopian_Tube_R:VH_F_isthmus_of_fallopian_tube_R	Fallopian
 Fallopian_Tube_R.glb	Fallopian_Tube_R:VH_F_fibria_of_uterine_tube_R	Fallopian_Tube_R	Fimbrias derechas		1785	7.02	4.39	5.79
 Fallopian_Tube_R.glb	Fallopian_Tube_R:VH_F_uterine_tube_infundibulum_R	Fallopian_Tube_R	Infundíbulo derecho		1140	7.58	10.99	7.11
 FemaleUrinary.glb	FMA15900	uri	Vejiga urinaria		20797	51.98	44.22	61.70
-FemaleUrinary.glb	FMA15572	uri	Uréter	I	9149	52.43	276.34	44.63
+FemaleUrinary.glb	FMA15572	uri	Uréter	I	9149	52.43	276.32	44.63
 FemaleUrinary.glb	FMA15571	uri	Uréter	D	8057	41.43	254.68	43.03
 FemaleUrinary.glb	FMA7205	uri	Riñón	I	5427	73.11	124.86	77.58
 FemaleUrinary.glb	FMA7204	uri	Riñón	D	5323	73.39	97.85	69.54
-FemaleUrinary.glb	FMA19667	uri	Uretra		546	6.58	39.43	9.97
+FemaleUrinary.glb	FMA19667	uri	Uretra		546	6.57	35.45	9.97
 Gallbladder.glb	Gallbladder:VH_F_gallbladder	Gallbladder	Vesícula biliar		1200	40.91	37.93	52.01
 HeadNervous.glb	HD12_0	hearing	Cuerda del tímpano	D	900	10.65	23.04	22.78
 HeadNervous.glb	HD12_1	hearing	Cuerda del tímpano	I	900	10.65	23.04	22.78
@@ -2189,7 +2189,7 @@ Vessels18.glb	Branch18_26I	car	Venas musculofrénicas	I	543	92.80	155.30	46.98
 Vessels18.glb	Branch18_25I	car	Venas epigástricas superiores	I	366	9.08	150.12	13.97
 Vessels18.glb	Branch18_41D	car	Venas intercapitulares del pie	D	1690	41.26	29.24	68.80
 Vessels18.glb	Branch18_41I	car	Venas intercapitulares del pie	I	1690	41.26	29.24	68.80
-Visceral.glb	ZA165_0	rep	Uretra masculina		1452	3.51	82.23	103.10
+Visceral.glb	ZA165_0	rep	Uretra masculina		1452	2.42	82.97	107.93
 Visceral.glb	ZA277_0	res	Bronquio BI+BII · apicoposterior izquierdo		3852	60.34	78.68	59.39
 Visceral.glb	ZA278_0	res	Bronquio BIII · anterior izquierdo		1788	61.96	46.96	72.89
 Visceral.glb	ZA279_0	res	Bronquio BIV · lingular superior izquierdo		1044	40.71	32.18	91.14
@@ -3366,7 +3366,7 @@ teg.glb	FMA7163	teg	Piel		75355	658.87	1655.55	285.88
 uri.glb	FMA15571	uri	Uréter	D	1107	59.65	277.11	71.22
 uri.glb	FMA15572	uri	Uréter	I	1115	56.18	286.55	73.74
 uri.glb	FMA15900	uri	Vejiga urinaria		1798	72.61	51.56	82.85
-uri.glb	FMA19667	uri	Uretra		595	16.48	113.60	122.42
+uri.glb	FMA19667	uri	Uretra		1452	2.42	82.97	107.93
 uri.glb	FMA7204	uri	Riñón	D	2821	60.08	102.25	53.08
 uri.glb	FMA7205	uri	Riñón	I	3074	60.57	102.97	44.09
 vas.glb	FR49	car	Arteria radial	D	661	63.14	236.15	38.68

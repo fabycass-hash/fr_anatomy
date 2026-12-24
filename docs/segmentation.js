@@ -70,9 +70,19 @@ function tissueFeedback(){
 
 // For each occupied plane pick an actual voxel closest to the class centroid.
 // Disconnected segments stay disconnected: never interpolate an unlabelled slice.
-let currentTrack
+const pathsCT=new Map()
+let sharedSlices=false
+function commonSlices(path,axis){
+ if(!sharedSlices||comparison.size<2)return path
+ for(const id of comparison.keys()){
+  if(id===tracked)continue
+  const slices=new Set(trackFor(id)[axis].map(p=>p[axis]))
+  path=path.filter(p=>slices.has(p[axis]))
+ }
+ return path
+}
 function trackFor(id){
- if(currentTrack?.id===id)return currentTrack.paths
+ if(pathsCT.has(id))return pathsCT.get(id)
  const paths=extent.map(n=>Array.from({length:n},()=>({n:0,sum:[0,0,0],distance:Infinity})))
  for(let pass=0;pass<2;pass++){
   for(let j=masks.indexOf(id);j>=0;j=masks.indexOf(id,j+1)){
@@ -89,7 +99,9 @@ function trackFor(id){
    }
   }
  }
- currentTrack={id,paths:paths.map(rows=>rows.filter(r=>r.n).map(r=>r.point))}
+ const currentTrack={paths:paths.map(rows=>rows.filter(r=>r.n).map(r=>r.point))}
+ if(pathsCT.size>=12)pathsCT.delete(pathsCT.keys().next().value)
+ pathsCT.set(id,currentTrack.paths)
  return currentTrack.paths
 }
 const isMuscleCT=id=>(id>=80&&id<=89)||id>=126
@@ -98,13 +110,14 @@ function followCT(id){
  if(!selectCT(id))return
  if(!id)return renderSections()
  const axis=planes[Math.max(0,scan.plane)][3]
- const points=trackFor(id)[axis]
+ const points=commonSlices(trackFor(id)[axis],axis)
+ if(!points.length)return renderSections()
  jumpSection(points[Math.floor(points.length/2)].slice())
 }
 function trackControls(){
  const host=$('#follow')
  host.hidden=false
- const axis=planes[Math.max(0,scan.plane)][3],path=tracked?trackFor(tracked)[axis]:[]
+ const axis=planes[Math.max(0,scan.plane)][3],path=tracked?commonSlices(trackFor(tracked)[axis],axis):[]
  const near=path.reduce((best,p,i)=>Math.abs(p[axis]-scan.p[axis])<Math.abs(path[best][axis]-scan.p[axis])?i:best,0)
  const goto=i=>jumpSection(path[i].slice())
  if(!host.childElementCount){
@@ -115,7 +128,7 @@ function trackControls(){
  menu.value=tracked
  menu.onchange=()=>followCT(Number(menu.value))
  bar.hidden=!path.length
- caption.textContent=''
+ caption.textContent=tracked&&sharedSlices&&comparison.size>1&&!path.length?'Sin cortes comunes en este plano. Cambia de plano o desactiva el filtro.':''
  if(!path.length)return
  const [prev,slider,next]=bar.children
  slider.max=path.length-1;slider.value=near
@@ -195,8 +208,14 @@ function pinTissue(id){
 }
 function compareControls(){
  const panel=$('#ctCompare')
- panel.innerHTML='<button aria-pressed="'+multiCT+'" class="'+(multiCT?'primary':'soft')+'" onclick="multiCT=!multiCT;if(multiCT)selectCT(tracked);renderSections()">Selección múltiple · '+(multiCT?'activa':'inactiva')+'</button>'+
+ panel.innerHTML=(comparison.size>=2?btn(sharedSlices?'Mostrar todos los cortes':'Solo cortes comunes','toggleCommonCT()',sharedSlices?'primary':'soft'):'')+'<button aria-pressed="'+multiCT+'" class="'+(multiCT?'primary':'soft')+'" onclick="multiCT=!multiCT;if(multiCT)selectCT(tracked);renderSections()">Selección múltiple · '+(multiCT?'activa':'inactiva')+'</button>'+
  (comparison.size?btn('Limpiar marcas ('+comparison.size+'/6)','comparison.clear();tracked=0;renderSections()','soft'):'')+
  (tracked&&!comparison.has(tracked)?btn('+ Fijar '+esc(tissueNames[tracked]),'pinTissue(tracked)','soft'):'')+
  [...comparison].map(([id,rgb])=>'<span>'+btn('<b style="background:rgb('+rgb+')"></b> '+esc(tissueNames[id]),'followCT('+id+')','soft')+'<button aria-label="Quitar '+esc(tissueNames[id])+'" onclick="pinTissue('+id+')">×</button></span>').join('')
+}
+
+function toggleCommonCT(){
+ sharedSlices=!sharedSlices
+ const id=comparison.has(tracked)?tracked:comparison.keys().next().value
+ followCT(id)
 }

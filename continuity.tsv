@@ -18,7 +18,7 @@ D	Nervio ciático	Nervio fibular común	1.396
 D	Fascículo posterior	Nervio radial	0.000
 D	Fascículo posterior	Nervio axilar	0.006
 D	Uréter	Vejiga urinaria	0.005
-D	Uréter	Riñón	1.934
+D	Uréter	Riñón	0.003
 D	Lobulillos de la glándula mamaria	Conductos lactíferos	0.000
 D	Fascia pectoral profunda	Músculo pectoral mayor — porción esternocostal	0.000
 D	Raíces del plexo braquial	Tronco superior del plexo braquial	0.003
@@ -48,7 +48,7 @@ D	Ligamento cruzado anterior	Tibia	0.077
 D	Ligamento cruzado anterior	Fémur	0.073
 D	Ligamento cruzado posterior	Tibia	0.030
 D	Ligamento cruzado posterior	Fémur	0.026
-—	Vejiga urinaria	Uretra	0.001
+—	Vejiga urinaria	Uretra	0.000
 I	Vena yugular interna	Vena braquiocefálica	0.064
 I	Vena subclavia	Vena braquiocefálica	0.183
 I	Vena braquiocefálica	Vena cava superior	0.047
@@ -68,7 +68,7 @@ I	Nervio ciático	Nervio fibular común	1.396
 I	Fascículo posterior	Nervio radial	0.000
 I	Fascículo posterior	Nervio axilar	0.005
 I	Uréter	Vejiga urinaria	0.000
-I	Uréter	Riñón	0.662
+I	Uréter	Riñón	0.077
 I	Lobulillos de la glándula mamaria	Conductos lactíferos	0.000
 I	Fascia pectoral profunda	Músculo pectoral mayor — porción esternocostal	0.000
 I	Raíces del plexo braquial	Tronco superior del plexo braquial	0.003
