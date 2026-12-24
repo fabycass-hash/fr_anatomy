@@ -76,9 +76,14 @@ function toggleLayer(k){
  if(layers.includes(k)&&layers.length===1)return toast('Mantén un sistema visible.')
  if(zone!=null||organ!=null)return atlas(k)
  layers=layers.includes(k)?layers.filter(a=>a!==k):[...layers,k]
+ if(k==='teg'){
+  const skin=u.female?614:455
+  hiddenStructures=hiddenStructures.filter(i=>i!==skin)
+  if(!layers.includes('teg'))hiddenStructures.push(skin)
+ }
  if(layers.length===1&&k!=='teg'&&layers[0]==='teg')hiddenStructures=hiddenStructures.filter(i=>i!==(u.female?614:455))
  if(!visibleIds().some(i=>!hiddenStructures.includes(i)))hiddenStructures=hiddenStructures.filter(i=>!visibleIds().includes(i))
- if(!visibleIds().includes(piece))piece=selectedMesh=null
+ if(!visibleIds().includes(piece)||(!layers.includes('teg')&&skinAppendages.includes(piece)))piece=selectedMesh=null
  const keep=alone==null&&!splitView
  alone=sidePart=null;splitView=false
  return drawAtlas(keep)
@@ -89,7 +94,7 @@ function openZone(i){
  const z=zoneSets[i]
  if((z.files||[z.s]).some(k=>!canLayer(k)))return plans()
  if(z.female){u.female=true;save()}
- if(z.s==='rep'){u.female=false;save()}
+ if(z.s==='rep'&&!z.female){u.female=false;save()}
  atlas(null,null,i)
 }
 function openOrgan(i){if(!premium())return plans();if(i<0)atlas();else atlas(null,i)}
@@ -98,6 +103,8 @@ function isolate(i,mesh=null){
  activeReparo=null
  const c=concepts[i]
  if(!canLayer(c.s))return plans()
+ if(i===1596)return openZone(territoryIndex('Unión anorrectal y esfínteres'))
+ if(i===70)return openZone(territoryIndex('Colon por segmentos'))
  if(i===1045)return openZone(thyroidZone)
  if(i===128)return openOrgan(0)
  if(c.s==='car'&&primaryVessels.get(c.n)!==i&&zone==null)i=primaryVessels.get(c.n)
@@ -105,7 +112,7 @@ function isolate(i,mesh=null){
  else if(c.s==='Myology'&&!visibleIds().includes(i))atlas(null,null,territoryIndex(c.g),true)
  else if(!visibleIds().includes(i)&&c.organ!=null)atlas(null,c.organ,null,true)
  else if(!visibleIds().includes(i)){
-  if(['teg','rep'].includes(c.s)&&i!==432)u.female=c.g.startsWith('Visible Human Female')
+  if(['teg','rep'].includes(c.s)&&i!==432)u.female=isFemale21(c)
   save();atlas(c.s,null,null,true)
  }
  $('#results').innerHTML='';$('#search').value=''
@@ -116,7 +123,7 @@ function isolate(i,mesh=null){
 function visibleIds(){
  if(zone!=null)return zoneSets[zone].ids
  if(organ!=null)return organGroups[organ].ids
- return concepts.flatMap((c,i)=>layers.includes(c.s)&&!auricularRelief.includes(i)&&(c.s!=='car'||primaryVessels.get(c.n)===i)&&![70,350,353,128,1045,thyroidIds[2]].includes(i)&&!(i===1044&&layers.includes("uri"))&&(!['teg','rep'].includes(c.s)||i===432||c.g.startsWith('Visible Human Female')===!!u.female)?[i]:[])
+ return concepts.flatMap((c,i)=>layers.includes(c.s)&&!auricularRelief.includes(i)&&(c.s!=='car'||primaryVessels.get(c.n)===i)&&![70,350,353,128,1045,thyroidIds[2]].includes(i)&&!(i===1044&&layers.includes("uri"))&&(!['teg','rep'].includes(c.s)||i===432||isFemale21(c)===!!u.female)?[i]:[])
 }
 function zoneAllows(p){
  const side=zoneSets[zone]?.side
@@ -171,7 +178,7 @@ function drawAtlas(preserve=false){
  const move=$('#viewer .tools button')
  if(!preserve){move.classList.remove('selected');move.textContent='Mover'}
  const hiddenSet=new Set(hiddenStructures)
- const noSkin=hiddenSet.has(u.female?614:455)
+ const noSkin=hiddenSet.has(u.female?614:455)||(zone==null&&organ==null&&layers.length>1&&!layers.includes('teg'))
  const pool=visibleIds().filter(i=>!(noSkin&&skinAppendages.includes(i)))
  const visible=pool.filter(i=>!hiddenSet.has(i))
  const toggle=(list,title)=>btn((list.every(i=>hiddenStructures.includes(i))?'Mostrar ':'Ocultar ')+title,'mask(['+list+'])','soft')
@@ -210,7 +217,7 @@ function drawAtlas(preserve=false){
   if(layers.includes('rep')&&u.female)shortcuts.push(btn('Ovarios, trompas y ligamentos','openOrgan(12)','primary'))
   for(let j=0;j<zoneSets.length;j++){
    const z=zoneSets[j]
-   if((!z.female||u.female)&&layers.includes(z.s)&&z.s!=='skin'&&z.name!=='Arterias encefálicas'&&!(u.female&&z.s==='rep'))shortcuts.push(btn(z.name,'openZone('+j+')','soft'))
+   if((!z.female||u.female)&&layers.includes(z.s)&&z.s!=='skin'&&z.name!=='Arterias encefálicas'&&!(u.female&&z.s==='rep'&&!z.female))shortcuts.push(btn(z.name,'openZone('+j+')','soft'))
   }
  }
  if(layers.includes('vision'))shortcuts.push(btn('Ojo y músculos motores','openOrgan(0)','soft'),btn('Vasos orbitarios','openOrgan(18)','soft'))

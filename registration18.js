@@ -62,5 +62,98 @@ const junction=ANAT_DATA.concepts.length
 ANAT_DATA.concepts.push({s:'rep',n:'Unión cervicovaginal',g:'Visible Human Female · HRA',d:'Zona en que el cuello del útero se proyecta en el extremo superior de la vagina. Los recesos que rodean el cuello forman el fórnix vaginal.',f:[['Fuente','HuBMAP · VH Female v1.2']]})
 ANAT_DATA.parts.find(p=>p.id==='FR125').c=junction
 ANAT_DATA.concepts[616].n='Vagina · conducto vaginal'
-ANAT_DATA.concepts[616].d='Conducto fibromuscular posterior a la uretra y la vejiga, anterior al recto. Se extiende del cuello uterino al vestíbulo. El orificio vaginal y los labios vulvares no tienen mallas independientes en este espécimen.'
 for(const z of zoneSets)if(z.female&&z.ids.includes(616))z.ids.push(junction)
+
+// Regional replacements share identifiers with the original geometry.
+const canal20=register18('dig','Conducto anal','Región anorrectal','Continúa el recto desde la unión anorrectal hasta el ano. El puborrectal forma un cabestrillo en su extremo superior.',[['Canal20','','Anal canal','#c48077']])
+const internal20=register18('dig','Músculo esfínter interno del ano','Región anorrectal','Engrosamiento involuntario de la capa circular lisa. Mantiene gran parte de la presión de reposo.',[['Internal20','','Internal anal sphincter','#bc695c']])
+const colorectal20=[1017,1018,1019,1020,388,canal20,internal20,123]
+for(const z of zoneSets){
+ if(z.name==='Colon por segmentos')z.ids=colorectal20.slice(0,6)
+ if(z.name==='Colon y mesenterios')z.ids.push(canal20,internal20)
+}
+zoneSets.push({name:'Unión anorrectal y esfínteres',s:'dig',files:['dig','mus'],ids:colorectal20.slice(4)})
+const regionalNotes20={
+ 1017:['Desde el ciego hasta la flexura cólica derecha.','Ramas ileocólica y cólica derecha de la mesentérica superior. Retorno por venas homónimas al sistema porta.','Fibras vagales y simpáticas del plexo mesentérico superior.'],
+ 1018:['Entre las flexuras cólicas derecha e izquierda.','Cólica media en la porción proximal y cólica izquierda en la distal. Las venas siguen esos territorios mesentéricos.','El territorio vagal da paso al de los esplácnicos pélvicos cerca de la unión de los dos tercios proximales con el distal.'],
+ 1019:['Desde la flexura izquierda hasta la transición al sigmoide en la fosa ilíaca izquierda.','La cólica izquierda nace de la mesentérica inferior. Retorno por la vena mesentérica inferior.','Plexo mesentérico inferior y fibras parasimpáticas de los esplácnicos pélvicos.'],
+ 1020:['Asa móvil suspendida del mesocolon sigmoideo. Continúa con el recto aproximadamente a nivel de S3.','Las arterias sigmoideas proceden de la mesentérica inferior. Las venas sigmoideas drenan a la mesentérica inferior.','Plexos mesentérico inferior e hipogástricos. Parasimpático por esplácnicos pélvicos S2–S4.'],
+ 388:['Desde la unión rectosigmoidea hasta la unión anorrectal.','Rectal superior y aportes variables de las rectales medias. Retorno superior portal y medio sistémico.','Plexos hipogástricos inferiores, con parasimpático sacro S2–S4.'],
+ 123:['Músculo estriado de control voluntario alrededor del conducto anal.','Vasos rectales inferiores del territorio pudendo interno.','Ramos rectales inferiores del pudendo y contribuciones sacras directas.'],
+ [internal20]:[ANAT_DATA.concepts[internal20].d,'Aportes rectales superiores e inferiores.','Control autónomo y entérico. El reflejo rectoanal inhibitorio relaja este esfínter.'],
+ [canal20]:[ANAT_DATA.concepts[canal20].d,'La línea pectínea separa dos territorios predominantes de drenaje venoso, portal superior y sistémico inferior.','Sensibilidad visceral superior y somática inferior por los nervios rectales inferiores.']
+}
+for(const [id,[d,v,n]] of Object.entries(regionalNotes20)){
+ const c=ANAT_DATA.concepts[id]
+ c.d=d
+ c.f=[['Irrigación y drenaje',v],['Inervación',n],['Modelo','Límites didácticos. Esfínteres esquemáticos. Las relaciones descritas no implican que todas las ramas estén modeladas.']]
+}
+for(const z of zoneSets)if(z.ids.includes(1596)){
+ z.ids=z.ids.map(i=>i===1596?123:i)
+ z.files=[...new Set([...(z.files||[z.s]),'mus'])]
+}
+ANAT_DATA.concepts[cricoid].f=[
+ ['Orientación','Arco estrecho anterior y lámina ancha posterior. El borde inferior se une al primer cartílago traqueal por el ligamento cricotraqueal.'],
+ ['Relaciones','La región poscricoidea de la laringofaringe queda por detrás y se continúa con el esófago. El istmo tiroideo cruza la tráquea más abajo.'],
+ ['Modelo','El intervalo entre el cricoides y la tráquea corresponde a una unión ligamentosa que no está segmentada.']
+]
+
+// v21. Keep numeric identifiers used by the course. Each HRA component
+// retains its source mesh and can be selected independently in the atlas.
+
+const uterine21=[615],tubal21=[618]
+function component21(keys,n,d,group){
+
+ const c=ANAT_DATA.concepts.length
+ ANAT_DATA.concepts.push({s:'rep',n,d,g:'Visible Human Female · '+group,f:[['Fuente','HuBMAP Human Reference Atlas · Visible Human Female. Las superficies de referencia pueden compartir límites.']]})
+ for(const key of keys)ANAT_DATA.parts.find(p=>p.id===key).c=c
+ return c
+}
+for(const [key,n,d] of [
+ [114,'Orificio uterino de la tuba','Comunicación de la tuba con la cavidad uterina, en el ángulo superolateral del útero.'],
+ [116,'Fondo uterino','Porción convexa superior a la línea que une las entradas de las tubas uterinas.'],
+ [117,'Cuernos uterinos','Ángulos superolaterales del cuerpo donde se continúan las tubas uterinas.'],
+ [118,'Segmento uterino inferior','Zona de transición hacia el cuello. Durante la gestación el istmo se expande y contribuye al segmento inferior.'],
+ [119,'Pared posterior del útero','Mira hacia el fondo de saco rectouterino y se relaciona con asas intestinales.'],
+ [120,'Pared anterior del útero','Se relaciona con la vejiga y el fondo de saco vesicouterino.'],
+ [121,'Cuello uterino','Su porción vaginal se proyecta en el extremo superior de la vagina. El canal cervical comunica ambos orificios.'],
+ [122,'Orificio interno del cuello uterino','Límite superior del canal cervical hacia la cavidad uterina.'],
+ [123,'Orificio externo del cuello uterino','Abertura del canal cervical en la vagina.']
+])uterine21.push(component21(['FR'+key],n,d,'Útero'))
+for(const [i,n,d] of [
+ [1,'Istmo de la tuba uterina','Porción estrecha próxima al útero.'],
+ [2,'Fimbrias de la tuba uterina','Prolongaciones del infundíbulo próximas al ovario. No existe una unión luminal directa con el ovario.'],
+ [3,'Infundíbulo de la tuba uterina','Extremo distal en forma de embudo que se abre a la cavidad peritoneal.']
+])tubal21.push(component21(['FR'+(128+i),'FR'+(132+i)],n,d,'Tubas uterinas'))
+Object.assign(ANAT_DATA.concepts[615],{n:'Cuerpo del útero',d:'Porción central entre el fondo y el istmo. El endometrio reviste la cavidad y el miometrio constituye la pared muscular.'})
+Object.assign(ANAT_DATA.concepts[618],{n:'Ampolla de la tuba uterina',d:'Segmento dilatado entre el istmo y el infundíbulo. Es el lugar habitual de fecundación.'})
+for(const p of ANAT_DATA.parts)if(p.id==='FR126'||p.id==='FR127')p.sd=p.id==='FR126'?'I':'D'
+const vulva21=[]
+for(const [key,n,d,paired,external,col] of [
+ ['Major','Labio mayor de la vulva','Pliegue cutáneo lateral con tejido adiposo. Delimita la hendidura vulvar.',true,true,'#b67967'],
+ ['Minor','Labio menor de la vulva','Pliegue medial que delimita el vestíbulo vulvar.',true,true,'#bd7776'],
+ ['GlansCl','Glande del clítoris','Porción distal externa del clítoris, anterior al orificio uretral.',false,true,'#ad6067'],
+ ['BodyCl','Cuerpo del clítoris','Porción profunda formada por la unión de los cuerpos cavernosos.',false,false,'#914953'],
+ ['Crus','Pilar del clítoris','Raíz par que discurre a lo largo de la rama isquiopúbica.',true,false,'#9d535e'],
+ ['Bulb','Bulbo del vestíbulo','Tejido eréctil par lateral al orificio vaginal, profundo al músculo bulboesponjoso.',true,false,'#784660'],
+ ['Vestibule','Vestíbulo de la vagina','Espacio entre los labios menores donde desembocan la uretra y la vagina.',false,false,'#bc7774'],
+ ['Introitus','Orificio vaginal','Abertura de la vagina en el vestíbulo, posterior al orificio uretral externo.',false,false,'#ac635e'],
+ ['Meatus','Orificio uretral externo femenino','Desembocadura de la uretra en el vestíbulo, entre el clítoris y el orificio vaginal.',false,false,'#b67757']
+]){
+ const c=register18('rep',n,'Vulva y periné',d,paired?bilateral18(key,n,col):[[key,'',n,col]])
+ ANAT_DATA.concepts[c].f=[['Reconstrucción didáctica','Esquema tridimensional de relaciones regionales. No es una segmentación individual del espécimen.']]
+ vulva21.push(c)
+ if(external)skinAppendages.push(c)
+}
+const isFemale21=c=>c.g.startsWith('Visible Human Female')||c.g==='Vulva y periné'
+skinAppendages.push(250)
+ANAT_DATA.concepts[250].n='Labios de la boca'
+ANAT_DATA.concepts[616].d='Conducto fibromuscular desde el vestíbulo hasta el cuello uterino. Los labios y el clítoris son estructuras de la vulva.'
+for(const z of zoneSets)if(z.female&&z.ids.includes(615))z.ids=z.ids.flatMap(i=>i===615?uterine21:i===618?tubal21:[i])
+const uterusZone21=zoneSets.length
+zoneSets.push({s:'rep',female:true,name:'Útero y unión cervicovaginal',files:['rep'],ids:[...uterine21,junction,616]})
+zoneSets.push({s:'rep',female:true,name:'Tubas uterinas y ovarios',files:['rep'],ids:[...tubal21,617,615,uterine21[3]]})
+zoneSets.push({s:'rep',female:true,inferior:true,name:'Vulva y periné · esquema',files:['rep','uri'],ids:[...vulva21,544,616]})
+const oral21=register18('dig','Revestimiento lateral de la cavidad oral','Boca','Continuación lateral de la mucosa oral, anterior al istmo de las fauces.',[['Buccal21','','Oral lining','#b97672']])
+ANAT_DATA.concepts[oral21].f=[['Modelo','Separación topográfica aproximada del revestimiento oral y la pared faríngea.']]
+zoneSets.push({s:'dig',name:'Paladar y orofaringe',files:['dig','esq'],ids:[288,338,1879,1030,1031,1029,oral21]})

@@ -126,3 +126,10 @@ Revisión 18 · Articulaciones, esqueleto regional, cricoides y ramas neurovascu
 Z-Anatomy, LluisV y colaboradores, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
 https://github.com/LluisV/Z-Anatomy/tree/6c7f9016bd5899ac8edafd31b9900c151df42ed6
 Joints, Skeletal, NervousSystem y CardioVascular41. Selección, conversión, registro espacial y traducción. Derivados de Z-Anatomy bajo CC BY-SA 4.0. Se mantienen los créditos y condiciones de las fuentes originales de BodyParts3D indicados arriba.
+
+Revisión 20 · Regions20.glb
+Adaptaciones de las mallas de BodyParts3D y Z-Anatomy citadas arriba. Unión y división regional del intestino grueso, registro del cuello y ajuste de tenias y vasos. Conducto anal adaptado y esfínteres esquemáticos propios. Se conservan los créditos de origen y las condiciones CC BY-SA de los materiales respectivos. Documentación técnica en AUDITORIA-20.md.
+
+Revisión 21 · Regions21.glb
+Paladar, úvula y revestimiento oral y faríngeo adaptados de Z-Anatomy bajo CC BY-SA 4.0. Las mallas de útero, ovarios, tubas y vagina proceden de Visible Human Female del Human Reference Atlas de HuBMAP. El esquema vulvar es una construcción didáctica propia. Las localizaciones de los orificios utilizan referencias de la vagina y de la uretra modelada.
+Íleon femenino adaptado a partir de BodyParts3D con ajuste pélvico y unión de componentes. Se mantienen las condiciones de la fuente citada arriba.
