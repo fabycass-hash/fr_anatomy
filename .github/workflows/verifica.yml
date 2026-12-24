@@ -1,0 +1,33 @@
+name: Verificar accesos públicos
+on:
+  push:
+    branches: [descargas-v19]
+    paths: ['.github/workflows/verifica.yml']
+permissions: {}
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Abrir aplicación pública
+        run: |
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/edicion19.html' -o index.html
+          grep -q "v=19" index.html
+      - name: Descargar y verificar sin cuenta
+        run: |
+          for f in FR-Atlas-Test.apk FR-Atlas-Windows.zip verify.txt Auditoria-19.zip; do
+            curl --retry 2 -fsSLO "https://github.com/fabycass-hash/fr_anatomy/releases/download/v19.0-test/$f"
+          done
+          sha256sum -c verify.txt
+          unzip -tq Auditoria-19.zip
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/sw.js?v=19' -o asset
+          echo '17490e9ca3126310b0cf4bf7138707818fced0b32864966dd498417387805acb  asset' | sha256sum -c -
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/atlas.js?v=19' -o asset
+          echo '3b4a5493b1a1c8abcf0ccaa701f58ee68d2a51b02afa64f035b0ea0b62895fbc  asset' | sha256sum -c -
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/scene.min.js?v=19' -o asset
+          echo '0a8291b9c888f893a1930a316e29a4950b6b36c59bbec8f0e592236dc53a703d  asset' | sha256sum -c -
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/models/uri.glb?v=19' -o asset
+          echo '0c5d83bb9e209f958dc53d46f4cd3eab889133a05cfa2d8401e4395b7e22d408  asset' | sha256sum -c -
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/models/FemaleUrinary.glb?v=19' -o asset
+          echo '6a4552d3fc41ed23b39817a51e99664615cb502c3607c16c3f63e76be17857ae  asset' | sha256sum -c -
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/models/Visceral.glb?v=19' -o asset
+          echo '9a981be5700b32d8a3a96944a7c475c8b5436fc0dea22f6ac8ddeb24be2c1912  asset' | sha256sum -c -
