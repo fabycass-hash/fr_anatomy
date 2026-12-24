@@ -64,3 +64,37 @@ ANAT_DATA.parts.find(p=>p.id==='FR125').c=junction
 ANAT_DATA.concepts[616].n='Vagina · conducto vaginal'
 ANAT_DATA.concepts[616].d='Conducto fibromuscular posterior a la uretra y la vejiga, anterior al recto. Se extiende del cuello uterino al vestíbulo. El orificio vaginal y los labios vulvares no tienen mallas independientes en este espécimen.'
 for(const z of zoneSets)if(z.female&&z.ids.includes(616))z.ids.push(junction)
+
+// Regional replacements share identifiers with the original geometry.
+const canal20=register18('dig','Conducto anal','Región anorrectal','Continúa el recto desde la unión anorrectal hasta el ano. El puborrectal forma un cabestrillo en su extremo superior.',[['Canal20','','Anal canal','#c48077']])
+const internal20=register18('dig','Músculo esfínter interno del ano','Región anorrectal','Engrosamiento involuntario de la capa circular lisa. Mantiene gran parte de la presión de reposo.',[['Internal20','','Internal anal sphincter','#bc695c']])
+const colorectal20=[1017,1018,1019,1020,388,canal20,internal20,123]
+for(const z of zoneSets){
+ if(z.name==='Colon por segmentos')z.ids=colorectal20.slice(0,6)
+ if(z.name==='Colon y mesenterios')z.ids.push(canal20,internal20)
+}
+zoneSets.push({name:'Unión anorrectal y esfínteres',s:'dig',files:['dig','mus'],ids:colorectal20.slice(4)})
+const regionalNotes20={
+ 1017:['Desde el ciego hasta la flexura cólica derecha.','Ramas ileocólica y cólica derecha de la mesentérica superior. Retorno por venas homónimas al sistema porta.','Fibras vagales y simpáticas del plexo mesentérico superior.'],
+ 1018:['Entre las flexuras cólicas derecha e izquierda.','Cólica media en la porción proximal y cólica izquierda en la distal. Las venas siguen esos territorios mesentéricos.','El territorio vagal da paso al de los esplácnicos pélvicos cerca de la unión de los dos tercios proximales con el distal.'],
+ 1019:['Desde la flexura izquierda hasta la transición al sigmoide en la fosa ilíaca izquierda.','La cólica izquierda nace de la mesentérica inferior. Retorno por la vena mesentérica inferior.','Plexo mesentérico inferior y fibras parasimpáticas de los esplácnicos pélvicos.'],
+ 1020:['Asa móvil suspendida del mesocolon sigmoideo. Continúa con el recto aproximadamente a nivel de S3.','Las arterias sigmoideas proceden de la mesentérica inferior. Las venas sigmoideas drenan a la mesentérica inferior.','Plexos mesentérico inferior e hipogástricos. Parasimpático por esplácnicos pélvicos S2–S4.'],
+ 388:['Desde la unión rectosigmoidea hasta la unión anorrectal.','Rectal superior y aportes variables de las rectales medias. Retorno superior portal y medio sistémico.','Plexos hipogástricos inferiores, con parasimpático sacro S2–S4.'],
+ 123:['Músculo estriado de control voluntario alrededor del conducto anal.','Vasos rectales inferiores del territorio pudendo interno.','Ramos rectales inferiores del pudendo y contribuciones sacras directas.'],
+ [internal20]:[ANAT_DATA.concepts[internal20].d,'Aportes rectales superiores e inferiores.','Control autónomo y entérico. El reflejo rectoanal inhibitorio relaja este esfínter.'],
+ [canal20]:[ANAT_DATA.concepts[canal20].d,'La línea pectínea separa dos territorios predominantes de drenaje venoso, portal superior y sistémico inferior.','Sensibilidad visceral superior y somática inferior por los nervios rectales inferiores.']
+}
+for(const [id,[d,v,n]] of Object.entries(regionalNotes20)){
+ const c=ANAT_DATA.concepts[id]
+ c.d=d
+ c.f=[['Irrigación y drenaje',v],['Inervación',n],['Modelo','Límites didácticos. Esfínteres esquemáticos. Las relaciones descritas no implican que todas las ramas estén modeladas.']]
+}
+for(const z of zoneSets)if(z.ids.includes(1596)){
+ z.ids=z.ids.map(i=>i===1596?123:i)
+ z.files=[...new Set([...(z.files||[z.s]),'mus'])]
+}
+ANAT_DATA.concepts[cricoid].f=[
+ ['Orientación','Arco estrecho anterior y lámina ancha posterior. El borde inferior se une al primer cartílago traqueal por el ligamento cricotraqueal.'],
+ ['Relaciones','La región poscricoidea de la laringofaringe queda por detrás y se continúa con el esófago. El istmo tiroideo cruza la tráquea más abajo.'],
+ ['Modelo','El intervalo entre el cricoides y la tráquea corresponde a una unión ligamentosa que no está segmentada.']
+]

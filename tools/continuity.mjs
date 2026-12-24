@@ -13,7 +13,7 @@ const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const byName=new Map(parts.map(p=>[p.id,p]))
 // Two-sided vertex to triangle proximity, not a test of luminal patency.
 const geometry=new Map()
-for(const key of ['VascularRoutes','vas','Cardio','Nerv','pns','Plexus','FemaleUrinary','Mammary','ChestF','ExtraCardio','Vessels18','Thorax18','art','esq','Cricoid','Thyroid18','Visceral','JointBones','Plexus18']){
+for(const key of ['VascularRoutes','vas','Cardio','Nerv','pns','Plexus','FemaleUrinary','Mammary','ChestF','ExtraCardio','Vessels18','Thorax18','art','esq','Cricoid','Thyroid18','Visceral','JointBones','Plexus18','Regions20']){
  const bytes=fs.readFileSync('docs/models/'+key+'.glb')
  const g=await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')
  g.scene.updateMatrixWorld()

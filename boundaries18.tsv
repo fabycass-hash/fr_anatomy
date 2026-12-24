@@ -3502,6 +3502,10 @@ Plexus18.glb	Posterior2I	ner	División posterior del tronco inferior	I	0	12	81.3
 Plexus18.glb	Posterior2I	ner	División posterior del tronco inferior	I	1	12	98.15	1340.68	69.33	0.9
 Plexus18.glb	FR10	ner	Nervio axilar	I	0	12	118.59	1321.14	69.91	1.85
 Plexus18.glb	FR10	ner	Nervio axilar	I	1	12	159.22	1294.01	58.73	0.89
+Regions20.glb	ZA21_0	car	Vena yugular anterior	I	0	7	3.98	1397.54	129.36	0.39
+Regions20.glb	ZA21_0	car	Vena yugular anterior	I	1	12	35.27	1357.43	105.02	1.34
+Regions20.glb	ZA21_1	car	Vena yugular anterior	D	0	12	-35.27	1357.43	105.02	1.34
+Regions20.glb	ZA21_1	car	Vena yugular anterior	D	1	7	-3.98	1397.54	129.36	0.39
 ThighM.glb	ZA122_0	ner	Cutáneo femoral lateral	D	0	12	-140.5	552.43	71.76	0.84
 ThighM.glb	ZA122_0	ner	Cutáneo femoral lateral	D	1	12	-139.58	666.26	151.21	0.94
 ThighM.glb	ZA122_0	ner	Cutáneo femoral lateral	D	2	12	-125.35	531.32	135.51	0.95

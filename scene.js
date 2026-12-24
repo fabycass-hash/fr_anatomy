@@ -91,9 +91,9 @@ window.drawBody=async(el,{links=[],linkSide=null,inferior=false,layers=['esq'],i
   }).map(k=>overview&&k==='fem'?'SkinPreview':k)
   const groups=await Promise.all(keys.map(model))
   // Replace alternate source meshes before raycasting so one structure has one target.
-  const replacementIds=new Set(groups.flatMap((meshes,i)=>['ThighM','Thorax18','Plexus18','JointBones'].includes(keys[i])?meshes.map(m=>m.userData.id):[]))
+  const replacementIds=new Set(groups.flatMap((meshes,i)=>['Regions20','ThighM','Thorax18','Plexus18','JointBones'].includes(keys[i])?meshes.map(m=>m.userData.id):[]))
   for(let i=0;i<keys.length;i++){
-   if(['Nerv','pns','Plexus','ExtraCardio','Vessels18','esq'].includes(keys[i]))groups[i]=groups[i].filter(m=>!replacementIds.has(m.userData.id))
+   if(['Cricoid','Thyroid18','Cardio','dig','Visceral','res','mus','Nerv','pns','Plexus','ExtraCardio','Vessels18','esq'].includes(keys[i]))groups[i]=groups[i].filter(m=>!replacementIds.has(m.userData.id))
    if(keys[i]==='car'&&keys.includes('VascularRoutes'))groups[i]=groups[i].filter(m=>!routeSources[m.userData.id])
    if(keys[i]==='mus'&&keys.includes('ChestF'))groups[i]=groups[i].filter(m=>![68,467,18,348].includes(m.userData.c))
   }

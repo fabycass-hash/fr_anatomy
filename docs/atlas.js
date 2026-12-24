@@ -98,6 +98,8 @@ function isolate(i,mesh=null){
  activeReparo=null
  const c=concepts[i]
  if(!canLayer(c.s))return plans()
+ if(i===1596)return openZone(territoryIndex('Unión anorrectal y esfínteres'))
+ if(i===70)return openZone(territoryIndex('Colon por segmentos'))
  if(i===1045)return openZone(thyroidZone)
  if(i===128)return openOrgan(0)
  if(c.s==='car'&&primaryVessels.get(c.n)!==i&&zone==null)i=primaryVessels.get(c.n)

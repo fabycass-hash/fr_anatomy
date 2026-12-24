@@ -2033,6 +2033,31 @@ Regions.glb	ZA215_1	skin	Región mamaria	I	162	76.48	78.15	58.03
 Regions.glb	ZA175_1	skin	Región pectoral	I	258	132.60	166.37	110.23
 Regions.glb	ZA176_0	skin	Región preesternal	D	144	27.41	171.87	70.01
 Regions.glb	ZA176_1	skin	Región preesternal	I	144	27.41	171.87	70.01
+Regions20.glb	ZA138_0	dig	Colon ascendente		1420	37.12	161.91	37.67
+Regions20.glb	Canal20	dig	Conducto anal		585	31.23	30.97	30.95
+Regions20.glb	ZA139_0	dig	Colon transverso		2118	203.76	63.93	83.14
+Regions20.glb	ZA140_0	dig	Colon descendente		1372	83.52	157.85	44.85
+Regions20.glb	ZA141_0	dig	Colon sigmoide		1311	69.29	66.87	66.65
+Regions20.glb	FMA14544	dig	Recto		1995	41.19	101.17	49.56
+Regions20.glb	Internal20	dig	Músculo esfínter interno del ano		1152	16.20	16.00	21.52
+Regions20.glb	FMA21930	mus	Músculo esfínter externo del ano		1152	24.00	20.00	29.99
+Regions20.glb	FMA7394	res	Tráquea		2282	28.26	95.86	39.77
+Regions20.glb	FMA76891	dig	Tenia mesocólica		4097	159.96	195.04	93.21
+Regions20.glb	FMA76892	dig	Tenia omental		4374	193.27	225.44	115.53
+Regions20.glb	FMA76893	dig	Tenia libre del colon		4889	178.38	206.50	98.22
+Regions20.glb	FMA7131	dig	Esófago		1258	24.94	228.78	44.94
+Regions20.glb	ZA153_0	dig	Laringofaringe		1238	28.10	51.76	26.62
+Regions20.glb	CRICOID	res	Cartílago cricoides		2588	23.38	16.75	18.38
+Regions20.glb	ZA21_0	car	Vena yugular anterior	I	363	32.04	40.86	24.90
+Regions20.glb	ZA21_1	car	Vena yugular anterior	D	363	32.04	40.86	24.90
+Regions20.glb	ThyD	end	Lóbulo tiroideo	D	563	19.71	29.48	28.01
+Regions20.glb	ThyI	end	Lóbulo tiroideo	I	563	19.71	29.48	27.98
+Regions20.glb	ThyBridge	end	Istmo de la tiroides		220	16.00	12.40	7.10
+Regions20.glb	ThyVariant	end	Lóbulo piramidal de la tiroides · variante		168	10.62	20.25	9.31
+Regions20.glb	ZA161_0	end	Paratiroides superior	D	66	3.79	2.95	2.46
+Regions20.glb	ZA161_1	end	Paratiroides superior	I	66	3.79	2.95	2.46
+Regions20.glb	ZA162_0	end	Paratiroides inferior	D	66	2.16	2.85	6.28
+Regions20.glb	ZA162_1	end	Paratiroides inferior	I	66	2.16	2.85	6.28
 SkinPreview.glb	VH_F_skin	teg	Superficie corporal femenina		91835	967.44	1666.36	329.29
 Small_Intestine.glb	Small_Intestine:VH_F_duodenum_superior	Small_Intestine	Duodeno superior		648	38.45	51.05	68.97
 Small_Intestine.glb	Small_Intestine:VH_F_duodenal_ampulla	Small_Intestine	Ampolla duodenal		576	28.76	29.15	29.94

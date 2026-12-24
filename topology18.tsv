@@ -2033,6 +2033,31 @@ Regions.glb	ZA215_1	skin	Región mamaria	I	1	0	0	0
 Regions.glb	ZA175_1	skin	Región pectoral	I	1	0	0	0
 Regions.glb	ZA176_0	skin	Región preesternal	D	1	0	0	0
 Regions.glb	ZA176_1	skin	Región preesternal	I	1	0	0	0
+Regions20.glb	ZA138_0	dig	Colon ascendente		1	1	0	0
+Regions20.glb	Canal20	dig	Conducto anal		1	1	0	0
+Regions20.glb	ZA139_0	dig	Colon transverso		1	2	0	0
+Regions20.glb	ZA140_0	dig	Colon descendente		1	2	0	0
+Regions20.glb	ZA141_0	dig	Colon sigmoide		1	2	0	0
+Regions20.glb	FMA14544	dig	Recto		1	2	0	0
+Regions20.glb	Internal20	dig	Músculo esfínter interno del ano		1	0	0	0
+Regions20.glb	FMA21930	mus	Músculo esfínter externo del ano		1	0	0	0
+Regions20.glb	FMA7394	res	Tráquea		1	0	0	0
+Regions20.glb	FMA76891	dig	Tenia mesocólica		1	0	0	0
+Regions20.glb	FMA76892	dig	Tenia omental		1	0	0	0
+Regions20.glb	FMA76893	dig	Tenia libre del colon		1	0	0	0
+Regions20.glb	FMA7131	dig	Esófago		1	0	0	0
+Regions20.glb	ZA153_0	dig	Laringofaringe		1	0	0	0
+Regions20.glb	CRICOID	res	Cartílago cricoides		1	0	0	0
+Regions20.glb	ZA21_0	car	Vena yugular anterior	I	1	2	0	0
+Regions20.glb	ZA21_1	car	Vena yugular anterior	D	1	2	0	0
+Regions20.glb	ThyD	end	Lóbulo tiroideo	D	1	0	0	0
+Regions20.glb	ThyI	end	Lóbulo tiroideo	I	1	0	0	0
+Regions20.glb	ThyBridge	end	Istmo de la tiroides		1	0	0	0
+Regions20.glb	ThyVariant	end	Lóbulo piramidal de la tiroides · variante		1	0	0	0
+Regions20.glb	ZA161_0	end	Paratiroides superior	D	1	0	0	0
+Regions20.glb	ZA161_1	end	Paratiroides superior	I	1	0	0	0
+Regions20.glb	ZA162_0	end	Paratiroides inferior	D	1	0	0	0
+Regions20.glb	ZA162_1	end	Paratiroides inferior	I	1	0	0	0
 SkinPreview.glb	VH_F_skin	teg	Superficie corporal femenina		1	0	0	0
 Small_Intestine.glb	Small_Intestine:VH_F_duodenum_superior	Small_Intestine	Duodeno superior		2	4	0	0
 Small_Intestine.glb	Small_Intestine:VH_F_duodenal_ampulla	Small_Intestine	Ampolla duodenal		1	2	0	0
