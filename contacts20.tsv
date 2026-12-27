@@ -942,6 +942,115 @@ F	LobulesI	Lobulillos de la glándula mamaria	I	teg	FatI	Tejido adiposo mamario	
 F	LobulesI	Lobulillos de la glándula mamaria	I	teg	LooseI	Tejido conjuntivo retromamario	I	teg	24
 F	LobulesI	Lobulillos de la glándula mamaria	I	teg	SuperficialI	Fascia superficial de la mama	I	teg	237
 F	LobulesI	Lobulillos de la glándula mamaria	I	teg	DuctsI	Conductos lactíferos	I	teg	14377
+M	FMA33581	Músculo trapecio — porción ascendente	D	mus	FMA13395	Escápula (omóplato)	D	esq	329
+M	FMA33583	Músculo trapecio — porción ascendente	I	mus	FMA13396	Escápula (omóplato)	I	esq	369
+M	FMA33583	Músculo trapecio — porción ascendente	I	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	922
+M	FMA33586	Músculo trapecio — porción descendente	D	mus	XB60_0	Arteria supraescapular	D	car	134
+M	FMA33586	Músculo trapecio — porción descendente	D	mus	XB139_1	Vena supraescapular	D	car	6
+M	FMA33587	Músculo trapecio — porción descendente	I	mus	XB60_1	Arteria supraescapular	I	car	135
+M	FMA33587	Músculo trapecio — porción descendente	I	mus	XB139_0	Vena supraescapular	I	car	12
+M	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	1400
+M	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA13322	Clavícula	D	esq	57
+M	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	376
+M	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	429
+M	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	256
+M	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	243
+M	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA13323	Clavícula	I	esq	53
+M	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	433
+M	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	370
+M	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	243
+M	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	256
+M	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA33584	Músculo trapecio — porción transversa	D	mus	1072
+M	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	ZA14_0	Arteria facial	D	car	134
+M	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	ZA254_0	Venas labiales inferiores	D	car	90
+M	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	ZA22_0	Vena facial	D	car	80
+M	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	XB30_0	Arteria submentoniana	D	car	61
+M	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	XB131_0	Vena submentoniana	D	car	68
+M	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	FMA52748	Mandíbula		esq	163
+M	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	ZA71_1	Ganglios submentonianos	D	lin	159
+M	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	ZA72_0	Ganglios submandibulares	D	lin	42
+M	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA14_1	Arteria facial	I	car	123
+M	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA254_1	Venas labiales inferiores	I	car	98
+M	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA22_1	Vena facial	I	car	68
+M	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	XB30_1	Arteria submentoniana	I	car	77
+M	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	XB131_1	Vena submentoniana	I	car	77
+M	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	FMA52748	Mandíbula		esq	182
+M	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA71_0	Ganglios submentonianos	I	lin	166
+M	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA72_1	Ganglios submandibulares	I	lin	28
+M	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	26
+M	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	729
+M	FMA46761	Músculo occipital (vientre occipital del occipitofrontal)	D	mus	ZA13_0	Arteria occipital	D	car	126
+M	FMA46761	Músculo occipital (vientre occipital del occipitofrontal)	D	mus	XB129_0	Vena occipital	D	car	232
+M	FMA46762	Músculo occipital (vientre occipital del occipitofrontal)	I	mus	ZA13_1	Arteria occipital	I	car	151
+M	FMA46762	Músculo occipital (vientre occipital del occipitofrontal)	I	mus	XB129_1	Vena occipital	I	car	148
+M	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	ZA13_0	Arteria occipital	D	car	460
+M	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	ZA13_1	Arteria occipital	I	car	230
+M	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	XB129_0	Vena occipital	D	car	113
+M	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	XB129_1	Vena occipital	I	car	119
+M	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA46761	Músculo occipital (vientre occipital del occipitofrontal)	D	mus	1155
+M	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA46762	Músculo occipital (vientre occipital del occipitofrontal)	I	mus	1152
+M	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	837
+M	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	838
+F	FMA33581	Músculo trapecio — porción ascendente	D	mus	FMA13395	Escápula (omóplato)	D	esq	464
+F	FMA33583	Músculo trapecio — porción ascendente	I	mus	FMA13396	Escápula (omóplato)	I	esq	464
+F	FMA33583	Músculo trapecio — porción ascendente	I	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	818
+F	FMA33586	Músculo trapecio — porción descendente	D	mus	XB60_0	Arteria supraescapular	D	car	80
+F	FMA33586	Músculo trapecio — porción descendente	D	mus	XB139_1	Vena supraescapular	D	car	121
+F	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA13322	Clavícula	D	esq	7
+F	FMA33587	Músculo trapecio — porción descendente	I	mus	XB60_1	Arteria supraescapular	I	car	80
+F	FMA33587	Músculo trapecio — porción descendente	I	mus	XB139_0	Vena supraescapular	I	car	121
+F	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA13323	Clavícula	I	esq	7
+F	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	1200
+F	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA13322	Clavícula	D	esq	93
+F	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA13395	Escápula (omóplato)	D	esq	47
+F	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	377
+F	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	428
+F	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	255
+F	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	246
+F	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA13323	Clavícula	I	esq	93
+F	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA13396	Escápula (omóplato)	I	esq	47
+F	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	428
+F	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	377
+F	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	246
+F	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	255
+F	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA33584	Músculo trapecio — porción transversa	D	mus	894
+F	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	ZA14_0	Arteria facial	D	car	139
+F	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	ZA26_0	Vena tiroidea superior	D	car	60
+F	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	ZA254_0	Venas labiales inferiores	D	car	131
+F	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	ZA22_0	Vena facial	D	car	151
+F	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	XB30_0	Arteria submentoniana	D	car	172
+F	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	XB131_0	Vena submentoniana	D	car	123
+F	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	FMA52748	Mandíbula		esq	241
+F	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	FMA13322	Clavícula	D	esq	234
+F	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	ZA72_0	Ganglios submandibulares	D	lin	67
+F	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA14_1	Arteria facial	I	car	139
+F	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA26_1	Vena tiroidea superior	I	car	93
+F	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA254_1	Venas labiales inferiores	I	car	131
+F	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA22_1	Vena facial	I	car	151
+F	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA20_0	Vena yugular externa	I	car	204
+F	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	XB30_1	Arteria submentoniana	I	car	172
+F	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	XB131_1	Vena submentoniana	I	car	123
+F	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	FMA52748	Mandíbula		esq	241
+F	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	FMA13323	Clavícula	I	esq	212
+F	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA74_1	Ganglios supraclaviculares	I	lin	67
+F	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA72_1	Ganglios submandibulares	I	lin	67
+F	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	747
+F	FMA46761	Músculo occipital (vientre occipital del occipitofrontal)	D	mus	ZA13_0	Arteria occipital	D	car	38
+F	FMA46761	Músculo occipital (vientre occipital del occipitofrontal)	D	mus	XB34_0	Seno transverso	D	car	87
+F	FMA46762	Músculo occipital (vientre occipital del occipitofrontal)	I	mus	ZA13_1	Arteria occipital	I	car	38
+F	FMA46762	Músculo occipital (vientre occipital del occipitofrontal)	I	mus	XB34_1	Seno transverso	I	car	87
+F	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	ZA15_0	Arteria angular	D	car	126
+F	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	XB22_0	Arteria supraorbitaria	D	car	66
+F	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	XB23_0	Arteria supratroclear	D	car	7
+F	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	ZA15_1	Arteria angular	I	car	121
+F	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	XB22_1	Arteria supraorbitaria	I	car	106
+F	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	ZA12_1	Arteria temporal superficial	I	car	28
+F	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	XB43_0	Arteria callosomarginal	D	car	43
+F	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	XB43_1	Arteria callosomarginal	I	car	47
+F	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA46761	Músculo occipital (vientre occipital del occipitofrontal)	D	mus	1154
+F	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA46762	Músculo occipital (vientre occipital del occipitofrontal)	I	mus	1154
+F	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	845
+F	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	838
 MF	ZA132_0	Maxilar, V2	D	ner	ZA15_0	Arteria angular	D	car	28
 MF	ZA132_0	Maxilar, V2	D	ner	ZA23_0	Vena angular	D	car	38
 MF	ZA132_0	Maxilar, V2	D	ner	XB27_0	Arteria infraorbitaria	D	car	167
@@ -949,6 +1058,7 @@ MF	ZA132_0	Maxilar, V2	D	ner	XB36_0	Seno cavernoso	D	car	56
 MF	ZA131_0	Oftálmico, V1	D	ner	ZA235_0	Arteria cerebelosa superior	D	car	12
 MF	ZA131_0	Oftálmico, V1	D	ner	ZA25_1	Vena oftálmica superior	D	car	20
 MF	ZA131_0	Oftálmico, V1	D	ner	XB36_0	Seno cavernoso	D	car	60
+F	ZA131_0	Oftálmico, V1	D	ner	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	368
 MF	ZA131_0	Oftálmico, V1	D	ner	ZA132_0	Maxilar, V2	D	ner	46
 MF	ZA135_0	Mentoniano	D	ner	ZA18_0	Arteria alveolar inferior	D	car	257
 MF	ZA135_0	Mentoniano	D	ner	ZA254_0	Venas labiales inferiores	D	car	56
@@ -971,6 +1081,7 @@ MF	ZA132_1	Maxilar, V2	I	ner	XB36_1	Seno cavernoso	I	car	56
 MF	ZA131_1	Oftálmico, V1	I	ner	ZA235_1	Arteria cerebelosa superior	I	car	12
 MF	ZA131_1	Oftálmico, V1	I	ner	ZA25_0	Vena oftálmica superior	I	car	20
 MF	ZA131_1	Oftálmico, V1	I	ner	XB36_1	Seno cavernoso	I	car	60
+F	ZA131_1	Oftálmico, V1	I	ner	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	357
 MF	ZA131_1	Oftálmico, V1	I	ner	ZA132_1	Maxilar, V2	I	ner	46
 MF	ZA257_0	Digitales palmares propios del mediano	D	ner	ZA237_0	Arterias digitales dorsales de la mano	D	car	43
 MF	ZA257_0	Digitales palmares propios del mediano	D	ner	ZA241_1	Venas digitales dorsales de la mano	D	car	161
@@ -982,13 +1093,26 @@ MF	ZA257_1	Digitales palmares propios del mediano	I	ner	ZA241_0	Venas digitales 
 MF	ZA257_1	Digitales palmares propios del mediano	I	ner	ZA35_0	Venas digitales palmares	I	car	582
 MF	ZA258_1	Digitales palmares comunes del mediano	I	ner	ZA257_1	Digitales palmares propios del mediano	I	ner	184
 MF	ZA115_1	Ramo palmar del mediano	I	ner	ZA239_1	Rama carpiana palmar de la radial	I	car	68
+M	ZA99_0	Tronco superior del plexo braquial	D	ner	FMA33586	Músculo trapecio — porción descendente	D	mus	109
+M	ZA99_0	Tronco superior del plexo braquial	D	ner	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	30
+F	ZA99_0	Tronco superior del plexo braquial	D	ner	FMA33586	Músculo trapecio — porción descendente	D	mus	101
+F	ZA99_0	Tronco superior del plexo braquial	D	ner	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	50
+M	ZA99_1	Tronco superior del plexo braquial	I	ner	FMA33587	Músculo trapecio — porción descendente	I	mus	105
+M	ZA99_1	Tronco superior del plexo braquial	I	ner	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	30
+F	ZA99_1	Tronco superior del plexo braquial	I	ner	FMA33587	Músculo trapecio — porción descendente	I	mus	101
+F	ZA99_1	Tronco superior del plexo braquial	I	ner	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	48
+F	ZA101_0	Tronco inferior del plexo braquial	D	ner	FMA33586	Músculo trapecio — porción descendente	D	mus	18
+F	ZA101_1	Tronco inferior del plexo braquial	I	ner	FMA33587	Músculo trapecio — porción descendente	I	mus	18
 MF	ZA98_0	Raíces del plexo braquial	D	ner	ZA2_0	Arteria vertebral	D	car	108
 MF	ZA98_0	Raíces del plexo braquial	D	ner	XB130_0	Vena vertebral	D	car	129
+M	ZA98_0	Raíces del plexo braquial	D	ner	FMA33586	Músculo trapecio — porción descendente	D	mus	12
 MF	ZA98_0	Raíces del plexo braquial	D	ner	ZA99_0	Tronco superior del plexo braquial	D	ner	20
 MF	ZA98_0	Raíces del plexo braquial	D	ner	ZA100_0	Tronco medio del plexo braquial	D	ner	5
 MF	ZA98_0	Raíces del plexo braquial	D	ner	ZA101_0	Tronco inferior del plexo braquial	D	ner	35
 MF	ZA98_1	Raíces del plexo braquial	I	ner	ZA2_1	Arteria vertebral	I	car	108
 MF	ZA98_1	Raíces del plexo braquial	I	ner	XB130_1	Vena vertebral	I	car	129
+M	ZA98_1	Raíces del plexo braquial	I	ner	FMA33587	Músculo trapecio — porción descendente	I	mus	29
+M	ZA98_1	Raíces del plexo braquial	I	ner	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	2
 MF	ZA98_1	Raíces del plexo braquial	I	ner	ZA99_1	Tronco superior del plexo braquial	I	ner	23
 MF	ZA98_1	Raíces del plexo braquial	I	ner	ZA100_1	Tronco medio del plexo braquial	I	ner	6
 MF	ZA98_1	Raíces del plexo braquial	I	ner	ZA101_1	Tronco inferior del plexo braquial	I	ner	35
@@ -1079,6 +1203,8 @@ MF	ZA104_0	Nervio torácico largo	D	ner	ZA98_0	Raíces del plexo braquial	D	ner	
 MF	ZA105_0	Nervio supraescapular	D	ner	XB60_0	Arteria supraescapular	D	car	64
 MF	ZA105_0	Nervio supraescapular	D	ner	XB139_1	Vena supraescapular	D	car	91
 MF	ZA105_0	Nervio supraescapular	D	ner	FMA13395	Escápula (omóplato)	D	esq	77
+M	ZA105_0	Nervio supraescapular	D	ner	FMA33586	Músculo trapecio — porción descendente	D	mus	66
+F	ZA105_0	Nervio supraescapular	D	ner	FMA33586	Músculo trapecio — porción descendente	D	mus	64
 MF	ZA105_0	Nervio supraescapular	D	ner	ZA99_0	Tronco superior del plexo braquial	D	ner	52
 MF	ZA105_0	Nervio supraescapular	D	ner	ZA100_0	Tronco medio del plexo braquial	D	ner	40
 MF	ZA103_1	Nervio dorsal de la escápula	I	ner	ZA98_1	Raíces del plexo braquial	I	ner	18
@@ -1089,6 +1215,8 @@ MF	ZA104_1	Nervio torácico largo	I	ner	ZA98_1	Raíces del plexo braquial	I	ner	
 MF	ZA105_1	Nervio supraescapular	I	ner	XB60_1	Arteria supraescapular	I	car	64
 MF	ZA105_1	Nervio supraescapular	I	ner	XB139_0	Vena supraescapular	I	car	91
 MF	ZA105_1	Nervio supraescapular	I	ner	FMA13396	Escápula (omóplato)	I	esq	77
+M	ZA105_1	Nervio supraescapular	I	ner	FMA33587	Músculo trapecio — porción descendente	I	mus	68
+F	ZA105_1	Nervio supraescapular	I	ner	FMA33587	Músculo trapecio — porción descendente	I	mus	64
 MF	ZA105_1	Nervio supraescapular	I	ner	ZA99_1	Tronco superior del plexo braquial	I	ner	52
 MF	ZA105_1	Nervio supraescapular	I	ner	ZA100_1	Tronco medio del plexo braquial	I	ner	40
 MF	ZA119_0	Iliohipogástrico	D	ner	XB151_1	Arterias lumbares	D	car	112
@@ -1189,6 +1317,7 @@ MF	ZA137_1	Ganglio espinal	I	ner	ZA119_1	Iliohipogástrico	I	ner	33
 MF	ZA137_1	Ganglio espinal	I	ner	ZA121_1	Genitofemoral	I	ner	32
 MF	Branch18_0D	Nervio milohioideo	D	ner	ZA18_0	Arteria alveolar inferior	D	car	44
 MF	Branch18_0D	Nervio milohioideo	D	ner	FMA52748	Mandíbula		esq	37
+F	Branch18_0D	Nervio milohioideo	D	ner	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	30
 MF	Branch18_0D	Nervio milohioideo	D	ner	ZA134_0	Alveolar inferior	D	ner	75
 MF	Branch18_3D	División posterior del nervio mandibular	D	ner	ZA18_0	Arteria alveolar inferior	D	car	51
 MF	Branch18_3D	División posterior del nervio mandibular	D	ner	ZA133_0	Lingual	D	ner	40
@@ -1197,6 +1326,7 @@ MF	Branch18_1D	Nervio bucal de V3	D	ner	FMA52748	Mandíbula		esq	10
 MF	Branch18_2D	División anterior del nervio mandibular	D	ner	Branch18_3D	División posterior del nervio mandibular	D	ner	102
 MF	Branch18_0I	Nervio milohioideo	I	ner	ZA18_1	Arteria alveolar inferior	I	car	44
 MF	Branch18_0I	Nervio milohioideo	I	ner	FMA52748	Mandíbula		esq	37
+F	Branch18_0I	Nervio milohioideo	I	ner	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	30
 MF	Branch18_0I	Nervio milohioideo	I	ner	ZA134_1	Alveolar inferior	I	ner	75
 MF	Branch18_3I	División posterior del nervio mandibular	I	ner	ZA18_1	Arteria alveolar inferior	I	car	51
 MF	Branch18_3I	División posterior del nervio mandibular	I	ner	ZA133_1	Lingual	I	ner	40
@@ -1217,8 +1347,10 @@ MF	Branch18_15D	Nervio cutáneo medial del brazo	D	ner	XB140_1	Vena circunfleja 
 MF	Branch18_15D	Nervio cutáneo medial del brazo	D	ner	XB65_1	Vena subescapular	D	car	68
 MF	Branch18_15I	Nervio cutáneo medial del brazo	I	ner	XB140_0	Vena circunfleja humeral anterior	I	car	30
 MF	Branch18_15I	Nervio cutáneo medial del brazo	I	ner	XB65_0	Vena subescapular	I	car	68
+M	Branch18_16D	Nervio subclavio	D	ner	FMA33586	Músculo trapecio — porción descendente	D	mus	53
 MF	Branch18_16D	Nervio subclavio	D	ner	ZA99_0	Tronco superior del plexo braquial	D	ner	32
 MF	Branch18_16D	Nervio subclavio	D	ner	ZA105_0	Nervio supraescapular	D	ner	28
+M	Branch18_16I	Nervio subclavio	I	ner	FMA33587	Músculo trapecio — porción descendente	I	mus	70
 MF	Branch18_16I	Nervio subclavio	I	ner	ZA99_1	Tronco superior del plexo braquial	I	ner	32
 MF	Branch18_16I	Nervio subclavio	I	ner	ZA105_1	Nervio supraescapular	I	ner	28
 F	Branch18_4D	Nervios intercostales	D	ner	FMA45874	Músculo pectoral mayor — porción abdominal	D	mus	114
@@ -1418,9 +1550,15 @@ MF	FMA7131	Esófago		dig	XB148_0	Vena intercostal superior derecha		car	18
 MF	FMA7131	Esófago		dig	XB149_0	Vena intercostal superior izquierda		car	48
 MF	FMA7131	Esófago		dig	XB186_0	Vena pulmonar inferior derecha		car	95
 MF	ZA21_0	Vena yugular anterior	I	car	ZA20_0	Vena yugular externa	I	car	51
+M	ZA21_0	Vena yugular anterior	I	car	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	28
+F	ZA21_0	Vena yugular anterior	I	car	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	235
 MF	ZA21_1	Vena yugular anterior	D	car	ZA20_1	Vena yugular externa	D	car	51
+M	ZA21_1	Vena yugular anterior	D	car	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	24
+F	ZA21_1	Vena yugular anterior	D	car	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	11
 MF	ThyD	Lóbulo tiroideo	D	end	ZA26_0	Vena tiroidea superior	D	car	33
 MF	ThyI	Lóbulo tiroideo	I	end	ZA26_1	Vena tiroidea superior	I	car	33
+F	ThyI	Lóbulo tiroideo	I	end	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	98
+F	ThyBridge	Istmo de la tiroides		end	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	5
 MF	ThyBridge	Istmo de la tiroides		end	ThyD	Lóbulo tiroideo	D	end	20
 MF	ThyBridge	Istmo de la tiroides		end	ThyI	Lóbulo tiroideo	I	end	7
 MF	ZA161_0	Paratiroides superior	D	end	ThyD	Lóbulo tiroideo	D	end	24
@@ -1467,8 +1605,10 @@ MF	XB55_1	Arteria epigástrica superior	I	car	XB175_1	Arteria epigástrica infer
 MF	XB55_1	Arteria epigástrica superior	I	car	Branch18_4I	Nervios intercostales	I	ner	58
 MF	XB55_1	Arteria epigástrica superior	I	car	XB53_1	Arteria torácica interna	I	car	11
 MF	XB55_1	Arteria epigástrica superior	I	car	XB54_1	Arteria musculofrénica	I	car	47
+F	XB56_0	Venas torácicas internas	D	car	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	68
 MF	XB56_0	Venas torácicas internas	D	car	XB53_0	Arteria torácica interna	D	car	30
 MF	XB56_1	Venas torácicas internas	I	car	FMA13323	Clavícula	I	esq	10
+F	XB56_1	Venas torácicas internas	I	car	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	69
 MF	XB56_1	Venas torácicas internas	I	car	XB53_1	Arteria torácica interna	I	car	31
 MF	Branch18_25D	Venas epigástricas superiores	D	car	XB176_1	Vena epigástrica inferior	D	car	14
 MF	Branch18_25D	Venas epigástricas superiores	D	car	XB55_0	Arteria epigástrica superior	D	car	61
@@ -1562,6 +1702,7 @@ MF	FMA4751	Vena braquiocefálica	D	car	FMA3941	Arteria carótida común	D	car	7
 MF	FMA4751	Vena braquiocefálica	D	car	FMA3768	Arco (cayado) de la aorta		car	7
 MF	FMA4761	Vena braquiocefálica	I	car	ZA41_0	Vena hemiácigos accesoria		car	30
 MF	FMA4761	Vena braquiocefálica	I	car	FMA13323	Clavícula	I	esq	62
+F	FMA4761	Vena braquiocefálica	I	car	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	151
 MF	FMA4761	Vena braquiocefálica	I	car	XB56_0	Venas torácicas internas	D	car	37
 MF	FMA4761	Vena braquiocefálica	I	car	XB56_1	Venas torácicas internas	I	car	49
 MF	FMA4761	Vena braquiocefálica	I	car	FMA3932nsn	Tronco braquiocefálico		car	28
@@ -1579,6 +1720,7 @@ MF	FMA4754	Vena yugular interna	D	car	ZA256_0	Vena facial común	D	car	36
 MF	FMA4754	Vena yugular interna	D	car	XB38_0	Seno petroso inferior	D	car	75
 MF	FMA4754	Vena yugular interna	D	car	FMA52738	Hueso temporal	D	esq	129
 MF	FMA4754	Vena yugular interna	D	car	ZA74_0	Ganglios supraclaviculares	D	lin	67
+F	FMA4754	Vena yugular interna	D	car	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	52
 MF	FMA4754	Vena yugular interna	D	car	ZA21_1	Vena yugular anterior	D	car	58
 MF	FMA4754	Vena yugular interna	D	car	ThyD	Lóbulo tiroideo	D	end	60
 MF	FMA4754	Vena yugular interna	D	car	FMA3941	Arteria carótida común	D	car	16
@@ -1590,6 +1732,7 @@ MF	FMA4762	Vena yugular interna	I	car	ZA256_1	Vena facial común	I	car	36
 MF	FMA4762	Vena yugular interna	I	car	XB38_1	Seno petroso inferior	I	car	75
 MF	FMA4762	Vena yugular interna	I	car	FMA52739	Hueso temporal	I	esq	129
 MF	FMA4762	Vena yugular interna	I	car	ZA74_1	Ganglios supraclaviculares	I	lin	67
+F	FMA4762	Vena yugular interna	I	car	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	363
 MF	FMA4762	Vena yugular interna	I	car	ZA21_0	Vena yugular anterior	I	car	58
 MF	FMA4762	Vena yugular interna	I	car	ThyI	Lóbulo tiroideo	I	end	58
 MF	FMA4762	Vena yugular interna	I	car	FMA4761	Vena braquiocefálica	I	car	5
@@ -1598,6 +1741,7 @@ MF	FMA4763	Vena subclavia	I	car	XB130_1	Vena vertebral	I	car	30
 MF	FMA4763	Vena subclavia	I	car	XB139_0	Vena supraescapular	I	car	30
 MF	FMA4763	Vena subclavia	I	car	FMA13323	Clavícula	I	esq	38
 MF	FMA4763	Vena subclavia	I	car	ZA74_1	Ganglios supraclaviculares	I	lin	91
+F	FMA4763	Vena subclavia	I	car	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	57
 MF	FMA4763	Vena subclavia	I	car	ZA108_1	Nervio pectoral medial	I	ner	62
 MF	FMA4763	Vena subclavia	I	car	ZA104_1	Nervio torácico largo	I	ner	34
 MF	FMA4763	Vena subclavia	I	car	Branch18_16I	Nervio subclavio	I	ner	56
@@ -1667,6 +1811,10 @@ MF	Branch18_37D	Arteria palatina descendente	D	car	XB28_0	Arteria palatina mayor
 MF	Branch18_27D	Arteria cervical transversa	D	car	XB59_0	Arteria tiroidea inferior	D	car	29
 MF	Branch18_27D	Arteria cervical transversa	D	car	XB60_0	Arteria supraescapular	D	car	57
 MF	Branch18_27D	Arteria cervical transversa	D	car	XB58_0	Tronco tirocervical	D	car	23
+M	Branch18_27D	Arteria cervical transversa	D	car	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	152
+F	Branch18_27D	Arteria cervical transversa	D	car	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	137
+M	Branch18_28D	Arteria cervical profunda	D	car	FMA33586	Músculo trapecio — porción descendente	D	mus	24
+F	Branch18_28D	Arteria cervical profunda	D	car	FMA33586	Músculo trapecio — porción descendente	D	mus	30
 MF	Branch18_28D	Arteria cervical profunda	D	car	ZA98_0	Raíces del plexo braquial	D	ner	78
 MF	Branch18_28D	Arteria cervical profunda	D	car	ZA103_0	Nervio dorsal de la escápula	D	ner	66
 MF	Branch18_29D	Arteria intercostal suprema	D	car	Branch18_28D	Arteria cervical profunda	D	car	60
@@ -1692,6 +1840,10 @@ MF	Branch18_37I	Arteria palatina descendente	I	car	XB28_1	Arteria palatina mayor
 MF	Branch18_27I	Arteria cervical transversa	I	car	XB59_1	Arteria tiroidea inferior	I	car	29
 MF	Branch18_27I	Arteria cervical transversa	I	car	XB60_1	Arteria supraescapular	I	car	57
 MF	Branch18_27I	Arteria cervical transversa	I	car	XB58_1	Tronco tirocervical	I	car	23
+M	Branch18_27I	Arteria cervical transversa	I	car	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	152
+F	Branch18_27I	Arteria cervical transversa	I	car	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	206
+M	Branch18_28I	Arteria cervical profunda	I	car	FMA33587	Músculo trapecio — porción descendente	I	mus	30
+F	Branch18_28I	Arteria cervical profunda	I	car	FMA33587	Músculo trapecio — porción descendente	I	mus	30
 MF	Branch18_28I	Arteria cervical profunda	I	car	ZA98_1	Raíces del plexo braquial	I	ner	78
 MF	Branch18_28I	Arteria cervical profunda	I	car	ZA103_1	Nervio dorsal de la escápula	I	ner	66
 MF	Branch18_29I	Arteria intercostal suprema	I	car	Branch18_28I	Arteria cervical profunda	I	car	60
@@ -1850,10 +2002,12 @@ MF	ZA149_1	Glándula sublingual	D	dig	FMA52748	Mandíbula		esq	91
 MF	ZA147_0	Glándula submandibular	I	dig	ZA22_1	Vena facial	I	car	45
 MF	ZA147_0	Glándula submandibular	I	dig	XB30_1	Arteria submentoniana	I	car	11
 MF	ZA147_0	Glándula submandibular	I	dig	FMA52748	Mandíbula		esq	105
+F	ZA147_0	Glándula submandibular	I	dig	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	26
 MF	ZA147_0	Glándula submandibular	I	dig	Branch18_0I	Nervio milohioideo	I	ner	267
 MF	ZA147_1	Glándula submandibular	D	dig	ZA22_0	Vena facial	D	car	45
 MF	ZA147_1	Glándula submandibular	D	dig	XB30_0	Arteria submentoniana	D	car	11
 MF	ZA147_1	Glándula submandibular	D	dig	FMA52748	Mandíbula		esq	103
+F	ZA147_1	Glándula submandibular	D	dig	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	26
 MF	ZA147_1	Glándula submandibular	D	dig	Branch18_0D	Nervio milohioideo	D	ner	267
 MF	ZA148_0	Conducto submandibular	I	dig	ZA150_0	Lengua		dig	60
 MF	ZA148_0	Conducto submandibular	I	dig	ZA147_0	Glándula submandibular	I	dig	32
@@ -1904,19 +2058,28 @@ MF	J2_3D	Ligamento coracoacromial	D	art	FMA13395	Escápula (omóplato)	D	esq	119
 MF	J2_3I	Ligamento coracoacromial	I	art	FMA13396	Escápula (omóplato)	I	esq	119
 MF	J2_0D	Cápsula acromioclavicular	D	art	FMA13322	Clavícula	D	esq	260
 MF	J2_0D	Cápsula acromioclavicular	D	art	FMA13395	Escápula (omóplato)	D	esq	350
+M	J2_0D	Cápsula acromioclavicular	D	art	FMA33584	Músculo trapecio — porción transversa	D	mus	136
+F	J2_0D	Cápsula acromioclavicular	D	art	FMA33584	Músculo trapecio — porción transversa	D	mus	255
 MF	J2_0D	Cápsula acromioclavicular	D	art	J2_3D	Ligamento coracoacromial	D	art	28
 MF	J2_2D	Ligamento acromioclavicular	D	art	FMA13322	Clavícula	D	esq	38
 MF	J2_2D	Ligamento acromioclavicular	D	art	FMA13395	Escápula (omóplato)	D	esq	54
+M	J2_2D	Ligamento acromioclavicular	D	art	FMA33584	Músculo trapecio — porción transversa	D	mus	73
+F	J2_2D	Ligamento acromioclavicular	D	art	FMA33584	Músculo trapecio — porción transversa	D	mus	193
 MF	J2_2D	Ligamento acromioclavicular	D	art	J2_0D	Cápsula acromioclavicular	D	art	124
 MF	J2_0I	Cápsula acromioclavicular	I	art	FMA13323	Clavícula	I	esq	260
 MF	J2_0I	Cápsula acromioclavicular	I	art	FMA13396	Escápula (omóplato)	I	esq	350
+M	J2_0I	Cápsula acromioclavicular	I	art	FMA33585	Músculo trapecio — porción transversa	I	mus	130
+F	J2_0I	Cápsula acromioclavicular	I	art	FMA33585	Músculo trapecio — porción transversa	I	mus	255
 MF	J2_0I	Cápsula acromioclavicular	I	art	J2_3I	Ligamento coracoacromial	I	art	28
 MF	J2_2I	Ligamento acromioclavicular	I	art	FMA13323	Clavícula	I	esq	38
 MF	J2_2I	Ligamento acromioclavicular	I	art	FMA13396	Escápula (omóplato)	I	esq	54
+M	J2_2I	Ligamento acromioclavicular	I	art	FMA33585	Músculo trapecio — porción transversa	I	mus	73
+F	J2_2I	Ligamento acromioclavicular	I	art	FMA33585	Músculo trapecio — porción transversa	I	mus	193
 MF	J2_2I	Ligamento acromioclavicular	I	art	J2_0I	Cápsula acromioclavicular	I	art	124
 F	J2_1D	Cápsula esternoclavicular	D	art	FMA34690	Músculo pectoral mayor — porción clavicular	D	mus	38
 F	J2_1D	Cápsula esternoclavicular	D	art	FMA79979	Músculo pectoral mayor — porción esternocostal	D	mus	62
 MF	J2_1D	Cápsula esternoclavicular	D	art	FMA13322	Clavícula	D	esq	204
+F	J2_1D	Cápsula esternoclavicular	D	art	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	134
 MF	J2_1D	Cápsula esternoclavicular	D	art	XB56_0	Venas torácicas internas	D	car	68
 MF	J2_1D	Cápsula esternoclavicular	D	art	FMA4761	Vena braquiocefálica	I	car	38
 MF	J2_5D	Ligamento esternoclavicular anterior	D	art	FMA13322	Clavícula	D	esq	18
@@ -1924,12 +2087,14 @@ MF	J2_5D	Ligamento esternoclavicular anterior	D	art	J2_1D	Cápsula esternoclavic
 MF	J2_4D	Ligamento costoclavicular	D	art	FMA13322	Clavícula	D	esq	27
 MF	J2_4D	Ligamento costoclavicular	D	art	J2_1D	Cápsula esternoclavicular	D	art	54
 MF	J2_6D	Ligamento esternoclavicular posterior	D	art	FMA13322	Clavícula	D	esq	109
+F	J2_6D	Ligamento esternoclavicular posterior	D	art	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	58
 MF	J2_6D	Ligamento esternoclavicular posterior	D	art	XB56_0	Venas torácicas internas	D	car	39
 MF	J2_6D	Ligamento esternoclavicular posterior	D	art	FMA4761	Vena braquiocefálica	I	car	10
 MF	J2_6D	Ligamento esternoclavicular posterior	D	art	J2_1D	Cápsula esternoclavicular	D	art	172
 F	J2_1I	Cápsula esternoclavicular	I	art	FMA34691	Músculo pectoral mayor — porción clavicular	I	mus	60
 F	J2_1I	Cápsula esternoclavicular	I	art	FMA79980	Músculo pectoral mayor — porción esternocostal	I	mus	92
 MF	J2_1I	Cápsula esternoclavicular	I	art	FMA13323	Clavícula	I	esq	204
+F	J2_1I	Cápsula esternoclavicular	I	art	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	175
 MF	J2_1I	Cápsula esternoclavicular	I	art	XB56_1	Venas torácicas internas	I	car	75
 MF	J2_1I	Cápsula esternoclavicular	I	art	FMA4761	Vena braquiocefálica	I	car	127
 MF	J2_5I	Ligamento esternoclavicular anterior	I	art	FMA13323	Clavícula	I	esq	18
@@ -1938,6 +2103,7 @@ F	J2_4I	Ligamento costoclavicular	I	art	FMA34691	Músculo pectoral mayor — por
 MF	J2_4I	Ligamento costoclavicular	I	art	FMA13323	Clavícula	I	esq	31
 MF	J2_4I	Ligamento costoclavicular	I	art	J2_1I	Cápsula esternoclavicular	I	art	58
 MF	J2_6I	Ligamento esternoclavicular posterior	I	art	FMA13323	Clavícula	I	esq	45
+F	J2_6I	Ligamento esternoclavicular posterior	I	art	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	67
 MF	J2_6I	Ligamento esternoclavicular posterior	I	art	XB56_1	Venas torácicas internas	I	car	40
 MF	J2_6I	Ligamento esternoclavicular posterior	I	art	J2_1I	Cápsula esternoclavicular	I	art	96
 MF	J4_0D	Cápsula del codo	D	art	XB67_0	Arteria colateral media	D	car	69
@@ -2869,11 +3035,15 @@ MF	FMA10458	Disco intervertebral T1–T2		esq	ZA136_0	Tronco simpático	D	ner	54
 MF	FMA10458	Disco intervertebral T1–T2		esq	ZA136_1	Tronco simpático	I	ner	144
 MF	FMA12519	Atlas (C1)		esq	ZA2_0	Arteria vertebral	D	car	54
 MF	FMA12519	Atlas (C1)		esq	XB130_0	Vena vertebral	D	car	8
+F	FMA12519	Atlas (C1)		esq	FMA33586	Músculo trapecio — porción descendente	D	mus	38
+F	FMA12519	Atlas (C1)		esq	FMA33587	Músculo trapecio — porción descendente	I	mus	31
 MF	FMA12519	Atlas (C1)		esq	FMA4754	Vena yugular interna	D	car	13
 MF	FMA12520	Axis (C2)		esq	ZA2_0	Arteria vertebral	D	car	68
 MF	FMA12520	Axis (C2)		esq	ZA2_1	Arteria vertebral	I	car	68
 MF	FMA12520	Axis (C2)		esq	XB130_0	Vena vertebral	D	car	45
 MF	FMA12520	Axis (C2)		esq	XB130_1	Vena vertebral	I	car	62
+F	FMA12520	Axis (C2)		esq	FMA33586	Músculo trapecio — porción descendente	D	mus	98
+F	FMA12520	Axis (C2)		esq	FMA33587	Músculo trapecio — porción descendente	I	mus	52
 MF	FMA12520	Axis (C2)		esq	ZA137_0	Ganglio espinal	D	ner	27
 MF	FMA12520	Axis (C2)		esq	ZA137_1	Ganglio espinal	I	ner	36
 MF	FMA12520	Axis (C2)		esq	FMA12519	Atlas (C1)		esq	60
@@ -3513,6 +3683,9 @@ MF	FMA52734	Hueso frontal		esq	XB48_1	Arteria del surco precentral	I	car	31
 MF	FMA52734	Hueso frontal		esq	XB31_0	Seno sagital superior		car	36
 MF	FMA52734	Hueso frontal		esq	XB8_1	Glándula lagrimal	I	vision	10
 F	FMA52734	Hueso frontal		esq	FMA70751	Cabello		teg	462
+F	FMA52734	Hueso frontal		esq	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	1011
+F	FMA52734	Hueso frontal		esq	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	794
+F	FMA52734	Hueso frontal		esq	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	1417
 MF	FMA52734	Hueso frontal		esq	ZA131_0	Oftálmico, V1	D	ner	81
 MF	FMA52734	Hueso frontal		esq	ZA131_1	Oftálmico, V1	I	ner	30
 MF	FMA52734	Hueso frontal		esq	Orbit329D	Tróclea del músculo oblicuo superior	D	vision	21
@@ -3536,6 +3709,12 @@ MF	FMA52735	Hueso occipital		esq	XB16_0	Tuba auditiva	D	hearing	136
 MF	FMA52735	Hueso occipital		esq	XB16_1	Tuba auditiva	I	hearing	84
 MF	FMA52735	Hueso occipital		esq	FMA52738	Hueso temporal	D	esq	475
 MF	FMA52735	Hueso occipital		esq	FMA52739	Hueso temporal	I	esq	388
+M	FMA52735	Hueso occipital		esq	FMA33586	Músculo trapecio — porción descendente	D	mus	68
+F	FMA52735	Hueso occipital		esq	FMA33586	Músculo trapecio — porción descendente	D	mus	297
+F	FMA52735	Hueso occipital		esq	FMA33587	Músculo trapecio — porción descendente	I	mus	174
+F	FMA52735	Hueso occipital		esq	FMA46761	Músculo occipital (vientre occipital del occipitofrontal)	D	mus	578
+F	FMA52735	Hueso occipital		esq	FMA46762	Músculo occipital (vientre occipital del occipitofrontal)	I	mus	65
+F	FMA52735	Hueso occipital		esq	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	773
 MF	FMA52735	Hueso occipital		esq	FMA4754	Vena yugular interna	D	car	43
 MF	FMA52735	Hueso occipital		esq	FMA4762	Vena yugular interna	I	car	47
 MF	FMA52736	Hueso esfenoides		esq	ZA10_0	Arteria central de la retina	D	car	28
@@ -3625,6 +3804,8 @@ MF	FMA52788	Hueso parietal	D	esq	ZA232_0	Ramas parietales de la cerebral media	D
 MF	FMA52788	Hueso parietal	D	esq	XB47_0	Arteria del surco central	D	car	44
 MF	FMA52788	Hueso parietal	D	esq	XB31_0	Seno sagital superior		car	17
 MF	FMA52788	Hueso parietal	D	esq	FMA52738	Hueso temporal	D	esq	113
+F	FMA52788	Hueso parietal	D	esq	FMA46761	Músculo occipital (vientre occipital del occipitofrontal)	D	mus	187
+F	FMA52788	Hueso parietal	D	esq	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	2155
 MF	FMA52788	Hueso parietal	D	esq	FMA52734	Hueso frontal		esq	1520
 MF	FMA52788	Hueso parietal	D	esq	FMA52735	Hueso occipital		esq	1830
 MF	FMA52788	Hueso parietal	D	esq	FMA52736	Hueso esfenoides		esq	23
@@ -3637,6 +3818,7 @@ MF	FMA52789	Hueso parietal	I	esq	XB47_1	Arteria del surco central	I	car	80
 MF	FMA52789	Hueso parietal	I	esq	XB31_0	Seno sagital superior		car	68
 MF	FMA52789	Hueso parietal	I	esq	FMA52739	Hueso temporal	I	esq	22
 F	FMA52789	Hueso parietal	I	esq	FMA70751	Cabello		teg	18
+F	FMA52789	Hueso parietal	I	esq	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	2454
 MF	FMA52789	Hueso parietal	I	esq	FMA52734	Hueso frontal		esq	1474
 MF	FMA52789	Hueso parietal	I	esq	FMA52735	Hueso occipital		esq	2005
 MF	FMA52789	Hueso parietal	I	esq	FMA52736	Hueso esfenoides		esq	41
@@ -3831,6 +4013,7 @@ MF	FMA7487	Cuerpo del esternón		esq	Branch18_4D	Nervios intercostales	D	ner	63
 MF	FMA7487	Cuerpo del esternón		esq	Branch18_4I	Nervios intercostales	I	ner	64
 MF	FMA7487	Cuerpo del esternón		esq	FMA7486	Manubrio del esternón		esq	696
 MF	FMA7488	Apófisis xifoides		esq	FMA7487	Cuerpo del esternón		esq	572
+F	FMA7857	Primera costilla	D	esq	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	39
 MF	FMA7857	Primera costilla	D	esq	ZA98_0	Raíces del plexo braquial	D	ner	161
 MF	FMA7857	Primera costilla	D	esq	ZA104_0	Nervio torácico largo	D	ner	75
 MF	FMA7857	Primera costilla	D	esq	Branch18_16D	Nervio subclavio	D	ner	131
@@ -3871,6 +4054,7 @@ MF	FMA7976	Cuarto cartílago costal	D	esq	XB148_0	Vena intercostal superior dere
 MF	FMA7976	Cuarto cartílago costal	D	esq	Branch18_4D	Nervios intercostales	D	ner	92
 MF	FMA7976	Cuarto cartílago costal	D	esq	FMA7487	Cuerpo del esternón		esq	686
 MF	FMA7976	Cuarto cartílago costal	D	esq	FMA7957	Cuarta costilla	D	esq	409
+F	FMA7987	Primera costilla	I	esq	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	92
 MF	FMA7987	Primera costilla	I	esq	ZA98_1	Raíces del plexo braquial	I	ner	172
 MF	FMA7987	Primera costilla	I	esq	ZA104_1	Nervio torácico largo	I	ner	81
 MF	FMA7987	Primera costilla	I	esq	Branch18_16I	Nervio subclavio	I	ner	157
@@ -4085,6 +4269,9 @@ MF	FMA9187	Vértebra T2		esq	FMA10458	Disco intervertebral T1–T2		esq	919
 MF	FMA9187	Vértebra T2		esq	FMA13495	Disco intervertebral T2–T3		esq	1084
 MF	FMA9187	Vértebra T2		esq	FMA7909	Tercera costilla	D	esq	22
 MF	FMA9209	Vértebra T3		esq	XB149_0	Vena intercostal superior izquierda		car	76
+F	FMA9209	Vértebra T3		esq	FMA33581	Músculo trapecio — porción ascendente	D	mus	28
+F	FMA9209	Vértebra T3		esq	FMA33583	Músculo trapecio — porción ascendente	I	mus	13
+F	FMA9209	Vértebra T3		esq	FMA33584	Músculo trapecio — porción transversa	D	mus	30
 MF	FMA9209	Vértebra T3		esq	ZA136_0	Tronco simpático	D	ner	180
 MF	FMA9209	Vértebra T3		esq	ZA137_0	Ganglio espinal	D	ner	42
 MF	FMA9209	Vértebra T3		esq	ZA137_1	Ganglio espinal	I	ner	39
@@ -4252,6 +4439,8 @@ F	VH_F_skin	Superficie corporal femenina		teg	PectoralFasciaI	Fascia pectoral pr
 F	VH_F_skin	Superficie corporal femenina		teg	SuperficialI	Fascia superficial de la mama	I	teg	76
 F	VH_F_skin	Superficie corporal femenina		teg	DuctsI	Conductos lactíferos	I	teg	307
 F	VH_F_skin	Superficie corporal femenina		teg	LobulesI	Lobulillos de la glándula mamaria	I	teg	46
+F	VH_F_skin	Superficie corporal femenina		teg	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	401
+F	VH_F_skin	Superficie corporal femenina		teg	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	576
 F	VH_F_skin	Superficie corporal femenina		teg	ZA107_0	Nervio pectoral lateral	D	ner	124
 F	VH_F_skin	Superficie corporal femenina		teg	ZA107_1	Nervio pectoral lateral	I	ner	126
 F	VH_F_skin	Superficie corporal femenina		teg	ZA111_0	Cutáneo lateral del antebrazo	D	ner	86
@@ -4648,6 +4837,7 @@ MF	FMA13337	Músculo oblicuo externo del abdomen	I	mus	FMA8534	Duodécima costil
 F	FMA13337	Músculo oblicuo externo del abdomen	I	mus	VH_F_skin	Superficie corporal femenina		teg	1194
 MF	FMA13337	Músculo oblicuo externo del abdomen	I	mus	FMA11336	Línea alba		mus	112
 MF	FMA13346	Músculo esternohioideo	D	mus	FMA13322	Clavícula	D	esq	201
+F	FMA13346	Músculo esternohioideo	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	441
 MF	FMA13346	Músculo esternohioideo	D	mus	ThyD	Lóbulo tiroideo	D	end	242
 MF	FMA13346	Músculo esternohioideo	D	mus	ThyBridge	Istmo de la tiroides		end	88
 MF	FMA13346	Músculo esternohioideo	D	mus	J2_1D	Cápsula esternoclavicular	D	art	259
@@ -4656,6 +4846,7 @@ MF	FMA13346	Músculo esternohioideo	D	mus	FMA52749	Hueso hioides		esq	135
 MF	FMA13346	Músculo esternohioideo	D	mus	FMA7486	Manubrio del esternón		esq	47
 F	FMA13346	Músculo esternohioideo	D	mus	VH_F_skin	Superficie corporal femenina		teg	377
 MF	FMA13347	Músculo esternohioideo	I	mus	FMA13323	Clavícula	I	esq	171
+F	FMA13347	Músculo esternohioideo	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	393
 MF	FMA13347	Músculo esternohioideo	I	mus	ZA21_0	Vena yugular anterior	I	car	55
 MF	FMA13347	Músculo esternohioideo	I	mus	ThyI	Lóbulo tiroideo	I	end	216
 MF	FMA13347	Músculo esternohioideo	I	mus	ThyBridge	Istmo de la tiroides		end	96
@@ -4666,6 +4857,9 @@ MF	FMA13347	Músculo esternohioideo	I	mus	FMA7486	Manubrio del esternón		esq	45
 F	FMA13347	Músculo esternohioideo	I	mus	VH_F_skin	Superficie corporal femenina		teg	313
 MF	FMA13348	Músculo omohioideo	D	mus	ZA20_1	Vena yugular externa	D	car	53
 MF	FMA13348	Músculo omohioideo	D	mus	XB60_0	Arteria supraescapular	D	car	101
+M	FMA13348	Músculo omohioideo	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	132
+F	FMA13348	Músculo omohioideo	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	178
+F	FMA13348	Músculo omohioideo	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	94
 MF	FMA13348	Músculo omohioideo	D	mus	ZA99_0	Tronco superior del plexo braquial	D	ner	89
 MF	FMA13348	Músculo omohioideo	D	mus	ZA100_0	Tronco medio del plexo braquial	D	ner	34
 MF	FMA13348	Músculo omohioideo	D	mus	ZA101_0	Tronco inferior del plexo braquial	D	ner	92
@@ -4682,6 +4876,8 @@ MF	FMA13348	Músculo omohioideo	D	mus	FMA52749	Hueso hioides		esq	25
 MF	FMA13348	Músculo omohioideo	D	mus	FMA13346	Músculo esternohioideo	D	mus	162
 MF	FMA13349	Músculo omohioideo	I	mus	ZA20_0	Vena yugular externa	I	car	65
 MF	FMA13349	Músculo omohioideo	I	mus	XB60_1	Arteria supraescapular	I	car	96
+F	FMA13349	Músculo omohioideo	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	117
+F	FMA13349	Músculo omohioideo	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	424
 MF	FMA13349	Músculo omohioideo	I	mus	ZA99_1	Tronco superior del plexo braquial	I	ner	73
 MF	FMA13349	Músculo omohioideo	I	mus	ZA100_1	Tronco medio del plexo braquial	I	ner	55
 MF	FMA13349	Músculo omohioideo	I	mus	ZA101_1	Tronco inferior del plexo braquial	I	ner	137
@@ -4700,6 +4896,7 @@ MF	FMA13349	Músculo omohioideo	I	mus	FMA52749	Hueso hioides		esq	4
 F	FMA13349	Músculo omohioideo	I	mus	VH_F_skin	Superficie corporal femenina		teg	147
 MF	FMA13349	Músculo omohioideo	I	mus	FMA13347	Músculo esternohioideo	I	mus	148
 MF	FMA13350	Músculo esternotiroideo	D	mus	FMA13322	Clavícula	D	esq	82
+F	FMA13350	Músculo esternotiroideo	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	192
 MF	FMA13350	Músculo esternotiroideo	D	mus	ZA21_1	Vena yugular anterior	D	car	30
 MF	FMA13350	Músculo esternotiroideo	D	mus	ThyD	Lóbulo tiroideo	D	end	242
 MF	FMA13350	Músculo esternotiroideo	D	mus	XB56_0	Venas torácicas internas	D	car	72
@@ -4713,6 +4910,7 @@ MF	FMA13350	Músculo esternotiroideo	D	mus	FMA71194	Lóbulo del timo	D	lin	78
 MF	FMA13350	Músculo esternotiroideo	D	mus	FMA13346	Músculo esternohioideo	D	mus	69
 MF	FMA13351	Músculo esternotiroideo	I	mus	FMA13323	Clavícula	I	esq	67
 MF	FMA13351	Músculo esternotiroideo	I	mus	ZA75_1	Ganglios tiroideos	I	lin	28
+F	FMA13351	Músculo esternotiroideo	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	377
 MF	FMA13351	Músculo esternotiroideo	I	mus	CRICOID	Cartílago cricoides		res	36
 MF	FMA13351	Músculo esternotiroideo	I	mus	ZA21_0	Vena yugular anterior	I	car	14
 MF	FMA13351	Músculo esternotiroideo	I	mus	ThyI	Lóbulo tiroideo	I	end	199
@@ -4742,6 +4940,10 @@ MF	FMA13358	Músculo dorsal ancho	D	mus	FMA13395	Escápula (omóplato)	D	esq	312
 MF	FMA13358	Músculo dorsal ancho	D	mus	FMA23130	Húmero	D	esq	186
 MF	FMA13358	Músculo dorsal ancho	D	mus	FMA16586	Hueso coxal	D	esq	249
 MF	FMA13358	Músculo dorsal ancho	D	mus	ZA78_0	Axilares posteriores o subescapulares	D	lin	90
+M	FMA13358	Músculo dorsal ancho	D	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	261
+M	FMA13358	Músculo dorsal ancho	D	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	165
+F	FMA13358	Músculo dorsal ancho	D	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	1423
+F	FMA13358	Músculo dorsal ancho	D	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	158
 MF	FMA13358	Músculo dorsal ancho	D	mus	ZA106_0	Nervio toracodorsal	D	ner	234
 MF	FMA13358	Músculo dorsal ancho	D	mus	ZA104_0	Nervio torácico largo	D	ner	30
 MF	FMA13358	Músculo dorsal ancho	D	mus	Branch18_15D	Nervio cutáneo medial del brazo	D	ner	108
@@ -4761,6 +4963,10 @@ MF	FMA13359	Músculo dorsal ancho	I	mus	FMA13396	Escápula (omóplato)	I	esq	321
 MF	FMA13359	Músculo dorsal ancho	I	mus	FMA23131	Húmero	I	esq	139
 MF	FMA13359	Músculo dorsal ancho	I	mus	FMA16587	Hueso coxal	I	esq	251
 MF	FMA13359	Músculo dorsal ancho	I	mus	ZA78_1	Axilares posteriores o subescapulares	I	lin	39
+M	FMA13359	Músculo dorsal ancho	I	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	175
+M	FMA13359	Músculo dorsal ancho	I	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	248
+F	FMA13359	Músculo dorsal ancho	I	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	194
+F	FMA13359	Músculo dorsal ancho	I	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	1410
 MF	FMA13359	Músculo dorsal ancho	I	mus	ZA106_1	Nervio toracodorsal	I	ner	193
 MF	FMA13359	Músculo dorsal ancho	I	mus	ZA104_1	Nervio torácico largo	I	ner	32
 MF	FMA13359	Músculo dorsal ancho	I	mus	Branch18_15I	Nervio cutáneo medial del brazo	I	ner	112
@@ -4824,27 +5030,53 @@ F	FMA13378	Músculo recto del abdomen	I	mus	VH_F_skin	Superficie corporal femeni
 MF	FMA13378	Músculo recto del abdomen	I	mus	FMA11336	Línea alba		mus	475
 MF	FMA13378	Músculo recto del abdomen	I	mus	FMA13337	Músculo oblicuo externo del abdomen	I	mus	318
 MF	FMA13381	Músculo romboides mayor	D	mus	FMA13395	Escápula (omóplato)	D	esq	24
+M	FMA13381	Músculo romboides mayor	D	mus	FMA33585	Músculo trapecio — porción transversa	I	mus	26
+F	FMA13381	Músculo romboides mayor	D	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	462
+F	FMA13381	Músculo romboides mayor	D	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	182
+F	FMA13381	Músculo romboides mayor	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	54
+F	FMA13381	Músculo romboides mayor	D	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	39
+F	FMA13381	Músculo romboides mayor	D	mus	FMA33584	Músculo trapecio — porción transversa	D	mus	310
+F	FMA13381	Músculo romboides mayor	D	mus	FMA33585	Músculo trapecio — porción transversa	I	mus	503
 MF	FMA13381	Músculo romboides mayor	D	mus	ZA103_0	Nervio dorsal de la escápula	D	ner	110
 MF	FMA13381	Músculo romboides mayor	D	mus	FMA9165	Vértebra T1		esq	11
 MF	FMA13381	Músculo romboides mayor	D	mus	FMA9187	Vértebra T2		esq	13
 MF	FMA13381	Músculo romboides mayor	D	mus	FMA9209	Vértebra T3		esq	53
 MF	FMA13381	Músculo romboides mayor	D	mus	FMA9248	Vértebra T4		esq	20
+M	FMA13382	Músculo romboides mayor	I	mus	FMA33584	Músculo trapecio — porción transversa	D	mus	62
+F	FMA13382	Músculo romboides mayor	I	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	346
+F	FMA13382	Músculo romboides mayor	I	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	625
+F	FMA13382	Músculo romboides mayor	I	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	56
+F	FMA13382	Músculo romboides mayor	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	56
+F	FMA13382	Músculo romboides mayor	I	mus	FMA33584	Músculo trapecio — porción transversa	D	mus	534
+F	FMA13382	Músculo romboides mayor	I	mus	FMA33585	Músculo trapecio — porción transversa	I	mus	550
 MF	FMA13382	Músculo romboides mayor	I	mus	ZA103_1	Nervio dorsal de la escápula	I	ner	110
 MF	FMA13382	Músculo romboides mayor	I	mus	FMA9209	Vértebra T3		esq	10
 MF	FMA13382	Músculo romboides mayor	I	mus	FMA13381	Músculo romboides mayor	D	mus	225
 MF	FMA13383	Músculo romboides menor	D	mus	FMA13395	Escápula (omóplato)	D	esq	102
+F	FMA13383	Músculo romboides menor	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	259
+F	FMA13383	Músculo romboides menor	D	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	268
+F	FMA13383	Músculo romboides menor	D	mus	FMA33584	Músculo trapecio — porción transversa	D	mus	46
+F	FMA13383	Músculo romboides menor	D	mus	FMA33585	Músculo trapecio — porción transversa	I	mus	232
 MF	FMA13383	Músculo romboides menor	D	mus	ZA103_0	Nervio dorsal de la escápula	D	ner	96
 MF	FMA13383	Músculo romboides menor	D	mus	FMA13381	Músculo romboides mayor	D	mus	264
+F	FMA13384	Músculo romboides menor	I	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	182
+F	FMA13384	Músculo romboides menor	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	305
+F	FMA13384	Músculo romboides menor	I	mus	FMA33584	Músculo trapecio — porción transversa	D	mus	270
+F	FMA13384	Músculo romboides menor	I	mus	FMA33585	Músculo trapecio — porción transversa	I	mus	29
 MF	FMA13384	Músculo romboides menor	I	mus	ZA103_1	Nervio dorsal de la escápula	I	ner	90
 MF	FMA13384	Músculo romboides menor	I	mus	FMA12524	Vértebra C6		esq	20
 MF	FMA13384	Músculo romboides menor	I	mus	FMA13382	Músculo romboides mayor	I	mus	301
 MF	FMA13384	Músculo romboides menor	I	mus	FMA13383	Músculo romboides menor	D	mus	51
+M	FMA13388	Músculo escaleno posterior	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	93
+F	FMA13388	Músculo escaleno posterior	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	83
 MF	FMA13388	Músculo escaleno posterior	D	mus	ZA100_0	Tronco medio del plexo braquial	D	ner	57
 MF	FMA13388	Músculo escaleno posterior	D	mus	ZA98_0	Raíces del plexo braquial	D	ner	294
 MF	FMA13388	Músculo escaleno posterior	D	mus	FMA12523	Vértebra C5		esq	80
 MF	FMA13388	Músculo escaleno posterior	D	mus	FMA12524	Vértebra C6		esq	68
 MF	FMA13388	Músculo escaleno posterior	D	mus	FMA12525	Vértebra C7		esq	64
 MF	FMA13388	Músculo escaleno posterior	D	mus	FMA7882	Segunda costilla	D	esq	118
+M	FMA13389	Músculo escaleno posterior	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	58
+F	FMA13389	Músculo escaleno posterior	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	4
 MF	FMA13389	Músculo escaleno posterior	I	mus	ZA100_1	Tronco medio del plexo braquial	I	ner	108
 MF	FMA13389	Músculo escaleno posterior	I	mus	ZA98_1	Raíces del plexo braquial	I	ner	214
 MF	FMA13389	Músculo escaleno posterior	I	mus	ZA103_1	Nervio dorsal de la escápula	I	ner	33
@@ -4900,6 +5132,7 @@ MF	FMA13392	Músculo escaleno anterior	D	mus	FMA13348	Músculo omohioideo	D	mus	
 MF	FMA13393	Músculo escaleno anterior	I	mus	ZA1_1	Arteria carótida interna	I	car	9
 MF	FMA13393	Músculo escaleno anterior	I	mus	ZA20_0	Vena yugular externa	I	car	131
 MF	FMA13393	Músculo escaleno anterior	I	mus	XB59_1	Arteria tiroidea inferior	I	car	95
+F	FMA13393	Músculo escaleno anterior	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	195
 MF	FMA13393	Músculo escaleno anterior	I	mus	FMA4058	Arteria carótida común	I	car	249
 MF	FMA13393	Músculo escaleno anterior	I	mus	FMA4763	Vena subclavia	I	car	60
 MF	FMA13393	Músculo escaleno anterior	I	mus	FMA12522	Vértebra C4		esq	33
@@ -4983,6 +5216,10 @@ MF	FMA13399	Músculo serrato anterior	I	mus	FMA13349	Músculo omohioideo	I	mus	1
 MF	FMA13399	Músculo serrato anterior	I	mus	FMA13359	Músculo dorsal ancho	I	mus	315
 M	FMA13399	Músculo serrato anterior	I	mus	FMA13376	Músculo pectoral menor	I	mus	107
 MF	FMA13399	Músculo serrato anterior	I	mus	FMA13382	Músculo romboides mayor	I	mus	90
+F	FMA13403	Músculo serrato posterior superior	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	198
+F	FMA13403	Músculo serrato posterior superior	D	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	92
+F	FMA13403	Músculo serrato posterior superior	D	mus	FMA33584	Músculo trapecio — porción transversa	D	mus	20
+F	FMA13403	Músculo serrato posterior superior	D	mus	FMA33585	Músculo trapecio — porción transversa	I	mus	329
 MF	FMA13403	Músculo serrato posterior superior	D	mus	ZA103_0	Nervio dorsal de la escápula	D	ner	108
 MF	FMA13403	Músculo serrato posterior superior	D	mus	ZA109_1	Nervio subescapular superior	D	ner	68
 MF	FMA13403	Músculo serrato posterior superior	D	mus	FMA12524	Vértebra C6		esq	10
@@ -4998,6 +5235,12 @@ MF	FMA13403	Músculo serrato posterior superior	D	mus	FMA13383	Músculo romboide
 MF	FMA13403	Músculo serrato posterior superior	D	mus	FMA13384	Músculo romboides menor	I	mus	85
 MF	FMA13403	Músculo serrato posterior superior	D	mus	FMA13388	Músculo escaleno posterior	D	mus	109
 MF	FMA13403	Músculo serrato posterior superior	D	mus	FMA13398	Músculo serrato anterior	D	mus	922
+M	FMA13404	Músculo serrato posterior superior	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	55
+F	FMA13404	Músculo serrato posterior superior	I	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	8
+F	FMA13404	Músculo serrato posterior superior	I	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	92
+F	FMA13404	Músculo serrato posterior superior	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	183
+F	FMA13404	Músculo serrato posterior superior	I	mus	FMA33584	Músculo trapecio — porción transversa	D	mus	328
+F	FMA13404	Músculo serrato posterior superior	I	mus	FMA33585	Músculo trapecio — porción transversa	I	mus	16
 MF	FMA13404	Músculo serrato posterior superior	I	mus	ZA109_0	Nervio subescapular superior	I	ner	4
 MF	FMA13404	Músculo serrato posterior superior	I	mus	ZA103_1	Nervio dorsal de la escápula	I	ner	97
 MF	FMA13404	Músculo serrato posterior superior	I	mus	FMA12525	Vértebra C7		esq	41
@@ -5038,6 +5281,8 @@ MF	FMA13408	Músculo esternocleidomastoideo	D	mus	XB135_1	División posterior de
 MF	FMA13408	Músculo esternocleidomastoideo	D	mus	FMA52738	Hueso temporal	D	esq	494
 MF	FMA13408	Músculo esternocleidomastoideo	D	mus	FMA13322	Clavícula	D	esq	20
 MF	FMA13408	Músculo esternocleidomastoideo	D	mus	ZA69_1	Ganglios mastoideos	D	lin	174
+M	FMA13408	Músculo esternocleidomastoideo	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	65
+F	FMA13408	Músculo esternocleidomastoideo	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	986
 MF	FMA13408	Músculo esternocleidomastoideo	D	mus	FMA4754	Vena yugular interna	D	car	170
 MF	FMA13408	Músculo esternocleidomastoideo	D	mus	J2_1D	Cápsula esternoclavicular	D	art	44
 MF	FMA13408	Músculo esternocleidomastoideo	D	mus	J2_5D	Ligamento esternoclavicular anterior	D	art	115
@@ -5059,6 +5304,8 @@ MF	FMA13409	Músculo esternocleidomastoideo	I	mus	XB35_1	Seno sigmoideo	I	car	41
 MF	FMA13409	Músculo esternocleidomastoideo	I	mus	FMA52739	Hueso temporal	I	esq	595
 MF	FMA13409	Músculo esternocleidomastoideo	I	mus	FMA13323	Clavícula	I	esq	18
 MF	FMA13409	Músculo esternocleidomastoideo	I	mus	ZA69_0	Ganglios mastoideos	I	lin	124
+M	FMA13409	Músculo esternocleidomastoideo	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	32
+F	FMA13409	Músculo esternocleidomastoideo	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	600
 MF	FMA13409	Músculo esternocleidomastoideo	I	mus	ThyI	Lóbulo tiroideo	I	end	21
 MF	FMA13409	Músculo esternocleidomastoideo	I	mus	FMA4762	Vena yugular interna	I	car	169
 MF	FMA13409	Músculo esternocleidomastoideo	I	mus	J2_1I	Cápsula esternoclavicular	I	art	12
@@ -5908,6 +6155,8 @@ F	FMA22592	Músculo poplíteo	I	mus	VH_F_skin	Superficie corporal femenina		teg	
 MF	FMA22592	Músculo poplíteo	I	mus	FMA22359	Músculo semitendinoso	I	mus	16
 MF	FMA22592	Músculo poplíteo	I	mus	FMA22559	Músculo sóleo	I	mus	149
 MF	FMA22592	Músculo poplíteo	I	mus	FMA22561	Músculo plantar	I	mus	159
+F	FMA22726	Músculo esplenio del cuello	D	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	27
+F	FMA22726	Músculo esplenio del cuello	D	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	15
 MF	FMA22726	Músculo esplenio del cuello	D	mus	Branch18_28D	Arteria cervical profunda	D	car	70
 MF	FMA22726	Músculo esplenio del cuello	D	mus	FMA12519	Atlas (C1)		esq	40
 MF	FMA22726	Músculo esplenio del cuello	D	mus	FMA12520	Axis (C2)		esq	11
@@ -5918,6 +6167,10 @@ MF	FMA22726	Músculo esplenio del cuello	D	mus	FMA9945	Vértebra T6		esq	69
 MF	FMA22726	Músculo esplenio del cuello	D	mus	FMA13381	Músculo romboides mayor	D	mus	291
 MF	FMA22726	Músculo esplenio del cuello	D	mus	FMA13382	Músculo romboides mayor	I	mus	11
 MF	FMA22726	Músculo esplenio del cuello	D	mus	FMA13403	Músculo serrato posterior superior	D	mus	146
+F	FMA22727	Músculo esplenio del cuello	I	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	58
+F	FMA22727	Músculo esplenio del cuello	I	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	65
+F	FMA22727	Músculo esplenio del cuello	I	mus	FMA33584	Músculo trapecio — porción transversa	D	mus	11
+F	FMA22727	Músculo esplenio del cuello	I	mus	FMA33585	Músculo trapecio — porción transversa	I	mus	7
 MF	FMA22727	Músculo esplenio del cuello	I	mus	Branch18_28I	Arteria cervical profunda	I	car	63
 MF	FMA22727	Músculo esplenio del cuello	I	mus	FMA12519	Atlas (C1)		esq	74
 MF	FMA22727	Músculo esplenio del cuello	I	mus	FMA9209	Vértebra T3		esq	27
@@ -5930,6 +6183,11 @@ MF	FMA22728	Músculo esplenio de la cabeza	D	mus	ZA13_0	Arteria occipital	D	car	
 MF	FMA22728	Músculo esplenio de la cabeza	D	mus	XB129_0	Vena occipital	D	car	71
 MF	FMA22728	Músculo esplenio de la cabeza	D	mus	XB130_0	Vena vertebral	D	car	56
 MF	FMA22728	Músculo esplenio de la cabeza	D	mus	FMA52738	Hueso temporal	D	esq	405
+F	FMA22728	Músculo esplenio de la cabeza	D	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	87
+F	FMA22728	Músculo esplenio de la cabeza	D	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	35
+F	FMA22728	Músculo esplenio de la cabeza	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	119
+F	FMA22728	Músculo esplenio de la cabeza	D	mus	FMA33584	Músculo trapecio — porción transversa	D	mus	4
+F	FMA22728	Músculo esplenio de la cabeza	D	mus	FMA33585	Músculo trapecio — porción transversa	I	mus	14
 MF	FMA22728	Músculo esplenio de la cabeza	D	mus	FMA12522	Vértebra C4		esq	52
 MF	FMA22728	Músculo esplenio de la cabeza	D	mus	FMA12523	Vértebra C5		esq	21
 MF	FMA22728	Músculo esplenio de la cabeza	D	mus	FMA12524	Vértebra C6		esq	54
@@ -5948,6 +6206,11 @@ MF	FMA22729	Músculo esplenio de la cabeza	I	mus	ZA13_1	Arteria occipital	I	car	
 MF	FMA22729	Músculo esplenio de la cabeza	I	mus	XB129_1	Vena occipital	I	car	104
 MF	FMA22729	Músculo esplenio de la cabeza	I	mus	XB130_1	Vena vertebral	I	car	60
 MF	FMA22729	Músculo esplenio de la cabeza	I	mus	FMA52739	Hueso temporal	I	esq	481
+F	FMA22729	Músculo esplenio de la cabeza	I	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	84
+F	FMA22729	Músculo esplenio de la cabeza	I	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	128
+F	FMA22729	Músculo esplenio de la cabeza	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	120
+F	FMA22729	Músculo esplenio de la cabeza	I	mus	FMA33584	Músculo trapecio — porción transversa	D	mus	58
+F	FMA22729	Músculo esplenio de la cabeza	I	mus	FMA33585	Músculo trapecio — porción transversa	I	mus	42
 MF	FMA22729	Músculo esplenio de la cabeza	I	mus	FMA12522	Vértebra C4		esq	18
 MF	FMA22729	Músculo esplenio de la cabeza	I	mus	FMA12523	Vértebra C5		esq	9
 MF	FMA22729	Músculo esplenio de la cabeza	I	mus	FMA12524	Vértebra C6		esq	38
@@ -6043,6 +6306,7 @@ MF	FMA22743	Músculo iliocostal torácico	I	mus	FMA13399	Músculo serrato anteri
 MF	FMA22743	Músculo iliocostal torácico	I	mus	FMA13404	Músculo serrato posterior superior	I	mus	507
 MF	FMA22743	Músculo iliocostal torácico	I	mus	FMA13415	Músculo subescapular	I	mus	200
 MF	FMA22743	Músculo iliocostal torácico	I	mus	FMA22741	Músculo iliocostal lumbar	I	mus	195
+M	FMA22744	Músculo iliocostal cervical	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	119
 MF	FMA22744	Músculo iliocostal cervical	D	mus	ZA98_0	Raíces del plexo braquial	D	ner	76
 MF	FMA22744	Músculo iliocostal cervical	D	mus	ZA103_0	Nervio dorsal de la escápula	D	ner	63
 MF	FMA22744	Músculo iliocostal cervical	D	mus	FMA12522	Vértebra C4		esq	50
@@ -6350,6 +6614,8 @@ MF	FMA22875	Músculo semiespinoso del cuello	I	mus	FMA22756	Músculo longísimo 
 MF	FMA22875	Músculo semiespinoso del cuello	I	mus	FMA22758	Músculo longísimo cervical	I	mus	78
 MF	FMA22875	Músculo semiespinoso del cuello	I	mus	FMA22782	Músculo espinoso cervical	I	mus	21
 MF	FMA22875	Músculo semiespinoso del cuello	I	mus	FMA22873	Músculo semiespinoso torácico	I	mus	21
+M	FMA22876	Músculo semiespinoso de la cabeza	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	485
+F	FMA22876	Músculo semiespinoso de la cabeza	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	396
 MF	FMA22876	Músculo semiespinoso de la cabeza	D	mus	FMA12521	Vértebra C3		esq	15
 MF	FMA22876	Músculo semiespinoso de la cabeza	D	mus	FMA12522	Vértebra C4		esq	20
 MF	FMA22876	Músculo semiespinoso de la cabeza	D	mus	FMA12523	Vértebra C5		esq	20
@@ -6359,6 +6625,8 @@ MF	FMA22876	Músculo semiespinoso de la cabeza	D	mus	FMA9165	Vértebra T1		esq	6
 MF	FMA22876	Músculo semiespinoso de la cabeza	D	mus	FMA22728	Músculo esplenio de la cabeza	D	mus	489
 MF	FMA22876	Músculo semiespinoso de la cabeza	D	mus	FMA22754	Músculo longísimo de la cabeza	D	mus	126
 MF	FMA22876	Músculo semiespinoso de la cabeza	D	mus	FMA22874	Músculo semiespinoso del cuello	D	mus	149
+M	FMA22877	Músculo semiespinoso de la cabeza	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	399
+F	FMA22877	Músculo semiespinoso de la cabeza	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	563
 MF	FMA22877	Músculo semiespinoso de la cabeza	I	mus	FMA12521	Vértebra C3		esq	8
 MF	FMA22877	Músculo semiespinoso de la cabeza	I	mus	FMA12522	Vértebra C4		esq	19
 MF	FMA22877	Músculo semiespinoso de la cabeza	I	mus	FMA12523	Vértebra C5		esq	14
@@ -6498,20 +6766,34 @@ MF	FMA264844	Tendón calcáneo (de Aquiles)	I	mus	FMA24498	Calcáneo	I	esq	156
 F	FMA264844	Tendón calcáneo (de Aquiles)	I	mus	VH_F_skin	Superficie corporal femenina		teg	213
 MF	FMA264844	Tendón calcáneo (de Aquiles)	I	mus	FMA22559	Músculo sóleo	I	mus	1467
 MF	FMA264844	Tendón calcáneo (de Aquiles)	I	mus	FMA22561	Músculo plantar	I	mus	386
+M	FMA32530	Músculo recto posterior mayor de la cabeza	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	33
+F	FMA32530	Músculo recto posterior mayor de la cabeza	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	158
+F	FMA32530	Músculo recto posterior mayor de la cabeza	D	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	9
 MF	FMA32530	Músculo recto posterior mayor de la cabeza	D	mus	FMA12520	Axis (C2)		esq	77
 MF	FMA32530	Músculo recto posterior mayor de la cabeza	D	mus	FMA52735	Hueso occipital		esq	90
 MF	FMA32530	Músculo recto posterior mayor de la cabeza	D	mus	FMA22876	Músculo semiespinoso de la cabeza	D	mus	171
+M	FMA32531	Músculo recto posterior mayor de la cabeza	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	43
+F	FMA32531	Músculo recto posterior mayor de la cabeza	I	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	58
+F	FMA32531	Músculo recto posterior mayor de la cabeza	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	135
 MF	FMA32531	Músculo recto posterior mayor de la cabeza	I	mus	FMA12520	Axis (C2)		esq	27
 MF	FMA32531	Músculo recto posterior mayor de la cabeza	I	mus	FMA52735	Hueso occipital		esq	97
 MF	FMA32531	Músculo recto posterior mayor de la cabeza	I	mus	FMA22877	Músculo semiespinoso de la cabeza	I	mus	180
+M	FMA32532	Músculo recto posterior menor de la cabeza	D	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	54
+F	FMA32532	Músculo recto posterior menor de la cabeza	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	35
+F	FMA32532	Músculo recto posterior menor de la cabeza	D	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	95
 MF	FMA32532	Músculo recto posterior menor de la cabeza	D	mus	FMA12519	Atlas (C1)		esq	57
 MF	FMA32532	Músculo recto posterior menor de la cabeza	D	mus	FMA52735	Hueso occipital		esq	167
 MF	FMA32532	Músculo recto posterior menor de la cabeza	D	mus	FMA32530	Músculo recto posterior mayor de la cabeza	D	mus	33
+M	FMA32533	Músculo recto posterior menor de la cabeza	I	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	56
+F	FMA32533	Músculo recto posterior menor de la cabeza	I	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	131
+F	FMA32533	Músculo recto posterior menor de la cabeza	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	104
 MF	FMA32533	Músculo recto posterior menor de la cabeza	I	mus	FMA12519	Atlas (C1)		esq	62
 MF	FMA32533	Músculo recto posterior menor de la cabeza	I	mus	FMA52735	Hueso occipital		esq	115
 MF	FMA32533	Músculo recto posterior menor de la cabeza	I	mus	FMA32531	Músculo recto posterior mayor de la cabeza	I	mus	10
 MF	FMA32533	Músculo recto posterior menor de la cabeza	I	mus	FMA32532	Músculo recto posterior menor de la cabeza	D	mus	6
 MF	FMA32534	Músculo oblicuo superior de la cabeza	D	mus	XB130_0	Vena vertebral	D	car	95
+M	FMA32534	Músculo oblicuo superior de la cabeza	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	67
+F	FMA32534	Músculo oblicuo superior de la cabeza	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	73
 MF	FMA32534	Músculo oblicuo superior de la cabeza	D	mus	FMA12519	Atlas (C1)		esq	73
 MF	FMA32534	Músculo oblicuo superior de la cabeza	D	mus	FMA52735	Hueso occipital		esq	261
 MF	FMA32534	Músculo oblicuo superior de la cabeza	D	mus	FMA22728	Músculo esplenio de la cabeza	D	mus	29
@@ -6519,10 +6801,12 @@ MF	FMA32534	Músculo oblicuo superior de la cabeza	D	mus	FMA22754	Músculo long�
 MF	FMA32534	Músculo oblicuo superior de la cabeza	D	mus	FMA22876	Músculo semiespinoso de la cabeza	D	mus	100
 MF	FMA32534	Músculo oblicuo superior de la cabeza	D	mus	FMA32530	Músculo recto posterior mayor de la cabeza	D	mus	51
 MF	FMA32535	Músculo oblicuo superior de la cabeza	I	mus	XB130_1	Vena vertebral	I	car	92
+F	FMA32535	Músculo oblicuo superior de la cabeza	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	81
 MF	FMA32535	Músculo oblicuo superior de la cabeza	I	mus	FMA52735	Hueso occipital		esq	244
 MF	FMA32535	Músculo oblicuo superior de la cabeza	I	mus	FMA22756	Músculo longísimo de la cabeza	I	mus	153
 MF	FMA32535	Músculo oblicuo superior de la cabeza	I	mus	FMA22877	Músculo semiespinoso de la cabeza	I	mus	105
 MF	FMA32535	Músculo oblicuo superior de la cabeza	I	mus	FMA32531	Músculo recto posterior mayor de la cabeza	I	mus	42
+F	FMA32536	Músculo oblicuo inferior de la cabeza	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	39
 MF	FMA32536	Músculo oblicuo inferior de la cabeza	D	mus	FMA12519	Atlas (C1)		esq	49
 MF	FMA32536	Músculo oblicuo inferior de la cabeza	D	mus	FMA12520	Axis (C2)		esq	44
 MF	FMA32536	Músculo oblicuo inferior de la cabeza	D	mus	FMA22726	Músculo esplenio del cuello	D	mus	55
@@ -6531,6 +6815,7 @@ MF	FMA32536	Músculo oblicuo inferior de la cabeza	D	mus	FMA22754	Músculo long�
 MF	FMA32536	Músculo oblicuo inferior de la cabeza	D	mus	FMA22876	Músculo semiespinoso de la cabeza	D	mus	6
 MF	FMA32536	Músculo oblicuo inferior de la cabeza	D	mus	FMA32530	Músculo recto posterior mayor de la cabeza	D	mus	15
 MF	FMA32536	Músculo oblicuo inferior de la cabeza	D	mus	FMA32534	Músculo oblicuo superior de la cabeza	D	mus	9
+F	FMA32537	Músculo oblicuo inferior de la cabeza	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	49
 MF	FMA32537	Músculo oblicuo inferior de la cabeza	I	mus	FMA12519	Atlas (C1)		esq	100
 MF	FMA32537	Músculo oblicuo inferior de la cabeza	I	mus	FMA22727	Músculo esplenio del cuello	I	mus	59
 MF	FMA32537	Músculo oblicuo inferior de la cabeza	I	mus	FMA22729	Músculo esplenio de la cabeza	I	mus	44
@@ -6538,6 +6823,8 @@ MF	FMA32537	Músculo oblicuo inferior de la cabeza	I	mus	FMA22756	Músculo long�
 MF	FMA32537	Músculo oblicuo inferior de la cabeza	I	mus	FMA22877	Músculo semiespinoso de la cabeza	I	mus	8
 MF	FMA32537	Músculo oblicuo inferior de la cabeza	I	mus	FMA32531	Músculo recto posterior mayor de la cabeza	I	mus	16
 MF	FMA32537	Músculo oblicuo inferior de la cabeza	I	mus	FMA32535	Músculo oblicuo superior de la cabeza	I	mus	7
+M	FMA32540	Músculo elevador de la escápula	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	439
+F	FMA32540	Músculo elevador de la escápula	D	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	231
 MF	FMA32540	Músculo elevador de la escápula	D	mus	ZA103_0	Nervio dorsal de la escápula	D	ner	94
 MF	FMA32540	Músculo elevador de la escápula	D	mus	Branch18_28D	Arteria cervical profunda	D	car	72
 MF	FMA32540	Músculo elevador de la escápula	D	mus	FMA12519	Atlas (C1)		esq	12
@@ -6552,6 +6839,8 @@ MF	FMA32540	Músculo elevador de la escápula	D	mus	FMA22728	Músculo esplenio d
 MF	FMA32540	Músculo elevador de la escápula	D	mus	FMA22744	Músculo iliocostal cervical	D	mus	168
 MF	FMA32540	Músculo elevador de la escápula	D	mus	FMA22757	Músculo longísimo cervical	D	mus	134
 MF	FMA32540	Músculo elevador de la escápula	D	mus	FMA32536	Músculo oblicuo inferior de la cabeza	D	mus	20
+M	FMA32541	Músculo elevador de la escápula	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	445
+F	FMA32541	Músculo elevador de la escápula	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	172
 MF	FMA32541	Músculo elevador de la escápula	I	mus	ZA98_1	Raíces del plexo braquial	I	ner	30
 MF	FMA32541	Músculo elevador de la escápula	I	mus	ZA103_1	Nervio dorsal de la escápula	I	ner	96
 MF	FMA32541	Músculo elevador de la escápula	I	mus	Branch18_28I	Arteria cervical profunda	I	car	64
@@ -6571,6 +6860,7 @@ MF	FMA32544	Músculo supraespinoso	D	mus	XB139_1	Vena supraescapular	D	car	66
 MF	FMA32544	Músculo supraespinoso	D	mus	FMA13322	Clavícula	D	esq	55
 MF	FMA32544	Músculo supraespinoso	D	mus	FMA13395	Escápula (omóplato)	D	esq	566
 MF	FMA32544	Músculo supraespinoso	D	mus	FMA23130	Húmero	D	esq	235
+F	FMA32544	Músculo supraespinoso	D	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	150
 MF	FMA32544	Músculo supraespinoso	D	mus	ZA105_0	Nervio supraescapular	D	ner	289
 MF	FMA32544	Músculo supraespinoso	D	mus	J2_0D	Cápsula acromioclavicular	D	art	194
 MF	FMA32544	Músculo supraespinoso	D	mus	J3_0D	Cápsula glenohumeral	D	art	376
@@ -6581,6 +6871,7 @@ MF	FMA32545	Músculo supraespinoso	I	mus	XB139_0	Vena supraescapular	I	car	68
 MF	FMA32545	Músculo supraespinoso	I	mus	FMA13323	Clavícula	I	esq	54
 MF	FMA32545	Músculo supraespinoso	I	mus	FMA13396	Escápula (omóplato)	I	esq	620
 MF	FMA32545	Músculo supraespinoso	I	mus	FMA23131	Húmero	I	esq	270
+F	FMA32545	Músculo supraespinoso	I	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	125
 MF	FMA32545	Músculo supraespinoso	I	mus	ZA105_1	Nervio supraescapular	I	ner	260
 MF	FMA32545	Músculo supraespinoso	I	mus	J2_0I	Cápsula acromioclavicular	I	art	170
 MF	FMA32545	Músculo supraespinoso	I	mus	J3_0I	Cápsula glenohumeral	I	art	427
@@ -6624,124 +6915,13 @@ MF	FMA32554	Músculo redondo menor	I	mus	J3_0I	Cápsula glenohumeral	I	art	247
 MF	FMA32554	Músculo redondo menor	I	mus	J3_1I	Labrum glenoideo	I	art	4
 MF	FMA32554	Músculo redondo menor	I	mus	FMA32548	Músculo infraespinoso	I	mus	169
 MF	FMA32554	Músculo redondo menor	I	mus	FMA32552	Músculo redondo mayor	I	mus	46
-MF	FMA33581	Músculo trapecio — porción ascendente	D	mus	FMA13395	Escápula (omóplato)	D	esq	445
-MF	FMA33581	Músculo trapecio — porción ascendente	D	mus	FMA9209	Vértebra T3		esq	26
-MF	FMA33581	Músculo trapecio — porción ascendente	D	mus	FMA13358	Músculo dorsal ancho	D	mus	668
-MF	FMA33581	Músculo trapecio — porción ascendente	D	mus	FMA13359	Músculo dorsal ancho	I	mus	116
-MF	FMA33581	Músculo trapecio — porción ascendente	D	mus	FMA13381	Músculo romboides mayor	D	mus	532
-MF	FMA33581	Músculo trapecio — porción ascendente	D	mus	FMA13382	Músculo romboides mayor	I	mus	118
-MF	FMA33581	Músculo trapecio — porción ascendente	D	mus	FMA13403	Músculo serrato posterior superior	D	mus	19
-MF	FMA33581	Músculo trapecio — porción ascendente	D	mus	FMA22726	Músculo esplenio del cuello	D	mus	41
-MF	FMA33581	Músculo trapecio — porción ascendente	D	mus	FMA22727	Músculo esplenio del cuello	I	mus	11
-MF	FMA33581	Músculo trapecio — porción ascendente	D	mus	FMA22728	Músculo esplenio de la cabeza	D	mus	121
-MF	FMA33581	Músculo trapecio — porción ascendente	D	mus	FMA22729	Músculo esplenio de la cabeza	I	mus	28
-MF	FMA33581	Músculo trapecio — porción ascendente	D	mus	FMA32544	Músculo supraespinoso	D	mus	167
-MF	FMA33581	Músculo trapecio — porción ascendente	D	mus	FMA32547	Músculo infraespinoso	D	mus	4
-MF	FMA33583	Músculo trapecio — porción ascendente	I	mus	FMA13396	Escápula (omóplato)	I	esq	428
-MF	FMA33583	Músculo trapecio — porción ascendente	I	mus	FMA13358	Músculo dorsal ancho	D	mus	15
-MF	FMA33583	Músculo trapecio — porción ascendente	I	mus	FMA13359	Músculo dorsal ancho	I	mus	1333
-MF	FMA33583	Músculo trapecio — porción ascendente	I	mus	FMA13382	Músculo romboides mayor	I	mus	599
-MF	FMA33583	Músculo trapecio — porción ascendente	I	mus	FMA13404	Músculo serrato posterior superior	I	mus	19
-MF	FMA33583	Músculo trapecio — porción ascendente	I	mus	FMA22727	Músculo esplenio del cuello	I	mus	78
-MF	FMA33583	Músculo trapecio — porción ascendente	I	mus	FMA22729	Músculo esplenio de la cabeza	I	mus	124
-MF	FMA33583	Músculo trapecio — porción ascendente	I	mus	FMA32545	Músculo supraespinoso	I	mus	106
-MF	FMA33583	Músculo trapecio — porción ascendente	I	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	106
-MF	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA13322	Clavícula	D	esq	123
-MF	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA13395	Escápula (omóplato)	D	esq	142
-MF	FMA33584	Músculo trapecio — porción transversa	D	mus	J2_0D	Cápsula acromioclavicular	D	art	256
-MF	FMA33584	Músculo trapecio — porción transversa	D	mus	J2_2D	Ligamento acromioclavicular	D	art	133
-MF	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA9209	Vértebra T3		esq	29
-MF	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA13381	Músculo romboides mayor	D	mus	1050
-MF	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA13382	Músculo romboides mayor	I	mus	513
-MF	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA13383	Músculo romboides menor	D	mus	150
-MF	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA13384	Músculo romboides menor	I	mus	206
-MF	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA13403	Músculo serrato posterior superior	D	mus	27
-MF	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA13404	Músculo serrato posterior superior	I	mus	283
-MF	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA22726	Músculo esplenio del cuello	D	mus	4
-MF	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA22728	Músculo esplenio de la cabeza	D	mus	33
-MF	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA22729	Músculo esplenio de la cabeza	I	mus	35
-MF	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	317
-MF	FMA33584	Músculo trapecio — porción transversa	D	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	208
-MF	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA13323	Clavícula	I	esq	123
-MF	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA13396	Escápula (omóplato)	I	esq	148
-MF	FMA33585	Músculo trapecio — porción transversa	I	mus	J2_0I	Cápsula acromioclavicular	I	art	266
-MF	FMA33585	Músculo trapecio — porción transversa	I	mus	J2_2I	Ligamento acromioclavicular	I	art	138
-MF	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA13381	Músculo romboides mayor	D	mus	282
-MF	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA13382	Músculo romboides mayor	I	mus	696
-MF	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA13383	Músculo romboides menor	D	mus	101
-MF	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA13384	Músculo romboides menor	I	mus	139
-MF	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA13403	Músculo serrato posterior superior	D	mus	129
-MF	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA13404	Músculo serrato posterior superior	I	mus	218
-MF	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA22727	Músculo esplenio del cuello	I	mus	6
-MF	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA22729	Músculo esplenio de la cabeza	I	mus	61
-MF	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	169
-MF	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	308
-MF	FMA33585	Músculo trapecio — porción transversa	I	mus	FMA33584	Músculo trapecio — porción transversa	D	mus	1044
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	XB60_0	Arteria supraescapular	D	car	70
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	XB139_1	Vena supraescapular	D	car	96
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA13322	Clavícula	D	esq	145
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	ZA99_0	Tronco superior del plexo braquial	D	ner	109
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	ZA101_0	Tronco inferior del plexo braquial	D	ner	50
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	ZA105_0	Nervio supraescapular	D	ner	86
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	Branch18_28D	Arteria cervical profunda	D	car	24
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA12519	Atlas (C1)		esq	43
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA12520	Axis (C2)		esq	110
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA12521	Vértebra C3		esq	14
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA52735	Hueso occipital		esq	135
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA13348	Músculo omohioideo	D	mus	150
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA13381	Músculo romboides mayor	D	mus	62
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA13382	Músculo romboides mayor	I	mus	48
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA13383	Músculo romboides menor	D	mus	261
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA13384	Músculo romboides menor	I	mus	211
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA13388	Músculo escaleno posterior	D	mus	87
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA13403	Músculo serrato posterior superior	D	mus	247
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA13404	Músculo serrato posterior superior	I	mus	84
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA22728	Músculo esplenio de la cabeza	D	mus	95
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA22876	Músculo semiespinoso de la cabeza	D	mus	558
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA32530	Músculo recto posterior mayor de la cabeza	D	mus	137
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA32531	Músculo recto posterior mayor de la cabeza	I	mus	47
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA32532	Músculo recto posterior menor de la cabeza	D	mus	46
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA32533	Músculo recto posterior menor de la cabeza	I	mus	90
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA32534	Músculo oblicuo superior de la cabeza	D	mus	87
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA32536	Músculo oblicuo inferior de la cabeza	D	mus	48
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA32540	Músculo elevador de la escápula	D	mus	240
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA33584	Músculo trapecio — porción transversa	D	mus	257
-MF	FMA33586	Músculo trapecio — porción descendente	D	mus	FMA33585	Músculo trapecio — porción transversa	I	mus	238
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	XB60_1	Arteria supraescapular	I	car	68
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	XB139_0	Vena supraescapular	I	car	85
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA13323	Clavícula	I	esq	54
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	ZA99_1	Tronco superior del plexo braquial	I	ner	105
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	ZA101_1	Tronco inferior del plexo braquial	I	ner	69
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	ZA108_1	Nervio pectoral medial	I	ner	43
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	ZA105_1	Nervio supraescapular	I	ner	86
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	Branch18_28I	Arteria cervical profunda	I	car	32
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA12519	Atlas (C1)		esq	28
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA12520	Axis (C2)		esq	34
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA52735	Hueso occipital		esq	62
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA13349	Músculo omohioideo	I	mus	150
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA13381	Músculo romboides mayor	D	mus	17
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA13382	Músculo romboides mayor	I	mus	66
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA13383	Músculo romboides menor	D	mus	125
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA13384	Músculo romboides menor	I	mus	283
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA13389	Músculo escaleno posterior	I	mus	80
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA13403	Músculo serrato posterior superior	D	mus	52
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA13404	Músculo serrato posterior superior	I	mus	225
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA22729	Músculo esplenio de la cabeza	I	mus	92
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA22877	Músculo semiespinoso de la cabeza	I	mus	510
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA32531	Músculo recto posterior mayor de la cabeza	I	mus	143
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA32533	Músculo recto posterior menor de la cabeza	I	mus	146
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA32535	Músculo oblicuo superior de la cabeza	I	mus	72
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA32537	Músculo oblicuo inferior de la cabeza	I	mus	49
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA32541	Músculo elevador de la escápula	I	mus	256
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA33584	Músculo trapecio — porción transversa	D	mus	171
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA33585	Músculo trapecio — porción transversa	I	mus	277
-MF	FMA33587	Músculo trapecio — porción descendente	I	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	785
 MF	FMA34680	Músculo deltoides — porción clavicular (anterior)	D	mus	ZA29_0	Arteria circunfleja humeral anterior	D	car	63
 F	FMA34680	Músculo deltoides — porción clavicular (anterior)	D	mus	FMA13375	Músculo pectoral menor	D	mus	146
 F	FMA34680	Músculo deltoides — porción clavicular (anterior)	D	mus	FMA34690	Músculo pectoral mayor — porción clavicular	D	mus	200
 MF	FMA34680	Músculo deltoides — porción clavicular (anterior)	D	mus	XB140_1	Vena circunfleja humeral anterior	D	car	118
 MF	FMA34680	Músculo deltoides — porción clavicular (anterior)	D	mus	FMA13322	Clavícula	D	esq	210
 MF	FMA34680	Músculo deltoides — porción clavicular (anterior)	D	mus	FMA13395	Escápula (omóplato)	D	esq	244
+F	FMA34680	Músculo deltoides — porción clavicular (anterior)	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	47
 MF	FMA34680	Músculo deltoides — porción clavicular (anterior)	D	mus	ZA107_0	Nervio pectoral lateral	D	ner	93
 MF	FMA34680	Músculo deltoides — porción clavicular (anterior)	D	mus	J2_3D	Ligamento coracoacromial	D	art	104
 MF	FMA34680	Músculo deltoides — porción clavicular (anterior)	D	mus	J2_0D	Cápsula acromioclavicular	D	art	147
@@ -6756,6 +6936,7 @@ F	FMA34681	Músculo deltoides — porción clavicular (anterior)	I	mus	FMA34691	
 MF	FMA34681	Músculo deltoides — porción clavicular (anterior)	I	mus	XB140_0	Vena circunfleja humeral anterior	I	car	115
 MF	FMA34681	Músculo deltoides — porción clavicular (anterior)	I	mus	FMA13323	Clavícula	I	esq	216
 MF	FMA34681	Músculo deltoides — porción clavicular (anterior)	I	mus	FMA13396	Escápula (omóplato)	I	esq	234
+F	FMA34681	Músculo deltoides — porción clavicular (anterior)	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	74
 MF	FMA34681	Músculo deltoides — porción clavicular (anterior)	I	mus	ZA107_1	Nervio pectoral lateral	I	ner	110
 MF	FMA34681	Músculo deltoides — porción clavicular (anterior)	I	mus	J2_3I	Ligamento coracoacromial	I	art	112
 MF	FMA34681	Músculo deltoides — porción clavicular (anterior)	I	mus	J2_0I	Cápsula acromioclavicular	I	art	152
@@ -6785,17 +6966,17 @@ MF	FMA34683	Músculo deltoides — porción acromial (media)	I	mus	FMA32545	Mús
 MF	FMA34683	Músculo deltoides — porción acromial (media)	I	mus	FMA34681	Músculo deltoides — porción clavicular (anterior)	I	mus	411
 MF	FMA34684	Músculo deltoides — porción espinal (posterior)	D	mus	FMA13395	Escápula (omóplato)	D	esq	542
 MF	FMA34684	Músculo deltoides — porción espinal (posterior)	D	mus	FMA23130	Húmero	D	esq	173
+M	FMA34684	Músculo deltoides — porción espinal (posterior)	D	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	4
+F	FMA34684	Músculo deltoides — porción espinal (posterior)	D	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	161
 MF	FMA34684	Músculo deltoides — porción espinal (posterior)	D	mus	Branch18_7D	Nervio cutáneo lateral superior del brazo	D	ner	43
 MF	FMA34684	Músculo deltoides — porción espinal (posterior)	D	mus	FMA32547	Músculo infraespinoso	D	mus	248
-MF	FMA34684	Músculo deltoides — porción espinal (posterior)	D	mus	FMA33581	Músculo trapecio — porción ascendente	D	mus	174
-MF	FMA34684	Músculo deltoides — porción espinal (posterior)	D	mus	FMA33584	Músculo trapecio — porción transversa	D	mus	19
 MF	FMA34684	Músculo deltoides — porción espinal (posterior)	D	mus	FMA34682	Músculo deltoides — porción acromial (media)	D	mus	231
 MF	FMA34685	Músculo deltoides — porción espinal (posterior)	I	mus	FMA13396	Escápula (omóplato)	I	esq	545
 MF	FMA34685	Músculo deltoides — porción espinal (posterior)	I	mus	FMA23131	Húmero	I	esq	187
+M	FMA34685	Músculo deltoides — porción espinal (posterior)	I	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	28
+F	FMA34685	Músculo deltoides — porción espinal (posterior)	I	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	223
 MF	FMA34685	Músculo deltoides — porción espinal (posterior)	I	mus	Branch18_7I	Nervio cutáneo lateral superior del brazo	I	ner	83
 MF	FMA34685	Músculo deltoides — porción espinal (posterior)	I	mus	FMA32548	Músculo infraespinoso	I	mus	257
-MF	FMA34685	Músculo deltoides — porción espinal (posterior)	I	mus	FMA33583	Músculo trapecio — porción ascendente	I	mus	160
-MF	FMA34685	Músculo deltoides — porción espinal (posterior)	I	mus	FMA33585	Músculo trapecio — porción transversa	I	mus	21
 MF	FMA34685	Músculo deltoides — porción espinal (posterior)	I	mus	FMA34683	Músculo deltoides — porción acromial (media)	I	mus	254
 M	FMA34690	Músculo pectoral mayor — porción clavicular	D	mus	FMA13322	Clavícula	D	esq	86
 M	FMA34690	Músculo pectoral mayor — porción clavicular	D	mus	ZA107_0	Nervio pectoral lateral	D	ner	196
@@ -8124,46 +8305,6 @@ MF	FMA44250	Ligamento plantar largo	I	mus	FMA37460	Músculo abductor del dedo go
 MF	FMA44250	Ligamento plantar largo	I	mus	FMA37464	Músculo abductor del quinto dedo (pie)	I	mus	266
 MF	FMA44250	Ligamento plantar largo	I	mus	FMA37466	Músculo cuadrado plantar (flexor accesorio)	I	mus	1704
 MF	FMA44250	Ligamento plantar largo	I	mus	FMA37472	Músculo flexor corto del quinto dedo (pie)	I	mus	165
-MF	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	ZA14_0	Arteria facial	D	car	127
-MF	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	ZA26_0	Vena tiroidea superior	D	car	55
-MF	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	ZA254_0	Venas labiales inferiores	D	car	103
-MF	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	ZA22_0	Vena facial	D	car	124
-MF	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	XB30_0	Arteria submentoniana	D	car	224
-MF	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	XB131_0	Vena submentoniana	D	car	137
-MF	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	FMA52748	Mandíbula		esq	187
-MF	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	FMA13322	Clavícula	D	esq	130
-MF	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	ZA72_0	Ganglios submandibulares	D	lin	61
-MF	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	ZA99_0	Tronco superior del plexo braquial	D	ner	49
-MF	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	Branch18_27D	Arteria cervical transversa	D	car	126
-MF	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	J2_1D	Cápsula esternoclavicular	D	art	17
-MF	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	J2_5D	Ligamento esternoclavicular anterior	D	art	46
-F	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	VH_F_skin	Superficie corporal femenina		teg	374
-MF	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	FMA13348	Músculo omohioideo	D	mus	60
-MF	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	FMA13408	Músculo esternocleidomastoideo	D	mus	779
-MF	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	FMA34680	Músculo deltoides — porción clavicular (anterior)	D	mus	112
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA14_1	Arteria facial	I	car	127
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA26_1	Vena tiroidea superior	I	car	74
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA254_1	Venas labiales inferiores	I	car	97
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA22_1	Vena facial	I	car	117
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA20_0	Vena yugular externa	I	car	65
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	XB30_1	Arteria submentoniana	I	car	238
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	XB131_1	Vena submentoniana	I	car	152
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	FMA52748	Mandíbula		esq	217
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	FMA13323	Clavícula	I	esq	231
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA72_1	Ganglios submandibulares	I	lin	79
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA99_1	Tronco superior del plexo braquial	I	ner	62
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA98_1	Raíces del plexo braquial	I	ner	5
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA105_1	Nervio supraescapular	I	ner	38
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	ZA21_0	Vena yugular anterior	I	car	18
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	Branch18_27I	Arteria cervical transversa	I	car	141
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	J2_1I	Cápsula esternoclavicular	I	art	39
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	J2_5I	Ligamento esternoclavicular anterior	I	art	58
-F	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	VH_F_skin	Superficie corporal femenina		teg	543
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	FMA13349	Músculo omohioideo	I	mus	75
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	FMA13409	Músculo esternocleidomastoideo	I	mus	801
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	FMA33587	Músculo trapecio — porción descendente	I	mus	8
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	FMA34681	Músculo deltoides — porción clavicular (anterior)	I	mus	119
-MF	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	330
 MF	FMA45826	Músculo estilohioideo	D	mus	ZA19_0	Arteria faríngea ascendente	D	car	136
 MF	FMA45826	Músculo estilohioideo	D	mus	ZA0_0	Arteria carótida externa	D	car	57
 MF	FMA45826	Músculo estilohioideo	D	mus	ZA253_0	Vena lingual	D	car	74
@@ -8576,11 +8717,14 @@ MF	FMA46288	Músculo largo del cuello — porción oblicua inferior	I	mus	FMA125
 MF	FMA46288	Músculo largo del cuello — porción oblicua inferior	I	mus	FMA13900	Disco intervertebral C7–T1		esq	56
 MF	FMA46288	Músculo largo del cuello — porción oblicua inferior	I	mus	FMA46286	Músculo largo del cuello — porción vertical	I	mus	93
 MF	FMA46304	Músculo digástrico — vientre anterior	D	mus	FMA52748	Mandíbula		esq	134
+M	FMA46304	Músculo digástrico — vientre anterior	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	30
+F	FMA46304	Músculo digástrico — vientre anterior	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	66
 MF	FMA46304	Músculo digástrico — vientre anterior	D	mus	ZA134_0	Alveolar inferior	D	ner	64
 MF	FMA46304	Músculo digástrico — vientre anterior	D	mus	Branch18_0D	Nervio milohioideo	D	ner	28
 MF	FMA46304	Músculo digástrico — vientre anterior	D	mus	ZA150_0	Lengua		dig	44
 MF	FMA46304	Músculo digástrico — vientre anterior	D	mus	FMA258850	Tendón intermedio del digástrico	D	mus	173
 MF	FMA46305	Músculo digástrico — vientre anterior	I	mus	FMA52748	Mandíbula		esq	150
+F	FMA46305	Músculo digástrico — vientre anterior	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	47
 MF	FMA46305	Músculo digástrico — vientre anterior	I	mus	ZA134_1	Alveolar inferior	I	ner	49
 MF	FMA46305	Músculo digástrico — vientre anterior	I	mus	Branch18_0I	Nervio milohioideo	I	ner	30
 MF	FMA46305	Músculo digástrico — vientre anterior	I	mus	ZA150_0	Lengua		dig	87
@@ -8706,32 +8850,20 @@ MF	FMA46444	Músculo coccígeo (isquiococcígeo)	I	mus	FMA16202	Sacro		esq	182
 MF	FMA46444	Músculo coccígeo (isquiococcígeo)	I	mus	FMA22335	Músculo gemelo superior (de la cadera)	I	mus	84
 MF	FMA46444	Músculo coccígeo (isquiococcígeo)	I	mus	FMA45855	Músculo pubococcígeo	I	mus	306
 MF	FMA46444	Músculo coccígeo (isquiococcígeo)	I	mus	FMA45859	Músculo iliococcígeo	I	mus	153
-F	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	FMA70751	Cabello		teg	352
-MF	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	ZA131_0	Oftálmico, V1	D	ner	216
-MF	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	FMA52734	Hueso frontal		esq	539
-F	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	VH_F_skin	Superficie corporal femenina		teg	395
-F	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	FMA70751	Cabello		teg	453
-MF	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	ZA131_1	Oftálmico, V1	I	ner	178
-MF	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	FMA52734	Hueso frontal		esq	808
-F	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	VH_F_skin	Superficie corporal femenina		teg	595
-MF	FMA46761	Músculo occipital (vientre occipital del occipitofrontal)	D	mus	ZA13_0	Arteria occipital	D	car	132
-MF	FMA46761	Músculo occipital (vientre occipital del occipitofrontal)	D	mus	FMA52735	Hueso occipital		esq	646
-MF	FMA46761	Músculo occipital (vientre occipital del occipitofrontal)	D	mus	FMA52788	Hueso parietal	D	esq	104
-MF	FMA46762	Músculo occipital (vientre occipital del occipitofrontal)	I	mus	XB34_1	Seno transverso	I	car	119
-MF	FMA46762	Músculo occipital (vientre occipital del occipitofrontal)	I	mus	FMA52735	Hueso occipital		esq	539
-MF	FMA46762	Músculo occipital (vientre occipital del occipitofrontal)	I	mus	FMA52789	Hueso parietal	I	esq	94
 MF	FMA46763	Músculo temporoparietal	D	mus	ZA13_0	Arteria occipital	D	car	52
 MF	FMA46763	Músculo temporoparietal	D	mus	ZA12_0	Arteria temporal superficial	D	car	206
 MF	FMA46763	Músculo temporoparietal	D	mus	XB132_0	Venas temporales superficiales	D	car	180
 MF	FMA46763	Músculo temporoparietal	D	mus	XB12_0	Membrana timpánica	D	hearing	80
 MF	FMA46763	Músculo temporoparietal	D	mus	FMA52738	Hueso temporal	D	esq	366
 F	FMA46763	Músculo temporoparietal	D	mus	FMA70751	Cabello		teg	772
+M	FMA46763	Músculo temporoparietal	D	mus	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	422
+F	FMA46763	Músculo temporoparietal	D	mus	FMA46761	Músculo occipital (vientre occipital del occipitofrontal)	D	mus	149
+F	FMA46763	Músculo temporoparietal	D	mus	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	32
+F	FMA46763	Músculo temporoparietal	D	mus	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	1133
 MF	FMA46763	Músculo temporoparietal	D	mus	J1_1D	Disco articular temporomandibular	D	art	18
 MF	FMA46763	Músculo temporoparietal	D	mus	FMA52735	Hueso occipital		esq	30
 MF	FMA46763	Músculo temporoparietal	D	mus	FMA52788	Hueso parietal	D	esq	337
 F	FMA46763	Músculo temporoparietal	D	mus	VH_F_skin	Superficie corporal femenina		teg	714
-MF	FMA46763	Músculo temporoparietal	D	mus	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	42
-MF	FMA46763	Músculo temporoparietal	D	mus	FMA46761	Músculo occipital (vientre occipital del occipitofrontal)	D	mus	205
 MF	FMA46764	Músculo temporoparietal	I	mus	ZA12_1	Arteria temporal superficial	I	car	482
 MF	FMA46764	Músculo temporoparietal	I	mus	XB49_1	Rama del giro angular	I	car	102
 MF	FMA46764	Músculo temporoparietal	I	mus	XB132_1	Venas temporales superficiales	I	car	216
@@ -8740,29 +8872,14 @@ MF	FMA46764	Músculo temporoparietal	I	mus	XB12_1	Membrana timpánica	I	hearing	
 MF	FMA46764	Músculo temporoparietal	I	mus	XB17_1	Cóclea	I	hearing	20
 MF	FMA46764	Músculo temporoparietal	I	mus	FMA52739	Hueso temporal	I	esq	480
 F	FMA46764	Músculo temporoparietal	I	mus	FMA70751	Cabello		teg	1360
+M	FMA46764	Músculo temporoparietal	I	mus	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	545
+F	FMA46764	Músculo temporoparietal	I	mus	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	22
+F	FMA46764	Músculo temporoparietal	I	mus	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	771
 MF	FMA46764	Músculo temporoparietal	I	mus	J1_1I	Disco articular temporomandibular	I	art	24
 MF	FMA46764	Músculo temporoparietal	I	mus	FMA52734	Hueso frontal		esq	33
 MF	FMA46764	Músculo temporoparietal	I	mus	FMA52735	Hueso occipital		esq	28
 MF	FMA46764	Músculo temporoparietal	I	mus	FMA52789	Hueso parietal	I	esq	409
 F	FMA46764	Músculo temporoparietal	I	mus	VH_F_skin	Superficie corporal femenina		teg	791
-MF	FMA46764	Músculo temporoparietal	I	mus	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	52
-MF	FMA46764	Músculo temporoparietal	I	mus	FMA46762	Músculo occipital (vientre occipital del occipitofrontal)	I	mus	145
-MF	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	ZA13_0	Arteria occipital	D	car	96
-MF	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	ZA13_1	Arteria occipital	I	car	75
-MF	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	XB129_0	Vena occipital	D	car	16
-MF	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	XB129_1	Vena occipital	I	car	15
-F	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA70751	Cabello		teg	1019
-MF	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA52734	Hueso frontal		esq	438
-MF	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA52735	Hueso occipital		esq	433
-MF	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA52788	Hueso parietal	D	esq	998
-MF	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA52789	Hueso parietal	I	esq	1053
-F	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	VH_F_skin	Superficie corporal femenina		teg	1077
-MF	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	303
-MF	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	304
-MF	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA46761	Músculo occipital (vientre occipital del occipitofrontal)	D	mus	558
-MF	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA46762	Músculo occipital (vientre occipital del occipitofrontal)	I	mus	472
-MF	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA46763	Músculo temporoparietal	D	mus	918
-MF	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	FMA46764	Músculo temporoparietal	I	mus	878
 F	FMA46782	Músculo orbicular del ojo — porción orbitaria	D	mus	VH_F_skin	Superficie corporal femenina		teg	143
 MF	FMA46783	Músculo orbicular del ojo — porción orbitaria	I	mus	XB3_1	Esclera	I	vision	141
 MF	FMA46783	Músculo orbicular del ojo — porción orbitaria	I	mus	Orbit132I	Músculo recto lateral	I	vision	60
@@ -8774,13 +8891,13 @@ MF	FMA46785	Músculo orbicular del ojo — porción palpebral	D	mus	XB22_0	Arter
 MF	FMA46785	Músculo orbicular del ojo — porción palpebral	D	mus	XB23_0	Arteria supratroclear	D	car	138
 MF	FMA46785	Músculo orbicular del ojo — porción palpebral	D	mus	XB8_0	Glándula lagrimal	D	vision	170
 MF	FMA46785	Músculo orbicular del ojo — porción palpebral	D	mus	XB3_0	Esclera	D	vision	57
+F	FMA46785	Músculo orbicular del ojo — porción palpebral	D	mus	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	425
 MF	FMA46785	Músculo orbicular del ojo — porción palpebral	D	mus	ZA131_0	Oftálmico, V1	D	ner	154
 MF	FMA46785	Músculo orbicular del ojo — porción palpebral	D	mus	Orbit289D	Músculo oblicuo superior del bulbo ocular	D	vision	68
 MF	FMA46785	Músculo orbicular del ojo — porción palpebral	D	mus	Orbit329D	Tróclea del músculo oblicuo superior	D	vision	57
 MF	FMA46785	Músculo orbicular del ojo — porción palpebral	D	mus	FMA52734	Hueso frontal		esq	158
 MF	FMA46785	Músculo orbicular del ojo — porción palpebral	D	mus	FMA52892	Hueso cigomático	D	esq	271
 MF	FMA46785	Músculo orbicular del ojo — porción palpebral	D	mus	FMA53649	Maxilar	D	esq	129
-MF	FMA46785	Músculo orbicular del ojo — porción palpebral	D	mus	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	371
 MF	FMA46785	Músculo orbicular del ojo — porción palpebral	D	mus	FMA46782	Músculo orbicular del ojo — porción orbitaria	D	mus	491
 MF	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	ZA15_1	Arteria angular	I	car	77
 MF	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	ZA23_1	Vena angular	I	car	62
@@ -8789,6 +8906,7 @@ MF	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	XB22_1	Arter
 MF	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	XB23_1	Arteria supratroclear	I	car	50
 MF	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	XB8_1	Glándula lagrimal	I	vision	201
 MF	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	XB3_1	Esclera	I	vision	130
+F	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	415
 MF	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	ZA131_1	Oftálmico, V1	I	ner	116
 MF	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	Orbit132I	Músculo recto lateral	I	vision	82
 MF	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	Orbit289I	Músculo oblicuo superior del bulbo ocular	I	vision	72
@@ -8799,23 +8917,22 @@ MF	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	FMA52734	Hue
 MF	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	FMA52893	Hueso cigomático	I	esq	273
 MF	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	FMA53646	Hueso lagrimal	I	esq	18
 MF	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	FMA53650	Maxilar	I	esq	146
-MF	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	394
 MF	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	FMA46783	Músculo orbicular del ojo — porción orbitaria	I	mus	398
 MF	FMA46796	Músculo corrugador superciliar	D	mus	ZA23_0	Vena angular	D	car	71
 MF	FMA46796	Músculo corrugador superciliar	D	mus	ZA25_1	Vena oftálmica superior	D	car	48
 MF	FMA46796	Músculo corrugador superciliar	D	mus	XB22_0	Arteria supraorbitaria	D	car	127
 MF	FMA46796	Músculo corrugador superciliar	D	mus	XB23_0	Arteria supratroclear	D	car	64
+F	FMA46796	Músculo corrugador superciliar	D	mus	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	189
 MF	FMA46796	Músculo corrugador superciliar	D	mus	ZA131_0	Oftálmico, V1	D	ner	256
 MF	FMA46796	Músculo corrugador superciliar	D	mus	FMA52734	Hueso frontal		esq	333
-MF	FMA46796	Músculo corrugador superciliar	D	mus	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	150
 MF	FMA46796	Músculo corrugador superciliar	D	mus	FMA46785	Músculo orbicular del ojo — porción palpebral	D	mus	194
 MF	FMA46797	Músculo corrugador superciliar	I	mus	ZA23_1	Vena angular	I	car	73
 MF	FMA46797	Músculo corrugador superciliar	I	mus	ZA25_0	Vena oftálmica superior	I	car	30
 MF	FMA46797	Músculo corrugador superciliar	I	mus	XB22_1	Arteria supraorbitaria	I	car	125
 MF	FMA46797	Músculo corrugador superciliar	I	mus	XB23_1	Arteria supratroclear	I	car	63
+F	FMA46797	Músculo corrugador superciliar	I	mus	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	207
 MF	FMA46797	Músculo corrugador superciliar	I	mus	ZA131_1	Oftálmico, V1	I	ner	229
 MF	FMA46797	Músculo corrugador superciliar	I	mus	FMA52734	Hueso frontal		esq	363
-MF	FMA46797	Músculo corrugador superciliar	I	mus	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	140
 MF	FMA46797	Músculo corrugador superciliar	I	mus	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	207
 MF	FMA46803	Músculo elevador del labio superior y del ala de la nariz	D	mus	FMA53649	Maxilar	D	esq	217
 MF	FMA46803	Músculo elevador del labio superior y del ala de la nariz	D	mus	FMA46785	Músculo orbicular del ojo — porción palpebral	D	mus	131
@@ -8852,18 +8969,18 @@ MF	FMA46815	Músculo cigomático menor	I	mus	FMA59763	Encía superior		dig	19
 MF	FMA46815	Músculo cigomático menor	I	mus	FMA52893	Hueso cigomático	I	esq	79
 MF	FMA46815	Músculo cigomático menor	I	mus	FMA46786	Músculo orbicular del ojo — porción palpebral	I	mus	142
 MF	FMA46815	Músculo cigomático menor	I	mus	FMA46807	Músculo elevador del labio superior	I	mus	281
+F	FMA46817	Músculo depresor del labio inferior	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	337
 MF	FMA46817	Músculo depresor del labio inferior	D	mus	Buccal21	Revestimiento lateral de la cavidad oral		dig	18
 MF	FMA46817	Músculo depresor del labio inferior	D	mus	FMA57140	Incisivo lateral inferior	D	dig	24
 MF	FMA46817	Músculo depresor del labio inferior	D	mus	FMA59764	Encía inferior		dig	323
-MF	FMA46817	Músculo depresor del labio inferior	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	103
 MF	FMA46817	Músculo depresor del labio inferior	D	mus	FMA46812	Músculo cigomático mayor	D	mus	51
 MF	FMA46818	Músculo depresor del labio inferior	I	mus	ZA18_1	Arteria alveolar inferior	I	car	65
 MF	FMA46818	Músculo depresor del labio inferior	I	mus	ZA254_1	Venas labiales inferiores	I	car	190
+F	FMA46818	Músculo depresor del labio inferior	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	98
 MF	FMA46818	Músculo depresor del labio inferior	I	mus	ZA135_1	Mentoniano	I	ner	27
 MF	FMA46818	Músculo depresor del labio inferior	I	mus	Buccal21	Revestimiento lateral de la cavidad oral		dig	48
 MF	FMA46818	Músculo depresor del labio inferior	I	mus	FMA57141	Incisivo lateral inferior	I	dig	31
 MF	FMA46818	Músculo depresor del labio inferior	I	mus	FMA59764	Encía inferior		dig	325
-MF	FMA46818	Músculo depresor del labio inferior	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	99
 MF	FMA46818	Músculo depresor del labio inferior	I	mus	FMA46813	Músculo cigomático mayor	I	mus	57
 MF	FMA46823	Músculo elevador del ángulo de la boca	D	mus	ZA23_0	Vena angular	D	car	15
 MF	FMA46823	Músculo elevador del ángulo de la boca	D	mus	ZA22_0	Vena facial	D	car	4
@@ -8879,27 +8996,28 @@ MF	FMA46824	Músculo elevador del ángulo de la boca	I	mus	FMA59763	Encía super
 MF	FMA46824	Músculo elevador del ángulo de la boca	I	mus	FMA53650	Maxilar	I	esq	418
 MF	FMA46824	Músculo elevador del ángulo de la boca	I	mus	FMA46807	Músculo elevador del labio superior	I	mus	203
 MF	FMA46824	Músculo elevador del ángulo de la boca	I	mus	FMA46815	Músculo cigomático menor	I	mus	32
+F	FMA46826	Músculo mentoniano (borla del mentón)	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	194
 MF	FMA46826	Músculo mentoniano (borla del mentón)	D	mus	FMA59764	Encía inferior		dig	91
-MF	FMA46826	Músculo mentoniano (borla del mentón)	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	305
 MF	FMA46826	Músculo mentoniano (borla del mentón)	D	mus	FMA46817	Músculo depresor del labio inferior	D	mus	100
 MF	FMA46827	Músculo mentoniano (borla del mentón)	I	mus	FMA52748	Mandíbula		esq	22
+F	FMA46827	Músculo mentoniano (borla del mentón)	I	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	9
+F	FMA46827	Músculo mentoniano (borla del mentón)	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	167
 MF	FMA46827	Músculo mentoniano (borla del mentón)	I	mus	FMA59764	Encía inferior		dig	87
-MF	FMA46827	Músculo mentoniano (borla del mentón)	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	144
 MF	FMA46827	Músculo mentoniano (borla del mentón)	I	mus	FMA46818	Músculo depresor del labio inferior	I	mus	92
 MF	FMA46829	Músculo depresor del ángulo de la boca	D	mus	ZA254_0	Venas labiales inferiores	D	car	23
 MF	FMA46829	Músculo depresor del ángulo de la boca	D	mus	FMA52748	Mandíbula		esq	14
+F	FMA46829	Músculo depresor del ángulo de la boca	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	299
 MF	FMA46829	Músculo depresor del ángulo de la boca	D	mus	Buccal21	Revestimiento lateral de la cavidad oral		dig	8
 MF	FMA46829	Músculo depresor del ángulo de la boca	D	mus	FMA59764	Encía inferior		dig	33
-MF	FMA46829	Músculo depresor del ángulo de la boca	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	408
 MF	FMA46829	Músculo depresor del ángulo de la boca	D	mus	FMA46812	Músculo cigomático mayor	D	mus	234
 MF	FMA46829	Músculo depresor del ángulo de la boca	D	mus	FMA46817	Músculo depresor del labio inferior	D	mus	412
 MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	ZA254_1	Venas labiales inferiores	I	car	181
 MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	ZA255_1	Vena labial superior	I	car	13
 MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	XB30_1	Arteria submentoniana	I	car	81
 MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	FMA52748	Mandíbula		esq	169
+F	FMA46830	Músculo depresor del ángulo de la boca	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	356
 MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	Buccal21	Revestimiento lateral de la cavidad oral		dig	63
 MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	FMA59764	Encía inferior		dig	31
-MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	362
 MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	FMA46813	Músculo cigomático mayor	I	mus	251
 MF	FMA46830	Músculo depresor del ángulo de la boca	I	mus	FMA46818	Músculo depresor del labio inferior	I	mus	386
 MF	FMA46835	Músculo buccinador	D	mus	ZA16_0	Arteria labial superior	D	car	40
@@ -8945,7 +9063,7 @@ MF	FMA46836	Músculo buccinador	I	mus	FMA46830	Músculo depresor del ángulo de 
 MF	FMA46839	Músculo risorio	D	mus	ZA14_0	Arteria facial	D	car	100
 MF	FMA46839	Músculo risorio	D	mus	ZA254_0	Venas labiales inferiores	D	car	33
 MF	FMA46839	Músculo risorio	D	mus	ZA22_0	Vena facial	D	car	151
-MF	FMA46839	Músculo risorio	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	93
+F	FMA46839	Músculo risorio	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	80
 MF	FMA46839	Músculo risorio	D	mus	FMA46812	Músculo cigomático mayor	D	mus	305
 MF	FMA46839	Músculo risorio	D	mus	FMA46829	Músculo depresor del ángulo de la boca	D	mus	231
 MF	FMA46839	Músculo risorio	D	mus	FMA46835	Músculo buccinador	D	mus	136
@@ -8953,8 +9071,9 @@ MF	FMA46840	Músculo risorio	I	mus	ZA17_1	Arteria labial inferior	I	car	82
 MF	FMA46840	Músculo risorio	I	mus	ZA14_1	Arteria facial	I	car	104
 MF	FMA46840	Músculo risorio	I	mus	ZA254_1	Venas labiales inferiores	I	car	35
 MF	FMA46840	Músculo risorio	I	mus	ZA22_1	Vena facial	I	car	193
+M	FMA46840	Músculo risorio	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	24
+F	FMA46840	Músculo risorio	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	159
 MF	FMA46840	Músculo risorio	I	mus	Buccal21	Revestimiento lateral de la cavidad oral		dig	67
-MF	FMA46840	Músculo risorio	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	80
 MF	FMA46840	Músculo risorio	I	mus	FMA46813	Músculo cigomático mayor	I	mus	321
 MF	FMA46840	Músculo risorio	I	mus	FMA46830	Músculo depresor del ángulo de la boca	I	mus	244
 MF	FMA46840	Músculo risorio	I	mus	FMA46836	Músculo buccinador	I	mus	152
@@ -8992,32 +9111,33 @@ MF	FMA46841	Músculo orbicular de la boca		mus	FMA46839	Músculo risorio	D	mus	6
 MF	FMA46841	Músculo orbicular de la boca		mus	FMA46840	Músculo risorio	I	mus	106
 MF	FMA49001	Músculo masetero — porción superficial	D	mus	FMA52738	Hueso temporal	D	esq	192
 MF	FMA49001	Músculo masetero — porción superficial	D	mus	FMA52748	Mandíbula		esq	180
+F	FMA49001	Músculo masetero — porción superficial	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	239
 MF	FMA49001	Músculo masetero — porción superficial	D	mus	Branch18_33D	Arteria transversa de la cara	D	car	10
 MF	FMA49001	Músculo masetero — porción superficial	D	mus	ZA145_0	Parótida	D	dig	125
 MF	FMA49001	Músculo masetero — porción superficial	D	mus	J1_0D	Cápsula temporomandibular	D	art	32
 MF	FMA49001	Músculo masetero — porción superficial	D	mus	J1_2I	Ligamento temporomandibular lateral	I	art	61
-MF	FMA49001	Músculo masetero — porción superficial	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	214
 MF	FMA49002	Músculo masetero — porción superficial	I	mus	FMA52739	Hueso temporal	I	esq	228
 MF	FMA49002	Músculo masetero — porción superficial	I	mus	FMA52748	Mandíbula		esq	209
+F	FMA49002	Músculo masetero — porción superficial	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	39
 MF	FMA49002	Músculo masetero — porción superficial	I	mus	J1_0I	Cápsula temporomandibular	I	art	58
 MF	FMA49002	Músculo masetero — porción superficial	I	mus	J1_1I	Disco articular temporomandibular	I	art	8
-MF	FMA49002	Músculo masetero — porción superficial	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	182
 MF	FMA49004	Músculo masetero — porción profunda	D	mus	FMA52738	Hueso temporal	D	esq	62
 MF	FMA49004	Músculo masetero — porción profunda	D	mus	FMA52748	Mandíbula		esq	11
+M	FMA49004	Músculo masetero — porción profunda	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	53
+F	FMA49004	Músculo masetero — porción profunda	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	377
 MF	FMA49004	Músculo masetero — porción profunda	D	mus	Branch18_33D	Arteria transversa de la cara	D	car	85
 MF	FMA49004	Músculo masetero — porción profunda	D	mus	ZA145_0	Parótida	D	dig	135
 MF	FMA49004	Músculo masetero — porción profunda	D	mus	ZA146_1	Conducto parotídeo	D	dig	119
 MF	FMA49004	Músculo masetero — porción profunda	D	mus	FMA52892	Hueso cigomático	D	esq	325
-MF	FMA49004	Músculo masetero — porción profunda	D	mus	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	303
 MF	FMA49004	Músculo masetero — porción profunda	D	mus	FMA46812	Músculo cigomático mayor	D	mus	119
 MF	FMA49004	Músculo masetero — porción profunda	D	mus	FMA46839	Músculo risorio	D	mus	163
 MF	FMA49004	Músculo masetero — porción profunda	D	mus	FMA49001	Músculo masetero — porción superficial	D	mus	1181
 MF	FMA49005	Músculo masetero — porción profunda	I	mus	FMA52739	Hueso temporal	I	esq	70
 MF	FMA49005	Músculo masetero — porción profunda	I	mus	FMA52748	Mandíbula		esq	153
+F	FMA49005	Músculo masetero — porción profunda	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	223
 MF	FMA49005	Músculo masetero — porción profunda	I	mus	Branch18_33I	Arteria transversa de la cara	I	car	129
 MF	FMA49005	Músculo masetero — porción profunda	I	mus	ZA146_0	Conducto parotídeo	I	dig	128
 MF	FMA49005	Músculo masetero — porción profunda	I	mus	FMA52893	Hueso cigomático	I	esq	246
-MF	FMA49005	Músculo masetero — porción profunda	I	mus	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	295
 MF	FMA49005	Músculo masetero — porción profunda	I	mus	FMA46813	Músculo cigomático mayor	I	mus	94
 MF	FMA49005	Músculo masetero — porción profunda	I	mus	FMA46840	Músculo risorio	I	mus	204
 MF	FMA49005	Músculo masetero — porción profunda	I	mus	FMA49002	Músculo masetero — porción superficial	I	mus	1125
@@ -9026,22 +9146,22 @@ MF	FMA49007	Músculo temporal	D	mus	XB132_0	Venas temporales superficiales	D	car
 MF	FMA49007	Músculo temporal	D	mus	FMA52738	Hueso temporal	D	esq	250
 MF	FMA49007	Músculo temporal	D	mus	FMA52748	Mandíbula		esq	35
 F	FMA49007	Músculo temporal	D	mus	FMA70751	Cabello		teg	15
+F	FMA49007	Músculo temporal	D	mus	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	194
 MF	FMA49007	Músculo temporal	D	mus	FMA52734	Hueso frontal		esq	221
 MF	FMA49007	Músculo temporal	D	mus	FMA52736	Hueso esfenoides		esq	75
 MF	FMA49007	Músculo temporal	D	mus	FMA52788	Hueso parietal	D	esq	664
 MF	FMA49007	Músculo temporal	D	mus	FMA52892	Hueso cigomático	D	esq	43
 F	FMA49007	Músculo temporal	D	mus	VH_F_skin	Superficie corporal femenina		teg	212
-MF	FMA49007	Músculo temporal	D	mus	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	95
 MF	FMA49007	Músculo temporal	D	mus	FMA46763	Músculo temporoparietal	D	mus	1496
 MF	FMA49008	Músculo temporal	I	mus	ZA12_1	Arteria temporal superficial	I	car	656
 MF	FMA49008	Músculo temporal	I	mus	FMA52739	Hueso temporal	I	esq	480
 MF	FMA49008	Músculo temporal	I	mus	FMA52748	Mandíbula		esq	78
 F	FMA49008	Músculo temporal	I	mus	FMA70751	Cabello		teg	654
+F	FMA49008	Músculo temporal	I	mus	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	188
 MF	FMA49008	Músculo temporal	I	mus	FMA52734	Hueso frontal		esq	188
 MF	FMA49008	Músculo temporal	I	mus	FMA52736	Hueso esfenoides		esq	79
 MF	FMA49008	Músculo temporal	I	mus	FMA52789	Hueso parietal	I	esq	638
 F	FMA49008	Músculo temporal	I	mus	VH_F_skin	Superficie corporal femenina		teg	395
-MF	FMA49008	Músculo temporal	I	mus	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	120
 MF	FMA49008	Músculo temporal	I	mus	FMA46764	Músculo temporoparietal	I	mus	1488
 MF	FMA49012	Músculo pterigoideo medial	D	mus	ZA19_0	Arteria faríngea ascendente	D	car	52
 MF	FMA49012	Músculo pterigoideo medial	D	mus	ZA18_0	Arteria alveolar inferior	D	car	87
@@ -9178,23 +9298,21 @@ MF	FMA55609	Músculo depresor del tabique nasal	I	mus	FMA53650	Maxilar	I	esq	343
 MF	FMA55609	Músculo depresor del tabique nasal	I	mus	FMA46841	Músculo orbicular de la boca		mus	443
 MF	FMA55609	Músculo depresor del tabique nasal	I	mus	FMA55608	Músculo depresor del tabique nasal	D	mus	16
 MF	FMA55610	Músculo prócer	D	mus	ZA15_0	Arteria angular	D	car	58
+F	FMA55610	Músculo prócer	D	mus	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	273
 MF	FMA55610	Músculo prócer	D	mus	ZA131_0	Oftálmico, V1	D	ner	42
 MF	FMA55610	Músculo prócer	D	mus	FMA52734	Hueso frontal		esq	126
 MF	FMA55610	Músculo prócer	D	mus	FMA53647	Hueso nasal	D	esq	27
 MF	FMA55610	Músculo prócer	D	mus	FMA53648	Hueso nasal	I	esq	32
 F	FMA55610	Músculo prócer	D	mus	VH_F_skin	Superficie corporal femenina		teg	159
-MF	FMA55610	Músculo prócer	D	mus	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	570
-MF	FMA55610	Músculo prócer	D	mus	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	4
 MF	FMA55610	Músculo prócer	D	mus	FMA46796	Músculo corrugador superciliar	D	mus	30
 MF	FMA55610	Músculo prócer	D	mus	FMA55606	Músculo nasal	D	mus	93
 MF	FMA55611	Músculo prócer	I	mus	ZA15_0	Arteria angular	D	car	25
 MF	FMA55611	Músculo prócer	I	mus	ZA15_1	Arteria angular	I	car	29
+F	FMA55611	Músculo prócer	I	mus	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	343
 MF	FMA55611	Músculo prócer	I	mus	ZA131_1	Oftálmico, V1	I	ner	42
 MF	FMA55611	Músculo prócer	I	mus	FMA52734	Hueso frontal		esq	117
 MF	FMA55611	Músculo prócer	I	mus	FMA53648	Hueso nasal	I	esq	80
 F	FMA55611	Músculo prócer	I	mus	VH_F_skin	Superficie corporal femenina		teg	165
-MF	FMA55611	Músculo prócer	I	mus	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	7
-MF	FMA55611	Músculo prócer	I	mus	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	539
 MF	FMA55611	Músculo prócer	I	mus	FMA46797	Músculo corrugador superciliar	I	mus	38
 MF	FMA55611	Músculo prócer	I	mus	FMA55607	Músculo nasal	I	mus	97
 MF	FMA55611	Músculo prócer	I	mus	FMA55610	Músculo prócer	D	mus	56
@@ -9381,6 +9499,8 @@ MF	FMA71307	Músculos interespinosos lumbares		mus	FMA22751	Músculo longísimo 
 MF	FMA71307	Músculos interespinosos lumbares		mus	FMA22753	Músculo longísimo torácico	I	mus	251
 MF	FMA71307	Músculos interespinosos lumbares		mus	FMA22779	Músculo espinoso torácico	D	mus	181
 MF	FMA71307	Músculos interespinosos lumbares		mus	FMA22780	Músculo espinoso torácico	I	mus	134
+F	FMA71308	Músculos interespinosos torácicos		mus	FMA33584	Músculo trapecio — porción transversa	D	mus	6
+F	FMA71308	Músculos interespinosos torácicos		mus	FMA33585	Músculo trapecio — porción transversa	I	mus	13
 MF	FMA71308	Músculos interespinosos torácicos		mus	FMA9165	Vértebra T1		esq	93
 MF	FMA71308	Músculos interespinosos torácicos		mus	FMA9187	Vértebra T2		esq	126
 MF	FMA71308	Músculos interespinosos torácicos		mus	FMA9209	Vértebra T3		esq	6
@@ -9396,8 +9516,10 @@ MF	FMA71308	Músculos interespinosos torácicos		mus	FMA22779	Músculo espinoso 
 MF	FMA71308	Músculos interespinosos torácicos		mus	FMA22780	Músculo espinoso torácico	I	mus	81
 MF	FMA71308	Músculos interespinosos torácicos		mus	FMA22781	Músculo espinoso cervical	D	mus	93
 MF	FMA71308	Músculos interespinosos torácicos		mus	FMA22782	Músculo espinoso cervical	I	mus	130
-MF	FMA71308	Músculos interespinosos torácicos		mus	FMA33584	Músculo trapecio — porción transversa	D	mus	21
-MF	FMA71308	Músculos interespinosos torácicos		mus	FMA33585	Músculo trapecio — porción transversa	I	mus	31
+M	FMA71309	Músculos interespinosos cervicales		mus	FMA33586	Músculo trapecio — porción descendente	D	mus	31
+M	FMA71309	Músculos interespinosos cervicales		mus	FMA33587	Músculo trapecio — porción descendente	I	mus	27
+F	FMA71309	Músculos interespinosos cervicales		mus	FMA33586	Músculo trapecio — porción descendente	D	mus	101
+F	FMA71309	Músculos interespinosos cervicales		mus	FMA33587	Músculo trapecio — porción descendente	I	mus	117
 MF	FMA71309	Músculos interespinosos cervicales		mus	FMA12519	Atlas (C1)		esq	127
 MF	FMA71309	Músculos interespinosos cervicales		mus	FMA12520	Axis (C2)		esq	125
 MF	FMA71309	Músculos interespinosos cervicales		mus	FMA12521	Vértebra C3		esq	72
@@ -9414,8 +9536,6 @@ MF	FMA71309	Músculos interespinosos cervicales		mus	FMA32531	Músculo recto pos
 MF	FMA71309	Músculos interespinosos cervicales		mus	FMA32532	Músculo recto posterior menor de la cabeza	D	mus	17
 MF	FMA71309	Músculos interespinosos cervicales		mus	FMA32536	Músculo oblicuo inferior de la cabeza	D	mus	59
 MF	FMA71309	Músculos interespinosos cervicales		mus	FMA32537	Músculo oblicuo inferior de la cabeza	I	mus	35
-MF	FMA71309	Músculos interespinosos cervicales		mus	FMA33586	Músculo trapecio — porción descendente	D	mus	73
-MF	FMA71309	Músculos interespinosos cervicales		mus	FMA33587	Músculo trapecio — porción descendente	I	mus	41
 MF	FMA71442	Músculos intertransversos anteriores del cuello		mus	ZA2_0	Arteria vertebral	D	car	44
 MF	FMA71442	Músculos intertransversos anteriores del cuello		mus	ZA2_1	Arteria vertebral	I	car	15
 MF	FMA71442	Músculos intertransversos anteriores del cuello		mus	FMA12519	Atlas (C1)		esq	173
@@ -9723,6 +9843,7 @@ MF	FMA81752	Músculos rotadores cervicales	D	mus	FMA22878	Músculo multífido	D	
 MF	FMA81752	Músculos rotadores cervicales	D	mus	FMA23083	Músculos rotadores torácicos		mus	86
 MF	FMA81752	Músculos rotadores cervicales	D	mus	FMA32536	Músculo oblicuo inferior de la cabeza	D	mus	316
 MF	FMA81752	Músculos rotadores cervicales	D	mus	FMA71309	Músculos interespinosos cervicales		mus	37
+F	FMA81753	Músculos rotadores cervicales	I	mus	FMA33586	Músculo trapecio — porción descendente	D	mus	9
 MF	FMA81753	Músculos rotadores cervicales	I	mus	FMA12519	Atlas (C1)		esq	36
 MF	FMA81753	Músculos rotadores cervicales	I	mus	FMA12520	Axis (C2)		esq	97
 MF	FMA81753	Músculos rotadores cervicales	I	mus	FMA12521	Vértebra C3		esq	115
@@ -10256,6 +10377,8 @@ MF	FMA72653	Circunvolución frontal superior	D	ner	ZA15_0	Arteria angular	D	car	
 MF	FMA72653	Circunvolución frontal superior	D	ner	XB48_0	Arteria del surco precentral	D	car	23
 MF	FMA72653	Circunvolución frontal superior	D	ner	XB43_0	Arteria callosomarginal	D	car	380
 MF	FMA72653	Circunvolución frontal superior	D	ner	XB44_0	Arteria pericallosa	D	car	215
+F	FMA72653	Circunvolución frontal superior	D	ner	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	345
+F	FMA72653	Circunvolución frontal superior	D	ner	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	429
 MF	FMA72653	Circunvolución frontal superior	D	ner	FMA52788	Hueso parietal	D	esq	34
 F	FMA72653	Circunvolución frontal superior	D	ner	VH_F_skin	Superficie corporal femenina		teg	26
 MF	FMA72653	Circunvolución frontal superior	D	ner	BP51	Circunvoluciones orbitarias y recta		ner	243
@@ -10266,17 +10389,22 @@ MF	FMA72654	Circunvolución frontal superior	I	ner	XB43_1	Arteria callosomargina
 MF	FMA72654	Circunvolución frontal superior	I	ner	XB44_1	Arteria pericallosa	I	car	247
 MF	FMA72654	Circunvolución frontal superior	I	ner	XB48_1	Arteria del surco precentral	I	car	19
 MF	FMA72654	Circunvolución frontal superior	I	ner	XB31_0	Seno sagital superior		car	212
+F	FMA72654	Circunvolución frontal superior	I	ner	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	334
+F	FMA72654	Circunvolución frontal superior	I	ner	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	487
 MF	FMA72654	Circunvolución frontal superior	I	ner	FMA52789	Hueso parietal	I	esq	35
 F	FMA72654	Circunvolución frontal superior	I	ner	VH_F_skin	Superficie corporal femenina		teg	23
 MF	FMA72654	Circunvolución frontal superior	I	ner	BP51	Circunvoluciones orbitarias y recta		ner	238
 MF	FMA72654	Circunvolución frontal superior	I	ner	FMA61822	Sustancia blanca de los hemisferios cerebrales		ner	879
 MF	FMA72655	Circunvolución frontal media	D	ner	XB48_0	Arteria del surco precentral	D	car	231
 MF	FMA72655	Circunvolución frontal media	D	ner	XB43_0	Arteria callosomarginal	D	car	21
+F	FMA72655	Circunvolución frontal media	D	ner	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	8
 MF	FMA72655	Circunvolución frontal media	D	ner	BP51	Circunvoluciones orbitarias y recta		ner	65
 MF	FMA72655	Circunvolución frontal media	D	ner	FMA61822	Sustancia blanca de los hemisferios cerebrales		ner	1192
 MF	FMA72655	Circunvolución frontal media	D	ner	FMA72653	Circunvolución frontal superior	D	ner	891
 MF	FMA72656	Circunvolución frontal media	I	ner	XB43_1	Arteria callosomarginal	I	car	28
 MF	FMA72656	Circunvolución frontal media	I	ner	XB48_1	Arteria del surco precentral	I	car	102
+F	FMA72656	Circunvolución frontal media	I	ner	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	77
+F	FMA72656	Circunvolución frontal media	I	ner	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	45
 MF	FMA72656	Circunvolución frontal media	I	ner	BP51	Circunvoluciones orbitarias y recta		ner	65
 MF	FMA72656	Circunvolución frontal media	I	ner	FMA61822	Sustancia blanca de los hemisferios cerebrales		ner	1180
 MF	FMA72656	Circunvolución frontal media	I	ner	FMA72654	Circunvolución frontal superior	I	ner	925
@@ -11325,6 +11453,7 @@ MF	FMA7333	Lóbulo superior del pulmón derecho		res	FMA13322	Clavícula	D	esq	3
 MF	FMA7333	Lóbulo superior del pulmón derecho		res	ZA74_0	Ganglios supraclaviculares	D	lin	39
 MF	FMA7333	Lóbulo superior del pulmón derecho		res	ZA83_0	Paraesternales	D	lin	121
 MF	FMA7333	Lóbulo superior del pulmón derecho		res	ZA84_0	Traqueobronquiales inferiores		lin	45
+F	FMA7333	Lóbulo superior del pulmón derecho		res	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	80
 MF	FMA7333	Lóbulo superior del pulmón derecho		res	Branch18_4D	Nervios intercostales	D	ner	335
 MF	FMA7333	Lóbulo superior del pulmón derecho		res	FMA7394	Tráquea		res	115
 MF	FMA7333	Lóbulo superior del pulmón derecho		res	XB53_0	Arteria torácica interna	D	car	138
@@ -11424,6 +11553,7 @@ MF	FMA7370	Lóbulo superior del pulmón izquierdo		res	XB89_0	Vena cardíaca mag
 MF	FMA7370	Lóbulo superior del pulmón izquierdo		res	ZA74_1	Ganglios supraclaviculares	I	lin	50
 MF	FMA7370	Lóbulo superior del pulmón izquierdo		res	ZA83_1	Paraesternales	I	lin	6
 F	FMA7370	Lóbulo superior del pulmón izquierdo		res	PectoralFasciaI	Fascia pectoral profunda	I	teg	49
+F	FMA7370	Lóbulo superior del pulmón izquierdo		res	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	68
 MF	FMA7370	Lóbulo superior del pulmón izquierdo		res	Branch18_4I	Nervios intercostales	I	ner	518
 MF	FMA7370	Lóbulo superior del pulmón izquierdo		res	ZA21_0	Vena yugular anterior	I	car	28
 MF	FMA7370	Lóbulo superior del pulmón izquierdo		res	XB53_1	Arteria torácica interna	I	car	77
@@ -11644,6 +11774,10 @@ M	FMA70751	Cabello		teg	XB136_1	Vena auricular posterior	D	car	25
 M	FMA70751	Cabello		teg	FMA52739	Hueso temporal	I	esq	14
 M	FMA70751	Cabello		teg	ZA68_0	Ganglios occipitales	I	lin	64
 M	FMA70751	Cabello		teg	ZA68_1	Ganglios occipitales	D	lin	70
+M	FMA70751	Cabello		teg	FMA33586	Músculo trapecio — porción descendente	D	mus	79
+M	FMA70751	Cabello		teg	FMA33587	Músculo trapecio — porción descendente	I	mus	4
+M	FMA70751	Cabello		teg	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	28
+M	FMA70751	Cabello		teg	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	1852
 M	FMA70751	Cabello		teg	FMA52780	Orejas (pabellones auriculares)		hearing	51
 M	FMA70754	Vello púbico		teg	FMA19618	Cuerpos cavernosos del pene		rep	73
 M	FMA7163	Piel		teg	ZA19_0	Arteria faríngea ascendente	D	car	181
@@ -12050,6 +12184,19 @@ M	FMA7163	Piel		teg	ZA90_0	Ganglios apendiculares		lin	38
 M	FMA7163	Piel		teg	ZA92_0	Ganglios sigmoideos		lin	58
 M	FMA7163	Piel		teg	ZA83_0	Paraesternales	D	lin	158
 M	FMA7163	Piel		teg	ZA83_1	Paraesternales	I	lin	137
+M	FMA7163	Piel		teg	FMA33581	Músculo trapecio — porción ascendente	D	mus	2375
+M	FMA7163	Piel		teg	FMA33583	Músculo trapecio — porción ascendente	I	mus	2338
+M	FMA7163	Piel		teg	FMA33586	Músculo trapecio — porción descendente	D	mus	1541
+M	FMA7163	Piel		teg	FMA33587	Músculo trapecio — porción descendente	I	mus	1390
+M	FMA7163	Piel		teg	FMA33584	Músculo trapecio — porción transversa	D	mus	831
+M	FMA7163	Piel		teg	FMA33585	Músculo trapecio — porción transversa	I	mus	789
+M	FMA7163	Piel		teg	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	2018
+M	FMA7163	Piel		teg	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	1646
+M	FMA7163	Piel		teg	FMA46761	Músculo occipital (vientre occipital del occipitofrontal)	D	mus	37
+M	FMA7163	Piel		teg	FMA46762	Músculo occipital (vientre occipital del occipitofrontal)	I	mus	39
+M	FMA7163	Piel		teg	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	1305
+M	FMA7163	Piel		teg	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	1233
+M	FMA7163	Piel		teg	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	2697
 M	FMA7163	Piel		teg	ZA132_0	Maxilar, V2	D	ner	118
 M	FMA7163	Piel		teg	ZA131_0	Oftálmico, V1	D	ner	26
 M	FMA7163	Piel		teg	ZA134_0	Alveolar inferior	D	ner	90
@@ -12840,12 +12987,6 @@ M	FMA7163	Piel		teg	FMA32551	Músculo redondo mayor	D	mus	1131
 M	FMA7163	Piel		teg	FMA32552	Músculo redondo mayor	I	mus	1136
 M	FMA7163	Piel		teg	FMA32553	Músculo redondo menor	D	mus	982
 M	FMA7163	Piel		teg	FMA32554	Músculo redondo menor	I	mus	980
-M	FMA7163	Piel		teg	FMA33581	Músculo trapecio — porción ascendente	D	mus	3427
-M	FMA7163	Piel		teg	FMA33583	Músculo trapecio — porción ascendente	I	mus	2262
-M	FMA7163	Piel		teg	FMA33584	Músculo trapecio — porción transversa	D	mus	1483
-M	FMA7163	Piel		teg	FMA33585	Músculo trapecio — porción transversa	I	mus	1213
-M	FMA7163	Piel		teg	FMA33586	Músculo trapecio — porción descendente	D	mus	2567
-M	FMA7163	Piel		teg	FMA33587	Músculo trapecio — porción descendente	I	mus	1877
 M	FMA7163	Piel		teg	FMA34680	Músculo deltoides — porción clavicular (anterior)	D	mus	1942
 M	FMA7163	Piel		teg	FMA34681	Músculo deltoides — porción clavicular (anterior)	I	mus	1919
 M	FMA7163	Piel		teg	FMA34682	Músculo deltoides — porción acromial (media)	D	mus	2095
@@ -12970,8 +13111,6 @@ M	FMA7163	Piel		teg	FMA43886	Músculo aductor mínimo	D	mus	501
 M	FMA7163	Piel		teg	FMA43887	Músculo aductor mínimo	I	mus	492
 M	FMA7163	Piel		teg	FMA44249	Ligamento plantar largo	D	mus	988
 M	FMA7163	Piel		teg	FMA44250	Ligamento plantar largo	I	mus	995
-M	FMA7163	Piel		teg	FMA45739	Músculo platisma (cutáneo del cuello)	D	mus	3388
-M	FMA7163	Piel		teg	FMA45740	Músculo platisma (cutáneo del cuello)	I	mus	3407
 M	FMA7163	Piel		teg	FMA45826	Músculo estilohioideo	D	mus	308
 M	FMA7163	Piel		teg	FMA45827	Músculo estilohioideo	I	mus	293
 M	FMA7163	Piel		teg	FMA45854	Músculo pubococcígeo	D	mus	752
@@ -13027,13 +13166,8 @@ M	FMA7163	Piel		teg	FMA46327	Músculo geniohioideo	I	mus	264
 M	FMA7163	Piel		teg	FMA46442	Arco tendinoso del músculo elevador del ano		mus	200
 M	FMA7163	Piel		teg	FMA46443	Músculo coccígeo (isquiococcígeo)	D	mus	740
 M	FMA7163	Piel		teg	FMA46444	Músculo coccígeo (isquiococcígeo)	I	mus	778
-M	FMA7163	Piel		teg	FMA46759	Músculo frontal (vientre frontal del occipitofrontal)	D	mus	1481
-M	FMA7163	Piel		teg	FMA46760	Músculo frontal (vientre frontal del occipitofrontal)	I	mus	1336
-M	FMA7163	Piel		teg	FMA46761	Músculo occipital (vientre occipital del occipitofrontal)	D	mus	1197
-M	FMA7163	Piel		teg	FMA46762	Músculo occipital (vientre occipital del occipitofrontal)	I	mus	1117
 M	FMA7163	Piel		teg	FMA46763	Músculo temporoparietal	D	mus	2076
 M	FMA7163	Piel		teg	FMA46764	Músculo temporoparietal	I	mus	2181
-M	FMA7163	Piel		teg	FMA46768	Aponeurosis epicraneal (galea aponeurótica)		mus	7128
 M	FMA7163	Piel		teg	FMA46782	Músculo orbicular del ojo — porción orbitaria	D	mus	187
 M	FMA7163	Piel		teg	FMA46783	Músculo orbicular del ojo — porción orbitaria	I	mus	165
 M	FMA7163	Piel		teg	FMA46785	Músculo orbicular del ojo — porción palpebral	D	mus	1208

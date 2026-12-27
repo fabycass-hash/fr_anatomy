@@ -950,6 +950,32 @@ Mammary.glb	SuperficialI	teg	Fascia superficial de la mama	I	1	0	0	0
 Mammary.glb	DuctsI	teg	Conductos lactíferos	I	52	0	0	0
 Mammary.glb	LobulesI	teg	Lobulillos de la glándula mamaria	I	312	0	0	0
 Mammary.glb	PubisF	teg	Vello púbico femenino		1	1	0	0
+Muscles22.glb	FMA33581	mus	Músculo trapecio — porción ascendente	D	1	0	0	0
+Muscles22.glb	FMA33583	mus	Músculo trapecio — porción ascendente	I	1	0	0	0
+Muscles22.glb	FMA33586	mus	Músculo trapecio — porción descendente	D	1	0	0	0
+Muscles22.glb	FMA33587	mus	Músculo trapecio — porción descendente	I	1	0	0	0
+Muscles22.glb	FMA33584	mus	Músculo trapecio — porción transversa	D	1	0	0	0
+Muscles22.glb	FMA33585	mus	Músculo trapecio — porción transversa	I	1	0	0	0
+Muscles22.glb	FMA45739	mus	Músculo platisma (cutáneo del cuello)	D	1	0	0	0
+Muscles22.glb	FMA45740	mus	Músculo platisma (cutáneo del cuello)	I	1	0	0	0
+Muscles22.glb	FMA46761	mus	Músculo occipital (vientre occipital del occipitofrontal)	D	1	0	0	0
+Muscles22.glb	FMA46762	mus	Músculo occipital (vientre occipital del occipitofrontal)	I	1	0	0	0
+Muscles22.glb	FMA46759	mus	Músculo frontal (vientre frontal del occipitofrontal)	D	1	0	0	0
+Muscles22.glb	FMA46760	mus	Músculo frontal (vientre frontal del occipitofrontal)	I	1	0	0	0
+Muscles22.glb	FMA46768	mus	Aponeurosis epicraneal (galea aponeurótica)		2	0	0	0
+MusclesF22.glb	FMA33581	mus	Músculo trapecio — porción ascendente	D	1	0	0	0
+MusclesF22.glb	FMA33583	mus	Músculo trapecio — porción ascendente	I	1	0	0	0
+MusclesF22.glb	FMA33586	mus	Músculo trapecio — porción descendente	D	1	0	0	0
+MusclesF22.glb	FMA33587	mus	Músculo trapecio — porción descendente	I	1	0	0	0
+MusclesF22.glb	FMA33584	mus	Músculo trapecio — porción transversa	D	1	0	0	0
+MusclesF22.glb	FMA33585	mus	Músculo trapecio — porción transversa	I	1	0	0	0
+MusclesF22.glb	FMA45739	mus	Músculo platisma (cutáneo del cuello)	D	1	0	0	0
+MusclesF22.glb	FMA45740	mus	Músculo platisma (cutáneo del cuello)	I	1	0	0	0
+MusclesF22.glb	FMA46761	mus	Músculo occipital (vientre occipital del occipitofrontal)	D	1	0	0	0
+MusclesF22.glb	FMA46762	mus	Músculo occipital (vientre occipital del occipitofrontal)	I	1	0	0	0
+MusclesF22.glb	FMA46759	mus	Músculo frontal (vientre frontal del occipitofrontal)	D	1	0	0	0
+MusclesF22.glb	FMA46760	mus	Músculo frontal (vientre frontal del occipitofrontal)	I	1	0	0	0
+MusclesF22.glb	FMA46768	mus	Aponeurosis epicraneal (galea aponeurótica)		2	0	0	0
 Muscles_Eye_L.glb	Muscles_Eye_L:VH_F_superior_oblique_extraocular_muscle_L	Muscles_Eye_L	Oblicuo superior		1	0	0	0
 Muscles_Eye_L.glb	Muscles_Eye_L:VH_F_lateral_rectus_extraocular_muscle_L	Muscles_Eye_L	Recto lateral		1	0	0	0
 Muscles_Eye_L.glb	Muscles_Eye_L:VH_F_inferior_oblique_extraocular_muscle_L	Muscles_Eye_L	Oblicuo inferior		1	0	0	0
@@ -1056,10 +1082,10 @@ Myology.glb	MYO291I	Myology	Músculo recto superior	I	1	0	0	0
 Myology.glb	MYO292I	Myology	Tarso superior	I	1	0	0	0
 Myology.glb	MYO329I	Myology	Tróclea del músculo oblicuo superior	I	1	0	0	0
 Myology.glb	MYO85D	Myology	Músculo frontal	D	1	0	0	0
-Myology.glb	MYO178D	Myology	Músculo occipital	D	1	0	0	0
+Myology.glb	MYO178D	Myology	Músculo occipital (vientre occipital del occipitofrontal)	D	1	0	0	0
 Myology.glb	MYO54D	Myology	Aponeurosis epicraneal	D	1	0	0	0
 Myology.glb	MYO85I	Myology	Músculo frontal	I	1	0	0	0
-Myology.glb	MYO178I	Myology	Músculo occipital	I	1	0	0	0
+Myology.glb	MYO178I	Myology	Músculo occipital (vientre occipital del occipitofrontal)	I	1	0	0	0
 Myology.glb	MYO54I	Myology	Aponeurosis epicraneal	I	1	0	0	0
 Myology.glb	MYO298D	Myology	Músculo temporoparietal	D	1	0	0	0
 Myology.glb	MYO298I	Myology	Músculo temporoparietal	I	1	0	0	0
@@ -1117,7 +1143,7 @@ Myology.glb	MYO184D	Myology	Músculo palatofaríngeo	D	1	0	0	0
 Myology.glb	MYO184I	Myology	Músculo palatofaríngeo	I	1	0	0	0
 Myology.glb	MYO248D	Myology	Músculo esternocleidomastoideo	D	1	0	0	0
 Myology.glb	MYO248I	Myology	Músculo esternocleidomastoideo	I	1	0	0	0
-Myology.glb	MYO198D	Myology	Platisma	D	1	0	0	0
+Myology.glb	MYO198D	Myology	Músculo platisma (cutáneo del cuello)	D	1	0	0	0
 Myology.glb	MYO227D	Myology	Músculo escaleno medio	D	1	0	0	0
 Myology.glb	MYO228D	Myology	Músculo escaleno posterior	D	1	0	0	0
 Myology.glb	MYO226D	Myology	Músculo escaleno anterior	D	1	2	0	0
@@ -1125,7 +1151,7 @@ Myology.glb	MYO149D	Myology	Músculo largo de la cabeza	D	1	0	0	0
 Myology.glb	MYO150D	Myology	Músculo largo del cuello	D	3	0	3413	0
 Myology.glb	MYO216D	Myology	Músculo recto anterior de la cabeza	D	1	0	0	0
 Myology.glb	MYO218D	Myology	Músculo recto lateral de la cabeza	D	1	0	0	0
-Myology.glb	MYO198I	Myology	Platisma	I	1	0	0	0
+Myology.glb	MYO198I	Myology	Músculo platisma (cutáneo del cuello)	I	1	0	0	0
 Myology.glb	MYO227I	Myology	Músculo escaleno medio	I	1	0	0	0
 Myology.glb	MYO228I	Myology	Músculo escaleno posterior	I	1	0	0	0
 Myology.glb	MYO226I	Myology	Músculo escaleno anterior	I	1	2	0	0
@@ -1192,12 +1218,12 @@ Myology.glb	MYO222I	Myology	Músculo romboides menor	I	1	0	0	0
 Myology.glb	MYO134I	Myology	Músculo latísimo del dorso	I	3	0	0	0
 Myology.glb	MYO238I	Myology	Músculo serrato posterior inferior	I	1	0	0	0
 Myology.glb	MYO239I	Myology	Músculo serrato posterior superior	I	1	0	0	0
-Myology.glb	MYO20D	Myology	Porción ascendente del músculo trapecio	D	1	0	0	0
-Myology.glb	MYO47D	Myology	Porción descendente del músculo trapecio	D	1	0	0	0
-Myology.glb	MYO324D	Myology	Porción transversa del músculo trapecio	D	1	0	0	0
-Myology.glb	MYO20I	Myology	Porción ascendente del músculo trapecio	I	1	0	0	0
-Myology.glb	MYO47I	Myology	Porción descendente del músculo trapecio	I	1	0	0	0
-Myology.glb	MYO324I	Myology	Porción transversa del músculo trapecio	I	1	0	0	0
+Myology.glb	MYO20D	Myology	Músculo trapecio — porción descendente	D	1	0	0	0
+Myology.glb	MYO47D	Myology	Músculo trapecio — porción ascendente	D	1	0	0	0
+Myology.glb	MYO324D	Myology	Músculo trapecio — porción transversa	D	1	0	0	0
+Myology.glb	MYO20I	Myology	Músculo trapecio — porción descendente	I	1	0	0	0
+Myology.glb	MYO47I	Myology	Músculo trapecio — porción ascendente	I	1	0	0	0
+Myology.glb	MYO324I	Myology	Músculo trapecio — porción transversa	I	1	0	0	0
 Myology.glb	MYO174D	Myology	Músculo oblicuo inferior de la cabeza	D	1	0	0	0
 Myology.glb	MYO175D	Myology	Músculo oblicuo superior de la cabeza	D	1	0	0	0
 Myology.glb	MYO219D	Myology	Músculo recto posterior mayor de la cabeza	D	1	0	0	0

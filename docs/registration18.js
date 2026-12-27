@@ -157,3 +157,21 @@ zoneSets.push({s:'rep',female:true,inferior:true,name:'Vulva y periné · esquem
 const oral21=register18('dig','Revestimiento lateral de la cavidad oral','Boca','Continuación lateral de la mucosa oral, anterior al istmo de las fauces.',[['Buccal21','','Oral lining','#b97672']])
 ANAT_DATA.concepts[oral21].f=[['Modelo','Separación topográfica aproximada del revestimiento oral y la pared faríngea.']]
 zoneSets.push({s:'dig',name:'Paladar y orofaringe',files:['dig','esq'],ids:[288,338,1879,1030,1031,1029,oral21]})
+
+// Same anatomical description in regional dissection and whole-body picking.
+// The superior fibres descend toward the clavicle. Inferior fibres ascend.
+for(const [body,region,origin,insertion,action] of [
+ [91,1548,'Línea nucal superior, protuberancia occipital externa y ligamento nucal','Tercio lateral de la clavícula','Eleva la escápula y participa en su rotación superior.'],
+ [521,1852,'Apófisis espinosas de C7 y vértebras torácicas superiores','Acromion y espina de la escápula','Retrae la escápula.'],
+ [43,1575,'Apófisis espinosas torácicas medias e inferiores hasta T12','Extremo medial de la espina de la escápula','Desciende la escápula y participa en su rotación superior.'],
+ [355,1726,'Fascia que cubre el pectoral mayor y el deltoides','Borde inferior de la mandíbula y tejidos de la parte inferior de la cara','Tensa la piel del cuello y ayuda a deprimir el labio inferior y la mandíbula.'],
+ [326,1706,'Porción lateral de la línea nucal superior y región mastoidea','Aponeurosis epicraneal','Retrae el cuero cabelludo y tensa la aponeurosis epicraneal.']
+]){
+ const nerve=body===355?'Ramo cervical del nervio facial (VII)':body===326?'Nervio auricular posterior, ramo del facial (VII)':'Nervio accesorio (XI), motor. Ramos cervicales C3 y C4 para la propiocepción.'
+ for(const id of [body,region])Object.assign(ANAT_DATA.concepts[id],{
+  n:ANAT_DATA.concepts[body].n,d:action,
+  f:[['Origen',origin],['Inserción',insertion],['Inervación',nerve]]
+ })
+}
+zoneSets.push({s:'mus',name:'Trapecio por porciones',files:['mus'],ids:[43,91,521]})
+zoneSets.push({s:'mus',name:'Occipitofrontal y aponeurosis epicraneal',files:['mus'],ids:[39,171,326]})

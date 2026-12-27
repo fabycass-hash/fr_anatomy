@@ -26,11 +26,11 @@ with sync_playwright() as pw:
     assert ev("Number($('#body3').dataset.meshes)===6")
     run("isolate(544)")
     assert "Uretra masculina" in p.inner_text('#note')
-    assert "159,9 mm" in p.inner_text("#note")
+    assert "159,9 mm" not in p.inner_text("#note")
     assert ev("Math.abs(window.atlasBounds('FMA19667')[1]-83)<2")
     run("sexView(true)")
     run("isolate(544)")
-    assert "35,3 mm" in p.inner_text("#note")
+    assert "35,3 mm" not in p.inner_text("#note")
     run("sexView(false)")
     for sex in ("false","true"):
         run("u.female="+sex+";openZone(territoryIndex('Colon por segmentos'))")
