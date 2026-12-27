@@ -296,18 +296,14 @@ function pickMesh(p,others=[],highlight=true){
  (options?'<select aria-label="Seleccionar otra estructura" onchange="chooseMesh(this.value)"><option value="">Otro lado o estructura en profundidad…</option>'+options+'</select>':'')+
  (boneGuide[piece]?'<select aria-label="Reparos" onchange="landmark(piece,Number(this.value),'+(p.sd==='I'?'&quot;I&quot;':'&quot;D&quot;')+')"><option disabled selected>Reparos y porciones…</option>'+boneGuide[piece].map(([name],j)=>'<option value="'+j+'">'+name+'</option>').join('')+'</select>':'')
 }
+const technicalField=/^(modelo|fuente geométrica|referencia|original|representación|alcance|geometría|fuente|reconstrucción didáctica|adaptación|dimensiones de la pieza)$/i
+const technicalText=/\b(modelos?|representación|adaptación|geometría|mallas?|reconstrucción didáctica|referencia regional|Z-Anatomy|Visible Human|HRA|segmentación manual)\b/i
 function atlasCard(i){
- const card=baseAtlasCard(i)
- const size=piece===i&&selectedMesh&&window.atlasBounds?.(selectedMesh)
- if(!size)return card
- const values=size.map(v=>v.toLocaleString('es-CL',{maximumFractionDigits:1})).join(' × ')
- return {...card,f:[...card.f,['Dimensiones de la pieza',values+' mm · ancho × alto × profundidad en su posición original. La longitud de un trayecto curvo se mide por separado.']]}
-}
-function baseAtlasCard(i){
- if(!u.female&&(i===544||i===1044))return {...concepts[1044],f:[['Longitud del eje','159,9 mm desde el cuello vesical hasta el meato del glande. Medida sobre la curva de este modelo adaptado de Z-Anatomy.']]}
- if(u.female&&i===544)return {...concepts[i],n:'Uretra femenina',d:'Trayecto corto desde el cuello vesical hacia el vestíbulo vaginal, anterior a la vagina.',f:[['Modelo','Eje de 35,3 mm desde el cuello vesical. Reconstrucción didáctica. El meato no procede de una segmentación del vestíbulo.']]}
- if(u.female&&[68,467,18,348].includes(i))return {...concepts[i],f:[...concepts[i].f,['Adaptación','Referencia muscular ajustada al tórax femenino. No procede de una disección del mismo espécimen.']]}
- return concepts[i]
+ const c=concepts[!u.female&&i===544?1044:i]
+ if(u.female&&i===544)return {...c,n:'Uretra femenina',d:'Trayecto corto desde el cuello vesical hacia el vestíbulo vaginal, anterior a la vagina.',f:[]}
+ const d=c.d.replace(/^Referencia regional de Z-Anatomy\..*/, '').split(/(?<=[.!?])\s+/).filter(t=>!technicalText.test(t)).join(' ')
+ const f=c.f.filter(([k,v])=>!technicalField.test(k)&&!technicalText.test(v))
+ return {...c,g:technicalText.test(c.g)?'':c.g,d,f}
 }
 function fullscreenInfo(i){
  const c=atlasCard(i)
@@ -349,11 +345,11 @@ function displayReparo(){
 }
 function surfaceInfo(i){
  fullscreenInfo(i)
- const c=concepts[i]
+ const c=atlasCard(i)
  $('#picked').innerHTML=esc(c.n)+btn('Ficha','surfaceCard('+i+')','soft fichaBtn')
  $('#note').innerHTML='<div class="overline">Referencia superficial · '+(u.female?'Femenino':'Masculino')+'</div><h2>'+esc(c.n)+'</h2><p>'+esc(c.d)+'</p>'+btn('Ver región de referencia aislada','isolate('+i+')','soft')
 }
-function surfaceCard(i){popup(concepts[i].n,'<p>'+esc(concepts[i].d)+'</p><small>El punto indica una región aproximada sobre la piel. Los límites del despiece corresponden a un modelo distinto.</small>')}
+function surfaceCard(i){popup(atlasCard(i).n,'<p>'+esc(atlasCard(i).d)+'</p><small>El punto indica una región aproximada sobre la piel.</small>')}
 function describe(i,side,mesh){
  fullscreenInfo(i)
  const detailed=[/colon|ciego$|apéndice vermiforme|recto$|intestino grueso/,/ganglio|nodo linfático/,/médula espinal/,/hueso coxal|^sacro$|^cóccix$/].findIndex(re=>re.test(nameOf(i).toLowerCase()))
@@ -365,7 +361,7 @@ function describe(i,side,mesh){
  ${i===104||auditoryChain.includes(i)||auricularRelief.includes(i)?'<div class="frag">'+zoneSets.map((z,j)=>z.side&&z.s==='hearing'?btn(z.name,'openZone('+j+')','soft'):'').join('')+'</div>':''}
  ${target?btn(target[1],'openZone('+territoryIndex(target[1])+')','soft wide'):''}
  ${reference>=0&&organ==null?btn('Disección · '+organGroups[reference].title,'openOrgan('+reference+')','primary wide'):''}
- <div class="frag">${btn('Enfocar','cameraAction(()=>centerPiece('+i+'))')+btn('Aislar','isolate('+i+')','soft')+microButton(i)+btn('Ocultar','askHide('+i+')')+btn('Contexto','selectPart('+i+')')+(mesh&&side?btn('Solo este lado','sidePart='+JSON.stringify(mesh)+';alone='+i+';drawAtlas()'):'')+btn(icon('volume-2')+' ES','speak('+i+')')+(latin[i]?btn('Latín','speak('+i+',true)'):'')}</div>`
+ <div class="frag">${btn('Enfocar','cameraAction(()=>centerPiece('+i+'))')+btn('Aislar','isolate('+i+')','soft')+microButton(i)+btn('Ocultar','askHide('+i+')')+(mesh&&side?btn('Solo este lado','sidePart='+JSON.stringify(mesh)+';alone='+i+';drawAtlas()'):'')+btn(icon('volume-2')+' ES','speak('+i+')')+(latin[i]?btn('Latín','speak('+i+',true)'):'')}</div>`
 }
 
 function speak(i,la=false){
