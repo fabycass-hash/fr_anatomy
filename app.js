@@ -60,6 +60,7 @@ function home(){
  ${tile('refresh-cw','Repaso inteligente',count?count+' objetivos pendientes':'Sin pendientes · Ver calendario','review()')}
  <section class="hero"><div><div class="overline">Etapa ${route.indexOf(recommended)+1} · ${completed(recommended)}/${routeKeys(recommended).length}</div><h1>${modules[recommended][0]}</h1><p>${id?titleOf(id):'Recorrido completado'}</p>${id?pathButton(recommended,id,'Comenzar '+icon('arrow-right'),'primary'):btn('Repasar','review()','primary')}</div><div class="model" id="hero"></div></section>
  <section class="card"><div class="spread"><strong>Objetivo diario</strong><small>${Math.floor(today().time/60)} / ${u.minutes} min</small></div><progress value="${today().time}" max="${u.minutes*60}"></progress><div class="stats">${stat(streak(),'Días de racha')+stat(today().xp,'XP hoy')+stat(u.done.length+'/210','Lecciones')}</div></section>
+ ${tile("box","Estudiar estructuras","Exploración 3D y pruebas de identificación","studyHome()")}
  ${tile("rotate-3d","Cuerpo Humano 3D","Sistemas, regiones y órganos","enterAtlas()")}
  ${tile("layers","Cuerpo Humano en Imagen Médica","TC axial, coronal y sagital","sections()")}
  ${tile('timer','Evaluación cronometrada','10 preguntas · 60 segundos','sprint()')}

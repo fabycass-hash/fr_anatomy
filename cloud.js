@@ -6,6 +6,9 @@ async function downloadLayers(keys,volume=false){
  else keys=unique([...filesFor(keys),...keys])
  if(keys.includes('fem'))keys.push('SkinPreview','Mammary','Orbit','LongHair','FemaleUrinary','ChestF')
 
+ if(keys.includes('ner'))keys=unique([...keys,'Levels23','Section23','PlexusMap23'])
+ if(all||keys.includes('vision'))keys=unique([...keys,'Retina23'])
+ if(all)keys=unique([...keys,...filesFor(systems.map(x=>x.k),true)])
  if(keys.includes('esq'))keys=unique([...keys,'Osteology'])
  if(keys.includes('mus'))keys=unique([...keys,'Myology'])
  if(keys.some(k=>['dig','res','uri','rep','end'].includes(k)))keys=unique([...keys,'OrganRefs'])
@@ -24,7 +27,9 @@ async function downloadLayers(keys,volume=false){
 }
 function downloadModule(m){downloadLayers(unique([modules[m][2],...labs.filter(l=>l[0]===m).map(l=>concepts[l[2][0]].s),...modules[m][4].flat().map(i=>concepts[i].s)]))}
 async function remote(path,method='GET',data,token=cloud.anonKey){
- const r=await fetch(cloud.url+path,{method,headers:{apikey:cloud.anonKey,Authorization:'Bearer '+token,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify(data)})
+ const host=new URL(cloud.url)
+ if(host.protocol!=='https:'||host.username||host.password||host.origin!==cloud.url||!path.startsWith('/'))throw Error('Configuración de conexión inválida')
+ const r=await fetch(host.origin+path,{method,redirect:'error',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{apikey:cloud.anonKey,Authorization:'Bearer '+token,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify(data)})
  if(!r.ok)throw Error('Error de acceso')
  return r.status===201||r.status===204?null:r.json()
 }
@@ -39,18 +44,28 @@ async function connectCloud(){
   const [email,password]=e.target.elements,local=alias
   try{
    const auth=await remote('/auth/v1/token?grant_type=password','POST',{email:email.value,password:password.value})
-   const rows=await remote('/rest/v1/progress?select=state','GET',undefined,auth.access_token)
+   if(!auth.access_token||!auth.user?.id)throw Error()
+   const rows=await remote('/rest/v1/progress?select=state&id=eq.'+encodeURIComponent(auth.user.id),'GET',undefined,auth.access_token)
    if(alias!==local||!modal.open)return
    if(rows.length){
     if(!confirm('Reemplazar el progreso local por la copia remota. ¿Continuar?'))return
-    u={...empty(),...rows[0].state};save()
+    const data=rows[0].state
+    if(!data||typeof data!=='object'||Array.isArray(data)||JSON.stringify(data).length>2000000)throw Error()
+    const next=empty()
+    for(const k of Object.keys(next)){
+     if(k==='roles'||!(k in data))continue
+     const v=data[k]
+     if(v==null||typeof v!==typeof next[k]||Array.isArray(v)!==Array.isArray(next[k]))throw Error()
+     next[k]=v
+    }
+    u={...u,...next,roles:u.roles};save()
    }
-   connection={id:auth.user.id,token:auth.access_token};syncProgress();profile()
+   connection={local,id:auth.user.id,token:auth.access_token};syncProgress();profile()
   }catch{alert('No se pudo vincular la cuenta.')}
  }
 }
 async function syncProgress(){
- if(!connection)return
- try{await remote('/rest/v1/progress','POST',{id:connection.id,state:u},connection.token)}
+ if(!connection||connection.local!==alias)return
+ try{await remote('/rest/v1/progress','POST',{id:connection.id,state:{...u,roles:undefined}},connection.token)}
  catch{connection=null;toast('Progreso guardado solo en el dispositivo. Vuelve a vincular tu cuenta.')}
 }
