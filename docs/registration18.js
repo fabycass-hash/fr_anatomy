@@ -175,3 +175,51 @@ for(const [body,region,origin,insertion,action] of [
 }
 zoneSets.push({s:'mus',name:'Trapecio por porciones',files:['mus'],ids:[43,91,521]})
 zoneSets.push({s:'mus',name:'Occipitofrontal y aponeurosis epicraneal',files:['mus'],ids:[39,171,326]})
+
+// Structures appended after the persisted atlas ids. Teaching reliefs have independent scales.
+systemFiles.ner.push('Gray23')
+const gray23=register18('ner','Sustancia gris medular','Médula espinal','Las astas anteriores contienen motoneuronas somáticas. En las posteriores se procesa información sensitiva. La comisura gris une ambas mitades. Contorno interno esquemático.',[['CordGray23','','Spinal gray matter','#95615a']])
+ANAT_DATA.concepts[557].g='Médula espinal'
+ANAT_DATA.concepts[557].d='Los cordones anterior, lateral y posterior contienen vías ascendentes y descendentes. Oculta la sustancia blanca para ver la sustancia gris.'
+zoneSets.push({s:'ner',name:'Médula espinal · sustancias blanca y gris',ids:[557,gray23]})
+function relief23(s,name,rows){
+ const ids=rows.map(([key,n,d,col])=>register18(s,n,name,d,(Array.isArray(key)?key:[key]).map(k=>[k,'',n,col||'#e7bd69'])))
+ zoneSets.push({s,name,ids})
+ return ids
+}
+const pair23=k=>[k+'0',k+'1']
+const transverse23=relief23('Section23','Médula · corte transversal esquemático',[
+ ['White23','Sustancia blanca','Rodea la sustancia gris. Contiene tractos ascendentes y descendentes.','#f2deb9'],
+ [pair23('DorsalHorn'),'Asta posterior','Procesa aferencias sensitivas. La raíz posterior entra por la región posterolateral.','#a36760'],
+ [pair23('VentralHorn'),'Asta anterior','Contiene los somas de motoneuronas somáticas. Sus axones salen por la raíz anterior.','#a36760'],
+ ['GrayBridge','Comisura gris','Une las dos mitades de la sustancia gris alrededor del conducto central.','#a36760'],
+ ['Canal23','Conducto central','Conducto revestido por epéndimo. Puede obliterarse en el adulto.','#4293b3'],
+ [pair23('Sensory'),'Raíz posterior','Conduce fibras aferentes desde el ganglio espinal hacia la médula.','#75a5cb'],
+ [pair23('Ganglion'),'Ganglio espinal','Contiene los cuerpos de neuronas sensitivas seudounipolares.','#7398bc'],
+ [pair23('Motor'),'Raíz anterior','Conduce eferencias motoras somáticas y, en niveles determinados, autónomas preganglionares.','#c85949'],
+ [pair23('Spinal'),'Nervio espinal','La unión de las raíces forma un nervio corto y mixto.'],
+ [pair23('DorsalRamus'),'Ramo posterior','Mixto. Inerva músculos profundos del dorso y piel de la región dorsal.'],
+ [pair23('VentralRamus'),'Ramo anterior','Mixto. Se distribuye en la pared anterolateral del tronco y en los miembros.']
+])
+const series23=(k,ns)=>ns.map(j=>k+j)
+const retinal23=relief23('Retina23','Retina · esquema celular',[
+ [series23('Pigment',[0,1,2,3,4,5,6]),'Epitelio pigmentario','Absorbe luz dispersa y fagocita discos de los segmentos externos de los fotorreceptores.','#79463b'],
+ [series23('Rod',[0,2,3,5,6]),'Bastón','Fotorreceptor de elevada sensibilidad en condiciones de poca luz.','#e8be94'],
+ [series23('Cone',[1,4]),'Cono','Participa en la discriminación cromática y la visión de alta agudeza.','#c66f4d'],
+ [series23('Bipolar',[0,1,2,3,4,5,6]),'Célula bipolar','Interviene en el relevo entre fotorreceptores y circuitos de salida de la retina.','#c992a4'],
+ [series23('RetGanglion',[0,1,2,3,4,5,6]),'Célula ganglionar de la retina','Sus axones convergen en el disco óptico y forman el nervio óptico.','#aa7569']
+])
+const plexus23=relief23('PlexusMap23','Plexo braquial · organización esquemática',[
+ ...['C5','C6','C7','C8','T1'].map((x,j)=>['Root23_'+j,'Ramo anterior de '+x,'Raíz del plexo. Contribuye al tronco '+['superior','superior','medio','inferior','inferior'][j]+'.']),
+ ...['superior','medio','inferior'].flatMap((n,j)=>[
+ ['Trunk23_'+j,'Tronco '+n,'Recibe fibras de '+['C5 y C6','C7','C8 y T1'][j]+'. Se divide en una división anterior y otra posterior.'],
+ ['AntDiv23_'+j,'División anterior del tronco '+n,'Contribuye al fascículo '+(j===2?'medial.':'lateral.'),'#df9662'],
+ ['PostDiv23_'+j,'División posterior del tronco '+n,'Contribuye al fascículo posterior.','#ba8a64']]),
+ ...['lateral','posterior','medial'].map((n,j)=>['Cord23_'+j,'Fascículo '+n,'Relación con la segunda porción de la arteria axilar. '+['Origina el musculocutáneo y la raíz lateral del mediano.','Origina los nervios axilar y radial.','Origina el ulnar y la raíz medial del mediano.'][j]]),
+ ...['Nervio musculocutáneo','Raíz lateral del nervio mediano','Raíz medial del nervio mediano','Nervio ulnar','Nervio axilar','Nervio radial','Nervio mediano'].map((n,j)=>[j===6?'Median23':'End23_'+j,n,['Inerva el compartimento anterior del brazo.','Procede del fascículo lateral.','Procede del fascículo medial.','Inerva el flexor ulnar del carpo y gran parte de la musculatura intrínseca de la mano.','Inerva el deltoides y el redondo menor.','Inerva los compartimentos posteriores del brazo y del antebrazo.','Se forma por dos raíces. Inerva la mayor parte de los flexores del antebrazo.'][j]])
+])
+for(const [i,d] of [[982,'Suele proceder de C5. Inerva los romboides y puede contribuir a la inervación del elevador de la escápula.'],[983,'Recibe habitualmente C5–C7 e inerva el serrato anterior. Su lesión puede producir escápula alada.'],[985,'Ramo del fascículo posterior que inerva el dorsal ancho.'],[988,'Nace del fascículo posterior e inerva la porción superior del subescapular.'],[989,'Nace del fascículo posterior e inerva el subescapular y el redondo mayor.']])ANAT_DATA.concepts[i].d=d
+const levels23=relief23('Levels23','Médula · 31 niveles esquemáticos',
+ [['C',8,'cervical'],['T',12,'torácico'],['L',5,'lumbar'],['S',5,'sacro'],['Co',1,'coccígeo']]
+ .flatMap(([k,n,region])=>Array.from({length:n},(_,i)=>[k+(i+1),region]))
+ .map(([code,region],j)=>[['Level23_'+j,'Exit23_'+j+'R','Exit23_'+j+'L'],'Segmento '+code,'Nivel '+region+' asociado al par de nervios espinales '+code+'. '+(j<7?'El nervio sale por encima de la vértebra correspondiente.':j===7?'C8 sale entre C7 y T1.':j<24?'Desde T1 los nervios salen por debajo de la vértebra correspondiente.':'Las raíces sacras y coccígeas descienden en la cola de caballo.'),['#e1b58d','#eacba4'][j%2]]))

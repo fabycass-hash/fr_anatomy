@@ -438,7 +438,7 @@ window.drawBody=async(el,{links=[],linkSide=null,inferior=false,layers=['esq'],i
    }else if(row.manual&&!row.opening)target.copy(nearest(obj,target))
    const mark=document.createElement('span')
    mark.className='boneTarget'
-   mark.title=row.name
+   if(el.id!=='studyBody')mark.title=row.name
    el.append(mark)
    pointer={pos:target,el:mark}
    const size=new T.Box3().setFromObject(obj,true).getSize(new T.Vector3())
@@ -491,6 +491,7 @@ window.drawBody=async(el,{links=[],linkSide=null,inferior=false,layers=['esq'],i
   }
   liveSignature=signature
   el.dataset.meshes=objects.length
+  if(el.id==="studyBody")el.studyIds=[...new Set(objects.map(o=>o.userData.c))]
   const visual=objects.find(o=>o.userData.c===extraIds.Sclera)
   if(surface&&visual){
    const skinBox=new T.Box3().setFromObject(surface)

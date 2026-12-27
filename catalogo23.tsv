@@ -1,0 +1,236 @@
+0	Miembro superior	196
+1	Hombro	31
+2	Brazo	22
+3	Antebrazo	51
+4	Mano	77
+5	Miembro inferior	202
+6	Muslo y cadera	63
+7	Pierna y rodilla	45
+8	Pie	78
+9	Médula · corte transversal	11
+10	Médula · segmentos C1–S4	29
+11	Plexo braquial · trayectos	24
+12	Plexo braquial · conexiones	24
+13	Encéfalo · superficie y profundidad	58
+14	Médula · los 31 segmentos	31
+15	Músculos del rostro	28
+16	Cráneo y mandíbula	14
+17	Cuello	29
+18	Cavidad oral y paladar	17
+19	Órbita y músculos extraoculares	12
+20	Retina · células	5
+21	Sistema reproductor masculino	10
+22	Sistema reproductor femenino	26
+23	Ojo izquierdo	32
+24	Corazón	51
+25	Riñón izquierdo	15
+26	Páncreas	9
+27	Hígado	39
+28	Vesícula y vías biliares	11
+29	Intestino delgado	9
+30	Bazo	7
+31	Vejiga	6
+32	Timo	2
+33	Rodilla izquierda	26
+34	Pulmones y vía aérea	65
+35	Pelvis femenina	42
+36	Intestino grueso	44
+37	Ganglio linfático	7
+38	Pelvis ósea	14
+39	Vasos renales	4
+40	Vasos orbitarios	12
+41	Cabeza y cuello	27
+42	Hombro, brazo y mano	25
+43	Tórax y abdomen	13
+44	Pelvis, muslo y pie	39
+45	Cabeza y cuello	9
+46	Axila y tórax	10
+47	Abdomen, pelvis y pierna	11
+48	Plexo braquial	18
+49	Antebrazo y mano	14
+50	Plexo lumbosacro y pie	24
+51	Cabeza y sistema autónomo	7
+52	Colon y mesenterios	12
+53	Boca, faringe y conductos	14
+54	Vía aérea superior	5
+55	Glándulas	9
+56	Vías seminales	10
+57	Regiones cutáneas	60
+58	Colon por segmentos	6
+59	Laringe y cartílagos	9
+60	Faringe	6
+61	Arcos de la mano	19
+62	Arcos del pie	15
+63	Arterias encefálicas	29
+64	Red dorsal y palmar	8
+65	Circulación visceral	8
+66	Venas de la cara	4
+67	Ramos digitales de la mano	6
+68	Ramos de la pierna y del pie	6
+69	Árbol bronquial	27
+70	Reparos óseos	7
+71	Globo ocular	8
+72	Aparato lagrimal	4
+73	Oído medio	5
+74	Oído interno	2
+75	Órbita y cara profunda	12
+76	Senos de la duramadre	12
+77	Ramas corticales y profundas	10
+78	Pared torácica y cintura escapular	13
+79	Red del codo	6
+80	Rodilla y drenaje distal	15
+81	Circulación coronaria	5
+82	Vasos pulmonares segmentarios	37
+83	Retorno de cara y cuello	9
+84	Conexiones venosas del miembro superior	6
+85	Pared posterior y drenaje lumbar	10
+86	Abdomen y retorno portal	12
+87	Vasos de pelvis y muslo	17
+88	Circulación pulmonar central	6
+89	Tórax	11
+90	Miembro inferior: pie	21
+91	Miembro superior: mano	13
+92	Miembro superior: antebrazo	24
+93	Miembro superior: hombro	8
+94	Miembro inferior: muslo	15
+95	Miembro superior: brazo	8
+96	Cuello	20
+97	Cabeza: músculos de la expresión facial	22
+98	Dorso: músculos superficiales	9
+99	Miembro inferior: pierna	16
+100	Dorso: músculos profundos	26
+101	Pelvis: suelo pélvico	6
+102	Cabeza: músculos de la masticación	6
+103	Abdomen	8
+104	Miembro inferior: cadera y región glútea	13
+105	Dorso: músculos suboccipitales	4
+106	Miología · Tórax, abdomen y pelvis	24
+107	Miología · Miembro inferior	53
+108	Miología · Fascias, bolsas y vainas	104
+109	Miología · Miembro superior	51
+110	Miología · Cuello	34
+111	Miología · Dorso	33
+112	Miología · Cabeza	39
+113	Oído derecho · medio e interno	11
+114	Pabellón auricular derecho	9
+115	Oído izquierdo · medio e interno	11
+116	Pabellón auricular izquierdo	9
+117	Inervación del oído	4
+118	Paladar duro y blando	4
+119	Cavidad oral y glándulas salivales	10
+120	Órbita derecha · músculos y nervio óptico	12
+121	Órbita izquierda · músculos y nervio óptico	12
+122	Mama y plano pectoral	12
+123	Pelvis femenina · vejiga, uretra y vagina	19
+124	Ángulo venoso y retorno del brazo · lado derecho	6
+125	Arterias del cuello y del brazo · lado derecho	8
+126	Plexo braquial y ramos terminales · lado derecho	16
+127	Aorta y arterias del miembro inferior · lado derecho	8
+128	Trayecto ciático y nervios de la pierna · lado derecho	7
+129	Ángulo venoso y retorno del brazo · lado izquierdo	6
+130	Arterias del cuello y del brazo · lado izquierdo	7
+131	Plexo braquial y ramos terminales · lado izquierdo	16
+132	Aorta y arterias del miembro inferior · lado izquierdo	8
+133	Trayecto ciático y nervios de la pierna · lado izquierdo	7
+134	Drenaje axilar · lado derecho	6
+135	Drenaje inguinal · lado derecho	4
+136	Drenaje axilar · lado izquierdo	6
+137	Drenaje inguinal · lado izquierdo	4
+138	Temporomandibular · articulaciones · derecha	5
+139	Temporomandibular · articulaciones · izquierda	5
+140	Cintura escapular · articulaciones · derecha	10
+141	Cintura escapular · articulaciones · izquierda	10
+142	Hombro · articulaciones · derecha	9
+143	Hombro · articulaciones · izquierda	9
+144	Codo · articulaciones · derecha	7
+145	Codo · articulaciones · izquierda	7
+146	Muñeca · articulaciones · derecha	9
+147	Muñeca · articulaciones · izquierda	9
+148	Mano · articulaciones · derecha	5
+149	Mano · articulaciones · izquierda	5
+150	Cadera · articulaciones · derecha	9
+151	Cadera · articulaciones · izquierda	9
+152	Rodilla · articulaciones · derecha	26
+153	Rodilla · articulaciones · izquierda	26
+154	Tobillo · articulaciones · derecha	13
+155	Tobillo · articulaciones · izquierda	13
+156	Ramos mandibulares	4
+157	Ramos del brazo y antebrazo	12
+158	Ramos de pelvis y miembro inferior	8
+159	Drenaje de la pared torácica	2
+160	Ramas cervicales y torácicas	6
+161	Ramas profundas de la cara	5
+162	Ramas de pelvis y miembro inferior	4
+163	Retorno torácico interno · lado derecho	5
+164	Irrigación torácica interna · lado derecho	4
+165	Territorios sensitivos del muslo · lado derecho	7
+166	Retorno torácico interno · lado izquierdo	5
+167	Irrigación torácica interna · lado izquierdo	4
+168	Territorios sensitivos del muslo · lado izquierdo	7
+169	Tiroides, paratiroides y laringe	8
+170	Unión anorrectal y esfínteres	4
+171	Útero y unión cervicovaginal	12
+172	Tubas uterinas y ovarios	7
+173	Vulva y periné · esquema	11
+174	Paladar y orofaringe	7
+175	Trapecio por porciones	3
+176	Occipitofrontal y aponeurosis epicraneal	3
+177	Médula espinal · sustancias blanca y gris	2
+178	Cráneo y mandíbula	14
+179	Unión craneocervical y hioides	4
+180	Cráneo · base y cavidad nasal	12
+181	Atlas y axis	2
+182	Cintura escapular	3
+183	Codo y antebrazo	3
+184	Pelvis ósea y fémur	3
+185	Pierna y tobillo	5
+186	Tórax · sexta costilla y esternón	3
+187	Lóbulo inferior del pulmón izquierdo	6
+188	Lóbulo inferior del pulmón derecho	10
+189	Lóbulo medio del pulmón derecho	5
+190	Lóbulo superior del pulmón izquierdo	6
+191	Lóbulo superior del pulmón derecho	10
+192	Glándula suprarrenal	6
+193	Atlas (C1)	14
+194	Axis (C2)	14
+195	Cuerpo del esternón	2
+196	Calcáneo	10
+197	Clavícula	10
+198	Cuboides	2
+199	Vértebra T8	4
+200	Hueso etmoides	2
+201	Fémur	27
+202	Peroné (fíbula)	18
+203	Vértebra C4	6
+204	Hueso frontal	26
+205	Vesícula biliar	4
+206	Hueso coxal	49
+207	Húmero	28
+208	Hueso hioides	3
+209	Riñón	8
+210	Hígado	35
+211	Mandíbula	19
+212	Manubrio del esternón	1
+213	Maxilar	7
+214	Hueso nasal	1
+215	Hueso occipital	28
+216	Hueso palatino	2
+217	Páncreas	13
+218	Hueso parietal	20
+219	Radio	19
+220	Sacro	16
+221	Escápula (omóplato)	24
+222	Sexta costilla	10
+223	Hueso esfenoides	43
+224	Estómago	10
+225	Astrágalo (talus)	18
+226	Hueso temporal	15
+227	Testículo	6
+228	Vértebra L3	17
+229	Tercer metacarpiano	4
+230	Tercer metatarsiano	3
+231	Tibia	29
+232	Cúbito (ulna)	16
+233	Vejiga urinaria	3
+234	Vómer	2
+235	Hueso cigomático	1

@@ -130,6 +130,9 @@ function zoneAllows(p){
  return !side||!p.sd||side===p.sd
 }
 function mask(ids){
+ const revealCord=ids.length===1&&ids[0]===557&&!hiddenStructures.includes(557)&&visibleIds().includes(gray23)
+ const isolatedCord=revealCord&&alone===557
+ if(revealCord)hiddenStructures=hiddenStructures.filter(i=>i!==gray23)
  const set=new Set(hiddenStructures),restore=ids.every(i=>set.has(i))
  ids.forEach(i=>restore?set.delete(i):set.add(i))
  if(visibleIds().every(i=>set.has(i)||(skinAppendages.includes(i)&&set.has(u.female?614:455))))return toast('Mantén al menos una pieza visible.')
@@ -137,7 +140,11 @@ function mask(ids){
  hiddenMeshes=hiddenMeshes.filter(id=>!parts.some(p=>p.id===id&&ids.includes(p.c)))
  hiddenStructures=[...set];alone=null;sidePart=null
  if(hiddenStructures.includes(piece)||(skinAppendages.includes(piece)&&set.has(u.female?614:455)))piece=selectedMesh=null
- return drawAtlas(keep)
+ if(isolatedCord){
+  piece=alone=gray23
+  selectedMesh=sidePart='CordGray23'
+ }
+ return drawAtlas(keep||isolatedCord)
 }
 function filterVessels(venous){
  const keep=new Set(parts.filter(p=>concepts[p.c].s==='car'&&(venous?/vein|vena|sinus|venous/i:/arter|aort|arterial|trunk|arteriole/i).test(p.en+' '+nameOf(p.c))).map(p=>p.c))
@@ -184,6 +191,7 @@ function drawAtlas(preserve=false){
  const toggle=(list,title)=>btn((list.every(i=>hiddenStructures.includes(i))?'Mostrar ':'Ocultar ')+title,'mask(['+list+'])','soft')
  $('#cuts').innerHTML='<div class="frag">'+(visible.length>1?btn(splitView?'Reunir':'Separar','alone=null;sidePart=null;splitView=!splitView;drawAtlas()'):'')+(organ===0?toggle(pool.slice(23,30),'músculos')+toggle(pool.slice(0,3),'conjuntiva'):'')+'</div><small>'+ (alone==null?visible.length:1)+' de '+pool.length+' estructuras visibles'+(splitView?' · Tamaños normalizados, sin escala':'')+'</small>'
  const shortcuts=[]
+ if(organ===16||pool.includes(557)&&layers.length===1)$("#cuts").insertAdjacentHTML("beforeend",btn("Estudiar la médula","studyHome(1)","soft"))
  const links=alone==null&&!splitView?routeLinks(zone,visible):[]
  if(links.length){
   const notes=links.map(([a,b])=>esc(nameOf(a))+' → '+esc(nameOf(b))).join(' · ')
@@ -359,6 +367,7 @@ function describe(i,side,mesh){
  $('#note').innerHTML=`<div class="overline">${esc(c.g)} ${side==='I'?'· Izquierda':side==='D'?'· Derecha':''}</div><h2>${esc(c.n)}</h2><p>${esc(c.d)}</p>${c.f.map(([a,b])=>'<p><b>'+esc(a)+'</b> · '+esc(b)+'</p>').join('')}
  ${c.s==='lin'?zoneSets.map((z,j)=>z.s==='lin'&&z.paths&&z.ids.includes(i)&&(!side||z.side===side)?btn(esc(z.name),'openZone('+j+')','soft wide'):'').join(''):''}
  ${i===104||auditoryChain.includes(i)||auricularRelief.includes(i)?'<div class="frag">'+zoneSets.map((z,j)=>z.side&&z.s==='hearing'?btn(z.name,'openZone('+j+')','soft'):'').join('')+'</div>':''}
+ ${[557,gray23].includes(i)?btn("Segmentos y corte transversal","studyHome(1)","soft wide"):""}
  ${target?btn(target[1],'openZone('+territoryIndex(target[1])+')','soft wide'):''}
  ${reference>=0&&organ==null?btn('Disección · '+organGroups[reference].title,'openOrgan('+reference+')','primary wide'):''}
  <div class="frag">${btn('Enfocar','cameraAction(()=>centerPiece('+i+'))')+btn('Aislar','isolate('+i+')','soft')+microButton(i)+btn('Ocultar','askHide('+i+')')+(mesh&&side?btn('Solo este lado','sidePart='+JSON.stringify(mesh)+';alone='+i+';drawAtlas()'):'')+btn(icon('volume-2')+' ES','speak('+i+')')+(latin[i]?btn('Latín','speak('+i+',true)'):'')}</div>`
