@@ -18,3 +18,8 @@
 #studyOptions{gap:6px}
 #studyPane #studyTools{gap:5px}
 @media(max-width:760px){#studyPane #studyTools button{padding:8px;font-size:.85rem}#studyPane .spread strong{font-size:.89rem}#studyTools{justify-content:center}#studyPane #studyInfo select{width:100%}}
+.opacity24{display:flex;align-items:center;gap:8px;font-size:.85rem;flex-wrap:wrap}
+.opacity24 select{width:auto;max-width:100%;padding:8px}
+#studyBody .boneTarget,#body3 .boneTarget{display:grid;place-items:center;border:2px solid #a4122c;width:29px;height:29px;box-shadow:0 0 0 2px white,0 1px 8px #18181b66;background:transparent;z-index:3}
+#studyBody .boneTarget:after,#body3 .boneTarget:after{content:"";border-radius:50%;background:#a4122c;width:5px;height:5px;box-shadow:0 0 0 1px white}
+#studyBody .boneTarget[hidden],#body3 .boneTarget[hidden]{display:none}

@@ -32,8 +32,8 @@ function lesson(m,k){
   const cycle=order[unit]??=shuffle(ids)
   const targets=cycle.filter((_,i)=>i%2===l)
   deck.push(...shuffle(targets).map(id=>model(l?'name':'touch',id)))
-  const other=cycle.filter(id=>!targets.includes(id)).at(-1)
-  if(deck.length<2)deck.push(model('flash',other))
+  // Alternate recognition and recall across the same unit without repeating targets.
+  for(const id of cycle.filter(i=>!targets.includes(i)))deck.push(model(l?'touch':'name',id))
  }
  if(l===2){
   const pairIds=shuffle(ids.filter(i=>i!==bank[quiz[0]].target))
@@ -59,7 +59,7 @@ function labStart(i){
  start(title,shuffle(moduleBank[m].filter(q=>q.context===ids)).map(q=>qTask(q)))
 }
 function practice(i){
- if(i===7)return social()
+ if(i===7||i===0)return modelPractice(i?'name':'touch')
  if(!access())return
  if(i===6)return sprint()
  if(i===1)return start('Etiqueta',pick(bank.filter(q=>q[5]?.lab),5).map(q=>({type:'drag',i:bank.indexOf(q)})))
@@ -70,14 +70,7 @@ function practice(i){
   const ids=shuffle(modules[Math.floor(unit/5)][4][unit%5])
   return {type:'pairs',ids,id:ids[0],unit}
  }))
- const groups=systems.map(s=>concepts.flatMap((c,j)=>c.s===s.k&&!['teg','rep'].includes(c.s)?[j]:[])).filter(a=>a.length>=4)
- const tasks=freshGroup('touch',groups.flat(),6).map(id=>{
-  const group=groups.find(a=>a.includes(id))
-  const near=group.filter(i=>i!==id&&concepts[i].g===concepts[id].g)
-  const ids=[id,...shuffle(near.length>=3?near:group.filter(i=>i!==id)).slice(0,8)]
-  return {type:'touch',id,ids}
- })
- start('Toca la estructura',tasks)
+
 }
 function sprint(){start('Contrarreloj',pick(bank,10).map(q=>qTask(q)),{seconds:60})}
 function exam(){if(!premium())return plans();start('Simulacro de anatomía',pick(bank.filter(q=>q[0]==='Anatomía patológica'||q[0]==='Profundización'),65).map(q=>qTask(q)),{exam:true,seconds:3900})}
@@ -96,6 +89,7 @@ async function start(title,tasks,opts={}){
  }
  if(ticket!==screen)return
  const d=today();d.count++;u.days[day()]=d;save()
+ if(opts.lessonId&&reviewRoute())opts={...opts,reviewing:true,seconds:0}
  game={title,tasks,at:0,lives:3,xp:0,hits:0,wrong:[],combo:0,started:Date.now(),...opts}
  taskView()
 }
@@ -103,7 +97,7 @@ function taskView(){
  const g=game,t=g.tasks[g.at];g.ref='';g.options=[]
  g.choice=null;g.done=false;g.task=t;g.mark=null;g.view=null
  if(!t)return finish()
- show(`<div class="narrow"><div class="spread">${btn(icon('x')+' Salir','quit()','quiet')}<b id="clock"></b><span class="hearts">${g.exam?'Examen':'♥'.repeat(g.lives)}</span></div>
+ show(`<div class="narrow"><div class="spread">${btn(icon('x')+' Salir','quit()','quiet')}<b id="clock"></b><span class="hearts">${g.reviewing?'Revisión':g.exam?'Examen':'♥'.repeat(g.lives)}</span></div>
  <progress max="${g.tasks.length}" value="${g.at+1}"></progress>
  <section class="panel"><div class="spread"><small>${esc(g.title)} · ${g.at+1}/${g.tasks.length}</small><span class="tag">${g.xp} XP</span></div>
  <div id="exercise" style="margin-top:14px"></div><div aria-live="polite" id="feedback"></div></section></div>`,-1)
@@ -134,13 +128,15 @@ function taskView(){
  else if(t.type==='pairs')pairTask(e,t)
  else{
   const clinical=t.type==='case',c=clinical?cases[t.m]:null,id=clinical?c[0]:t.id
-  const item=concepts[id],ids=clinical?[id]:t.ids
+  const preset=t.modelIndex==null?null:(studyModels??=studyCatalog())[t.modelIndex]
+  const item=atlasCard(id),ids=clinical?[id]:t.ids
+  const regional=preset?.ids||(['touch','name'].includes(t.type)?regionalPractice(id,studyScene(id,ids,t.unit)):ids)
   g.key=clinical?c[2]:item.n
-  g.why=clinical?c[5]:item.d
-  g.ref=clinical?'Caso didáctico · imagen anatómica de referencia':'BodyParts3D · '+item.g
+  g.why=clinical?c[5]:[item.d,...item.f.filter(([k])=>['Acción','Inervación','Función','Articula con'].includes(k)).slice(0,2).map(([k,v])=>k+' · '+v)].filter(Boolean).join(' ')
+  g.ref=clinical?'Caso didáctico · imagen anatómica de referencia':preset?.title||item.g
   const cue=t.unit!=null?modules[t.m][3].split('|')[t.unit%5]:''
   const prompt=clinical?c[1]:t.type==='touch'?'Localiza en el modelo · '+item.n:t.type==='flash'?'Recuerda su función y sus relaciones':'¿Qué estructura está resaltada?'+(cue?' · '+modules[t.m][3].split('|')[t.unit%5]:'')
-  const opts=clinical?c.slice(2,5):[id,...shuffle(studyPeers(id,ids,t.unit)).slice(0,3)].map(nameOf)
+  const opts=clinical?c.slice(2,5):t.type==='name'?studyOptions({id,name:item.n},regional.map(i=>({id:i,name:nameOf(i)}))):[item.n]
   g.options=shuffle(opts)
   e.innerHTML='<h2>'+esc(prompt)+'</h2><div class="model stage" id="stage"></div>'+modelTools()+'<div id="below"></div>'
   const below=$('#below')
@@ -149,8 +145,9 @@ function taskView(){
    window.flip=()=>{below.innerHTML='<p>'+esc(item.d)+'</p>'+item.f.map(([a,b])=>'<p><b>'+esc(a)+'</b> · '+esc(b)+'</p>').join('')+'<div class="actions">'+btn('Repasar','grade(false)')+btn('Lo sabía','grade(true)','primary')+'</div>'}
   }else if(t.type!=='touch')below.innerHTML=buttons(g.options)
   else below.innerHTML='<p>Gira el modelo y amplía la región antes de seleccionar. En estructuras pares puedes tocar cualquiera de los dos lados.</p>'+(item.s==='esq'?'':btn('Separar piezas','separate(this)','soft wide'))
-  const context=clinical?studyScene(id,modules[t.m][4][0]):t.type==='flash'?ids:studyScene(id,ids,t.unit)
-  g.view={layers:unique(context.map(i=>concepts[i].s)),ids:context,angle:g.master?1.2+Math.random()*4:.12,highlight:t.type==='touch'?null:id,hit:p=>{if(t.type==='touch')grade(p.c===id)}}
+  const context=clinical?studyScene(id,modules[t.m][4][0]):t.type==='flash'?ids:!preset&&item.s==='esq'?skeletonIds:regional
+  if(t.type==='name')below.insertAdjacentHTML('beforeend',opacityControl())
+  g.view={layers:preset?.layers||unique(context.map(i=>concepts[i].s)),female:!!preset?.female,excluded:preset?.side?parts.filter(p=>p.sd&&p.sd!==preset.side).map(p=>p.id):[],focus:t.type==='name'&&!preset?.guide?id:null,ids:context,angle:g.master?1.2+Math.random()*4:.12,highlight:t.type==='touch'?null:id,hit:p=>{if(t.type==='touch'&&game===g&&g.task===t&&!g.done){if(p.c!==id)g.why='Seleccionaste '+nameOf(p.c)+'. '+g.why;grade(p.c===id)}}}
   g.mark=id
   drawBody($('#stage'),g.view)
  }
@@ -235,7 +232,7 @@ function grade(ok){
    else review.at=afterDays([1,3,7][review.step])
   }
  }else{
-  if(!g.exam)g.lives--
+  if(!g.exam&&!g.reviewing)g.lives--
   g.combo=0;g.wrong.push(g.key)
   u.reviews[key]={step:0,task:t,at:afterDays(1)}
  }
@@ -243,13 +240,14 @@ function grade(ok){
  save()
  if(t.type==='drag'||t.loc)$('.labFrame').outerHTML=labFigure(bank[t.i])
  if(g.view){
+  const layerControl=$('#exercise .opacity24 select');if(layerControl)layerControl.value='auto'
   if($('#stage')?.dataset.meshes)window.tint?.(g.mark)
   drawBody($('#stage'),{...g.view,solved:true,split:false,highlight:g.mark,focus:g.mark,hit:null})
  }
  document.querySelectorAll('#exercise .ans').forEach((b,i)=>{b.disabled=true;if(g.options[i]===g.key)b.classList.add('good');else if(i===g.choice)b.classList.add('bad')})
  const last=g.at+1===g.tasks.length||!g.lives
  $('#feedback').innerHTML=`<section class="feedback ${ok?"success":"retry"}"><h3>${ok?'✓ Correcto · Racha '+g.combo:'✕ Para repasar mañana'}</h3><b>${esc(g.key)}</b><p>${esc(g.why)}</p><small>${esc(g.ref)}</small>${btn(last?'Ver resumen':'Continuar','next()','primary wide')}${btn('Reportar pregunta','report()','quiet')}</section>`
- $('.hearts').textContent=g.exam?'Examen':'♥'.repeat(g.lives)
+ $('.hearts').textContent=g.reviewing?'Revisión':g.exam?'Examen':'♥'.repeat(g.lives)
  $('#feedback').scrollIntoView({block:'nearest'})
  if(g.seconds&&!last&&g.seconds===60)setTimeout(()=>{if(game===g&&g.task===t&&g.done)next()},650)
 }
@@ -270,14 +268,36 @@ function finish(timeout=false,exit=false){
  }
  u.history.unshift({title:g.title,hits:g.hits,total:g.tasks.length,date:day(),xp:g.xp,passed})
  u.history=u.history.slice(0,150);save()
- if(g.duel)recordDuel(g)
- if(g.assignment&&passed)submitTask(g)
+
  game=null
  page(timeout?'Tiempo agotado':exit?'Sesión guardada':passed?'¡Sesión completada!':g.lives?'Repite la unidad · Meta 60 %':'Sin corazones',`
  <p>${esc(g.title)}</p><div class="stats">${stat(g.hits+'/'+g.tasks.length,'Aciertos')+stat('+'+g.xp,'XP')+stat(seconds+' s','Tiempo')}</div><br>
  ${passed&&g.lessonId?'<p>✓ Etapa superada · '+completed(g.m)+' / '+routeKeys(g.m).length+'</p>':''}
  ${g.wrong.length?'<h3>Vuelven mañana</h3><ul>'+g.wrong.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}
  ${g.lessonId?btn(passed?'Seguir el recorrido':'Volver a la unidad','moduleView('+(passed?nextModule():g.m)+')','soft wide'):''}
- ${btn('Ir al inicio','home()','primary wide')}${g.duel?btn('Ver duelo','social()','wide'):''}`,'home()',0)
+ ${btn('Ir al inicio','home()','primary wide')}`,'home()',0)
  syncProgress()
+}
+
+// Prefer small regional assemblies. Keep each lesson's target and learning objective.
+function regionalPractice(id,base){
+ const system=concepts[id].s
+ studyModels??=studyCatalog()
+ const choices=studyModels.filter(m=>!m.marks&&!m.female&&!m.side?.includes('I')&&
+  m.ids.includes(id)&&m.ids.length>=4&&m.ids.length<=85&&
+  m.layers.every(k=>systems.some(s=>s.k===k)))
+ const regional=choices.map(m=>m.ids.filter(i=>concepts[i].s===system))
+  .filter(a=>a.length>=4).sort((a,b)=>b.filter(i=>base.includes(i)).length-a.filter(i=>base.includes(i)).length||a.length-b.length)[0]
+ return regional||base
+}
+function modelPractice(type){
+ studyModels??=studyCatalog()
+ const available=studyModels.slice(0,41).filter(m=>m.ids.length>=5&&!m.marks)
+ page(type==='touch'?'Toca la estructura':'Reconoce la estructura','<p>Elige una región. Cada intento propone hasta diez objetivos distintos.</p><div class="list">'+available.map(m=>row(m.title,'practiceModel('+studyModels.indexOf(m)+',"'+type+'")','box')).join('')+'</div>','gamesMenu()')
+}
+function practiceModel(k,type){
+ const m=studyModels[k]
+ if(!m||!['touch','name'].includes(type))return
+ const deck=freshGroup('model'+k,m.ids,10).map(id=>({id,type,ids:m.ids,modelIndex:k}))
+ start(m.title,deck)
 }

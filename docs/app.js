@@ -13,14 +13,14 @@ const write=(k,v)=>localStorage.setItem('fra:'+k,JSON.stringify(v))
 const remembered=read('rememberSession',null)
 if(!sessionStorage.frAlias&&remembered){sessionStorage.frAlias=remembered.n;sessionStorage.frPro=remembered.pro||''}
 let alias=sessionStorage.frAlias||'visitante',tab=0,timer,toastTimer,screen=0,game,plan={}
-function empty(){return {days:{},reviews:{},done:[],master:{},xp:0,correct:0,total:0,minutes:10,seconds:0,roles:{},seen:[],layers:['esq'],pinned:[],club:'',history:[]}}
+function empty(){return {days:{},reviews:{},done:[],master:{},xp:0,correct:0,total:0,minutes:10,seconds:0,roles:{},seen:[],layers:['esq'],pinned:[],history:[]}}
 let u=read('p:'+alias,empty())
 const save=()=>write('p:'+alias,u)
 const premium=()=>(alias==='fr.castro'&&sessionStorage.frPro==='yes'||sessionStorage.frPro==='lifetime'&&alias!=='fr.castro')
 const today=()=>u.days[day()]||{xp:0,time:0,count:0}
 function streak(){let i=u.days[day()]?0:1,n=0;while(u.days[day(-i++)])n++;return n}
 function week(p=u){let x=0;for(let i=0;i<=(new Date().getDay()+6)%7;i++)x+=p.days[day(-i)]?.xp||0;return x}
-const league=()=>week()>=500?'Diamante':week()>=250?'Oro':week()>=100?'Plata':'Bronce'
+
 const rank=()=>u.xp>=3000?'Cirujano':u.xp>=1000?'Residente':u.xp>=250?'Interno':'Estudiante'
 const due=()=>Object.values(u.reviews).filter(r=>r.at<=Date.now())
 const nameOf=i=>concepts[i].n
@@ -29,7 +29,7 @@ function popup(title,content){modal.innerHTML='<div class="spread"><h2>'+esc(tit
 function chrome(){
  document.body.className=['night','big','contrast'].filter(k=>u[k]).join(' ')
  $('header').innerHTML='<div class="top">'+btn('<img src="logo.svg" alt=""><span>FR-<b>HumanBody3D</b></span>','home()','brand')+'<div class="line"><span class="pill">'+icon('flame')+streak()+'</span><span class="pill">'+icon('zap')+today().xp+' XP</span>'+btn(icon(premium()?'crown':'user'),'login()','quiet')+'</div></div>'
- $('nav').innerHTML=tab<0?'':[['house','Inicio','home()'],['rotate-3d','3D','enterAtlas()'],['book-open','Test','library()'],['users','Social','social()'],['user','Perfil','profile()'],['layers','TC','sections()']].map(([i,t,f],n)=>btn(icon(i)+t,f,n===tab?'active':'')).join('')
+ $('nav').innerHTML=tab<0?'':[['house','Inicio','home()'],['rotate-3d','3D','enterAtlas()'],['book-open','Test','library()'],['box','Estudiar','studyHome()'],['user','Perfil','profile()'],['layers','TC','sections()']].map(([i,t,f],n)=>btn(icon(i)+t,f,n===tab?'active':'')).join('')
  document.querySelectorAll('header button').forEach((b,i)=>b.setAttribute('aria-label',i?'Acceder a mi cuenta':'Inicio'))
  if(game)document.querySelectorAll('header button').forEach(b=>b.onclick=quit)
 }
@@ -55,7 +55,7 @@ function home(){
  if(!u.kind)return onboarding()
  const recommended=nextModule(),id=pendingId(recommended)
  const count=due().length
- show(`<div class="spread"><div><div class="overline">Plan de ${u.minutes} min · ${esc(u.kind)}</div><h1>Tu sesión de hoy</h1></div><span class="tag">${icon('trophy')}${league()}</span></div>
+ show(`<div class="spread"><div><div class="overline">Plan de ${u.minutes} min · ${esc(u.kind)}</div><h1>Tu sesión de hoy</h1></div><span class="tag">${week()} XP esta semana</span></div>
  <div class="duo"><div class="flow">
  ${tile('refresh-cw','Repaso inteligente',count?count+' objetivos pendientes':'Sin pendientes · Ver calendario','review()')}
  <section class="hero"><div><div class="overline">Etapa ${route.indexOf(recommended)+1} · ${completed(recommended)}/${routeKeys(recommended).length}</div><h1>${modules[recommended][0]}</h1><p>${id?titleOf(id):'Recorrido completado'}</p>${id?pathButton(recommended,id,'Comenzar '+icon('arrow-right'),'primary'):btn('Repasar','review()','primary')}</div><div class="model" id="hero"></div></section>
@@ -73,7 +73,7 @@ function home(){
  drawBody($('#hero'),{layers:[modules[recommended][2]],close:true,angle:-.35,hero:true})
 }
 function gamesMenu(){
- page('Práctica interactiva','<div class="list">'+labs.map(([,title],i)=>row('Taller 3D · '+title,'labStart('+i+')','box')).join('')+['Toca la estructura','Etiqueta','Flashcards 3D','Memoria y función','Casos clínicos','Ordena el trayecto','Contrarreloj','Duelo local'].map((s,i)=>row(s,'practice('+i+')',['hand','target','rotate-3d','puzzle','stethoscope','route','timer','swords'][i])).join('')+'</div>')
+ page('Práctica interactiva','<div class="list">'+labs.map(([,title],i)=>row('Taller 3D · '+title,'labStart('+i+')','box')).join('')+['Toca la estructura','Etiqueta','Flashcards 3D','Memoria y función','Casos clínicos','Ordena el trayecto','Contrarreloj','Reconoce la estructura'].map((s,i)=>row(s,'practice('+i+')',['hand','target','rotate-3d','puzzle','stethoscope','route','timer','box'][i])).join('')+'</div>')
 }
 const assetPromises={}
 async function assets(...files){

@@ -287,7 +287,7 @@ window.drawBody=async(el,{links=[],linkSide=null,inferior=false,layers=['esq'],i
     const v=pointer.pos.clone().project(cam)
     pointer.el.style.left=(v.x+1)*50+'%'
     pointer.el.style.top=(1-v.y)*50+'%'
-    pointer.el.hidden=v.z>1||v.z< -1
+    pointer.el.hidden=v.z>1||v.z< -1||cam.position.clone().sub(pointer.pos).dot(pointer.dir)<=0
    }
    if(pins){
     pins.hidden=!controlsEnabled
@@ -385,6 +385,46 @@ window.drawBody=async(el,{links=[],linkSide=null,inferior=false,layers=['esq'],i
    controls.addEventListener("end",()=>{window.recordAtlasPose?.(initialPose,wheel);wheel=false})
   }
   paint(highlight)
+  // Sample rays toward actual target vertices. Only intervening surfaces fade.
+  let opacityMode='auto',depthTimer
+  function reveal(){
+   if(token!==run||focus==null||split||el.id==='body3')return
+   root.updateMatrixWorld(true)
+   const targets=objects.filter(o=>o.userData.c===focus)
+   const others=objects.filter(o=>o.userData.c!==focus&&o.visible)
+   const blockers=new Map()
+   if(opacityMode==='auto'&&targets.length&&others.length){
+    const ray=new T.Raycaster(),point=new T.Vector3()
+    for(const target of targets.slice(0,4)){
+     const attr=target.geometry.attributes.position
+     for(let k=0;k<7;k++){
+      point.fromBufferAttribute(attr,Math.floor(attr.count*(k+.5)/7)).applyMatrix4(target.matrixWorld)
+      ray.set(cam.position,point.sub(cam.position).normalize())
+      ray.far=Infinity
+      const front=ray.intersectObject(target,false)[0]
+      if(!front)continue
+      ray.far=front.distance-.00005
+      const hits=new Set(ray.intersectObjects(others,false).map(h=>h.object))
+      for(const o of hits)blockers.set(o,Math.min(blockers.get(o)??1,hits.size>2?.075:.22))
+     }
+    }
+   }
+   for(const o of others){
+    const mat=o.material,alpha=opacityMode==='auto'?blockers.get(o)??1:Number(opacityMode)
+    const blend=alpha<1
+    if(mat.transparent!==blend)mat.needsUpdate=true
+    mat.transparent=blend;mat.opacity=alpha;mat.depthWrite=!blend
+   }
+   render()
+  }
+  window.layerOpacity=value=>{opacityMode=value;reveal()}
+  if(focus!=null&&el.id!=='body3'){
+   reveal()
+   controls.addEventListener('change',()=>{
+    clearTimeout(depthTimer)
+    if(opacityMode==='auto')depthTimer=setTimeout(reveal,160)
+   })
+  }
   observer=new ResizeObserver(()=>{
    const w=el.clientWidth,h=el.clientHeight
    if(!w||!h||renderer.getSize(new T.Vector2()).equals(new T.Vector2(w,h)))return
@@ -440,12 +480,16 @@ window.drawBody=async(el,{links=[],linkSide=null,inferior=false,layers=['esq'],i
    mark.className='boneTarget'
    if(el.id!=='studyBody')mark.title=row.name
    el.append(mark)
-   pointer={pos:target,el:mark}
+   pointer={pos:target,el:mark,dir}
    const size=new T.Box3().setFromObject(obj,true).getSize(new T.Vector3())
-   const d=T.MathUtils.clamp(size.length()*1.25,.15,.4)
-   controls.target.copy(target)
-   cam.position.copy(target).addScaledVector(dir,d)
-   controls.update();render()
+   const d=T.MathUtils.clamp(size.length()*.91,.045,.32)
+   const aim=()=>{
+    controls.target.copy(target)
+    cam.position.copy(target).addScaledVector(dir,d)
+    controls.update();render()
+   }
+   window.returnToLandmark=aim
+   aim()
   }
   let down
   canvas.onpointerdown=e=>down=e.isPrimary&&e.button===0?[e.clientX,e.clientY]:null
@@ -474,7 +518,7 @@ window.drawBody=async(el,{links=[],linkSide=null,inferior=false,layers=['esq'],i
    const sample=(x,y)=>{
     ray.setFromCamera({x:(e.clientX+x-r.left)*2/r.width-1,y:1-(e.clientY+y-r.top)*2/r.height},cam)
     for(const {object:o} of ray.intersectObjects(candidates,false)){
-     if(!o.visible)continue
+     if(!o.visible||o.material.opacity<.3&&el.id==='studyBody')continue
      if(!hits.has(o.userData.id))hits.set(o.userData.id,o.userData)
      if(!skinHit)break
     }

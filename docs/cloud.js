@@ -66,6 +66,6 @@ async function connectCloud(){
 }
 async function syncProgress(){
  if(!connection||connection.local!==alias)return
- try{await remote('/rest/v1/progress','POST',{id:connection.id,state:{...u,roles:undefined}},connection.token)}
+ try{await remote('/rest/v1/progress','POST',{id:connection.id,state:{...u,roles:undefined,club:undefined,friends:undefined}},connection.token)}
  catch{connection=null;toast('Progreso guardado solo en el dispositivo. Vuelve a vincular tu cuenta.')}
 }
