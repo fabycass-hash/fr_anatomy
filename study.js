@@ -36,7 +36,7 @@ function studyCatalog(){
   add(4,z.name,z.ids,{layers:z.files||[z.s],female:z.female,side:z.side,zone:j})
  for(const [key,rows] of Object.entries(boneRows)){
   const id=+key,marks=rows.filter(r=>Object.keys(r.points).length)
-  if(marks.length)add(5,nameOf(id),[id],{marks,guide:'El punto indica una referencia de superficie aproximada. Gira la pieza para examinar su posición.'})
+  if(marks.length)add(5,nameOf(id),[id],{marks,guide:'El centro del anillo indica el reparo aproximado. Si giras la pieza, usa Volver al reparo para recuperar la perspectiva inicial.'})
  }
  return result
 }
@@ -47,7 +47,7 @@ function studyHome(group=studyGroup){
  studyState=null
  studyGroup=group
  studyModels??=studyCatalog()
- page('Estudiar estructuras','<p>Explora una región o identifica cada estructura en una prueba sin tiempo.</p><input type="search" id="studySearch" aria-label="Buscar modelo" placeholder="Buscar un modelo o una estructura" oninput="studyList()"><div class="frag">'+studyGroups.map((n,j)=>btn(n,'studyHome('+j+')',j===group?'primary':'soft')).join('')+'</div><div id="studyList" class="list"></div>')
+ page('Estudiar estructuras','<p>Explora una región o identifica cada estructura en una prueba sin tiempo.</p><input type="search" id="studySearch" aria-label="Buscar modelo" placeholder="Buscar un modelo o una estructura" oninput="studyList()"><div class="frag">'+studyGroups.map((n,j)=>btn(n,'studyHome('+j+')',j===group?'primary':'soft')).join('')+'</div><div id="studyList" class="list"></div>','home()',3)
  studyList()
 }
 function studyList(){
@@ -77,6 +77,8 @@ function studyPanel(){
  $('#studyTools').innerHTML=btn('−','zoom3(1.3)')+btn('Centrar','reframe()')+btn('+','zoom3(.75)')+
  (q||m.marks?'':btn(s.only?'Ver conjunto':'Aislar','studyToggle("only")','soft')+btn('Ocultar','studyToggle("hide")','soft')+btn('Restaurar','studyToggle("reset")','soft'))+
  (m.group===0?btn(s.side==='D'?'Lado derecho':'Lado izquierdo','studyToggle("side")','soft'):'')
+ if(t?.mark)$('#studyTools').insertAdjacentHTML('beforeend',btn('Volver al reparo','window.returnToLandmark?.()','primary'))
+ else if(t&&!s.only&&!m.guide)$('#studyTools').insertAdjacentHTML('beforeend',opacityControl())
  const info=$('#studyInfo')
  if(q){
   info.innerHTML='<div class="overline">Identificación · '+(q.i+1)+' / '+q.deck.length+'</div><progress max="'+q.deck.length+'" value="'+q.i+'"></progress><h2>¿Qué '+(t.mark?'reparo señala el punto':'estructura está resaltada')+'?</h2><div id="studyOptions" class="list">'+q.options.map((n,i)=>btn(esc(n),'studyAnswer('+i+')','option')).join('')+'</div><div id="studyFeedback" aria-live="polite"></div>'
@@ -130,6 +132,7 @@ async function studyDraw(){
  const side=mark?sd:s.side
  const excluded=side?parts.filter(p=>p.sd&&p.sd!==side&&ids.includes(p.c)).map(p=>p.id):[]
  const layers=m.marks?[organrefs[m.ids[0]]?'OrganRefs':'Osteology']:m.layers
+ const mode=$("#studyTools .opacity24 select")?.value
  el.studyIds=[]
  for(const b of document.querySelectorAll('#studyOptions button'))b.disabled=true
  await drawBody(el,{layers,ids,excluded,female:!!m.female,focus:mark||m.guide?null:t?.id,highlight:mark?null:t?.id,hit:p=>{
@@ -140,6 +143,7 @@ async function studyDraw(){
   $('#studyInfo').innerHTML='<p>No se pudo cargar esta pieza. La pregunta no se puntuará.</p>'+btn('Volver al catálogo','studyHome()')
   return
  }
+ if(mode)window.layerOpacity(mode)
  if(mark)focusLandmark(t.id,sd,mark)
  if(s.quiz&&!s.quiz.locked&&s.quiz.options.length<2){
   $('#studyInfo').innerHTML='<p>No hay otras estructuras comparables. Elige una región más amplia.</p>'+btn('Volver','studyOpen('+s.k+')')
@@ -195,4 +199,8 @@ function studyNext(){
  $('#studyTools').replaceChildren()
  $('#studyInfo').innerHTML='<h2>'+ (q.deck.length-q.miss.length)+' / '+q.deck.length+' aciertos</h2>'+
  (q.miss.length?'<p>'+q.miss.map(t=>esc(t.name)).join(' · ')+'</p>'+btn('Repasar errores','studyStart(undefined,studyState.quiz.miss)','primary'):'<p>Identificaste todas las piezas de la prueba.</p>')+btn('Volver a estudiar','studyOpen('+s.k+')','soft')
+}
+
+function opacityControl(){
+ return '<label class="opacity24">Capas vecinas<select aria-label="Visibilidad de capas vecinas" onchange="window.layerOpacity?.(this.value)"><option value="auto">Automática</option><option value="1">Opacas</option><option value="0.5">Semitransparentes</option><option value="0.09">Muy tenues</option></select></label>'
 }
