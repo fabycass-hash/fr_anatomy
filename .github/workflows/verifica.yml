@@ -1,0 +1,35 @@
+name: Verificar accesos públicos
+on:
+  push:
+    branches: [descargas-v25]
+    paths: ['.github/workflows/verifica.yml']
+permissions: {}
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Abrir aplicación pública
+        run: |
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/edicion25.html' -o index.html
+          grep -q "v=25" index.html
+      - name: Descargar y verificar sin cuenta
+        run: |
+          for f in FR-Atlas-Test.apk FR-Atlas-Windows.zip verify.txt Auditoria-25.zip; do
+            curl --retry 2 -fsSLO "https://github.com/fabycass-hash/fr_anatomy/releases/download/v25.0-test/$f"
+          done
+          sha256sum -c verify.txt
+          unzip -tq Auditoria-25.zip
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/index.html?v=25' -o asset
+          echo '4e51f056a5e20180d4b6911f57d529e01253be30607a63cbf8c6bcec966ffcbb  asset' | sha256sum -c -
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/sw.js?v=25' -o asset
+          echo '0d05f75d20f1ab550770b36bc2b2305550e8d1fa89bf1cd018c4992a668f9d52  asset' | sha256sum -c -
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/app.js?v=25' -o asset
+          echo '34c703c118a95bd8f2740232425516663090c0bcbb9f0ad167507d92fe5796f7  asset' | sha256sum -c -
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/cases25.js?v=25' -o asset
+          echo 'e7882450ccf3b005438cf87fdd3068c10b52b1c16eac931ee96e24aedf349372  asset' | sha256sum -c -
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/program25.js?v=25' -o asset
+          echo 'efff4481c39765fd91c94cc15e165bc8b9f4856b34d5537097b097677ceb75d5  asset' | sha256sum -c -
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/lessons.js?v=25' -o asset
+          echo '887b864613af72fbef69e6f4da3f1aba293f18c0dfa32b01686a08ee063fc4ee  asset' | sha256sum -c -
+          curl --retry 2 -fsSL 'https://fabycass-hash.github.io/fr_anatomy/game.js?v=25' -o asset
+          echo 'c05485cf37f73f6160adf9da0dee595be98fd6aa6074db0b9300f187ac71cce6  asset' | sha256sum -c -
