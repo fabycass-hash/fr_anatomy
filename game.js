@@ -20,32 +20,23 @@ function selectLength(title,qs,loc=false){
  window.runSelection=x=>start(title,pick(qs,x).map(q=>qTask(q,loc)))
 }
 function lesson(m,k){
- if(!allowed(m,m+'-'+k))return toast('Completa la etapa anterior.')
- if(m===8)return pathLesson(m,m+'-'+k)
- const l=Math.floor(k/5),j=k%5,unit=m*5+j,mod=modules[m],ids=mod[4][j],title=mod[3].split('|')[j]
+ const lessonId=routeKeys(m).find(id=>id===(m===7?'7-c25-':m+'-')+k)
+ if(!lessonId||!allowed(m,lessonId))return toast('Completa la etapa anterior.')
+ if(m===8)return pathLesson(m,lessonId)
+ const level=Math.floor(k/5),j=k%5,unit=m*5+j,title=titleOf(lessonId)
+ const task=i=>qTask(bank[i])
+ if(m===7)return start(title,clinicalDecks25[k].map(task),{lessonId,m,clinicalSet:true})
  const {quiz,clinical,reason}=course[unit]
- const model=(type,id)=>({type,id,ids,m,unit})
- const deck=[]
- if(l<2){
-  // Complementary targets across adjacent visual levels, including shared bones.
-  const order=u.lessonOrders??={}
-  const cycle=order[unit]??=shuffle(ids)
-  const targets=cycle.filter((_,i)=>i%2===l)
-  deck.push(...shuffle(targets).map(id=>model(l?'name':'touch',id)))
-  // Alternate recognition and recall across the same unit without repeating targets.
-  for(const id of cycle.filter(i=>!targets.includes(i)))deck.push(model(l?'touch':'name',id))
- }
- if(l===2){
-  const pairIds=shuffle(ids.filter(i=>i!==bank[quiz[0]].target))
-  deck.push({...model('pairs',pairIds[0]),ids:pairIds},qTask(bank[quiz[0]]),model('name',pairIds.at(-1)))
- }
- if(l===3){
-  deck.push(qTask(bank[clinical]),qTask(bank[reason]))
-  const related=shuffle(ids.filter(i=>i!==bank[clinical].target))
-  deck.push(model('flash',related[0]),model('touch',related[1]))
- }
- if(l===4)deck.push(...shuffle(quiz.slice(1)).map(i=>qTask(bank[i])))
- start(title,deck,{lessonId:m+'-'+k,m,master:l===4,seconds:l===4?60:0})
+ const ids=jointFields25[unit]||modules[m][4][j]
+ const [relation,decision,transfer]=reasoning25[unit]
+ let deck
+ if(level<2){
+  const id=visual25[unit][level]
+  deck=[{type:level?'name':'touch',id,ids,m,unit},task(quiz[level])]
+ }else if(level===2)deck=[...quiz.slice(2),relation].map(task)
+ else if(level===3)deck=[clinical,reason].map(task)
+ else deck=[decision,transfer].map(task)
+ return start(title,deck,{lessonId,m,master:level===4})
 }
 function freshGroup(key,values,n){
  u.played??={}
@@ -63,7 +54,7 @@ function practice(i){
  if(!access())return
  if(i===6)return sprint()
  if(i===1)return start('Etiqueta',pick(bank.filter(q=>q[5]?.lab),5).map(q=>({type:'drag',i:bank.indexOf(q)})))
- if(i===4)return start('Casos clínicos',pick(course.map(c=>bank[c.clinical]),6).map(q=>qTask(q)))
+ if(i===4)return start('Casos clínicos',pick(clinicalDecks25.flat().map(i=>bank[i]),10).map(q=>qTask(q)),{clinicalSet:true})
  if(i===5)return start('Ordena el trayecto',freshGroup('order',orders.map((_,m)=>m),4).map(m=>({type:'order',m})))
  if(i===2)return start('Flashcards musculares',freshGroup('flash',concepts.flatMap((c,id)=>c.s==='mus'&&c.f.length?[id]:[]),6).map(id=>({type:'flash',id,ids:[id]})))
  if(i===3)return start('Memoria',freshGroup('pairs',course.map((_,i)=>i),3).map(unit=>{
@@ -97,7 +88,7 @@ function taskView(){
  const g=game,t=g.tasks[g.at];g.ref='';g.options=[]
  g.choice=null;g.done=false;g.task=t;g.mark=null;g.view=null
  if(!t)return finish()
- show(`<div class="narrow"><div class="spread">${btn(icon('x')+' Salir','quit()','quiet')}<b id="clock"></b><span class="hearts">${g.reviewing?'Revisión':g.exam?'Examen':'♥'.repeat(g.lives)}</span></div>
+ show(`<div class="narrow"><div class="spread">${btn(icon('x')+' Salir','quit()','quiet')}<b id="clock"></b><span class="hearts">${g.reviewing?'Revisión':g.clinicalSet?'Casos':g.exam?'Examen':'♥'.repeat(g.lives)}</span></div>
  <progress max="${g.tasks.length}" value="${g.at+1}"></progress>
  <section class="panel"><div class="spread"><small>${esc(g.title)} · ${g.at+1}/${g.tasks.length}</small><span class="tag">${g.xp} XP</span></div>
  <div id="exercise" style="margin-top:14px"></div><div aria-live="polite" id="feedback"></div></section></div>`,-1)
@@ -117,6 +108,14 @@ function taskView(){
   u.seen=[...u.seen.filter(i=>i!==t.i),t.i].slice(-3300)
   if(t.type==='drag')return dragTask(e,q)
   e.innerHTML='<h2>'+esc(t.loc?'Localiza · '+g.key:q[2])+'</h2>'+(t.loc?labFigure(q,g.options):visual(q))+buttons(t.loc?'ABCD'.split(''):g.options)
+  if(q.medpix){
+   const cut=q[2].indexOf('¿')
+   const heading=e.querySelector('h2')
+   heading.textContent=q[2].slice(cut)
+   const vignette=document.createElement('p')
+   vignette.textContent=q[2].slice(0,cut).trim()
+   heading.before(vignette)
+  }
   if(q.target!=null){
    g.mark=q.target
    const context=q.unit!=null?studyScene(q.target,q.context,q.unit):q.context
@@ -232,7 +231,7 @@ function grade(ok){
    else review.at=afterDays([1,3,7][review.step])
   }
  }else{
-  if(!g.exam&&!g.reviewing)g.lives--
+  if(!g.exam&&!g.reviewing&&!g.clinicalSet)g.lives--
   g.combo=0;g.wrong.push(g.key)
   u.reviews[key]={step:0,task:t,at:afterDays(1)}
  }
@@ -246,8 +245,8 @@ function grade(ok){
  }
  document.querySelectorAll('#exercise .ans').forEach((b,i)=>{b.disabled=true;if(g.options[i]===g.key)b.classList.add('good');else if(i===g.choice)b.classList.add('bad')})
  const last=g.at+1===g.tasks.length||!g.lives
- $('#feedback').innerHTML=`<section class="feedback ${ok?"success":"retry"}"><h3>${ok?'✓ Correcto · Racha '+g.combo:'✕ Para repasar mañana'}</h3><b>${esc(g.key)}</b><p>${esc(g.why)}</p><small>${esc(g.ref)}</small>${btn(last?'Ver resumen':'Continuar','next()','primary wide')}${btn('Reportar pregunta','report()','quiet')}</section>`
- $('.hearts').textContent=g.reviewing?'Revisión':g.exam?'Examen':'♥'.repeat(g.lives)
+ $('#feedback').innerHTML=`<section class="feedback ${ok?"success":"retry"}"><h3>${ok?'✓ Correcto · Racha '+g.combo:'✕ Para repasar mañana'}</h3><b>${esc(g.key)}</b><p>${esc(g.why)}</p>${t.i!=null&&bank[t.i].medpix?source25(bank[t.i]):'<small>'+esc(g.ref)+'</small>'}${btn(last?'Ver resumen':'Continuar','next()','primary wide')}${btn('Reportar pregunta','report()','quiet')}</section>`
+ $('.hearts').textContent=g.reviewing?'Revisión':g.clinicalSet?'Casos':g.exam?'Examen':'♥'.repeat(g.lives)
  $('#feedback').scrollIntoView({block:'nearest'})
  if(g.seconds&&!last&&g.seconds===60)setTimeout(()=>{if(game===g&&g.task===t&&g.done)next()},650)
 }
@@ -257,7 +256,8 @@ function quit(){popup('¿Salir de la sesión?',btn('Continuar','modal.close()','
 function finish(timeout=false,exit=false){
  const g=game;if(!g)return
  clearInterval(timer)
- const passed=!timeout&&!exit&&g.lives>0&&g.done&&(!g.lessonId||g.hits>=Math.ceil(g.tasks.length*.6))
+ const goal=g.clinicalSet ? .8 : .6
+ const passed=!timeout&&!exit&&g.lives>0&&g.done&&(!g.lessonId||g.hits>=Math.ceil(g.tasks.length*goal))
  const seconds=Math.min(g.seconds||1800,Math.round((Date.now()-g.started)/1000))
  const d=today();d.time+=seconds;u.days[day()]=d;u.seconds+=seconds
  if(passed){
@@ -270,7 +270,7 @@ function finish(timeout=false,exit=false){
  u.history=u.history.slice(0,150);save()
 
  game=null
- page(timeout?'Tiempo agotado':exit?'Sesión guardada':passed?'¡Sesión completada!':g.lives?'Repite la unidad · Meta 60 %':'Sin corazones',`
+ page(timeout?'Tiempo agotado':exit?'Sesión guardada':passed?'¡Sesión completada!':g.lives?'Repite la unidad · Meta '+Math.round(goal*100)+' %':'Sin corazones',`
  <p>${esc(g.title)}</p><div class="stats">${stat(g.hits+'/'+g.tasks.length,'Aciertos')+stat('+'+g.xp,'XP')+stat(seconds+' s','Tiempo')}</div><br>
  ${passed&&g.lessonId?'<p>✓ Etapa superada · '+completed(g.m)+' / '+routeKeys(g.m).length+'</p>':''}
  ${g.wrong.length?'<h3>Vuelven mañana</h3><ul>'+g.wrong.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}

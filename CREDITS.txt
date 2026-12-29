@@ -139,3 +139,9 @@ Trapecio, platisma, vientres occipital y frontal y aponeurosis epicraneal deriva
 
 Edición 23 · Estudiar estructuras
 Gray23.glb es un contorno esquemático ajustado a FR0, derivado de Z-Anatomy y disponible bajo CC BY-SA 4.0. Section23, PlexusMap23, Levels23 y Retina23 son esquemas de elaboración propia sin escala clínica. Se mantienen los créditos y licencias de las piezas originales. Se consultaron apuntes de anatomía y un cuadro de nervios del miembro superior facilitados por el usuario. Los documentos no se distribuyen.
+
+Anatomía clínica · Edición 25
+Siragusa et al. (2025), MedPix 2.0, https://doi.org/10.1007/s41019-025-00297-8
+Datos de referencia para los hallazgos clínicos, con identificador individual en cada respuesta
+https://github.com/CHILab1/MedPix-2.0/blob/d3bc431576ec8041114806ec3eb58d75adf45029/MedPix-2-0/Case_topic.json
+Resúmenes, preguntas de anatomía, hipótesis docentes y explicaciones propios. No se incorporan imágenes de esos pacientes.
