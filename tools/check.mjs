@@ -7,9 +7,9 @@ const report=JSON.parse(fs.readFileSync('migration.json'))
 assert.equal(createHash('sha256').update(read('questions.js')).digest('hex'),report.sha256)
 const ctx=vm.createContext({})
 ctx.window=ctx
-for(const file of ['questions','atlas-data','extended','organs','pelvis','dissection','regions','system-data','hra','details','branches','anatomy','myology','regional','head14','head-zones','routes15','planes15','joints18','branches18','registration18','content','course','lessons','applied','workshops','terminology','micro-exploration'])vm.runInContext(read(file+'.js').toString(),ctx)
+for(const file of ['questions','atlas-data','extended','organs','pelvis','dissection','regions','system-data','hra','details','branches','anatomy','myology','regional','head14','head-zones','routes15','planes15','joints18','branches18','registration18','content','course','lessons','applied','workshops','terminology','cases25','program25','micro-exploration'])vm.runInContext(read(file+'.js').toString(),ctx)
 const {modules,bank,concepts,parts,systems,moduleBank,cases}=vm.runInContext('({modules,bank,concepts,parts,systems,moduleBank,cases})',ctx)
-assert.equal(bank.length,report.total+8+modules.flatMap(m=>m[4].flat()).length+40+31+50+15+128+14+40)
+assert.equal(bank.length,report.total+8+modules.flatMap(m=>m[4].flat()).length+40+31+50+15+128+14+40+365)
 assert.equal(moduleBank.flat().length,bank.length)
 for(const q of bank){
  assert(q[3].length>=3&&q[3].length<=4)
@@ -40,8 +40,22 @@ const norm=t=>String(t).toLowerCase()
 const unique=a=>[...new Set(a)]
 `,ctx)
 vm.runInContext(read('game.js').toString(),ctx)
+const sources25=new Set(), visualTargets=new Set()
 ctx.verify=(title,deck,{lessonId})=>{
- if(lessonId.startsWith('intro-')||lessonId.startsWith('8-')){assert.equal(deck.length,5);for(const t of deck){assert.equal(bank[t.i][8],title);assert(!stems.has(bank[t.i][2]));stems.add(bank[t.i][2])}return}
+ if(lessonId.startsWith('7-c25-')){
+  assert.equal(deck.length,10)
+  for(const t of deck){
+   const q=bank[t.i]
+   assert.equal(q[8],title)
+   assert.equal(q[3].length,4)
+   assert(!sources25.has(q.medpix[0]))
+   sources25.add(q.medpix[0])
+   assert(!stems.has(q[2]))
+   stems.add(q[2])
+  }
+  return
+ }
+ if(lessonId.startsWith('intro-')||lessonId.startsWith('8-')){assert.equal(deck.length,6);for(const t of deck){assert.equal(bank[t.i][8],title);assert(!stems.has(bank[t.i][2]));stems.add(bank[t.i][2])}return}
  if(lessonId.includes('-ext-')){
   assert.equal(deck.length,4)
   for(const t of deck){const q=bank[t.i];assert.equal(q[8],title);assert(!stems.has(q[2]));stems.add(q[2])}
@@ -54,11 +68,15 @@ ctx.verify=(title,deck,{lessonId})=>{
  for(const t of deck){
   if(t.i!=null){
    const q=bank[t.i]
-   assert.equal(q.context,group)
+   if(q[0]!=='Integración')assert.equal(q.context,group)
    assert.equal(q[8],title)
    assert(!stems.has(q[2]),q[2])
    stems.add(q[2])
-  }else assert(group.includes(t.id))
+   }else{
+   assert(t.ids.includes(t.id)&&ids.has(t.id))
+   assert(!visualTargets.has(t.id),t.id)
+   visualTargets.add(t.id)
+  }
  }
 }
 const stems=new Set()
@@ -70,6 +88,11 @@ for(const m of route){
   u.done.push(id)
  }
 }`,ctx)
+assert.equal(sources25.size,250)
+assert.equal(visualTargets.size,70)
+const normalizeStem=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()
+assert.equal(stems.size,750)
+assert.equal(new Set([...stems].map(normalizeStem)).size,stems.size)
 console.log(stems.size,'enunciados escritos distintos en las lecciones')
 assert.equal(read('visible.bin').length,469*260*276)
 assert.equal(new Set(parts.map(p=>p.id)).size,parts.length)

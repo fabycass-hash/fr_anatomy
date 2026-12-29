@@ -63,7 +63,7 @@ function textbook(q){
 }
 function enlargePlate(i){popup(bank[i][8],'<div class="magnify">'+textbook(bank[i])+'</div>')}
 const route=[0,8,1,2,3,4,5,6,7]
-const routeKeys=m=>[...(m===0?introTitles.map((_,i)=>'intro-'+i):[]),...Array.from({length:m===8?5:25},(_,i)=>m+'-'+i),...extensions[m].map((_,i)=>m+'-ext-'+i)]
+const routeKeys=m=>[...(m===0?introTitles.map((_,i)=>'intro-'+i):[]),...Array.from({length:m===8?5:25},(_,i)=>(m===7?'7-c25-':m+'-')+i),...extensions[m].map((_,i)=>m+'-ext-'+i)]
 const completed=m=>routeKeys(m).filter(id=>u.done.includes(id)).length
 const reviewRoute=()=>typeof alias!=="undefined"&&alias==="fr.castro"&&premium()
 const openModule=m=>reviewRoute()||m===0||completed(m)>0||routeKeys(route[route.indexOf(m)-1]).slice(0,5).every(id=>u.done.includes(id))
@@ -71,11 +71,13 @@ const pendingId=m=>routeKeys(m).find(id=>!u.done.includes(id))
 const allowed=(m,id)=>openModule(m)&&(reviewRoute()||u.done.includes(id)||pendingId(m)===id)
 function titleOf(id){
  const [m,k,j]=id.split('-')
+ if(k==='c25')return clinical25[j][0]
  if(k==='ext')return extensions[m][j]
  return m==='intro'?introTitles[k]:modules[m][3].split('|')[k%5]
 }
 function pathLesson(m,id){
  if(!allowed(m,id))return toast('Aprueba la lección anterior para desbloquear esta etapa.')
+ if(m===7)return lesson(7,Number(id.split('-')[2]))
  if(id.includes('-ext-')){
   const title=titleOf(id)
   const rows=applied.filter(q=>q.moduleId===m&&q[8]===title)
@@ -84,7 +86,7 @@ function pathLesson(m,id){
  const k=Number(id.split('-')[1])
  if(m!==8&&!id.startsWith('intro-'))return lesson(m,k)
  const offset=(m===8?25:0)+5*k
- start(titleOf(id),illustrated.slice(offset,offset+5).map(q=>qTask(q)),{lessonId:id,m})
+ start(titleOf(id),[...illustrated.slice(offset,offset+5),bank[foundationIds25[offset/5]]].map(q=>qTask(q)),{lessonId:id,m})
 }
 function nextModule(){
  const m=u.lastModule??0
@@ -97,10 +99,11 @@ function pathButton(m,id,label,cls='primary wide'){
 function moduleView(m){
  const title=modules[m][0],pending=pendingId(m),keys=routeKeys(m)
  if(!openModule(m))return toast('Completa las primeras cinco lecciones de '+modules[route[route.indexOf(m)-1]][0]+'.')
- const groups=m===8?['Microscopía']:m===0?['Guía ilustrada',...levels]:[...levels]
+ const groups=m===7?caseLevels25:m===8?['Microscopía']:m===0?['Guía ilustrada',...levels]:[...levels]
  for(let i=0;i<extensions[m].length;i+=5)groups.push('Aplicación regional · '+(i/5+1))
  page(title,`<div class="spread"><span class="tag">${completed(m)}/${keys.length} lecciones</span>${btn(icon('download')+' Guardar','downloadModule('+m+')','soft')}</div>
- <progress max="${keys.length}" value="${completed(m)}"></progress><p>Aprueba con 60 % y al menos un corazón. ${reviewRoute()?'Revisión habilitada sin cronómetro ni límite de errores.':'Las primeras cinco lecciones abren el siguiente módulo.'}</p>
+ <progress max="${keys.length}" value="${completed(m)}"></progress>${m===7?'<p>25 seminarios · 10 casos documentados por sesión. Resuelve los diez sin límite de errores. Aprobación con 8 aciertos.</p><small>Casos adaptados de MedPix 2.0. Tras responder puedes consultar el identificador de la fuente. Las hipótesis son ejercicios de razonamiento anatómico.</small>':'<p>Aprueba con 60 % y al menos un corazón.</p>'}
+ ${reviewRoute()?'<p>Revisión habilitada para todas las lecciones.</p>':''}
  ${m===0?`<details class="card"><summary>Planos y direcciones anatómicas</summary>
  <img src="plates/109.jpg" alt="Planos de referencia del cuerpo" style="width:100%;max-height:310px;object-fit:contain">
  <p>En posición anatómica, el cuerpo está erguido, con la mirada y las palmas orientadas anteriormente. Derecha e izquierda corresponden al paciente, incluso en decúbito.</p>
