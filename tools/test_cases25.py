@@ -26,7 +26,7 @@ with sync_playwright() as pw:
           next()
         }""")
         assert ev(f"u.done.includes('7-c25-{k}')")
-    ev("alias='qa';sessionStorage.frPro='lifetime';u.done=routeKeys(6);moduleView(7);pathLesson(7,'7-c25-0')")
+    ev("alias='qa';sessionStorage.frPro='lifetime';u.done=route.slice(0,-1).flatMap(routeKeys);moduleView(7);pathLesson(7,'7-c25-0')")
     ev("for(let j=0;j<10;j++){answer((game.options.indexOf(game.key)+(j<3?1:0))%4);next()}")
     assert ev("!u.done.includes('7-c25-0')&&u.history[0].hits===7")
     assert not errors,errors

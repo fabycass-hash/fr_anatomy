@@ -55,6 +55,7 @@ function netMenu(){
  unique(netterStations.map(r=>r[2])).map(t=>row(t+' · '+netterStations.filter(r=>r[2]===t).length,'netStart("'+t+'")')).join('')+'</div>'
 }
 function netStart(filter){
+ if(!quota27('test',true))return
  book.queue=shuffle(netterStations.filter(r=>typeof filter==='string'?r[2]===filter:filter<0||r[1]===filter)).slice(0,filter===-2?10:15)
  book.total=book.queue.length
  book.points=0
@@ -63,7 +64,7 @@ function netStart(filter){
 async function netNext(){
  const b=book,view=$('#netView'),station=b.queue.pop()
  if(!station){
-  view.innerHTML='<h3>'+b.points+' de '+b.total+' aciertos</h3>'+btn('Volver al repaso','netMenu()','primary')
+  view.innerHTML='<h3>'+result27('Anatomía patológica',b.points,b.total)+' · '+b.points+' de '+b.total+' aciertos</h3>'+btn('Volver al repaso','netMenu()','primary')
   return
  }
  const [n,area,kind,[x,y,w,h],stem,key,d1,d2,d3,why]=station

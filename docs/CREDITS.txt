@@ -149,3 +149,8 @@ Resúmenes, preguntas de anatomía, hipótesis docentes y explicaciones propios.
 Edición 26 · Histoembriología muscular
 Referencia temática aportada por el usuario, Germán Araya Recabal, Histoembriología muscular, Curso Integrado de Morfología, Facultad de Medicina. Se elaboraron preguntas y esquemas originales. El documento y sus láminas no se redistribuyen.
 Lectura complementaria de acceso abierto, OpenStax Anatomy and Physiology 2e, capítulos 4 y 10.
+
+Edición 27 · Integración anatómica en la práctica clínica
+Preguntas y traducciones propias, organizadas por competencias del Perfil de Conocimientos EUNACOM, versión 3.0, junio de 2026. Los códigos identifican temas del perfil. No son preguntas oficiales ni una reproducción del examen.
+Copia consultada del perfil
+https://github.com/dryanez/eunacom/blob/0d6de04bf94445e01884de6c26467baeba1ffa3a/eunacom-app-v2/Perfils/Perfil2026.pdf

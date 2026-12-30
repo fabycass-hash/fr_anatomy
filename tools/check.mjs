@@ -7,7 +7,7 @@ const report=JSON.parse(fs.readFileSync('migration.json'))
 assert.equal(createHash('sha256').update(read('questions.js')).digest('hex'),report.sha256)
 const ctx=vm.createContext({})
 ctx.window=ctx
-for(const file of ['questions','atlas-data','extended','organs','pelvis','dissection','regions','system-data','hra','details','branches','anatomy','myology','regional','head14','head-zones','routes15','planes15','joints18','branches18','registration18','content','course','lessons','applied','workshops','terminology','cases25','program25','micro-exploration','exams26','seminars26'])vm.runInContext(read(file+'.js').toString(),ctx)
+for(const file of ['questions','atlas-data','extended','organs','pelvis','dissection','regions','system-data','hra','details','branches','anatomy','myology','regional','head14','head-zones','routes15','planes15','joints18','branches18','registration18','content','course','lessons','applied','workshops','terminology','cases25','program25','micro-exploration','exams26','seminars26','clinical27'])vm.runInContext(read(file+'.js').toString(),ctx)
 const {modules,bank,concepts,parts,systems,moduleBank,cases}=vm.runInContext('({modules,bank,concepts,parts,systems,moduleBank,cases})',ctx)
 assert.equal(vm.runInContext("archive26",ctx),report.total+8+modules.flatMap(m=>m[4].flat()).length+40+31+50+15+128+14+40+365)
 assert.equal(moduleBank.flat().length,bank.length)
@@ -85,7 +85,7 @@ for(const m of route){
 assert.equal(sources25.size,250)
 assert.equal(visualTargets.size,70)
 const normalizeStem=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()
-assert.equal(stems.size,840)
+assert.equal(stems.size,870)
 const examPool=vm.runInContext('test26',ctx)
 const allocated=new Set([...stems].map(normalizeStem))
 assert(examPool.length>3967)
@@ -178,3 +178,14 @@ for(const [unit,c] of study.course.entries()){
  assert.equal(bank[c.reason].context,group)
 }
 console.log('40 unidades con opciones presentes en la escena y claves compatibles')
+vm.runInContext(read('language27.js').toString(),ctx)
+const finalDecks=vm.runInContext("routeKeys(7).slice(-3).map(id=>syllabus26.get(id).deck)",ctx)
+for(const deck of finalDecks){
+ assert.equal(deck.length,10)
+ for(const {i} of deck){
+  const q=bank[i]
+  assert.equal(new Set(q.en[3]).size,4)
+  assert(q.en[4]&&q.en[2].includes('?')&&q[9].match(/\d\.\d\d\.\d\.\d\d\d$/))
+ }
+}
+console.log('30 preguntas finales con clave bilingüe y referencia curricular')

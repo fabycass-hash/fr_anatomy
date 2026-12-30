@@ -21,7 +21,7 @@ with sync_playwright() as pw:
  p.wait_for_selector('#body3[data-meshes]',timeout=30000)
  assert ev("layers.join()==='esq'&&!$('#spec')&&!$('#search')")
  ev("sections()")
- assert ev("!$('#views')&&!scan.data")
+ assert ev("!$('#views')&&$('#coronal27')&&!$('#muscleList')&&scan.data.length===260*276*469")
  ev("alias=`qa`;sessionStorage.frPro=`lifetime`")
  def model(expr):
   ev(expr)

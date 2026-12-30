@@ -343,7 +343,7 @@ summary{font-weight:600;cursor:pointer}
  .journeys{padding:10px}
 }
 /* HumanBody3D */
-body:not(.dark){--ink:#19293b;--sub:#536072;--line:#dde2e8;--bg:#f3f5f8;--paper:#fff;--red:#a62939}
+body:not(.night){--ink:#19293b;--sub:#536072;--line:#dde2e8;--bg:#f3f5f8;--paper:#fff;--red:#a62939}
 .brand span{font-size:clamp(13px,2vw,18px);letter-spacing:-.045em;text-transform:none}
 .brand img{border-radius:10px}
 body :is(.tile,.node,.card,.panel,.atlasSide,#viewer){border-radius:15px;box-shadow:0 4px 14px #10284608}
@@ -406,3 +406,18 @@ h1,h2{letter-spacing:-.035em}
 #stage:not([data-meshes])+.lessonControls{pointer-events:none;opacity:.45}
 .large26 #stage{height:70vh;height:70dvh}
 #stage canvas{touch-action:none}
+
+#coronal27{display:block;background:#070e17;margin:auto;height:56dvh;width:auto;max-width:100%;aspect-ratio:260/1000}
+body.night{--bg:#10151d;--paper:#1b2430;--line:#3b495b;--sub:#bdc9d8;--ink:#f5f7fa;--pale:#482a36;--sea:#ffadb4;--red:#ffacb4;--shadow:none}
+body.night :is(.primary,button.selected,.lessonControls [aria-pressed=true],.frag [aria-pressed=true]){background:#982e41;color:white;border-color:#d5687a}
+body.night.contrast :is(.primary,button.selected){background:#244795;color:white}
+body.night :is(.panel,.card,.tile,.node,dialog,header,nav,.atlasSide,.option,.stat){background:var(--paper);color:var(--ink);border-color:var(--line)}
+body.night :is(.quiet,.soft,.tag,.pill,.back){color:var(--sea)}
+body.night .soft,body.night .tag{background:var(--pale)}
+body.night :is(.ans.good,.studyGood,.feedback.success){background:#123d31!important;color:#adf9cc!important;border-color:#56c592!important}
+body.night :is(.ans.bad,.studyBad,.feedback.retry){background:#501f2d!important;color:#ffd3d8!important;border-color:#ff8699!important}
+body.night :is(a,.overline){color:var(--sea)}
+body.night :is(.model.stage,#studyBody,#body3){background:radial-gradient(ellipse,#425369,#121c29)}
+body.night button:disabled{opacity:.76}
+body.night :is(button,input,select):focus-visible{outline:3px solid #ffceb1;outline-offset:2px}
+body.night dialog::backdrop{background:#030812c9}

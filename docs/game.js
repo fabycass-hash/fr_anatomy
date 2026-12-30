@@ -1,9 +1,5 @@
 const keyOf=t=>[t.type,t.i??t.id??t.m,t.loc||t.unit+1||0].join('-')
 const labelOf=t=>t.i!=null?bank[t.i][3][0]:t.type==='case'?cases[t.m][2]:t.type==='order'?orders[t.m][0]:nameOf(t.id)
-function access(){
- if(!premium()&&today().count>=1){plans();return false}
- return true
-}
 function pick(rows,n){
  const stems=new Set,lists=new Set,recency=new Map(u.seen.map((v,i)=>[bank[v],i]))
  return shuffle(rows).sort((a,b)=>(recency.get(a)??-1)-(recency.get(b)??-1)).filter(q=>{
@@ -16,8 +12,8 @@ const qTask=(q,loc=false)=>({type:'q',i:bank.indexOf(q),loc:!!(loc&&q[5]?.lab)})
 function selectLength(title,qs,loc=false){
  const n=pick(qs,65).length
  const sizes=unique([10,30,65,n].filter(x=>x<=n))
- popup(title,'<p>Elige la duración. Tres errores terminan el test.</p><div class="list">'+sizes.map(x=>row(x+' preguntas','runSelection('+x+')','play')).join('')+'</div>')
- window.runSelection=x=>start(title,pick(qs,x).map(q=>qTask(q,loc)))
+ popup(title,'<p>Elige la duración. Se requiere un 80 % de aciertos.</p><div class="list">'+sizes.map(x=>row(x+' preguntas','runSelection('+x+')','play')).join('')+'</div>')
+ window.runSelection=x=>start(title,pick(qs,x).map(q=>qTask(q,loc)),{bucket:'test'})
 }
 function freshGroup(key,values,n){
  u.played??={}
@@ -32,20 +28,18 @@ function labStart(i){
 }
 function practice(i){
  if(i===7||i===0)return modelPractice(i?'name':'touch')
- if(!access())return
  if(i===6)return sprint()
  if(i===1)return start('Etiqueta',pick(bank.filter(q=>q[5]?.lab),5).map(q=>({type:'drag',i:bank.indexOf(q)})))
  if(i===4)return start('Casos clínicos',pick(clinicalDecks25.flat().map(i=>bank[i]),10).map(q=>qTask(q)),{clinicalSet:true})
  if(i===5)return start('Ordena el trayecto',freshGroup('order',orders.map((_,m)=>m),4).map(m=>({type:'order',m})))
- if(i===2)return start('Flashcards musculares',freshGroup('flash',concepts.flatMap((c,id)=>c.s==='mus'&&c.f.length?[id]:[]),6).map(id=>({type:'flash',id,ids:[id]})))
+ if(i===2)return start('Flashcards musculares',flashDeck27())
  if(i===3)return start('Memoria',freshGroup('pairs',course.map((_,i)=>i),3).map(unit=>{
   const ids=shuffle(modules[Math.floor(unit/5)][4][unit%5])
   return {type:'pairs',ids,id:ids[0],unit}
  }))
 
 }
-function sprint(){start('Contrarreloj',pick(bank,10).map(q=>qTask(q)),{seconds:60})}
-function exam(){if(!premium())return plans();start('Simulacro de anatomía',pick(test26.filter(q=>q[0]==='Anatomía patológica'||q[0]==='Profundización'),65).map(q=>qTask(q)),{exam:true,seconds:3900})}
+function exam(){start('Simulacro de anatomía',pick(test26.filter(q=>q[0]==='Anatomía patológica'||q[0]==='Profundización'),65).map(q=>qTask(q)),{exam:true,seconds:3900,bucket:'test'})}
 function review(){
  const rows=Object.values(u.reviews).sort((a,b)=>a.at-b.at)
  page('Repaso inteligente','<p>Tras un error volverás a practicar mañana. Al acertar, la siguiente revisión será en tres días y luego en siete. Un error reinicia el ciclo.</p>'+(due().length?btn('Repasar ahora · '+Math.min(due().length,10),'startReview()','primary wide'):'<p>Estás al día.</p>')+rows.map(r=>'<div class="spread"><p>'+esc(labelOf(r.task))+'</p><small>'+new Date(r.at).toLocaleDateString('es-CL')+'</small></div>').join(''))
@@ -53,23 +47,24 @@ function review(){
 function startReview(){start('Repaso',due().slice(0,10).map(r=>r.task))}
 async function start(title,tasks,opts={}){
  if(!tasks.length)return toast('No hay ejercicios para esta selección.')
- if(!access())return
+ const category=opts.lessonId?'route':opts.bucket||'practice'
+ if(!quota27(category))return
  modal.close()
  const ticket=screen
  if(tasks.some(t=>t.i!=null&&bank[t.i][5]&&!bank[t.i][5].plate)){
   try{await assets('volume.js','lab-media.js','atlas-media.js')}catch{return toast('Necesitas descargar las láminas primero.')}
  }
- if(ticket!==screen)return
+ if(ticket!==screen||!quota27(category,true))return
  const d=today();d.count++;u.days[day()]=d;save()
  if(opts.lessonId&&reviewRoute())opts={...opts,reviewing:true,seconds:0}
- game={title,tasks,at:0,lives:3,xp:0,hits:0,wrong:[],combo:0,started:Date.now(),...opts}
+ game={title,tasks,at:0,lives:Math.max(3,Math.floor(tasks.length/5)+1),xp:0,hits:0,wrong:[],combo:0,started:Date.now(),...opts}
  taskView()
 }
 function taskView(){
  const g=game,t=g.tasks[g.at];g.ref='';g.options=[]
  g.choice=null;g.done=false;g.task=t;g.mark=null;g.view=null
  if(!t)return finish()
- show(`<div class="narrow"><div class="spread">${btn(icon('x')+' Salir','quit()','quiet')}<b id="clock"></b><span class="hearts">${g.reviewing?'Revisión':g.clinicalSet?'Casos':g.lessonId?'Lección':g.exam?'Examen':'♥'.repeat(g.lives)}</span></div>
+ show(`<div class="narrow"><div class="spread">${btn(icon('x')+' Salir','quit()','quiet')}<b id="clock"></b><span class="hearts">${g.reviewing?'Revisión':g.clinicalSet?'Casos':g.lessonId?'Lección':g.exam?'Examen':g.lives>3?g.lives+' ♥':'♥'.repeat(g.lives)}</span></div>
  <progress max="${g.tasks.length}" value="${g.at+1}"></progress>
  <section class="panel"><div class="spread"><small>${esc(g.title)} · ${g.at+1}/${g.tasks.length}</small><span class="tag">${g.xp} XP</span></div>
  <div id="exercise" style="margin-top:14px"></div><div aria-live="polite" id="feedback"></div></section></div>`,-1)
@@ -83,8 +78,9 @@ function taskView(){
   if(!game)return
  }
  const e=$('#exercise')
+ if(t.type==='flash')return flash27(e,g,t)
  if(t.type==='q'||t.type==='drag'){
-  const q=bank[t.i];g.key=q[3][0];g.why=q[4];g.ref=q[9]
+  const q=english27()&&bank[t.i].en||bank[t.i];g.key=q[3][0];g.why=q[4];g.ref=q[9]
   g.options=shuffle(q[3])
   u.seen=[...u.seen.filter(i=>i!==t.i),t.i].slice(-3300)
   if(t.type==='drag')return dragTask(e,q)
@@ -115,17 +111,14 @@ function taskView(){
   g.why=clinical?c[5]:[item.d,...item.f.filter(([k])=>['Acción','Inervación','Función','Articula con'].includes(k)).slice(0,2).map(([k,v])=>k+' · '+v)].filter(Boolean).join(' ')
   g.ref=clinical?'Caso didáctico · imagen anatómica de referencia':preset?.title||item.g
   const cue=t.unit!=null?modules[t.m][3].split('|')[t.unit%5]:''
-  const prompt=clinical?c[1]:t.type==='touch'?'Localiza en el modelo · '+item.n:t.type==='flash'?'Recuerda su función y sus relaciones':'¿Qué estructura está resaltada?'+(cue?' · '+modules[t.m][3].split('|')[t.unit%5]:'')
+  const prompt=clinical?c[1]:t.type==='touch'?'Localiza en el modelo · '+item.n:'¿Qué estructura está resaltada?'+(cue?' · '+modules[t.m][3].split('|')[t.unit%5]:'')
   const opts=clinical?c.slice(2,5):t.type==='name'?studyOptions({id,name:item.n},regional.map(i=>({id:i,name:nameOf(i)}))):[item.n]
   g.options=shuffle(opts)
   e.innerHTML='<h2>'+esc(prompt)+'</h2><div class="model stage" id="stage"></div>'+lessonTools26()+'<div id="below"></div>'
   const below=$('#below')
-  if(t.type==='flash'){
-   below.innerHTML='<h3>'+esc(item.n)+'</h3>'+btn('Girar tarjeta','flip()','primary wide')
-   window.flip=()=>{below.innerHTML='<p>'+esc(item.d)+'</p>'+item.f.map(([a,b])=>'<p><b>'+esc(a)+'</b> · '+esc(b)+'</p>').join('')+'<div class="actions">'+btn('Repasar','grade(false)')+btn('Lo sabía','grade(true)','primary')+'</div>'}
-  }else if(t.type!=='touch')below.innerHTML=buttons(g.options)
+  if(t.type!=='touch')below.innerHTML=buttons(g.options)
   else below.innerHTML='<p>Arrastra para girar y pellizca para ampliar. En modo Desplazar, vuelve al giro para responder. En estructuras pares puedes tocar cualquiera de los dos lados.</p>'+(item.s==='esq'?'':btn('Separar piezas','separate(this)','soft wide'))
-  const context=clinical?studyScene(id,modules[t.m][4][0]):t.type==='flash'?ids:!preset&&item.s==='esq'?skeletonIds:regional
+  const context=clinical?studyScene(id,modules[t.m][4][0]):!preset&&item.s==='esq'?skeletonIds:regional
   if(t.type==='name')below.insertAdjacentHTML('beforeend',opacityControl())
   g.view={layers:preset?.layers||unique(context.map(i=>concepts[i].s)),female:!!preset?.female,excluded:preset?.side?parts.filter(p=>p.sd&&p.sd!==preset.side).map(p=>p.id):[],focus:t.type==='name'&&!preset?.guide?id:null,ids:context,angle:g.master?1.2+Math.random()*4:.12,highlight:t.type==='touch'?null:id,hit:p=>{if(t.type==='touch'&&game===g&&g.task===t&&!g.done){if(p.c!==id)g.why='Seleccionaste '+nameOf(p.c)+'. '+g.why;grade(p.c===id)}}}
   g.mark=id
@@ -196,6 +189,8 @@ function pairTask(e,t){
 function grade(ok){
  const g=game
  if(!g||g.done)return
+ if(g.seconds&&Date.now()-g.started>=g.seconds*1000)return finish(true)
+ if(g.at+1===g.tasks.length){clearInterval(timer);g.completedAt=Date.now()}
  g.done=true
  const t=g.task,key=keyOf(t),d=today()
  u.total++
@@ -222,14 +217,16 @@ function grade(ok){
  if(g.view){
   const layerControl=$('#exercise .opacity24 select');if(layerControl)layerControl.value='auto'
   if($('#stage')?.dataset.meshes)window.tint?.(g.mark)
-  drawBody($('#stage'),{...g.view,preserve:true,solved:true,split:false,highlight:g.mark,focus:g.mark,hit:null})
+  drawBody($('#stage'),{...g.view,preserve:t.type!=='flash',solved:true,split:false,highlight:g.mark,focus:g.mark,hit:null})
  }
  document.querySelectorAll('#exercise .ans').forEach((b,i)=>{b.disabled=true;if(g.options[i]===g.key)b.classList.add('good');else if(i===g.choice)b.classList.add('bad')})
  const last=g.at+1===g.tasks.length||!g.lives
  $('#feedback').innerHTML=`<section class="feedback ${ok?"success":"retry"}"><h3>${ok?'✓ Correcto · Racha '+g.combo:'✕ Para repasar mañana'}</h3><b>${esc(g.key)}</b><p>${esc(g.why)}</p>${t.i!=null&&bank[t.i].medpix?source25(bank[t.i]):'<small>'+esc(g.ref)+'</small>'}${btn(last?'Ver resumen':'Continuar','next()','primary wide')}${btn('Reportar pregunta','report()','quiet')}</section>`
- $('.hearts').textContent=g.reviewing?'Revisión':g.clinicalSet?'Casos':g.lessonId?'Lección':g.exam?'Examen':'♥'.repeat(g.lives)
+ $('.hearts').textContent=g.reviewing?'Revisión':g.clinicalSet?'Casos':g.lessonId?'Lección':g.exam?'Examen':g.lives>3?g.lives+' ♥':'♥'.repeat(g.lives)
+ localize27($('.hearts'))
+ localize27($("#feedback"))
  $('#feedback').scrollIntoView({block:'nearest'})
- if(g.seconds&&!last&&g.seconds===60)setTimeout(()=>{if(game===g&&g.task===t&&g.done)next()},650)
+
 }
 function afterDays(n){let d=new Date();d.setDate(d.getDate()+n);return d.setHours(0,0,0,0)}
 function next(){if(!game?.done)return;game.at++;if(!game.lives||game.at===game.tasks.length)finish();else taskView()}
@@ -237,9 +234,9 @@ function quit(){popup('¿Salir de la sesión?',btn('Continuar','modal.close()','
 function finish(timeout=false,exit=false){
  const g=game;if(!g)return
  clearInterval(timer)
- const goal=g.clinicalSet ? .8 : g.lessonId ? .7 : .6
- const passed=!timeout&&!exit&&g.lives>0&&g.done&&(!g.lessonId||g.hits>=Math.ceil(g.tasks.length*goal))
- const seconds=Math.min(g.seconds||1800,Math.round((Date.now()-g.started)/1000))
+ const goal=.8
+ const passed=!timeout&&!exit&&g.lives>0&&g.done&&g.hits*5>=g.tasks.length*4
+ const seconds=Math.min(g.seconds||1800,Math.round(((g.completedAt||Date.now())-g.started)/1000))
  const d=today();d.time+=seconds;u.days[day()]=d;u.seconds+=seconds
  if(passed){
   // La clave de respuesta es independiente del identificador de lección.
