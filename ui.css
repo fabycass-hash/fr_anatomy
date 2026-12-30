@@ -397,3 +397,12 @@ h1,h2{letter-spacing:-.035em}
  #viewer:is(:fullscreen,.maximized):not(.inside) :is(.historyBar,#microTrail,.tools,.angles,#picked,#fullNote){grid-column:2;min-width:0}
  #viewer:is(:fullscreen,.maximized):not(.inside) #fullNote:not(:empty){max-height:100%;min-height:0}
 }
+
+.lessonControls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+.lessonControls>div{display:grid;grid-column:1/-1;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.lessonControls button{min-height:44px;padding:6px 2px;font-size:14px}
+.lessonControls>div button{font-size:21px}
+.lessonControls [aria-pressed=true]{color:white;background:#992637}
+#stage:not([data-meshes])+.lessonControls{pointer-events:none;opacity:.45}
+.large26 #stage{height:70vh;height:70dvh}
+#stage canvas{touch-action:none}

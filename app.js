@@ -86,19 +86,24 @@ function choose(title,rows){selectLength(title,rows)}
 async function openPdf(net){
  try{await assets('pdf.js');net?pathology():reader()}catch{toast('Descarga primero el visor PDF con conexión.')}
 }
+const testSearch26=new WeakMap()
+function searchable26(q){
+ if(!testSearch26.has(q))testSearch26.set(q,norm([q[2],q[3][0],q[4],q[8]].join(' ')))
+ return testSearch26.get(q)
+}
 function library(m=-1){
  const filters=[['module','Módulo'],['family','Cuestionario'],['area','Región o tema'],['unit','Unidad'],['difficulty','Nivel']]
- show(`<div class="narrow"><div class="overline">Test · ${bank.length.toLocaleString('es-CL')} preguntas</div><h1>Biblioteca de exámenes</h1><div class="panel">
- <div class="frag">${btn('Anatomía aplicada','selectLength("Anatomía aplicada",applied)','soft')+btn('Histología','library(8)','soft')+btn('Ojo y órbita','eyeTest()','soft')+btn('Fundamentos','library(0)','soft')+btn('Todos','library()','quiet')}</div>
+ show(`<div class="narrow"><div class="overline">Test · ${test26.length.toLocaleString('es-CL')} preguntas</div><h1>Biblioteca de exámenes</h1><div class="panel">
+ <div class="frag">${btn('Miología aplicada','selectLength("Miología aplicada",test26.filter(q=>q[0]==="Miología aplicada"))','soft')+btn('Histología','library(8)','soft')+btn('Ojo y órbita','eyeTest()','soft')+btn('Fundamentos','library(0)','soft')+btn('Todos','library()','quiet')}</div>
  <div class="grid">${filters.map(([id,t])=>'<label>'+t+'<select id="'+id+'"></select></label>').join('')}</div>
  <label>Buscar estructura<input id="term" type="search" placeholder="Ej. nervio mediano"></label>
  <label>Ejercicio visual<select id="labType"><option>Identificar</option><option>Localizar en láminas compatibles</option></select></label>
  <p id="count"></p><button id="begin" class="primary wide">Elegir duración</button>
  ${btn('Simulacro · 65 preguntas','exam()','soft wide')}
- </div><br><div class="list">${tile('book-open','Anatomía patológica','65 casos y 15 estaciones con tu PDF de Netter','openPdf(true)')+tile('layers','Mis láminas','Marca tu propio PDF o fotografía local','openPdf(false)')}</div></div>`,2)
+ </div><br><div class="list">${tile('book-open','Anatomía patológica','65 casos y 15 estaciones','openPdf(true)')+tile('layers','Mis láminas','Marca tu propio PDF o fotografía local','openPdf(false)')}</div></div>`,2)
  const get=[q=>modules[classify(q)][0],q=>q[0],q=>q[5]?.region||q[1],q=>q[8]||q[1],q=>q[5]?.level||((q[0]==='Atlas'||q[0]==='Profundización')?(q[10]?'Avanzado':'Básico'):['Básico','Intermedio','Avanzado'][q[6]-1]||'General')]
  function update(from=-1){
-  let a=bank
+  let a=test26
   filters.forEach(([id],i)=>{
    const el=$('#'+id)
    if(i>from){
@@ -109,7 +114,7 @@ function library(m=-1){
    if(el.value)a=a.filter(q=>get[i](q)===el.value)
   })
   const terms=norm($('#term').value).split(' '),loc=$('#labType').selectedIndex
-  a=a.filter(q=>(!loc||q[5]?.lab)&&terms.every(t=>norm([q[2],q[3][0],q[4],q[8]].join(' ')).includes(t)))
+  a=a.filter(q=>(!loc||q[5]?.lab)&&terms.every(t=>!t||searchable26(q).includes(t)))
   $('#count').textContent=a.length+' preguntas disponibles · '+a.filter(q=>q[5]||q.context).length+' con imagen'
   $('#begin').disabled=!a.length
   $('#begin').onclick=()=>selectLength($('#module').value||'Anatomía',a,loc)

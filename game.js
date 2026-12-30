@@ -8,7 +8,7 @@ function pick(rows,n){
  const stems=new Set,lists=new Set,recency=new Map(u.seen.map((v,i)=>[bank[v],i]))
  return shuffle(rows).sort((a,b)=>(recency.get(a)??-1)-(recency.get(b)??-1)).filter(q=>{
   const list=[...q[3]].sort().join('|')
-  if(stems.has(q[2])||(!q.context&&lists.has(list)))return false
+  if(stems.has(q[2])||(!q.context&&!q.medpix&&q[0]!=='Examen histológico'&&lists.has(list)))return false
   stems.add(q[2]);lists.add(list);return true
  }).slice(0,n)
 }
@@ -16,27 +16,8 @@ const qTask=(q,loc=false)=>({type:'q',i:bank.indexOf(q),loc:!!(loc&&q[5]?.lab)})
 function selectLength(title,qs,loc=false){
  const n=pick(qs,65).length
  const sizes=unique([10,30,65,n].filter(x=>x<=n))
- popup(title,'<p>Elige la duración. Tres errores terminan la lección.</p><div class="list">'+sizes.map(x=>row(x+' preguntas','runSelection('+x+')','play')).join('')+'</div>')
+ popup(title,'<p>Elige la duración. Tres errores terminan el test.</p><div class="list">'+sizes.map(x=>row(x+' preguntas','runSelection('+x+')','play')).join('')+'</div>')
  window.runSelection=x=>start(title,pick(qs,x).map(q=>qTask(q,loc)))
-}
-function lesson(m,k){
- const lessonId=routeKeys(m).find(id=>id===(m===7?'7-c25-':m+'-')+k)
- if(!lessonId||!allowed(m,lessonId))return toast('Completa la etapa anterior.')
- if(m===8)return pathLesson(m,lessonId)
- const level=Math.floor(k/5),j=k%5,unit=m*5+j,title=titleOf(lessonId)
- const task=i=>qTask(bank[i])
- if(m===7)return start(title,clinicalDecks25[k].map(task),{lessonId,m,clinicalSet:true})
- const {quiz,clinical,reason}=course[unit]
- const ids=jointFields25[unit]||modules[m][4][j]
- const [relation,decision,transfer]=reasoning25[unit]
- let deck
- if(level<2){
-  const id=visual25[unit][level]
-  deck=[{type:level?'name':'touch',id,ids,m,unit},task(quiz[level])]
- }else if(level===2)deck=[...quiz.slice(2),relation].map(task)
- else if(level===3)deck=[clinical,reason].map(task)
- else deck=[decision,transfer].map(task)
- return start(title,deck,{lessonId,m,master:level===4})
 }
 function freshGroup(key,values,n){
  u.played??={}
@@ -64,7 +45,7 @@ function practice(i){
 
 }
 function sprint(){start('Contrarreloj',pick(bank,10).map(q=>qTask(q)),{seconds:60})}
-function exam(){if(!premium())return plans();start('Simulacro de anatomía',pick(bank.filter(q=>q[0]==='Anatomía patológica'||q[0]==='Profundización'),65).map(q=>qTask(q)),{exam:true,seconds:3900})}
+function exam(){if(!premium())return plans();start('Simulacro de anatomía',pick(test26.filter(q=>q[0]==='Anatomía patológica'||q[0]==='Profundización'),65).map(q=>qTask(q)),{exam:true,seconds:3900})}
 function review(){
  const rows=Object.values(u.reviews).sort((a,b)=>a.at-b.at)
  page('Repaso inteligente','<p>Tras un error volverás a practicar mañana. Al acertar, la siguiente revisión será en tres días y luego en siete. Un error reinicia el ciclo.</p>'+(due().length?btn('Repasar ahora · '+Math.min(due().length,10),'startReview()','primary wide'):'<p>Estás al día.</p>')+rows.map(r=>'<div class="spread"><p>'+esc(labelOf(r.task))+'</p><small>'+new Date(r.at).toLocaleDateString('es-CL')+'</small></div>').join(''))
@@ -88,7 +69,7 @@ function taskView(){
  const g=game,t=g.tasks[g.at];g.ref='';g.options=[]
  g.choice=null;g.done=false;g.task=t;g.mark=null;g.view=null
  if(!t)return finish()
- show(`<div class="narrow"><div class="spread">${btn(icon('x')+' Salir','quit()','quiet')}<b id="clock"></b><span class="hearts">${g.reviewing?'Revisión':g.clinicalSet?'Casos':g.exam?'Examen':'♥'.repeat(g.lives)}</span></div>
+ show(`<div class="narrow"><div class="spread">${btn(icon('x')+' Salir','quit()','quiet')}<b id="clock"></b><span class="hearts">${g.reviewing?'Revisión':g.clinicalSet?'Casos':g.lessonId?'Lección':g.exam?'Examen':'♥'.repeat(g.lives)}</span></div>
  <progress max="${g.tasks.length}" value="${g.at+1}"></progress>
  <section class="panel"><div class="spread"><small>${esc(g.title)} · ${g.at+1}/${g.tasks.length}</small><span class="tag">${g.xp} XP</span></div>
  <div id="exercise" style="margin-top:14px"></div><div aria-live="polite" id="feedback"></div></section></div>`,-1)
@@ -119,8 +100,8 @@ function taskView(){
   if(q.target!=null){
    g.mark=q.target
    const context=q.unit!=null?studyScene(q.target,q.context,q.unit):q.context
-   g.view={female:q.target>=615&&q.target<=618,layers:unique(context.map(i=>concepts[i].s)),ids:context,angle:g.master?Math.random()*6:.12}
-   e.querySelector('h2').insertAdjacentHTML('afterend','<div class="model stage" id="stage"></div>'+modelTools())
+   g.view={highlight:q.station?q.target:null,focus:q.station?q.target:null,female:q.target>=615&&q.target<=618,layers:unique(context.map(i=>concepts[i].s)),ids:context,angle:g.master?Math.random()*6:.12}
+   e.querySelector('h2').insertAdjacentHTML('afterend','<div class="model stage" id="stage"></div>'+lessonTools26())
    drawBody($('#stage'),g.view)
   }
  }else if(t.type==='order')orderTask(e,t)
@@ -137,13 +118,13 @@ function taskView(){
   const prompt=clinical?c[1]:t.type==='touch'?'Localiza en el modelo · '+item.n:t.type==='flash'?'Recuerda su función y sus relaciones':'¿Qué estructura está resaltada?'+(cue?' · '+modules[t.m][3].split('|')[t.unit%5]:'')
   const opts=clinical?c.slice(2,5):t.type==='name'?studyOptions({id,name:item.n},regional.map(i=>({id:i,name:nameOf(i)}))):[item.n]
   g.options=shuffle(opts)
-  e.innerHTML='<h2>'+esc(prompt)+'</h2><div class="model stage" id="stage"></div>'+modelTools()+'<div id="below"></div>'
+  e.innerHTML='<h2>'+esc(prompt)+'</h2><div class="model stage" id="stage"></div>'+lessonTools26()+'<div id="below"></div>'
   const below=$('#below')
   if(t.type==='flash'){
    below.innerHTML='<h3>'+esc(item.n)+'</h3>'+btn('Girar tarjeta','flip()','primary wide')
    window.flip=()=>{below.innerHTML='<p>'+esc(item.d)+'</p>'+item.f.map(([a,b])=>'<p><b>'+esc(a)+'</b> · '+esc(b)+'</p>').join('')+'<div class="actions">'+btn('Repasar','grade(false)')+btn('Lo sabía','grade(true)','primary')+'</div>'}
   }else if(t.type!=='touch')below.innerHTML=buttons(g.options)
-  else below.innerHTML='<p>Gira el modelo y amplía la región antes de seleccionar. En estructuras pares puedes tocar cualquiera de los dos lados.</p>'+(item.s==='esq'?'':btn('Separar piezas','separate(this)','soft wide'))
+  else below.innerHTML='<p>Arrastra para girar y pellizca para ampliar. En modo Desplazar, vuelve al giro para responder. En estructuras pares puedes tocar cualquiera de los dos lados.</p>'+(item.s==='esq'?'':btn('Separar piezas','separate(this)','soft wide'))
   const context=clinical?studyScene(id,modules[t.m][4][0]):t.type==='flash'?ids:!preset&&item.s==='esq'?skeletonIds:regional
   if(t.type==='name')below.insertAdjacentHTML('beforeend',opacityControl())
   g.view={layers:preset?.layers||unique(context.map(i=>concepts[i].s)),female:!!preset?.female,excluded:preset?.side?parts.filter(p=>p.sd&&p.sd!==preset.side).map(p=>p.id):[],focus:t.type==='name'&&!preset?.guide?id:null,ids:context,angle:g.master?1.2+Math.random()*4:.12,highlight:t.type==='touch'?null:id,hit:p=>{if(t.type==='touch'&&game===g&&g.task===t&&!g.done){if(p.c!==id)g.why='Seleccionaste '+nameOf(p.c)+'. '+g.why;grade(p.c===id)}}}
@@ -231,7 +212,7 @@ function grade(ok){
    else review.at=afterDays([1,3,7][review.step])
   }
  }else{
-  if(!g.exam&&!g.reviewing&&!g.clinicalSet)g.lives--
+  if(!g.exam&&!g.reviewing&&!g.clinicalSet&&!g.lessonId)g.lives--
   g.combo=0;g.wrong.push(g.key)
   u.reviews[key]={step:0,task:t,at:afterDays(1)}
  }
@@ -241,12 +222,12 @@ function grade(ok){
  if(g.view){
   const layerControl=$('#exercise .opacity24 select');if(layerControl)layerControl.value='auto'
   if($('#stage')?.dataset.meshes)window.tint?.(g.mark)
-  drawBody($('#stage'),{...g.view,solved:true,split:false,highlight:g.mark,focus:g.mark,hit:null})
+  drawBody($('#stage'),{...g.view,preserve:true,solved:true,split:false,highlight:g.mark,focus:g.mark,hit:null})
  }
  document.querySelectorAll('#exercise .ans').forEach((b,i)=>{b.disabled=true;if(g.options[i]===g.key)b.classList.add('good');else if(i===g.choice)b.classList.add('bad')})
  const last=g.at+1===g.tasks.length||!g.lives
  $('#feedback').innerHTML=`<section class="feedback ${ok?"success":"retry"}"><h3>${ok?'✓ Correcto · Racha '+g.combo:'✕ Para repasar mañana'}</h3><b>${esc(g.key)}</b><p>${esc(g.why)}</p>${t.i!=null&&bank[t.i].medpix?source25(bank[t.i]):'<small>'+esc(g.ref)+'</small>'}${btn(last?'Ver resumen':'Continuar','next()','primary wide')}${btn('Reportar pregunta','report()','quiet')}</section>`
- $('.hearts').textContent=g.reviewing?'Revisión':g.clinicalSet?'Casos':g.exam?'Examen':'♥'.repeat(g.lives)
+ $('.hearts').textContent=g.reviewing?'Revisión':g.clinicalSet?'Casos':g.lessonId?'Lección':g.exam?'Examen':'♥'.repeat(g.lives)
  $('#feedback').scrollIntoView({block:'nearest'})
  if(g.seconds&&!last&&g.seconds===60)setTimeout(()=>{if(game===g&&g.task===t&&g.done)next()},650)
 }
@@ -256,7 +237,7 @@ function quit(){popup('¿Salir de la sesión?',btn('Continuar','modal.close()','
 function finish(timeout=false,exit=false){
  const g=game;if(!g)return
  clearInterval(timer)
- const goal=g.clinicalSet ? .8 : .6
+ const goal=g.clinicalSet ? .8 : g.lessonId ? .7 : .6
  const passed=!timeout&&!exit&&g.lives>0&&g.done&&(!g.lessonId||g.hits>=Math.ceil(g.tasks.length*goal))
  const seconds=Math.min(g.seconds||1800,Math.round((Date.now()-g.started)/1000))
  const d=today();d.time+=seconds;u.days[day()]=d;u.seconds+=seconds
@@ -300,4 +281,23 @@ function practiceModel(k,type){
  if(!m||!['touch','name'].includes(type))return
  const deck=freshGroup('model'+k,m.ids,10).map(id=>({id,type,ids:m.ids,modelIndex:k}))
  start(m.title,deck)
+}
+
+function lessonTools26(){
+ return `<div class="lessonControls">
+ <button onclick="togglePan26(this)" aria-pressed="false">Desplazar</button>
+ <button onclick="reframe()">Centrar</button>
+ <button onclick="this.textContent=$('#exercise').classList.toggle('large26')?'Reducir':'Ampliar'">Ampliar</button>
+ <div><button aria-label="Alejar" onclick="zoom3(1.22)">−</button>
+ <button aria-label="Rotar a la izquierda" onclick="lessonOrbit26(-.35,0)">↶</button>
+ <button aria-label="Inclinar arriba" onclick="lessonOrbit26(0,-.3)">↑</button>
+ <button aria-label="Inclinar abajo" onclick="lessonOrbit26(0,.3)">↓</button>
+ <button aria-label="Rotar a la derecha" onclick="lessonOrbit26(.35,0)">↷</button>
+ <button aria-label="Acercar" onclick="zoom3(.82)">+</button></div></div>`
+}
+function togglePan26(b){
+ const pan=b.getAttribute('aria-pressed')!=='true'
+ panMode(pan)
+ b.textContent=pan?'Volver a girar':'Desplazar'
+ b.setAttribute('aria-pressed',String(pan))
 }

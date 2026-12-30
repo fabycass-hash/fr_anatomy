@@ -57,36 +57,24 @@ pro|En la posición ilustrada, ¿qué relieve es palpable superficialmente en la
  bank.push(q);moduleBank[m].push(q);return q
 })
 function textbook(q){
+ if(q.moduleId===8)return histFigure26(q)
  const p=q[5].plate,side=['sup','pro'].includes(p)
  const figure=side?'<svg viewBox="0 0 340 115"><rect x="10" y="90" width="320" height="7" rx="3" fill="#347787"/><svg x="20" y="5" width="300" height="85" viewBox="0 0 300 85"><image href="plates/108.jpg" width="300" height="300" preserveAspectRatio="none" transform="'+(p==='sup'?'translate(0 113) rotate(-90)':'translate(300 -26) rotate(90)')+'"/></svg></svg>':'<img src="plates/'+p+'.jpg" alt="Lámina de '+esc(q[8])+'">'
  return btn(figure,'enlargePlate('+bank.indexOf(q)+')','bookfigure')+'<small>OpenStax · Toca la lámina para ampliarla</small>'
 }
 function enlargePlate(i){popup(bank[i][8],'<div class="magnify">'+textbook(bank[i])+'</div>')}
 const route=[0,8,1,2,3,4,5,6,7]
-const routeKeys=m=>[...(m===0?introTitles.map((_,i)=>'intro-'+i):[]),...Array.from({length:m===8?5:25},(_,i)=>(m===7?'7-c25-':m+'-')+i),...extensions[m].map((_,i)=>m+'-ext-'+i)]
+const routeKeys=m=>[...syllabus26].filter(([,s])=>s.m===m).map(([id])=>id)
 const completed=m=>routeKeys(m).filter(id=>u.done.includes(id)).length
 const reviewRoute=()=>typeof alias!=="undefined"&&alias==="fr.castro"&&premium()
-const openModule=m=>reviewRoute()||m===0||completed(m)>0||routeKeys(route[route.indexOf(m)-1]).slice(0,5).every(id=>u.done.includes(id))
+const openModule=m=>reviewRoute()||m===0||u.done.some(id=>id.startsWith(m+"-"))||completed(m)>0||routeKeys(route[route.indexOf(m)-1]).slice(0,5).every(id=>u.done.includes(id))
 const pendingId=m=>routeKeys(m).find(id=>!u.done.includes(id))
 const allowed=(m,id)=>openModule(m)&&(reviewRoute()||u.done.includes(id)||pendingId(m)===id)
-function titleOf(id){
- const [m,k,j]=id.split('-')
- if(k==='c25')return clinical25[j][0]
- if(k==='ext')return extensions[m][j]
- return m==='intro'?introTitles[k]:modules[m][3].split('|')[k%5]
-}
+const titleOf=id=>syllabus26.get(id)?.title||'Repaso'
 function pathLesson(m,id){
- if(!allowed(m,id))return toast('Aprueba la lección anterior para desbloquear esta etapa.')
- if(m===7)return lesson(7,Number(id.split('-')[2]))
- if(id.includes('-ext-')){
-  const title=titleOf(id)
-  const rows=applied.filter(q=>q.moduleId===m&&q[8]===title)
-  return start(title,shuffle(rows).map(q=>qTask(q)),{m,lessonId:id})
- }
- const k=Number(id.split('-')[1])
- if(m!==8&&!id.startsWith('intro-'))return lesson(m,k)
- const offset=(m===8?25:0)+5*k
- start(titleOf(id),[...illustrated.slice(offset,offset+5),bank[foundationIds25[offset/5]]].map(q=>qTask(q)),{lessonId:id,m})
+ const s=syllabus26.get(id)
+ if(!s||s.m!==m||!allowed(m,id))return toast('Aprueba la lección anterior para desbloquear esta etapa.')
+ return start(s.title,s.deck.map(t=>({...t})),{m,lessonId:id,clinicalSet:m===7})
 }
 function nextModule(){
  const m=u.lastModule??0
@@ -99,10 +87,10 @@ function pathButton(m,id,label,cls='primary wide'){
 function moduleView(m){
  const title=modules[m][0],pending=pendingId(m),keys=routeKeys(m)
  if(!openModule(m))return toast('Completa las primeras cinco lecciones de '+modules[route[route.indexOf(m)-1]][0]+'.')
- const groups=m===7?caseLevels25:m===8?['Microscopía']:m===0?['Guía ilustrada',...levels]:[...levels]
- for(let i=0;i<extensions[m].length;i+=5)groups.push('Aplicación regional · '+(i/5+1))
+ const groups=m===7?caseLevels25:m===8?['Histología general','Histoembriología muscular']:m===0?['Guía ilustrada','Anatomía integrada']:['Anatomía integrada']
+ if(extensions[m].length)groups.push('Aplicación regional')
  page(title,`<div class="spread"><span class="tag">${completed(m)}/${keys.length} lecciones</span>${btn(icon('download')+' Guardar','downloadModule('+m+')','soft')}</div>
- <progress max="${keys.length}" value="${completed(m)}"></progress>${m===7?'<p>25 seminarios · 10 casos documentados por sesión. Resuelve los diez sin límite de errores. Aprobación con 8 aciertos.</p><small>Casos adaptados de MedPix 2.0. Tras responder puedes consultar el identificador de la fuente. Las hipótesis son ejercicios de razonamiento anatómico.</small>':'<p>Aprueba con 60 % y al menos un corazón.</p>'}
+ <progress max="${keys.length}" value="${completed(m)}"></progress>${m===7?'<p>25 seminarios · 10 casos documentados por sesión. Resuelve los diez sin límite de errores. Aprobación con 8 aciertos.</p><small>Casos adaptados de MedPix 2.0. Tras responder puedes consultar el identificador de la fuente. Las hipótesis son ejercicios de razonamiento anatómico.</small>':'<p>Resuelve todas las preguntas y alcanza un 70 % de aciertos para aprobar.</p>'}
  ${reviewRoute()?'<p>Revisión habilitada para todas las lecciones.</p>':''}
  ${m===0?`<details class="card"><summary>Planos y direcciones anatómicas</summary>
  <img src="plates/109.jpg" alt="Planos de referencia del cuerpo" style="width:100%;max-height:310px;object-fit:contain">
@@ -112,9 +100,9 @@ function moduleView(m){
  <p><b>Medial y lateral</b> indican proximidad y lejanía del plano mediano. El esternón es medial respecto del hombro. En el tronco, craneal apunta hacia la cabeza y caudal hacia el cóccix.</p>
  <p><b>Superficial y profundo</b> se refieren a la distancia desde la superficie corporal. La piel es superficial a la fascia profunda. <b>Proximal y distal</b> se refieren al origen o unión del miembro. El codo es distal al hombro y proximal a la muñeca. Flexionar el miembro o cambiar el decúbito no altera este orden. El radio y la ulna están en el mismo segmento y se comparan por lateralidad, no como huesos sucesivos.</p></details>`:''}
  ${pending?pathButton(m,pending,'Continuar · '+titleOf(pending)):'<p>✓ Módulo completado</p>'}
- ${groups.map((lv,l)=>'<details '+(Math.floor(keys.indexOf(pending)/5)===l?'open':'')+'><summary>'+(l+1)+' · '+lv+'</summary><div class="list">'+keys.slice(l*5,l*5+5).map(id=>allowed(m,id)?pathButton(m,id,icon(u.done.includes(id)?'circle-check':'play')+titleOf(id),'option'):'<button class="option" disabled>'+icon('lock')+titleOf(id)+'</button>').join('')+'</div></details>').join('')}
+ ${groups.map((lv,l)=>'<details '+(Math.floor(keys.indexOf(pending)/5)===l?'open':'')+'><summary>'+(l+1)+' · '+lv+'</summary><div class="list">'+keys.slice(l*5,l*5+5).map(id=>allowed(m,id)?pathButton(m,id,icon(u.done.includes(id)?'circle-check':'play')+titleOf(id)+' · '+syllabus26.get(id).deck.length,'option'):'<button class="option" disabled>'+icon('lock')+titleOf(id)+' · '+syllabus26.get(id).deck.length+'</button>').join('')+'</div></details>').join('')}
  ${labs.map(([mid,name],i)=>mid===m?row('Taller 3D · '+name,'labStart('+i+')','box'):'').join('')}
- ${btn('Test del módulo · '+moduleBank[m].length,'library('+m+')','primary wide')}`,'home()',0)
+ ${btn('Test del módulo · '+testsByModule26[m].length,'library('+m+')','primary wide')}`,'home()',0)
 }
 const eyeClues=[
  [6,'¿Qué superficie transparente aporta la mayor parte del poder refractivo del ojo en aire?','La interfaz entre el aire y la película lagrimal sobre la córnea explica gran parte de la refracción.',14,13,22],
