@@ -2,15 +2,15 @@ let showStudyLinks=false,atlasEpoch=0,activeReparo=null,zone=null,selectedMesh=n
 let layers=['esq'],piece=null,hiddenStructures=[],splitView=false,alone=null,organ=null,sidePart=null
 const modelTools=()=>'<div class="tools">'+btn('− Alejar','zoom3(1.33)')+btn('Centrar','cameraAction(()=>reframe())')+btn('+ Acercar','zoom3(.75)')+'</div>'
 function canLayer(k){return premium()||k==='esq'}
-function basicAtlas(){
- layers=['esq'];zone=organ=piece=alone=sidePart=null
- const ids=[194,387,531,66,406]
+function basicAtlas(muscles=false){
+ layers=muscles?['esq','mus']:['esq'];zone=organ=piece=alone=sidePart=null
  show(`<div class="atlasTitle"><h1>Cuerpo Humano 3D</h1><span class="tag">Vista básica</span></div>
  <div class="duo"><section><div class="model" id="body3"></div>${modelTools()}</section>
- <article class="panel"><h2>Miembro superior</h2><p>Gira el modelo y toca uno de los cinco huesos para identificarlo.</p>
- <h3 id="previewName" aria-live="polite"></h3><div class="frag">${ids.map(i=>btn(nameOf(i),'previewBone('+i+')','soft')).join('')}</div>
- <p>Premium abre la exploración por sistemas, los despieces y el atlas de imagen médica.</p>${btn('Ver planes','plans()','primary wide')}</article></div>`,1)
- drawBody($('#body3'),{layers,ids,hit:p=>previewBone(p.c)})
+ <article class="panel"><div class="frag">${btn('Esqueleto','basicAtlas()',muscles?'soft':'primary')+btn('Musculatura','basicAtlas(true)',muscles?'primary':'soft')}</div>
+ <h3 id="previewName" aria-live="polite"></h3><p>${muscles?'Vista muscular sin rótulos. Toca una pieza para ver las opciones de acceso.':'Gira el esqueleto y toca un hueso para identificarlo.'}</p>
+ <div class="list">${['Rótulos y fichas','Otros sistemas','Exploración interna'].map(n=>row(n,'plans()','lock')).join('')}</div>
+ ${btn('Ver planes','plans()','primary wide')}</article></div>`,1)
+ drawBody($('#body3'),{layers,hit:p=>muscles?plans():previewBone(p.c)})
 }
 function previewBone(i){tint(i);$('#previewName').textContent=nameOf(i)}
 function enterAtlas(){
@@ -49,7 +49,6 @@ function atlas(layer,detail=null,region=null,mountOnly=false){
  <div class="spread"><h3>${organ==null?'Sistemas':organGroups[organ].title}</h3>${organ==null?btn('Ver órganos','organs()','soft'):btn('Volver','atlas()','soft')}</div>
  <div class="frag" id="layerButtons"></div>
  ${btn(icon('download')+' Guardar sin conexión','downloadLayers(filesFor(layers,u.female))','soft wide')}
- <small>${organ!=null?'Espécimen de referencia independiente · HRA.':u.female?'Superficie, vías urinarias y reproducción femeninas. Mama y pared pectoral adaptadas. Los demás sistemas utilizan una referencia común.':'BodyParts3D · Z-Anatomy · HRA'} Las referencias de superficie son aproximadas.</small>
  </aside></div>`,1)
  $('#search').oninput=searchAtlas
  if(mountOnly)return

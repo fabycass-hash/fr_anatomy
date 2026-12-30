@@ -3,10 +3,7 @@ const sectionCases=bank.filter(q=>q[5]?.file?.startsWith('vh'))
 const paletteCT=[[245,123,122],[55,199,225],[225,175,84],[161,138,255],[92,222,162],[247,143,96],[161,211,255]]
 const scan={leaders:false,offsets:[[0,0],[0,0],[0,0]],labels:true,plane:-1,p:[130,138,380],scale:1,center:108,width:70,lines:true,index:-1,data:null}
 async function sections(){
- if(!premium()){
-  show(`<section class="narrow panel"><span class="tag">Premium</span><h1>Cuerpo Humano en Imagen Médica</h1><p>La navegación por cortes, las estructuras seleccionables y las vistas multiplanares están disponibles con Premium.</p>${btn('Ver planes','plans()','primary wide')}${btn('Abrir vista básica 3D','atlas()','soft wide')}</section>`,5)
-  return
- }
+ if(!premium())return coronal27()
  show(`<div class="atlasTitle ctTitle"><h1>Cuerpo Humano en Imagen Médica</h1><div class="line">${btn('Guardar TC','downloadLayers([],true)','soft')}${btn('Cuerpo Humano 3D','atlas()','soft')}</div></div>
  <section id="ctWorkspace">
  <div class="ctToolbar"><div id="planeButtons"></div><button id="ctExpand" onclick="expandCT()">Pantalla completa</button></div>
@@ -250,3 +247,42 @@ document.addEventListener('fullscreenchange',syncCT)
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('#ctWorkspace.expanded'))expandCT()
 })
+// The free viewer never downloads segmentations or exposes a tissue picker.
+async function coronal27(){
+ show(`<section class="narrow"><h1>Cuerpo Humano en Imagen Médica</h1>
+ <div class="frag">${btn('Coronal','coronal27()','primary')+['Axial','Sagital','Rótulos','Seguimiento'].map(n=>btn(n,'plans()','soft')).join('')}</div>
+ <div class="panel"><div class="spread"><strong>Vista básica</strong><span id="position27"></span></div>
+ <canvas id="coronal27" width="260" height="469" aria-label="Corte coronal"></canvas>
+ <label>Anterior · Posterior<input id="depth27" type="range" min="0" max="275" value="138" disabled></label>
+ <div class="frag">${btn('Anterior','step27(-1)')+btn('Posterior','step27(1)')+btn('Ver planes','plans()','soft')}</div>
+ <small>Reconstrucción educativa sin calibración diagnóstica.</small></div></section>`,5)
+ const ticket=screen,canvas=$('#coronal27'),depth=$('#depth27'),ctx=canvas.getContext('2d')
+ try{
+  if(!scan.data){
+   const res=await fetch('visible.bin')
+   if(!res.ok)throw Error()
+   const data=new Uint8Array(await res.arrayBuffer())
+   if(data.length!==260*276*469)throw Error()
+   scan.data=data
+  }
+ }catch{if(ticket===screen)$('#position27').innerHTML=btn('Reintentar','coronal27()');return}
+ if(screen!==ticket)return
+ const img=ctx.createImageData(260,469)
+ function render(){
+  const y=Number(depth.value)
+  let k=0
+  for(let z=468;z>=0;z--){
+   const row=260*(276*z+y)
+   for(let x=0;x<260;x++){
+    const v=(scan.data[row+x]-108)*255/70+128
+    img.data[k++]=v;img.data[k++]=v;img.data[k++]=v;img.data[k++]=255
+   }
+  }
+  ctx.putImageData(img,0,0)
+  $('#position27').textContent=(y+1)+' / 276'
+ }
+ depth.disabled=false;depth.oninput=render
+ window.step27=n=>{depth.value=Number(depth.value)+n;render()}
+ canvas.onclick=plans
+ render()
+}

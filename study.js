@@ -60,10 +60,10 @@ function studyList(){
 function studyTargets(m){
  return (m.marks||m.ids).map((v,j)=>m.marks?{id:m.ids[0],name:v.name,mark:v,j}:{id:v,name:nameOf(v)})
 }
-function studyOpen(k){
- if(!premium())return plans()
+function studyOpen(k,resume=false){
+ if(!resume&&!quota27('study',true))return
  const m=studyModels[k]
- studyState={m,k,targets:studyTargets(m),hidden:[],selected:null,side:m.side,only:false}
+ studyState={m,k,quizUsed:resume,targets:studyTargets(m),hidden:[],selected:null,side:m.side,only:false}
  show('<div id="studyPane"><div class="spread">'+btn('‹ Modelos','studyHome()','back')+'<strong>'+esc(m.title)+'</strong>'+btn('Ampliar','studyWide(this)','soft')+'</div><div class="studyGrid"><section><div id="studyBody" class="model"></div><div id="studyTools" class="frag"></div></section><section id="studyInfo" class="panel"></section></div></div>')
  studyPanel()
  return studyDraw()
@@ -146,7 +146,7 @@ async function studyDraw(){
  if(mode)window.layerOpacity(mode)
  if(mark)focusLandmark(t.id,sd,mark)
  if(s.quiz&&!s.quiz.locked&&s.quiz.options.length<2){
-  $('#studyInfo').innerHTML='<p>No hay otras estructuras comparables. Elige una región más amplia.</p>'+btn('Volver','studyOpen('+s.k+')')
+  $('#studyInfo').innerHTML='<p>No hay otras estructuras comparables. Elige una región más amplia.</p>'+btn('Volver','studyOpen('+s.k+',true)')
   return
  }
  if(!s.quiz?.locked)for(const b of document.querySelectorAll('#studyOptions button'))b.disabled=false
@@ -165,6 +165,8 @@ function studyOptions(t,targets){
 }
 function studyStart(limit,repeat){
  const s=studyState
+ if(s.quizUsed&&!quota27('study',true))return
+ s.quizUsed=true
  s.quiz={deck:shuffle(repeat||s.targets).slice(0,limit),i:0,miss:[]}
  s.only=false;s.hidden=[]
  return studyQuestion()
@@ -197,8 +199,8 @@ function studyNext(){
  if(!q.locked)return
  if(++q.i<q.deck.length)return studyQuestion()
  $('#studyTools').replaceChildren()
- $('#studyInfo').innerHTML='<h2>'+ (q.deck.length-q.miss.length)+' / '+q.deck.length+' aciertos</h2>'+
- (q.miss.length?'<p>'+q.miss.map(t=>esc(t.name)).join(' · ')+'</p>'+btn('Repasar errores','studyStart(undefined,studyState.quiz.miss)','primary'):'<p>Identificaste todas las piezas de la prueba.</p>')+btn('Volver a estudiar','studyOpen('+s.k+')','soft')
+ $('#studyInfo').innerHTML='<h2>'+result27(s.m.title,q.deck.length-q.miss.length,q.deck.length)+' · '+ (q.deck.length-q.miss.length)+' / '+q.deck.length+' aciertos</h2>'+
+ (q.miss.length?'<p>'+q.miss.map(t=>esc(t.name)).join(' · ')+'</p>'+btn('Repasar errores','studyStart(undefined,studyState.quiz.miss)','primary'):'<p>Identificaste todas las piezas de la prueba.</p>')+btn('Volver a estudiar','studyOpen('+s.k+',true)','soft')
 }
 
 function opacityControl(){

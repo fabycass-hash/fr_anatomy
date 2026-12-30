@@ -41,7 +41,7 @@ function switchTo(n,pro='',keep=false){
  alias=n;plan={};u=read('p:'+n,empty());home()
 }
 function plans(){
- popup('Elige tu plan',`<h3>Gratis</h3><p>Una lección diaria y vista básica de cinco huesos del miembro superior. El cupo se renueva a medianoche.</p><h3>Premium</h3><p>Lecciones ilimitadas, todos los sistemas y despieces disponibles, TC y simulacro sin anuncios.</p><b>$4.990 CLP al mes · $29.900 CLP al año</b><p>Licencia institucional por alumno. Compras aún no habilitadas.</p>${btn('Ingresar','login()','primary wide')}`)
+ popup('Elige tu plan',`<h3>Gratis</h3><p>5 lecciones del recorrido y 3 sesiones por categoría al día en Test, Estudiar, Evaluación cronometrada y Práctica. Esqueleto y musculatura sin rótulos, TC coronal sin nombres. Los cupos se renuevan a medianoche.</p><h3>Premium</h3><p>Lecciones ilimitadas, todos los sistemas y despieces disponibles, TC y simulacro sin anuncios.</p><b>$4.990 CLP al mes · $29.900 CLP al año</b><p>Licencia institucional por alumno. Compras aún no habilitadas.</p>${btn('Ingresar','login()','primary wide')}`)
 }
 function toggleSetting(k){u[k]=!u[k];save();profile()}
 function profile(){
@@ -52,7 +52,7 @@ function profile(){
  <h3>Logros</h3><p>${streak()>=7?'✓ ':''}${streak()}/7 días seguidos · ${bones.length>=100?'✓ ':''}${bones.length}/100 huesos</p>
  <details><summary>Mi colección · ${u.layers.length} sistemas estudiados</summary><p>${systems.filter(s=>u.layers.includes(s.k)).map(s=>s.n).join(' · ')}</p>${mastered.map(i=>esc(nameOf(i))).join(', ')||'Acierta dos veces para dominar una estructura.'}</details>
  <h3>Actividad reciente</h3>${u.history.slice(0,5).map(h=>'<p>'+esc(h.title)+' · '+h.hits+'/'+h.total+' · +'+h.xp+' XP</p>').join('')||'Empieza tu primera lección.'}
- <h3>Preferencias</h3><div class="list">${[['night','Modo oscuro'],['contrast','Modo daltónico'],['big','Texto grande']].map(([k,n])=>row((u[k]?'✓ ':'')+n,"toggleSetting('"+k+"')")).join('')}
+ ${quotaList27()}<h3>Preferencias</h3>${languagePicker27()}<div class="list">${[['night','Modo oscuro'],['contrast','Modo daltónico'],['big','Texto grande']].map(([k,n])=>row((u[k]?'✓ ':'')+n,"toggleSetting('"+k+"')")).join('')}
  ${row('Cambiar plan de estudio','onboarding()')+row('Cuenta y acceso','login()')+row('Planes','plans()')+row('Descargar para uso sin conexión','downloadLayers(systems.map(s=>s.k))','download')}
  ${cloud.url?row(connection?"Desvincular":"Sincronizar progreso","connectCloud()"):""}</div>
  <h3>Privacidad y fuentes</h3><p>Tu alias, verificador de clave, preferencias, informes y progreso quedan en este navegador. Cada perfil consulta su propio progreso. Quien controle el dispositivo puede consultar o modificar estos datos. Evita información personal. Borrar los datos del sitio elimina los registros. El alojamiento recibe las solicitudes de archivos. No hay rastreo publicitario.</p>

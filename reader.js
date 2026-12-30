@@ -89,7 +89,10 @@ function markList(){
 }
 function reviewMark(){
  if(book.busy)return
- if(!book.queue.length)book.queue=shuffle(book.marks)
+ if(!book.queue.length){
+  if(!book.marks.length||!quota27('test',true))return
+  book.queue=shuffle(book.marks)
+ }
  const mark=book.queue.pop()
  drawPage(mark.page,mark)
 }

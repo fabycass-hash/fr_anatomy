@@ -67,9 +67,9 @@ const route=[0,8,1,2,3,4,5,6,7]
 const routeKeys=m=>[...syllabus26].filter(([,s])=>s.m===m).map(([id])=>id)
 const completed=m=>routeKeys(m).filter(id=>u.done.includes(id)).length
 const reviewRoute=()=>typeof alias!=="undefined"&&alias==="fr.castro"&&premium()
-const openModule=m=>reviewRoute()||m===0||u.done.some(id=>id.startsWith(m+"-"))||completed(m)>0||routeKeys(route[route.indexOf(m)-1]).slice(0,5).every(id=>u.done.includes(id))
+const openModule=m=>reviewRoute()||route.slice(0,route.indexOf(m)).every(i=>completed(i)===routeKeys(i).length)
 const pendingId=m=>routeKeys(m).find(id=>!u.done.includes(id))
-const allowed=(m,id)=>openModule(m)&&(reviewRoute()||u.done.includes(id)||pendingId(m)===id)
+const allowed=(m,id)=>openModule(m)&&routeKeys(m).includes(id)&&(reviewRoute()||routeKeys(m).slice(0,routeKeys(m).indexOf(id)).every(k=>u.done.includes(k)))
 const titleOf=id=>syllabus26.get(id)?.title||'Repaso'
 function pathLesson(m,id){
  const s=syllabus26.get(id)
@@ -86,11 +86,11 @@ function pathButton(m,id,label,cls='primary wide'){
 }
 function moduleView(m){
  const title=modules[m][0],pending=pendingId(m),keys=routeKeys(m)
- if(!openModule(m))return toast('Completa las primeras cinco lecciones de '+modules[route[route.indexOf(m)-1]][0]+'.')
- const groups=m===7?caseLevels25:m===8?['Histología general','Histoembriología muscular']:m===0?['Guía ilustrada','Anatomía integrada']:['Anatomía integrada']
+ if(!openModule(m))return toast('Completa todas las lecciones de '+modules[route[route.indexOf(m)-1]][0]+'.')
+ const groups=m===7?[...caseLevels25,capstone27]:m===8?['Histología general','Histoembriología muscular']:m===0?['Guía ilustrada','Anatomía integrada']:['Anatomía integrada']
  if(extensions[m].length)groups.push('Aplicación regional')
  page(title,`<div class="spread"><span class="tag">${completed(m)}/${keys.length} lecciones</span>${btn(icon('download')+' Guardar','downloadModule('+m+')','soft')}</div>
- <progress max="${keys.length}" value="${completed(m)}"></progress>${m===7?'<p>25 seminarios · 10 casos documentados por sesión. Resuelve los diez sin límite de errores. Aprobación con 8 aciertos.</p><small>Casos adaptados de MedPix 2.0. Tras responder puedes consultar el identificador de la fuente. Las hipótesis son ejercicios de razonamiento anatómico.</small>':'<p>Resuelve todas las preguntas y alcanza un 70 % de aciertos para aprobar.</p>'}
+ <progress max="${keys.length}" value="${completed(m)}"></progress>${m===7?'<p>25 lecciones de casos documentados y 3 de integración final. Resuelve los diez sin límite de errores. Aprobación con 8 aciertos.</p><small>Casos adaptados de MedPix 2.0. El seminario final contiene ejercicios propios basados en el perfil de conocimientos chileno de 2026. Tras responder puedes consultar el identificador de la fuente. Las hipótesis son ejercicios de razonamiento anatómico.</small>':'<p>Resuelve todas las preguntas y alcanza un 80 % de aciertos para aprobar.</p>'}
  ${reviewRoute()?'<p>Revisión habilitada para todas las lecciones.</p>':''}
  ${m===0?`<details class="card"><summary>Planos y direcciones anatómicas</summary>
  <img src="plates/109.jpg" alt="Planos de referencia del cuerpo" style="width:100%;max-height:310px;object-fit:contain">
