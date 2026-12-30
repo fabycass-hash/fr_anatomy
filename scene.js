@@ -79,7 +79,7 @@ window.drawBody=async(el,{links=[],linkSide=null,inferior=false,layers=['esq'],i
  clear()
  const token=run
  host=el
- delete el.dataset.meshes;el.innerHTML='<span class="loading">Preparando modelo 3D…</span>'
+ delete el.dataset.meshes;el.innerHTML='<span class="loading"></span>'
  try{
   const overview=covered&&female
   const keys=filesFor(effective,female).filter(k=>{
@@ -100,7 +100,7 @@ window.drawBody=async(el,{links=[],linkSide=null,inferior=false,layers=['esq'],i
   }
   if(token!==run||!el.isConnected)return
   renderer??=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'})
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+  renderer.setPixelRatio(Math.min(devicePixelRatio,hero?1.15:el.id==="stage"?1.6:2))
   scene=new T.Scene()
   root=new T.Group()
   scene.add(root,new T.HemisphereLight(0xfff8f0,0xa2b7c5,1.8))
@@ -317,7 +317,7 @@ window.drawBody=async(el,{links=[],linkSide=null,inferior=false,layers=['esq'],i
   controls.maxDistance=100
   controls.addEventListener('change',render)
   // Reduce fragment work only during navigation. Restore crisp edges after the gesture.
-  if(objects.length>150||overview){
+  if(objects.length>150||overview||el.id==="stage"){
    const fullRatio=renderer.getPixelRatio()
    let timer
    controls.addEventListener('start',()=>{
@@ -434,6 +434,14 @@ window.drawBody=async(el,{links=[],linkSide=null,inferior=false,layers=['esq'],i
    cam.aspect=aspect;cam.updateProjectionMatrix();render()
   })
   observer.observe(el)
+  window.lessonOrbit26=(yaw,pitch)=>{
+   const offset=new T.Spherical().setFromVector3(cam.position.clone().sub(controls.target))
+   offset.theta+=yaw
+   offset.phi+=pitch
+   offset.makeSafe()
+   cam.position.setFromSpherical(offset).add(controls.target)
+   controls.update();render()
+  }
   window.turnBody=angle=>{
    const d=cam.position.distanceTo(controls.target)
    cam.position.set(Math.sin(angle)*d,0,Math.cos(angle)*d).add(controls.target)
@@ -535,7 +543,7 @@ window.drawBody=async(el,{links=[],linkSide=null,inferior=false,layers=['esq'],i
   }
   liveSignature=signature
   el.dataset.meshes=objects.length
-  if(el.id==="studyBody")el.studyIds=[...new Set(objects.map(o=>o.userData.c))]
+  if(el.id==="studyBody"||el.id==="stage")el.studyIds=[...new Set(objects.map(o=>o.userData.c))]
   const visual=objects.find(o=>o.userData.c===extraIds.Sclera)
   if(surface&&visual){
    const skinBox=new T.Box3().setFromObject(surface)

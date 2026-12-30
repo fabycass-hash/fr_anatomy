@@ -145,3 +145,7 @@ Siragusa et al. (2025), MedPix 2.0, https://doi.org/10.1007/s41019-025-00297-8
 Datos de referencia para los hallazgos clínicos, con identificador individual en cada respuesta
 https://github.com/CHILab1/MedPix-2.0/blob/d3bc431576ec8041114806ec3eb58d75adf45029/MedPix-2-0/Case_topic.json
 Resúmenes, preguntas de anatomía, hipótesis docentes y explicaciones propios. No se incorporan imágenes de esos pacientes.
+
+Edición 26 · Histoembriología muscular
+Referencia temática aportada por el usuario, Germán Araya Recabal, Histoembriología muscular, Curso Integrado de Morfología, Facultad de Medicina. Se elaboraron preguntas y esquemas originales. El documento y sus láminas no se redistribuyen.
+Lectura complementaria de acceso abierto, OpenStax Anatomy and Physiology 2e, capítulos 4 y 10.
